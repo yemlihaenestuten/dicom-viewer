@@ -2,6 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!-- DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. -->
+<meta name="author" content="Medikal Fizik Uzmanı Yemliha Enes Tüten">
+<meta name="copyright" content="© 2026 Yemliha Enes Tüten">
+<meta name="generator" content="DICOM GÖRÜNTÜLEYİCİ · Yemliha Enes Tüten">
 <meta name="theme-color" content="#0d1013">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DICOM Görüntüleyici</title>
@@ -262,6 +266,16 @@ footer{display:flex;flex-direction:column;gap:6px}
 }
 /* ---- masaüstü: tek sayfa, kaydırma yok. İşaretler ve etiketler yan panelde (telefon düzeni değişmez) ---- */
 #mkBtn,.sideX{display:none}
+#rtList{list-style:none;margin:6px 0;padding:0;display:grid;gap:3px;max-height:260px;overflow:auto}
+#rtList li{display:flex;align-items:center;gap:8px;font-size:13px}
+#rtList .sw{width:12px;height:12px;border-radius:3px;flex:none}
+#rtList .set{font-weight:600;margin-top:4px;color:var(--accent)}
+.rtdose{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rtdose input[type=number]{width:80px}
+#dvhCv{position:static;display:block;cursor:default;touch-action:auto;width:100%;height:auto;background:#05080a;border:1px solid var(--line);border-radius:8px}
+.dvhtbl td,.dvhtbl th{padding:3px 8px;text-align:right;white-space:nowrap}
+.dvhtbl td:first-child,.dvhtbl th:first-child{text-align:left}
+#slabT,#kgIn{width:64px}
 .brand .upd{font-size:12px;padding:3px 11px;margin-left:6px;align-self:center}
 .brand .offl{align-self:center}
 #mkBtn .cnt:not(:empty){margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--mark);color:#241a05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
@@ -306,6 +320,8 @@ footer{display:flex;flex-direction:column;gap:6px}
     <button class="btn tool" data-tool="pan" aria-pressed="false" title="Kısayol: P">Kaydır</button>
     <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
     <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
+    <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
+    <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
     <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
   </div>
   <div class="grp">
@@ -313,6 +329,8 @@ footer{display:flex;flex-direction:column;gap:6px}
     <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
     <button class="btn" id="zReset" title="Yakınlaştırmayı sıfırla (0)">Sıfırla</button>
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Açı</button>
+    <button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button>
+    <select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
   <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
@@ -327,6 +345,9 @@ footer{display:flex;flex-direction:column;gap:6px}
     <label>Renk <select id="cmap"></select></label>
     <label>Gama <input id="gamR" type="range" min="0.3" max="3" step="0.05" value="1"><output id="gamO">1,00</output></label>
     <label class="chk"><input id="inv" type="checkbox"> Ters çevir</label>
+    <label id="kgLbl" hidden>Kilo <input id="kgIn" type="number" min="1" max="400" step="0.1"> kg</label>
+    <label title="Kalın kesit kalınlığı (mm). 0 ince kesittir">Kalın kesit <input id="slabT" type="number" min="0" max="300" step="1" value="0"> mm</label>
+    <label>Gösterim <select id="slabMode"><option value="avg">Ortalama</option><option value="mip">MIP</option><option value="minip">MinIP</option></select></label>
     <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
     <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
   </div>
@@ -361,6 +382,7 @@ footer{display:flex;flex-direction:column;gap:6px}
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" id="tbMarks" aria-selected="true"><span>İşaretler</span>&nbsp;(<span id="mkN">0</span>)</button>
       <button class="tab" role="tab" id="tbTags" aria-selected="false">Etiketler</button>
+      <button class="tab" role="tab" id="tbRT" aria-selected="false">RT</button>
       <button class="btn sideX" id="sideX" type="button" aria-label="Kapat">×</button>
     </div>
     <div id="tabMarks">
@@ -375,9 +397,23 @@ footer{display:flex;flex-direction:column;gap:6px}
       <textarea id="csvBox" readonly hidden aria-label="CSV"></textarea>
     </div>
     <div id="tabTags" hidden>
-      <input id="tagQ" type="search" placeholder="Etiket ara" aria-label="Etiket ara">
+      <div class="row"><input id="tagQ" style="flex:1" type="search" placeholder="Etiket ara" aria-label="Etiket ara"><button class="btn" id="tagCopy" type="button">Kopyala</button></div>
       <label class="chk" style="margin:6px 0"><input id="hidePHI" type="checkbox" checked> Hasta bilgilerini gizle</label>
       <div class="tagwrap"><table id="tagTbl"></table></div>
+    </div>
+    <div id="tabRT" hidden>
+      <p class="hint" id="rtHint">RT yapı (RTSTRUCT) ve RT doz (RTDOSE) dosyalarını hasta görüntüleriyle birlikte ZIP ekle ya da Klasör ekle ile yükleyin. Konturlar aynı referans çerçevesindeki seride görünür.</p>
+      <h3 class="sub"><span>Yapılar</span> (<span id="rtN">0</span>)</h3>
+      <div class="row"><button class="btn" id="rtAll" type="button">Tümünü göster</button><button class="btn" id="rtNone" type="button">Tümünü gizle</button></div>
+      <ul id="rtList" data-nt></ul>
+      <h3 class="sub"><span>Doz</span></h3>
+      <div class="rtdose">
+        <label>Doz serisi <select id="rtDoseSel"></select></label>
+        <button class="btn" id="rtDoseOv" type="button">BT üzerinde göster</button>
+        <label>Gösterim <select id="doseMode"><option value="wash">Renkli doz</option><option value="iso">İzodoz çizgileri</option><option value="both">Renkli ve izodoz</option></select></label>
+        <label>Referans doz <input id="refDose" type="number" min="0" step="0.1"> Gy</label>
+        <button class="btn go" id="dvhBtn" type="button">DVH hesapla</button>
+      </div>
     </div>
   </aside>
 </main>
@@ -417,6 +453,13 @@ footer{display:flex;flex-direction:column;gap:6px}
     </div>
   </div>
 </div>
+<div class="welcome" id="dvhWin" role="dialog" aria-modal="true" aria-labelledby="dvhTitle" hidden>
+  <div class="wbox" style="width:min(980px,100%)">
+    <header><h2 id="dvhTitle">Doz-hacim histogramı (DVH)</h2><p class="sub" id="dvhSub"></p></header>
+    <div class="wbody"><canvas id="dvhCv" width="900" height="420" aria-label="DVH grafiği"></canvas><div class="tagwrap"><table id="dvhTbl" class="dvhtbl"></table></div></div>
+    <div class="wfoot"><button class="btn" id="dvhCopy" type="button">CSV kopyala</button><button class="btn go" id="dvhClose" type="button">Kapat</button></div>
+  </div>
+</div>
 <div class="welcome" id="updAsk" role="dialog" aria-modal="true" aria-labelledby="uaTitle" hidden>
   <div class="wbox" style="width:min(460px,100%)">
     <header><h2 id="uaTitle">Güncelleme var</h2></header>
@@ -429,10 +472,11 @@ footer{display:flex;flex-direction:column;gap:6px}
 </div>
 <footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button></footer>
 <script>
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.4';
-const BUILD_DATE='27.11.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const VER='V.5';
+const BUILD_DATE='28.11.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru'];
@@ -681,6 +725,57 @@ const EXACT_ROWS=[
  ["Yeni sürüm şimdi indirilmedi. İstediğinizde Güncelle düğmesine basın.", "The new version was not downloaded now. Press the Update button whenever you like.", "Die neue Version wurde jetzt nicht heruntergeladen. Drücken Sie jederzeit auf Aktualisieren.", "새 버전을 지금 다운로드하지 않았습니다. 원할 때 업데이트 버튼을 누르세요.", "新しいバージョンは今はダウンロードしませんでした。必要なときに更新ボタンを押してください。", "Новая версия сейчас не скачана. Нажмите «Обновить», когда захотите."],
  ["Güncelleme indirilemedi. İnternet bağlantısını kontrol edin.", "The update could not be downloaded. Check your internet connection.", "Das Update konnte nicht heruntergeladen werden. Prüfen Sie die Internetverbindung.", "업데이트를 다운로드할 수 없습니다. 인터넷 연결을 확인하세요.", "更新をダウンロードできませんでした。インターネット接続を確認してください。", "Не удалось скачать обновление. Проверьте подключение к интернету."],
  ["Güncelleme tamamlanamadı. Sayfayı yenileyip tekrar deneyin.", "The update could not be completed. Reload the page and try again.", "Das Update konnte nicht abgeschlossen werden. Laden Sie die Seite neu und versuchen Sie es erneut.", "업데이트를 완료할 수 없습니다. 페이지를 새로 고친 후 다시 시도하세요.", "更新を完了できませんでした。ページを再読み込みしてもう一度お試しください。", "Не удалось завершить обновление. Обновите страницу и повторите попытку."],
+ ["Elips", "Ellipse", "Ellipse", "타원", "楕円", "Эллипс"],
+ ["Küre", "Sphere", "Kugel", "구", "球", "Сфера"],
+ ["Kısayol: E", "Shortcut: E", "Tastenkürzel: E", "단축키: E", "ショートカット: E", "Горячая клавиша: E"],
+ ["Kısayol: K", "Shortcut: K", "Tastenkürzel: K", "단축키: K", "ショートカット: K", "Горячая клавиша: K"],
+ ["Oynat", "Play", "Abspielen", "재생", "再生", "Воспроизвести"],
+ ["Durdur", "Stop", "Stopp", "정지", "停止", "Стоп"],
+ ["Oynatma hızı", "Playback speed", "Wiedergabegeschwindigkeit", "재생 속도", "再生速度", "Скорость воспроизведения"],
+ ["Kalın kesit", "Slab", "Schichtdicke", "슬랩", "スラブ", "Толстый срез"],
+ ["Gösterim", "Display", "Darstellung", "표시", "表示", "Отображение"],
+ ["Ortalama", "Average", "Mittelwert", "평균", "平均", "Среднее"],
+ ["Kalın kesit kalınlığı (mm). 0 ince kesittir", "Slab thickness (mm). 0 is a thin slice", "Schichtdicke (mm). 0 ist eine dünne Schicht", "슬랩 두께(mm). 0은 얇은 슬라이스입니다", "スラブ厚(mm)。0は薄いスライスです", "Толщина среза (мм). 0 — тонкий срез"],
+ ["RT", "RT", "RT", "RT", "RT", "RT"],
+ ["Yapılar", "Structures", "Strukturen", "구조", "ストラクチャ", "Структуры"],
+ ["Tümünü göster", "Show all", "Alle anzeigen", "모두 표시", "すべて表示", "Показать все"],
+ ["Tümünü gizle", "Hide all", "Alle ausblenden", "모두 숨기기", "すべて非表示", "Скрыть все"],
+ ["Doz", "Dose", "Dosis", "선량", "線量", "Доза"],
+ ["Doz serisi", "Dose series", "Dosisserie", "선량 시리즈", "線量シリーズ", "Серия дозы"],
+ ["Doz serisi yok", "No dose series", "Keine Dosisserie", "선량 시리즈 없음", "線量シリーズなし", "Нет серии дозы"],
+ ["BT üzerinde göster", "Show on CT", "Auf CT anzeigen", "CT 위에 표시", "CT上に表示", "Показать на КТ"],
+ ["Renkli doz", "Colour wash", "Farbdosis", "컬러 선량", "カラー線量", "Цветная доза"],
+ ["İzodoz çizgileri", "Isodose lines", "Isodosenlinien", "등선량선", "等線量曲線", "Изодозы"],
+ ["Renkli ve izodoz", "Colour wash and isodoses", "Farbdosis und Isodosen", "컬러 선량과 등선량선", "カラー線量と等線量曲線", "Цветная доза и изодозы"],
+ ["Referans doz", "Reference dose", "Referenzdosis", "기준 선량", "基準線量", "Опорная доза"],
+ ["DVH hesapla", "Calculate DVH", "DVH berechnen", "DVH 계산", "DVHを計算", "Рассчитать DVH"],
+ ["Doz-hacim histogramı (DVH)", "Dose-volume histogram (DVH)", "Dosis-Volumen-Histogramm (DVH)", "선량-체적 히스토그램(DVH)", "線量体積ヒストグラム(DVH)", "Гистограмма доза-объём (DVH)"],
+ ["DVH grafiği", "DVH chart", "DVH-Diagramm", "DVH 그래프", "DVHグラフ", "График DVH"],
+ ["Kopyala", "Copy", "Kopieren", "복사", "コピー", "Копировать"],
+ ["Yapı", "Structure", "Struktur", "구조", "ストラクチャ", "Структура"],
+ ["Hacim (cm³)", "Volume (cm³)", "Volumen (cm³)", "체적(cm³)", "体積(cm³)", "Объём (см³)"],
+ ["Dmin", "Dmin", "Dmin", "Dmin", "Dmin", "Dmin"],
+ ["Dort", "Dmean", "Dmittel", "Dmean", "Dmean", "Dср"],
+ ["Dmaks", "Dmax", "Dmax", "Dmax", "Dmax", "Dmax"],
+ ["Doz (Gy)", "Dose (Gy)", "Dosis (Gy)", "선량(Gy)", "線量(Gy)", "Доза (Гр)"],
+ ["Hacim (%)", "Volume (%)", "Volumen (%)", "체적(%)", "体積(%)", "Объём (%)"],
+ ["RT yapı (RTSTRUCT) ve RT doz (RTDOSE) dosyalarını hasta görüntüleriyle birlikte ZIP ekle ya da Klasör ekle ile yükleyin. Konturlar aynı referans çerçevesindeki seride görünür.", "Load RT structure (RTSTRUCT) and RT dose (RTDOSE) files together with the patient images using Add ZIP or Add folder. Contours appear on the series in the same frame of reference.", "Laden Sie RT-Struktur- (RTSTRUCT) und RT-Dosisdateien (RTDOSE) zusammen mit den Patientenbildern über ZIP hinzufügen oder Ordner hinzufügen. Konturen erscheinen auf der Serie im selben Bezugssystem.", "RT 구조(RTSTRUCT)와 RT 선량(RTDOSE) 파일을 환자 영상과 함께 ZIP 추가 또는 폴더 추가로 불러오세요. 윤곽은 같은 기준 좌표계의 시리즈에 표시됩니다.", "RTストラクチャ(RTSTRUCT)とRT線量(RTDOSE)のファイルを患者画像と一緒に「ZIPを追加」または「フォルダを追加」で読み込んでください。輪郭は同じ座標系のシリーズに表示されます。", "Загрузите файлы RT-структур (RTSTRUCT) и RT-дозы (RTDOSE) вместе с изображениями пациента через «Добавить ZIP» или «Добавить папку». Контуры отображаются на серии с той же системой координат."],
+ ["başka referans çerçevesi", "different frame of reference", "anderes Bezugssystem", "다른 기준 좌표계", "別の座標系", "другая система координат"],
+ ["Etkin görünümde kesitleri otomatik oynatır ya da durdurur. Kısayol: Boşluk", "Plays or stops the slices of the active view automatically. Shortcut: Space", "Spielt die Schichten der aktiven Ansicht automatisch ab oder stoppt sie. Tastenkürzel: Leertaste", "활성 보기의 슬라이스를 자동 재생하거나 정지합니다. 단축키: Space", "アクティブな表示のスライスを自動再生または停止します。ショートカット: Space", "Автоматически прокручивает срезы активного вида или останавливает. Клавиша: Пробел"],
+ ["Oynatma hızı (kare/sn)", "Playback speed (frames/s)", "Wiedergabegeschwindigkeit (Bilder/s)", "재생 속도(프레임/초)", "再生速度(フレーム/秒)", "Скорость (кадров/с)"],
+ ["Kalın kesit gösterimi: Ortalama, MIP (en yüksek) ya da MinIP (en düşük)", "Slab display: Average, MIP (maximum) or MinIP (minimum)", "Schichtdarstellung: Mittelwert, MIP (Maximum) oder MinIP (Minimum)", "슬랩 표시: 평균, MIP(최대) 또는 MinIP(최소)", "スラブ表示：平均、MIP(最大)、MinIP(最小)", "Толстый срез: среднее, MIP (максимум) или MinIP (минимум)"],
+ ["RT yapıları, doz ve DVH", "RT structures, dose and DVH", "RT-Strukturen, Dosis und DVH", "RT 구조, 선량, DVH", "RTストラクチャ、線量、DVH", "RT-структуры, доза и DVH"],
+ ["Doz dağılımını BT üzerinde renkli gösterir", "Shows the dose distribution in colour on the CT", "Zeigt die Dosisverteilung farbig auf dem CT", "선량 분포를 CT 위에 컬러로 표시합니다", "線量分布をCT上にカラーで表示します", "Показывает распределение дозы цветом на КТ"],
+ ["Doz gösterimi: renkli, izodoz çizgileri ya da ikisi", "Dose display: colour wash, isodose lines or both", "Dosisdarstellung: Farbe, Isodosenlinien oder beides", "선량 표시: 컬러, 등선량선 또는 둘 다", "線量表示：カラー、等線量曲線、または両方", "Отображение дозы: цвет, изодозы или оба"],
+ ["İzodoz yüzdeleri ve V95%/V100% için referans doz (Gy). Boşsa en yüksek doz kullanılır", "Reference dose (Gy) for isodose percentages and V95%/V100%. If empty, the maximum dose is used", "Referenzdosis (Gy) für Isodosen-Prozente und V95%/V100%. Wenn leer, wird die Maximaldosis verwendet", "등선량 백분율과 V95%/V100%의 기준 선량(Gy). 비어 있으면 최대 선량을 사용합니다", "等線量の割合とV95%/V100%の基準線量(Gy)。空欄なら最大線量を使います", "Опорная доза (Гр) для процентов изодоз и V95%/V100%. Если пусто, берётся максимальная доза"],
+ ["Gösterilen yapılar için kümülatif DVH hesaplar", "Calculates the cumulative DVH for the shown structures", "Berechnet das kumulative DVH für die angezeigten Strukturen", "표시된 구조의 누적 DVH를 계산합니다", "表示中のストラクチャの累積DVHを計算します", "Рассчитывает кумулятивную DVH для показанных структур"],
+ ["Görünen etiketleri panoya kopyalar", "Copies the visible tags to the clipboard", "Kopiert die sichtbaren Tags in die Zwischenablage", "보이는 태그를 클립보드에 복사합니다", "表示中のタグをクリップボードにコピーします", "Копирует видимые теги в буфер обмена"],
+ ["DVH tablosunu ve eğrilerini CSV olarak panoya kopyalar", "Copies the DVH table and curves to the clipboard as CSV", "Kopiert DVH-Tabelle und Kurven als CSV in die Zwischenablage", "DVH 표와 곡선을 CSV로 클립보드에 복사합니다", "DVH表と曲線をCSVとしてクリップボードにコピーします", "Копирует таблицу и кривые DVH в буфер обмена в формате CSV"],
+ ["Elips (E): sürükleyerek elips çizer. Alan, ortalama, standart sapma, en düşük ve en yüksek değeri yazar. PET'te SUV verir", "Ellipse (E): drag to draw an ellipse. Shows the area, mean, standard deviation, minimum and maximum. Gives SUV on PET", "Ellipse (E): Ziehen zeichnet eine Ellipse. Zeigt Fläche, Mittelwert, Standardabweichung, Minimum und Maximum. Bei PET als SUV", "타원 (E): 끌어서 타원을 그립니다. 면적, 평균, 표준편차, 최소값과 최대값을 표시합니다. PET에서는 SUV로 표시합니다", "楕円 (E)：ドラッグで楕円を描きます。面積、平均、標準偏差、最小値、最大値を表示します。PETではSUVで表示します", "Эллипс (E): потяните, чтобы нарисовать эллипс. Показывает площадь, среднее, стандартное отклонение, минимум и максимум. Для PET в SUV"],
+ ["Küre (K): merkeze tıklayıp yarıçapı sürükleyin. Küre içindeki 3B ortalama, en yüksek değer (SUVmaks) ve hacim hesaplanır", "Sphere (K): click the centre and drag the radius. The 3D mean, maximum (SUVmax) and volume inside the sphere are calculated", "Kugel (K): Mittelpunkt anklicken und Radius ziehen. Mittelwert, Maximum (SUVmax) und Volumen in der Kugel werden in 3D berechnet", "구 (K): 중심을 클릭하고 반지름을 끕니다. 구 안의 3D 평균, 최대값(SUVmax), 체적을 계산합니다", "球 (K)：中心をクリックして半径をドラッグします。球内の3D平均、最大値(SUVmax)、体積を計算します", "Сфера (K): щёлкните центр и потяните радиус. Рассчитываются 3D среднее, максимум (SUVmax) и объём внутри сферы"],
+ ["Kilo", "Weight", "Gewicht", "체중", "体重", "Вес"],
+ ["Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin", "This PET file has no patient weight. Enter the weight for SUV", "Diese PET-Datei enthält kein Patientengewicht. Geben Sie das Gewicht für den SUV ein", "이 PET 파일에는 환자 체중이 없습니다. SUV를 위해 체중을 입력하세요", "このPETファイルには患者の体重がありません。SUVのために体重を入力してください", "В этом файле PET нет веса пациента. Введите вес для SUV"],
+ ["SUVbw hesaplandı. Kilo: ", "SUVbw calculated. Weight: ", "SUVbw berechnet. Gewicht: ", "SUVbw를 계산했습니다. 체중: ", "SUVbwを計算しました。体重：", "SUVbw рассчитан. Вес: "],
 ];
 const EXACT={};LANGS.forEach(l=>{EXACT[l]={};});
 EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=r[i+1];}));
@@ -760,6 +855,26 @@ const PHR_ROWS=[
  [lit(". Dosyayı İndirilenler klasöründen açın. İndirme başlamadıysa Güncelle düğmesine tekrar basın."),". Open the file from your Downloads folder. If the download did not start, press the Update button again.",". Öffnen Sie die Datei aus dem Download-Ordner. Falls der Download nicht begonnen hat, drücken Sie erneut auf Aktualisieren.",". 다운로드 폴더에서 파일을 여세요. 다운로드가 시작되지 않았다면 업데이트 버튼을 다시 누르세요.","。ダウンロードフォルダーからファイルを開いてください。ダウンロードが始まらない場合は更新ボタンをもう一度押してください。",". Откройте файл из папки «Загрузки». Если загрузка не началась, нажмите кнопку «Обновить» ещё раз."],
  [lit("Yeni sürüm hazır: "),"New version ready: ","Neue Version bereit: ","새 버전 준비됨: ","新しいバージョンの準備ができました：","Новая версия готова: "],
  [lit(". Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın."),". Loaded images will be closed. Press the button again to update.",". Geladene Bilder werden geschlossen. Zum Aktualisieren die Schaltfläche erneut drücken.",". 불러온 이미지가 닫힙니다. 업데이트하려면 버튼을 다시 누르세요.","。読み込んだ画像は閉じられます。更新するにはもう一度ボタンを押してください。",". Загруженные изображения будут закрыты. Для обновления нажмите кнопку ещё раз."],
+ [lit("Ort. "),"Mean ","Mittel ","평균 ","平均 ","Ср. "],
+ [lit("Maks. "),"Max ","Max ","최대 ","最大 ","Макс. "],
+ [lit("Min. "),"Min ","Min ","최소 ","最小 ","Мин. "],
+ [new RegExp("Elips (\\d+)","g"),"Ellipse $1","Ellipse $1","타원 $1","楕円 $1","Эллипс $1"],
+ [new RegExp("Küre (\\d+)","g"),"Sphere $1","Kugel $1","구 $1","球 $1","Сфера $1"],
+ [new RegExp("(\\d+) kare/sn","g"),"$1 fps","$1 B/s","$1 fps","$1 fps","$1 кадр/с"],
+ [new RegExp("\\(dizi, (\\d+) öğe\\)","g"),"(sequence, $1 items)","(Sequenz, $1 Elemente)","(시퀀스, 항목 $1개)","(シーケンス、$1 項目)","(последовательность, элементов: $1)"],
+ [new RegExp("(\\d+) RT yapı seti yüklendi\\. ","g"),"$1 RT structure sets loaded. ","$1 RT-Struktursets geladen. ","RT 구조 세트 $1개를 불러왔습니다. ","RTストラクチャセットを $1 件読み込みました。","Загружено наборов RT-структур: $1. "],
+ [new RegExp("(\\d+) RT yapı seti yüklendi\\.","g"),"$1 RT structure sets loaded.","$1 RT-Struktursets geladen.","RT 구조 세트 $1개를 불러왔습니다.","RTストラクチャセットを $1 件読み込みました。","Загружено наборов RT-структур: $1."],
+ [lit("Konturlar aynı referans çerçevesindeki BT üzerinde görünür. RT sekmesine bakın."),"Contours appear on the CT in the same frame of reference. See the RT tab.","Konturen erscheinen auf dem CT im selben Bezugssystem. Siehe Registerkarte RT.","윤곽은 같은 기준 좌표계의 CT에 표시됩니다. RT 탭을 확인하세요.","輪郭は同じ座標系のCTに表示されます。RTタブを確認してください。","Контуры отображаются на КТ в той же системе координат. См. вкладку RT."],
+ [lit("DVH hesaplanıyor: "),"Calculating DVH: ","DVH wird berechnet: ","DVH 계산 중: ","DVHを計算中：","Расчёт DVH: "],
+ [new RegExp("DVH hazır: (\\d+) yapı\\.","g"),"DVH ready: $1 structures.","DVH fertig: $1 Strukturen.","DVH 완료: 구조 $1개.","DVH完了：$1 ストラクチャ。","DVH готова: структур $1."],
+ [lit("DVH için gösterilen bir yapı yok. RT sekmesinde yapı seçin."),"No structure is shown for the DVH. Select structures in the RT tab.","Für das DVH wird keine Struktur angezeigt. Wählen Sie Strukturen auf der Registerkarte RT.","DVH에 표시된 구조가 없습니다. RT 탭에서 구조를 선택하세요.","DVHに表示中のストラクチャがありません。RTタブでストラクチャを選択してください。","Для DVH не выбрано ни одной структуры. Выберите структуры на вкладке RT."],
+ [lit("DVH hesaplanamadı: "),"DVH could not be calculated: ","DVH konnte nicht berechnet werden: ","DVH를 계산할 수 없습니다: ","DVHを計算できませんでした：","Не удалось рассчитать DVH: "],
+ [lit("DVH tablosu panoya kopyalandı."),"DVH table copied to the clipboard.","DVH-Tabelle in die Zwischenablage kopiert.","DVH 표를 클립보드에 복사했습니다.","DVH表をクリップボードにコピーしました。","Таблица DVH скопирована в буфер обмена."],
+ [lit("Etiketler panoya kopyalandı."),"Tags copied to the clipboard.","Tags in die Zwischenablage kopiert.","태그를 클립보드에 복사했습니다.","タグをクリップボードにコピーしました。","Теги скопированы в буфер обмена."],
+ [lit("Dozu göstermek için bir BT ya da MR serisi gerekli."),"A CT or MR series is needed to show the dose.","Zur Dosisanzeige wird eine CT- oder MR-Serie benötigt.","선량을 표시하려면 CT 또는 MR 시리즈가 필요합니다.","線量を表示するにはCTまたはMRシリーズが必要です。","Для показа дозы нужна серия КТ или МР."],
+ [lit("Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır."),"For ellipse and sphere measurements, double-click a cell. The series opens in the 3-plane view.","Für Ellipsen- und Kugelmessungen ein Feld doppelklicken. Die Serie öffnet sich in der 3-Ebenen-Ansicht.","타원과 구 측정을 하려면 칸을 두 번 클릭하세요. 시리즈가 3단면 보기로 열립니다.","楕円と球の計測にはセルをダブルクリックしてください。シリーズが3断面表示で開きます。","Для измерений эллипсом и сферой дважды щёлкните ячейку. Серия откроется в трёх плоскостях."],
+ [lit("Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi."),"Dose unit Gy. D values are in Gy, V values are percentages of the structure volume.","Dosiseinheit Gy. D-Werte in Gy, V-Werte in Prozent des Strukturvolumens.","선량 단위 Gy. D 값은 Gy, V 값은 구조 체적의 백분율입니다.","線量単位Gy。D値はGy、V値はストラクチャ体積の割合です。","Единица дозы Гр. Значения D в Гр, значения V — процент объёма структуры."],
+ [lit("V95% ve V100% için RT sekmesinde referans doz girin."),"Enter a reference dose in the RT tab for V95% and V100%.","Für V95% und V100% eine Referenzdosis auf der Registerkarte RT eingeben.","V95%와 V100%를 보려면 RT 탭에 기준 선량을 입력하세요.","V95%とV100%にはRTタブで基準線量を入力してください。","Для V95% и V100% введите опорную дозу на вкладке RT."],
 ];
 const PHR={};LANGS.forEach((l,i)=>{PHR[l]=PHR_ROWS.map(r=>[r[0],r[i+1]]);});
 
@@ -809,6 +924,9 @@ body:`<h3>Nerelerde çalışır</h3>
 <li>Fareyle bir düğmenin üstüne gelince ne işe yaradığını yazar. <b>İlk görünüm</b> düğmesi ekranı dosya ilk yüklendiğinde tüm serilerin ayrı kutularda açıldığı haline döndürür.</li>
 <li>Tek dosya olarak da bir web adresinden de çevrimdışı çalışır. <b>Güncelle</b> düğmesi (masaüstünde üst şeritte, telefonda sayfanın altında) yeni sürümü indirir. Tek dosya olarak açıldığında yeni sürüm <i>DICOM GÖRÜNTÜLEYİCİ_tarih_sürüm.html</i> adıyla kaydedilir. Program açıldıktan sonraki ilk 1 dakika içinde yeni sürüme kendisi de bakar ve bulursa indirmeden önce sorar. İnternet yoksa düğmenin yanında <b>Çevrimdışısınız</b> yazar. Her güncellemeden sonra <b>Yenilikler</b> penceresi açılır.</li>
 <li>Masaüstünde program her ekranda tek sayfaya sığar, kaydırma gerekmez. İşaretler, ölçümler ve DICOM etiketleri araç çubuğundaki <b>İşaretler / Etiketler</b> düğmesiyle açılan yan paneldedir.</li>
+<li><b>RT</b> sekmesi: RT yapı konturlarını BT üzerinde gösterir, RT dozu renkli ya da izodoz çizgileriyle bindirir ve yapılar için DVH (doz-hacim histogramı) hesaplar.</li>
+<li>PET değerlerini SUV (SUVbw) olarak gösterir. <b>Elips</b> ve <b>Küre</b> araçlarıyla ortalama, standart sapma, SUVmaks ve hacim ölçer.</li>
+<li><b>Oynat</b> düğmesiyle kesitleri otomatik oynatır. Ayarlar bölümündeki <b>Kalın kesit</b> ile Ortalama, MIP ve MinIP gösterir.</li>
 </ul>
 <h3>Bilmeniz gerekenler</h3>
 <ul>
@@ -847,6 +965,9 @@ body:`<h3>Where it works</h3>
 <li>Hovering over a button with the mouse shows what it does. The <b>Initial view</b> button returns the screen to the layout shown when the file was first loaded, with all series open in separate cells.</li>
 <li>Works offline both as a single file and from a web address. The <b>Update</b> button (in the top bar on desktop, at the bottom of the page on phones) downloads the new version. When opened as a single file, the new version is saved as <i>DICOM GÖRÜNTÜLEYİCİ_date_version.html</i>. During the first minute after opening, the program also checks for a new version by itself and asks before downloading it. Without internet, <b>Offline</b> appears next to the button. After every update a <b>What's new</b> window opens.</li>
 <li>On desktop the program fits on one page on any screen, no scrolling needed. Markers, measurements and DICOM tags are in a side panel opened with the <b>Markers / Tags</b> button in the toolbar.</li>
+<li><b>RT</b> tab: shows RT structure contours on the CT, overlays the RT dose as a colour wash or isodose lines and calculates the DVH (dose-volume histogram) for the structures.</li>
+<li>Shows PET values as SUV (SUVbw). The <b>Ellipse</b> and <b>Sphere</b> tools measure the mean, standard deviation, SUVmax and volume.</li>
+<li>The <b>Play</b> button plays the slices automatically. <b>Slab</b> in Settings shows Average, MIP and MinIP.</li>
 </ul>
 <h3>Good to know</h3>
 <ul>
@@ -885,6 +1006,9 @@ body:`<h3>Wo es funktioniert</h3>
 <li>Beim Überfahren einer Schaltfläche mit der Maus wird angezeigt, was sie tut. Die Schaltfläche <b>Ausgangsansicht</b> stellt die Ansicht wie beim ersten Laden der Datei wieder her, mit allen Serien in getrennten Feldern.</li>
 <li>Funktioniert offline, sowohl als einzelne Datei als auch von einer Webadresse. Die Schaltfläche <b>Aktualisieren</b> (am Desktop oben, am Telefon unten auf der Seite) lädt die neue Version herunter. Als einzelne Datei geöffnet, wird die neue Version als <i>DICOM GÖRÜNTÜLEYİCİ_Datum_Version.html</i> gespeichert. In der ersten Minute nach dem Öffnen prüft das Programm auch selbst auf eine neue Version und fragt vor dem Herunterladen. Ohne Internet steht neben der Schaltfläche <b>Offline</b>. Nach jedem Update öffnet sich das Fenster <b>Neuigkeiten</b>.</li>
 <li>Am Desktop passt das Programm auf jedem Bildschirm auf eine Seite, ohne Scrollen. Markierungen, Messungen und DICOM-Tags stehen in einem Seitenfeld, das die Schaltfläche <b>Markierungen / Tags</b> in der Werkzeugleiste öffnet.</li>
+<li>Registerkarte <b>RT</b>: zeigt Konturen der RT-Struktur auf dem CT, legt die RT-Dosis farbig oder als Isodosenlinien darüber und berechnet das DVH (Dosis-Volumen-Histogramm) der Strukturen.</li>
+<li>Zeigt PET-Werte als SUV (SUVbw). Die Werkzeuge <b>Ellipse</b> und <b>Kugel</b> messen Mittelwert, Standardabweichung, SUVmax und Volumen.</li>
+<li>Die Schaltfläche <b>Abspielen</b> spielt die Schichten automatisch ab. <b>Schichtdicke</b> in den Einstellungen zeigt Mittelwert, MIP und MinIP.</li>
 </ul>
 <h3>Gut zu wissen</h3>
 <ul>
@@ -923,6 +1047,9 @@ body:`<h3>사용 가능한 환경</h3>
 <li>마우스를 버튼 위에 올리면 기능 설명이 표시됩니다. <b>초기 화면</b> 버튼은 파일을 처음 불러왔을 때의 화면, 즉 모든 시리즈가 개별 칸에 열린 상태로 되돌립니다.</li>
 <li>단일 파일로도 웹 주소에서도 오프라인으로 작동합니다. <b>업데이트</b> 버튼(데스크톱은 위쪽 막대, 휴대폰은 페이지 아래쪽)이 새 버전을 다운로드합니다. 단일 파일로 열었을 때는 새 버전이 <i>DICOM GÖRÜNTÜLEYİCİ_날짜_버전.html</i> 이름으로 저장됩니다. 프로그램을 연 후 처음 1분 동안은 프로그램이 스스로도 새 버전을 확인하고, 발견하면 다운로드 전에 묻습니다. 인터넷이 없으면 버튼 옆에 <b>오프라인</b>이 표시됩니다. 업데이트할 때마다 <b>새로운 기능</b> 창이 열립니다.</li>
 <li>데스크톱에서는 어떤 화면에서도 한 페이지에 맞춰져 스크롤이 필요 없습니다. 마커, 측정값, DICOM 태그는 도구 모음의 <b>마커 / 태그</b> 버튼으로 여는 측면 패널에 있습니다.</li>
+<li><b>RT</b> 탭: CT 위에 RT 구조 윤곽을 표시하고, RT 선량을 컬러 또는 등선량선으로 겹쳐 보여 주며, 구조별 DVH(선량-체적 히스토그램)를 계산합니다.</li>
+<li>PET 값을 SUV(SUVbw)로 표시합니다. <b>타원</b>과 <b>구</b> 도구로 평균, 표준편차, SUVmax, 체적을 측정합니다.</li>
+<li><b>재생</b> 버튼으로 슬라이스를 자동 재생합니다. 설정의 <b>슬랩</b>으로 평균, MIP, MinIP를 표시합니다.</li>
 </ul>
 <h3>알아 두세요</h3>
 <ul>
@@ -961,6 +1088,9 @@ body:`<h3>動作環境</h3>
 <li>ボタンにマウスを重ねると、その機能が表示されます。<b>初期表示</b>ボタンは、ファイルを最初に読み込んだときの表示、つまりすべてのシリーズが別々のセルに開いた状態に戻します。</li>
 <li>単一ファイルでもWebアドレスからでもオフラインで動作します。<b>更新</b>ボタン（デスクトップは上部バー、スマートフォンはページ下部）で新しいバージョンをダウンロードします。単一ファイルとして開いた場合、新しいバージョンは<i>DICOM GÖRÜNTÜLEYİCİ_日付_バージョン.html</i>という名前で保存されます。起動後の最初の1分間はプログラム自身も新しいバージョンを確認し、見つかるとダウンロード前に確認します。インターネットがないとボタンの横に<b>オフライン</b>と表示されます。更新のたびに<b>新機能</b>ウィンドウが開きます。</li>
 <li>デスクトップではどの画面でも1ページに収まり、スクロールは不要です。マーカー、計測、DICOMタグはツールバーの<b>マーカー / タグ</b>ボタンで開くサイドパネルにあります。</li>
+<li><b>RT</b>タブ：CT上にRTストラクチャの輪郭を表示し、RT線量をカラーまたは等線量曲線で重ね、ストラクチャごとのDVH(線量体積ヒストグラム)を計算します。</li>
+<li>PETの値をSUV(SUVbw)で表示します。<b>楕円</b>と<b>球</b>ツールで平均、標準偏差、SUVmax、体積を計測します。</li>
+<li><b>再生</b>ボタンでスライスを自動再生します。設定の<b>スラブ</b>で平均、MIP、MinIPを表示します。</li>
 </ul>
 <h3>ご注意</h3>
 <ul>
@@ -999,6 +1129,9 @@ body:`<h3>Где работает</h3>
 <li>При наведении мыши на кнопку показывается, для чего она нужна. Кнопка <b>Исходный вид</b> возвращает экран к виду при первой загрузке файла: все серии открыты в отдельных ячейках.</li>
 <li>Работает офлайн и как отдельный файл, и по веб-адресу. Кнопка <b>Обновить</b> (на компьютере вверху, на телефоне внизу страницы) скачивает новую версию. При открытии как отдельного файла новая версия сохраняется под именем <i>DICOM GÖRÜNTÜLEYİCİ_дата_версия.html</i>. В первую минуту после запуска программа также сама проверяет наличие новой версии и спрашивает перед скачиванием. Без интернета рядом с кнопкой появляется <b>Офлайн</b>. После каждого обновления открывается окно <b>Что нового</b>.</li>
 <li>На компьютере программа помещается на одну страницу на любом экране, без прокрутки. Метки, измерения и DICOM-теги находятся в боковой панели, которую открывает кнопка <b>Метки / Теги</b> на панели инструментов.</li>
+<li>Вкладка <b>RT</b>: показывает контуры RT-структур на КТ, накладывает RT-дозу цветом или изодозами и рассчитывает DVH (гистограмму доза-объём) для структур.</li>
+<li>Показывает значения PET в SUV (SUVbw). Инструменты <b>Эллипс</b> и <b>Сфера</b> измеряют среднее, стандартное отклонение, SUVmax и объём.</li>
+<li>Кнопка <b>Воспроизвести</b> листает срезы автоматически. <b>Толстый срез</b> в настройках показывает Среднее, MIP и MinIP.</li>
 </ul>
 <h3>Важно знать</h3>
 <ul>
@@ -1019,41 +1152,47 @@ ru:["Файлы обрабатываются только в вашем брау
 /* ---------- Yenilikler penceresi: her sürümde 6 dilde güncellenir ---------- */
 const NEWS={
 tr:{title:'Yenilikler',hide:'Bir daha gösterme',btn:'Tamam',items:[
- 'Masaüstünde işaretler, ölçümler ve DICOM etiketleri artık araç çubuğundaki <b>İşaretler / Etiketler</b> düğmesiyle açılan yan panelde. Tüm serilerin işaret listesi de bu panelde. Düğmedeki sayı işaret sayısını gösterir.',
- 'Masaüstünde program hangi ekranda açılırsa açılsın tek sayfaya sığar. Aşağı kaydırma gerekmez, görüntü alanı ekranı en iyi şekilde kullanır.',
- 'Telefon görünümü değişmedi.',
- 'Masaüstünde <b>Güncelle</b> düğmesi artık üst şeritte, dil seçiminin yanında. Yeni sürüm varsa düğmede <b>Güncelleme</b>, yoksa <b>Güncel</b> yazar.',
- 'Uygulamanın simgesi yenilendi.']},
+ "Yeni <b>RT</b> sekmesi: RT yapı (RTSTRUCT) konturları BT üzerinde renkleriyle görünür, tek tek açılıp kapatılır. RT doz (RTDOSE) BT üzerinde renkli ya da izodoz çizgileriyle gösterilir.",
+ "<b>DVH hesapla</b>: gösterilen yapılar için kümülatif doz-hacim histogramı, hacim, Dmin, Dort, Dmaks, D98, D95, D50, D2 ve referans doza göre V95% ile V100%. Tablo CSV olarak kopyalanır.",
+ "PET değerleri dosyadaki kilo, enjekte doz ve zamanla <b>SUV</b> (SUVbw) olarak gösterilir. Dosyada kilo yoksa Ayarlar bölümünde <b>Kilo</b> girilir.",
+ "<b>Elips</b> aracı: alan, ortalama, standart sapma, en düşük ve en yüksek değer. Füzyonda PET için SUVmaks ve SUVort da yazar. <b>Küre</b> aracı: merkeze tıklayıp yarıçapı sürükleyin, 3B SUVmaks ve hacim hesaplanır.",
+ "<b>Oynat</b> düğmesi kesitleri otomatik oynatır (Boşluk tuşu). Ayarlar bölümünde <b>Kalın kesit</b> ile Ortalama, MIP ve MinIP gösterimi.",
+ "Etiketler sekmesinde <b>Kopyala</b> düğmesi. Kısayollar: E elips, K küre, I ters çevir."]},
 en:{title:"What's new",hide:"Don't show again",btn:'OK',items:[
- 'On desktop, markers, measurements and DICOM tags now open in a side panel with the <b>Markers / Tags</b> button in the toolbar. The marker list of all series is in this panel too. The number on the button shows how many markers there are.',
- 'On desktop the program now fits on one page on any screen. No scrolling is needed and the image area makes the best use of the screen.',
- 'The phone layout is unchanged.',
- 'On desktop the <b>Update</b> button is now in the top bar, next to the language menu. It reads <b>Update available</b> when there is a new version and <b>Up to date</b> otherwise.',
- 'The app icon has been redesigned.']},
+ "New <b>RT</b> tab: RT structure (RTSTRUCT) contours appear on the CT in their colours and can be switched on and off one by one. RT dose (RTDOSE) is shown on the CT as a colour wash or as isodose lines.",
+ "<b>Calculate DVH</b>: cumulative dose-volume histogram for the shown structures with volume, Dmin, Dmean, Dmax, D98, D95, D50, D2 and V95% and V100% of the reference dose. The table can be copied as CSV.",
+ "PET values are shown as <b>SUV</b> (SUVbw) using the weight, injected dose and times in the file. If the file has no weight, enter it in <b>Weight</b> under Settings.",
+ "<b>Ellipse</b> tool: area, mean, standard deviation, minimum and maximum. In fusion it also shows SUVmax and SUVmean for the PET. <b>Sphere</b> tool: click the centre and drag the radius to get 3D SUVmax and volume.",
+ "The <b>Play</b> button plays the slices automatically (Space key). <b>Slab</b> in Settings gives Average, MIP and MinIP views.",
+ "A <b>Copy</b> button in the Tags tab. Shortcuts: E ellipse, K sphere, I invert."]},
 de:{title:'Neuigkeiten',hide:'Nicht mehr anzeigen',btn:'OK',items:[
- 'Am Desktop öffnen sich Markierungen, Messungen und DICOM-Tags jetzt in einem Seitenfeld über die Schaltfläche <b>Markierungen / Tags</b> in der Werkzeugleiste. Dort steht auch die Markierungsliste aller Serien. Die Zahl auf der Schaltfläche zeigt die Anzahl der Markierungen.',
- 'Am Desktop passt das Programm jetzt auf jedem Bildschirm auf eine Seite. Scrollen ist nicht nötig, der Bildbereich nutzt den Bildschirm optimal.',
- 'Die Telefonansicht bleibt unverändert.',
- 'Am Desktop steht die Schaltfläche <b>Aktualisieren</b> jetzt oben neben der Sprachauswahl. Gibt es eine neue Version, steht darauf <b>Update verfügbar</b>, sonst <b>Aktuell</b>.',
- 'Das App-Symbol wurde neu gestaltet.']},
+ "Neue Registerkarte <b>RT</b>: Konturen der RT-Struktur (RTSTRUCT) erscheinen farbig auf dem CT und lassen sich einzeln ein- und ausschalten. Die RT-Dosis (RTDOSE) wird auf dem CT farbig oder als Isodosenlinien gezeigt.",
+ "<b>DVH berechnen</b>: kumulatives Dosis-Volumen-Histogramm der angezeigten Strukturen mit Volumen, Dmin, Dmittel, Dmax, D98, D95, D50, D2 sowie V95% und V100% der Referenzdosis. Die Tabelle lässt sich als CSV kopieren.",
+ "PET-Werte werden mit Gewicht, injizierter Dosis und Zeiten aus der Datei als <b>SUV</b> (SUVbw) angezeigt. Fehlt das Gewicht in der Datei, wird es unter Einstellungen bei <b>Gewicht</b> eingegeben.",
+ "Werkzeug <b>Ellipse</b>: Fläche, Mittelwert, Standardabweichung, Minimum und Maximum. In der Fusion auch SUVmax und SUVmittel des PET. Werkzeug <b>Kugel</b>: Mittelpunkt anklicken und Radius ziehen, ergibt 3D-SUVmax und Volumen.",
+ "Die Schaltfläche <b>Abspielen</b> spielt die Schichten automatisch ab (Leertaste). <b>Schichtdicke</b> in den Einstellungen bietet Mittelwert, MIP und MinIP.",
+ "Schaltfläche <b>Kopieren</b> auf der Registerkarte Tags. Tastenkürzel: E Ellipse, K Kugel, I invertieren."]},
 ko:{title:'새로운 기능',hide:'다시 표시하지 않음',btn:'확인',items:[
- '데스크톱에서 마커, 측정값, DICOM 태그가 이제 도구 모음의 <b>마커 / 태그</b> 버튼으로 여는 측면 패널에 표시됩니다. 모든 시리즈의 마커 목록도 이 패널에 있습니다. 버튼의 숫자는 마커 수를 나타냅니다.',
- '데스크톱에서는 어떤 화면에서도 프로그램이 한 페이지에 맞춰집니다. 스크롤할 필요가 없고 영상 영역이 화면을 최대한 활용합니다.',
- '휴대폰 화면 구성은 바뀌지 않았습니다.',
- '데스크톱에서 <b>업데이트</b> 버튼이 이제 위쪽 막대의 언어 선택 옆에 있습니다. 새 버전이 있으면 <b>업데이트 있음</b>, 없으면 <b>최신</b>으로 표시됩니다.',
- '앱 아이콘이 새로워졌습니다.']},
+ "새 <b>RT</b> 탭: RT 구조(RTSTRUCT) 윤곽이 CT 위에 고유 색으로 표시되며 하나씩 켜고 끌 수 있습니다. RT 선량(RTDOSE)은 CT 위에 컬러 또는 등선량선으로 표시됩니다.",
+ "<b>DVH 계산</b>: 표시된 구조의 누적 선량-체적 히스토그램과 체적, Dmin, Dmean, Dmax, D98, D95, D50, D2, 기준 선량 대비 V95%와 V100%. 표는 CSV로 복사할 수 있습니다.",
+ "PET 값은 파일의 체중, 투여 선량, 시간으로 <b>SUV</b>(SUVbw)로 표시됩니다. 파일에 체중이 없으면 설정의 <b>체중</b>에 입력합니다.",
+ "<b>타원</b> 도구: 면적, 평균, 표준편차, 최소값과 최대값. 융합에서는 PET의 SUVmax와 SUVmean도 표시합니다. <b>구</b> 도구: 중심을 클릭하고 반지름을 끌면 3D SUVmax와 체적을 계산합니다.",
+ "<b>재생</b> 버튼은 슬라이스를 자동으로 넘깁니다(Space 키). 설정의 <b>슬랩</b>으로 평균, MIP, MinIP 표시를 사용할 수 있습니다.",
+ "태그 탭에 <b>복사</b> 버튼. 단축키: E 타원, K 구, I 반전."]},
 ja:{title:'新機能',hide:'今後表示しない',btn:'OK',items:[
- 'デスクトップでは、マーカー、計測、DICOMタグがツールバーの<b>マーカー / タグ</b>ボタンで開くサイドパネルに表示されるようになりました。全シリーズのマーカー一覧もこのパネルにあります。ボタンの数字はマーカーの数です。',
- 'デスクトップでは、どの画面でもプログラムが1ページに収まります。スクロールは不要で、画像エリアが画面を最大限に使います。',
- 'スマートフォンの表示は変わっていません。',
- 'デスクトップでは<b>更新</b>ボタンが上部バーの言語選択の横に移りました。新しいバージョンがあれば<b>更新あり</b>、なければ<b>最新</b>と表示されます。',
- 'アプリのアイコンを新しくしました。']},
+ "新しい<b>RT</b>タブ：RTストラクチャ(RTSTRUCT)の輪郭がCT上に色付きで表示され、1つずつ表示を切り替えられます。RT線量(RTDOSE)はCT上にカラーまたは等線量曲線で表示されます。",
+ "<b>DVHを計算</b>：表示中のストラクチャの累積線量体積ヒストグラムと、体積、Dmin、Dmean、Dmax、D98、D95、D50、D2、基準線量に対するV95%とV100%。表はCSVでコピーできます。",
+ "PETの値はファイル内の体重、投与量、時刻から<b>SUV</b>(SUVbw)で表示されます。 ファイルに体重がない場合は設定の<b>体重</b>に入力します。",
+ "<b>楕円</b>ツール：面積、平均、標準偏差、最小値、最大値。フュージョンではPETのSUVmaxとSUVmeanも表示します。<b>球</b>ツール：中心をクリックして半径をドラッグすると3DのSUVmaxと体積を計算します。",
+ "<b>再生</b>ボタンでスライスを自動再生します(Spaceキー)。設定の<b>スラブ</b>で平均、MIP、MinIPを表示できます。",
+ "タグタブに<b>コピー</b>ボタン。ショートカット：E 楕円、K 球、I 反転。"]},
 ru:{title:'Что нового',hide:'Больше не показывать',btn:'ОК',items:[
- 'На компьютере метки, измерения и DICOM-теги теперь открываются в боковой панели кнопкой <b>Метки / Теги</b> на панели инструментов. Там же список меток всех серий. Число на кнопке показывает количество меток.',
- 'На компьютере программа теперь помещается на одну страницу на любом экране. Прокрутка не нужна, область изображения максимально использует экран.',
- 'Вид на телефоне не изменился.',
- 'На компьютере кнопка <b>Обновить</b> теперь вверху, рядом с выбором языка. Если есть новая версия, на ней написано <b>Есть обновление</b>, иначе <b>Актуально</b>.',
- 'Значок приложения обновлён.']}
+ "Новая вкладка <b>RT</b>: контуры RT-структур (RTSTRUCT) показываются на КТ своими цветами и включаются по отдельности. RT-доза (RTDOSE) показывается на КТ цветом или изодозами.",
+ "<b>Рассчитать DVH</b>: кумулятивная гистограмма доза-объём для показанных структур с объёмом, Dmin, Dср, Dmax, D98, D95, D50, D2, а также V95% и V100% от опорной дозы. Таблицу можно скопировать как CSV.",
+ "Значения PET показываются как <b>SUV</b> (SUVbw) по весу, введённой активности и времени из файла. Если в файле нет веса, введите его в поле <b>Вес</b> в настройках.",
+ "Инструмент <b>Эллипс</b>: площадь, среднее, стандартное отклонение, минимум и максимум. При слиянии также SUVmax и SUVср для PET. Инструмент <b>Сфера</b>: щёлкните центр и потяните радиус, чтобы получить 3D SUVmax и объём.",
+ "Кнопка <b>Воспроизвести</b> листает срезы автоматически (пробел). <b>Толстый срез</b> в настройках даёт режимы Среднее, MIP и MinIP.",
+ "Кнопка <b>Копировать</b> на вкладке тегов. Клавиши: E эллипс, K сфера, I инверсия."]}
 };
 function fillNews(){
   const n=NEWS[LANG]||NEWS.tr,t=document.getElementById('nTitle');if(!t)return;
@@ -1132,7 +1271,21 @@ const TIPS=[
  ["#tbMarks","Konulan işaretleri ve ölçümleri listeler"],
  ["#tbTags","Dosyanın DICOM etiketlerini (başlık bilgilerini) gösterir"],
  ["#mkCopy","İşaretleri ve ölçümleri CSV olarak panoya kopyalar"],
- ["#mkClear","Bu seriye ait tüm işaret ve ölçümleri siler"]
+ ["#mkClear","Bu seriye ait tüm işaret ve ölçümleri siler"],
+ ["[data-tool=\"ell\"]","Elips (E): sürükleyerek elips çizer. Alan, ortalama, standart sapma, en düşük ve en yüksek değeri yazar. PET'te SUV verir"],
+ ["[data-tool=\"sph\"]","Küre (K): merkeze tıklayıp yarıçapı sürükleyin. Küre içindeki 3B ortalama, en yüksek değer (SUVmaks) ve hacim hesaplanır"],
+ ["#cineBtn","Etkin görünümde kesitleri otomatik oynatır ya da durdurur. Kısayol: Boşluk"],
+ ["#fps","Oynatma hızı (kare/sn)"],
+ ["#slabT","Kalın kesit kalınlığı (mm). 0 ince kesittir"],
+ ["#slabMode","Kalın kesit gösterimi: Ortalama, MIP (en yüksek) ya da MinIP (en düşük)"],
+ ["#tbRT","RT yapıları, doz ve DVH"],
+ ["#rtDoseOv","Doz dağılımını BT üzerinde renkli gösterir"],
+ ["#doseMode","Doz gösterimi: renkli, izodoz çizgileri ya da ikisi"],
+ ["#refDose","İzodoz yüzdeleri ve V95%/V100% için referans doz (Gy). Boşsa en yüksek doz kullanılır"],
+ ["#dvhBtn","Gösterilen yapılar için kümülatif DVH hesaplar"],
+ ["#tagCopy","Görünen etiketleri panoya kopyalar"],
+ ["#dvhCopy","DVH tablosunu ve eğrilerini CSV olarak panoya kopyalar"],
+ ["#kgIn","Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin"],
 ];
 
 const NUDGE=[['#nL','Sola'],['#nR','Sağa'],['#nU','Yukarı'],['#nD','Aşağı'],['#nZu','Kesit yönünde ileri'],['#nZd','Kesit yönünde geri']];
@@ -1224,6 +1377,7 @@ function applyLang(l,keepStore){
   startObs();
   if(typeof renderAll==='function'&&typeof S!=='undefined'&&S.cur)try{renderAll();}catch(_){}
 }
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 'use strict';
 /* ---------- DICOM ayrıştırıcı ---------- */
 const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70'};
@@ -1234,6 +1388,10 @@ const US_TAGS=new Set([0x00280002,0x00280006,0x00280010,0x00280011,0x00280100,0x
 const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:0x00280006,nf:0x00280008,ps:0x00280030,bits:0x00280100,pr:0x00280103,
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
+/* örtük VR'de dizi olduğu bilinen etiketler (RT ve PET için gerekenler) */
+const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0]);
+/* örtük VR'de uzun olabilecek metin değerleri */
+const IMPL_VR={0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -1276,6 +1434,20 @@ function skipSeq(c,p,end,explicit){
   }
   return p;
 }
+/* dizi (SQ): öğeler Map listesi olarak döner */
+function readSeq(c,p,end,explicit){
+  const {dv,le}=c,items=[];
+  while(p+8<=end){
+    const tag=((dv.getUint16(p,le)<<16)|dv.getUint16(p+2,le))>>>0,len=dv.getUint32(p+4,le);
+    if(tag===0xFFFEE0DD){p+=8;break;}
+    if(tag!==0xFFFEE000)break;
+    p+=8;const m=new Map();
+    if(len===0xFFFFFFFF)p=readElements(c,p,end,explicit,m,undefined,true).pos;
+    else{readElements(c,p,Math.min(end,p+len),explicit,m,undefined,true);p+=len;}
+    items.push(m);
+  }
+  return {items,pos:p};
+}
 function readElements(c,start,end,explicit,out,onlyGroup,nested){
   const {dv,u8,le}=c;let p=start;
   while(p+8<=end){
@@ -1286,14 +1458,19 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     if(explicit){
       vr=String.fromCharCode(u8[p+4],u8[p+5]);
       if(LONG_VR.has(vr)){len=dv.getUint32(p+8,le);hdr=12;}else{len=dv.getUint16(p+6,le);hdr=8;}
-    }else{vr=US_TAGS.has(tag)?'US':'UN';len=dv.getUint32(p+4,le);hdr=8;}
+    }else{vr=US_TAGS.has(tag)?'US':(IMPL_VR[tag]||'UN');len=dv.getUint32(p+4,le);hdr=8;}
     const vs=p+hdr;
     if(tag===T.pix&&!nested){
       if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;else c.pixel={start:vs,len:Math.min(len,end-vs)};
       return {pos:end};
     }
-    if(len===0xFFFFFFFF){p=(tag===T.pix)?readFragments(c,vs,end).pos:skipSeq(c,vs,end,explicit);continue;}
+    if(len===0xFFFFFFFF){
+      if(tag===T.pix){p=readFragments(c,vs,end).pos;continue;}
+      if(out){const r=readSeq(c,vs,end,explicit);out.set(tag,{vr:'SQ',v:null,items:r.items});p=r.pos;}else p=skipSeq(c,vs,end,explicit);
+      continue;
+    }
     if(vs+len>end)break;
+    if(out&&(vr==='SQ'||(!explicit&&SQ_TAGS.has(tag)))){out.set(tag,{vr:'SQ',v:null,items:readSeq(c,vs,vs+len,explicit).items});p=vs+len;continue;}
     if(out){
       if(PAL_DATA.has(tag)){const a=[];for(let i=0;i<(len>>1);i++)a.push(dv.getUint16(vs+2*i,le));out.set(tag,{vr:'OW',v:a});}
       else{
@@ -1487,7 +1664,11 @@ async function parseDicom(buf){
   const nums=(t)=>{const e=tags.get(t);if(!e||!e.v)return null;const a=e.v.map(Number);return a.every(Number.isFinite)?a:null;};
   const str=(t,d='')=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const info={rows:num(T.rows),cols:num(T.cols),spp:num(T.spp,0,1),bits:num(T.bits,0,16),pr:num(T.pr,0,0),nf:num(T.nf,0,1)||1,planar:num(T.planar,0,0),photo:str(T.photo,'MONOCHROME2')};
-  if(!info.rows||!info.cols)throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
+  const sop=str(0x00080016),mod0=str(T.mod);
+  if(!info.rows||!info.cols){
+    if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
+    throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
+  }
   if(info.photo==='PALETTE COLOR'){
     const d=tags.get(0x00281101),R=tags.get(0x00281201),G=tags.get(0x00281202),B=tags.get(0x00281203);
     if(d&&R&&G&&B)info.pal={first:d.v[1]|0,lr:R.v,lg:G.v,lb:B.v,shift:d.v[2]===16?8:0};
@@ -1496,9 +1677,56 @@ async function parseDicom(buf){
   const frames=await getFrames(c,info,ts,c.le);
   const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010),ps=psTag||[1,1];
   const vec=(t,n)=>{const a=nums(t);return a&&a.length>=n?a:null;};
-  return {frames,info,tags,ts,slope:num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,
-    thick:num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
+  /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
+  const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
+  const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
+  return {frames,info,tags,ts,slope:dgs||num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
+    thick:gthick||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
     wc:num(T.wc,0,null),ww:num(T.ww,0,null),mod:str(T.mod),desc:str(T.desc),units:str(T.units)};
+}
+
+/* ---------- PET SUVbw çarpanı (Bq/ml -> g/ml) ---------- */
+function dcmTime(t){/* HHMMSS.frac -> saniye */
+  if(!t)return null;t=String(t).replace(/:/g,'');if(t.length<2)return null;
+  const h=+t.slice(0,2),m=+(t.slice(2,4)||0),s=parseFloat(t.slice(4)||0);
+  return Number.isFinite(h+m+s)?h*3600+m*60+s:null;
+}
+function suvFactor(tags,str,num){
+  const units=str(T.units).toUpperCase();
+  if(units==='GML')return {f:1,perKg:null,w:null};
+  if(units&&units!=='BQML')return null;
+  const w=num(0x00101030,0,0);/* kg; anonim dosyalarda olmayabilir, sonra elle girilir */
+  const rs=tags.get(0x00540016),it=rs&&rs.items&&rs.items[0];
+  if(!it)return null;
+  const g=t=>{const e=it.get(t);return e&&e.v?e.v[0]:null;};
+  const dose=+g(0x00181074),half=+g(0x00181075);
+  let t0=dcmTime(g(0x00181072));const sdt=g(0x00181078);if(t0==null&&sdt&&sdt.length>=10)t0=dcmTime(sdt.slice(8));
+  const t1=dcmTime(str(0x00080031))??dcmTime(str(0x00080032));
+  if(!(dose>0)||!(half>0)||t0==null||t1==null)return null;
+  let dt=t1-t0;if(dt<0)dt+=86400;
+  const corr=str(0x00541102,'START').toUpperCase(),decayed=corr==='START'||corr==='NONE'?dose*Math.exp(-Math.LN2*dt/half):dose;
+  const perKg=1000/decayed;
+  return {f:w>0?w*perKg:null,perKg,w:w>0?w:null};
+}
+
+/* ---------- RT yapı seti (RTSTRUCT) ---------- */
+function parseRTStruct(tags){
+  const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
+  const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const names=new Map(),rois=[];let forUid='';
+  sq(tags,0x30060020).forEach(it=>{names.set(sv(it,0x30060022),sv(it,0x30060026,'?'));if(!forUid)forUid=sv(it,0x30060024);});
+  if(!forUid){const r=sq(tags,0x30060010)[0];if(r)forUid=sv(r,0x00200052);}
+  sq(tags,0x30060039).forEach(it=>{
+    const no=sv(it,0x30060084),ce=it.get(0x3006002A),col=ce&&ce.v&&ce.v.length>=3?ce.v.slice(0,3).map(Number):null;
+    const contours=[];
+    sq(it,0x30060040).forEach(ct=>{
+      const e=ct.get(0x30060050);if(!e||!e.v)return;
+      const a=e.v.map(Number),pts=[];for(let i=0;i+2<a.length;i+=3)pts.push([a[i],a[i+1],a[i+2]]);
+      if(pts.length)contours.push({type:sv(ct,0x30060042,'CLOSED_PLANAR'),pts});
+    });
+    if(contours.length)rois.push({no,name:names.get(no)||('ROI '+no),color:col,contours});
+  });
+  return {label:sv(tags,0x30060002,'RTSTRUCT'),forUid,rois};
 }
 
 /* Hafif mod: 384 pikselden büyük kesitleri 2x2 ortalamayla yarıya indirir */
@@ -1540,6 +1768,7 @@ function zipEntries(buf){
   }
   return out;
 }
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 /* ---------- Hacim oluşturma ---------- */
 let volCounter=0;
 function buildVolume(entries){
@@ -1548,7 +1777,7 @@ function buildVolume(entries){
   const nrm=[r[1]*cc[2]-r[2]*cc[1],r[2]*cc[0]-r[0]*cc[2],r[0]*cc[1]-r[1]*cc[0]];
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const hasPos=entries.every(e=>e.m.ipp);
-  entries.forEach(e=>{e.pos=hasPos?dot(e.m.ipp,nrm)+e.fi*e.m.thick:(e.m.inst||0)*1000+e.fi;});
+  entries.forEach(e=>{e.pos=hasPos?dot(e.m.ipp,nrm)+(e.m.gfov?e.m.gfov[e.fi]:e.fi*e.m.thick):(e.m.inst||0)*1000+e.fi;});
   entries.sort((a,b)=>a.pos-b.pos);
   const list=entries;
   const nz=list.length;let sz=m0.thick||1,uniform=true;
@@ -1577,10 +1806,17 @@ function buildVolume(entries){
   for(let i=0;i<data.length;i++){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
   let hist=null;
   if(!color){hist=new Uint32Array(mx-mn+1);for(let i=0;i<data.length;i++)hist[data[i]-mn]++;}
+  /* PET: Bq/ml -> SUVbw (çarpan tüm kesitlerde aynıysa) */
+  let units=m0.units;
+  const sf=m0.suv&&m0.suv.f&&list.every(e=>e.m.suv&&e.m.suv.f&&Math.abs(e.m.suv.f-m0.suv.f)<=1e-6*m0.suv.f)?m0.suv.f:null;
+  const suvPerKg=!sf&&m0.suv&&m0.suv.perKg?m0.suv.perKg:null;
+  if(sf&&sf!==1){slope*=sf;icpt*=sf;}
+  if(sf)units='SUVbw';
   const hA=mn*slope+icpt,hB=mx*slope+icpt;
+  const e0=list[0],O0=hasPos?e0.m.ipp.map((x,i)=>x+nrm[i]*(e0.pos-dot(e0.m.ipp,nrm))):[0,0,0];
   return {id:++volCounter,nx,ny,nz,sx:m0.ps[1],sy:m0.ps[0],sz:Math.abs(sz)||1,data,color,stride,min:mn,max:mx,slope,icpt,hist,
-    psKnown:m0.psKnown,hmin:Math.min(hA,hB),hmax:Math.max(hA,hB),mono1:m0.info.photo==='MONOCHROME1',wc:m0.wc,ww:m0.ww,uniform,mod:m0.mod,units:m0.units,forUid:m0.forUid,
-    geom:{O:hasPos?list[0].m.ipp.slice():[0,0,0],r,c:cc,n:nrm,hasPos},
+    psKnown:m0.psKnown,hmin:Math.min(hA,hB),hmax:Math.max(hA,hB),mono1:m0.info.photo==='MONOCHROME1',wc:sf&&m0.wc!=null?m0.wc*sf:m0.wc,ww:sf&&m0.ww!=null?m0.ww*sf:m0.ww,uniform,mod:m0.mod,units,suv:!!sf,suvPerKg,forUid:m0.forUid,
+    geom:{O:O0,r,c:cc,n:nrm,hasPos},
     std:Math.abs(r[0]-1)<.05&&Math.abs(cc[1]-1)<.05&&nrm[2]>.95,sliceTags:list.map(e=>e.m.tags),lut:null,lutKey:''};
 }
 function ensureVol(s){if(!s.vol){s.vol=buildVolume(s.entries);s.entries=null;}return s.vol;}
@@ -1678,12 +1914,13 @@ function makePhantom(){
     return Math.round((v+Math.abs(rnd())*.05)*100);},0.01,'PT','Örnek PET (yapay veri)');
   return [{name:'BT · Örnek fantom (yapay veri)',desc:'Örnek BT (yapay veri)',snum:1,n:ct.nz,vol:ct,markers:[],entries:null,mod:'CT'},{name:'PET · Örnek fantom (yapay veri)',desc:'Örnek PET (yapay veri)',snum:2,n:pet.nz,vol:pet,markers:[],entries:null,mod:'PT'}];
 }
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 /* ---------- Görüntüleyici: durum, düzen, çizim ---------- */
 const $=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,cmap:'gray',invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
-  ov:null,ovCmap:'fire',ovA:.55,ovLo:0,ovHi:1,ovOff:[0,0,0],offs:{},mode:'mpr',lastGrid:null,
+  slab:0,slabMode:'avg',doseMode:'wash',refDose:0,ov:null,ovCmap:'fire',ovA:.55,ovLo:0,ovHi:1,ovOff:[0,0,0],offs:{},mode:'mpr',lastGrid:null,
   grid:{r:2,c:2,cells:[],sel:0,sync:true}};
 const VIEWS=[{id:'ax',name:'Aksiyel',hex:'#4cc2b0',d:2},{id:'co',name:'Koronal',hex:'#7aa2ff',d:1},{id:'sa',name:'Sagittal',hex:'#e58fc0',d:0}];
 const HEX={ax:'#4cc2b0',co:'#7aa2ff',sa:'#e58fc0'},MARK='#f2b84b';
@@ -1736,7 +1973,7 @@ function ensureLUT(vol){
   }
   vol.lutKey=key;
 }
-const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}`:'';
+const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}|${S.doseMode}|${S.refDose}`:'';
 function blendOverlay(v,vol,g,px){
   const O=S.ov.vol,M=S.ov.M,id=v.id,[i0,j0,k0]=S.c,nz=vol.nz;
   let bi=0,ui=0,wi=0,bj=0,uj=0,wj=0,bk=0,uk=0,wk=0;
@@ -1746,20 +1983,36 @@ function blendOverlay(v,vol,g,px){
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
   const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=CMAPS[S.ovCmap],a0=S.ovA,sl=O.slope,ic=O.icpt;
+  const dose=O.mod==='RTDOSE',keep=dose&&S.doseMode!=='wash',wash=!dose||S.doseMode!=='iso';
+  const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
   for(let w=0;w<g.h;w++)for(let u=0;u<g.w;u++){
     const val=sampleVol(O,xb+xu*u+xw*w,yb+yu*u+yw*w,zb+zu*u+zw*w);
     if(val!==val)continue;
+    if(vals)vals[w*g.w+u]=val*sl+ic;
+    if(!wash)continue;
     let t=(val*sl+ic-lo)/rng;if(t<=0)continue;if(t>1)t=1;
     const c=cm[Math.round(t*255)],a=a0*(t<.25?t*4:1),o=w*g.w+u,b=px[o];
     const br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
     px[o]=0xFF000000|(((bb+(((c>>16)&255)-bb)*a)|0)<<16)|(((bg+(((c>>8)&255)-bg)*a)|0)<<8)|((br+((c&255)-br)*a)|0);
   }
+  v.iso=vals?isoPaths(vals,g.w,g.h,O):null;
 }
 function renderSlice(v,vol,g){
   const {nx,ny,nz}=vol,[i0,j0,k0]=S.c,lut=vol.lut,lg=vol.lutG,mn=vol.min,d=vol.data,nxy=nx*ny;
   if(v.off.width!==g.w||v.off.height!==g.h){v.off.width=g.w;v.off.height=g.h;v.img=v.octx.createImageData(g.w,g.h);}
   const px=new Uint32Array(v.img.data.buffer);let o=0;
-  const put=vol.color?q=>{const b=3*q;px[o++]=0xFF000000|(lg[d[b+2]-mn]<<16)|(lg[d[b+1]-mn]<<8)|lg[d[b]-mn];}:q=>{px[o++]=lut[d[q]-mn];};
+  let put=vol.color?q=>{const b=3*q;px[o++]=0xFF000000|(lg[d[b+2]-mn]<<16)|(lg[d[b+1]-mn]<<8)|lg[d[b]-mn];}:q=>{px[o++]=lut[d[q]-mn];};
+  /* kalın kesit: görünüm ekseni boyunca ortalama, MIP ya da MinIP */
+  const sp=[vol.sx,vol.sy,vol.sz][v.d],h=!vol.color&&S.slab>0?Math.round(S.slab/2/sp):0;
+  if(h>0){
+    const st=[1,nx,nxy][v.d],idx=S.c[v.d],t0=-Math.min(h,idx),t1=Math.min(h,dimsOf(vol)[v.d]-1-idx),cnt=t1-t0+1,md=S.slabMode;
+    put=q=>{
+      let a=md==='avg'?0:d[q+t0*st];
+      for(let t=t0;t<=t1;t++){const x=d[q+t*st];if(md==='avg')a+=x;else if(md==='mip'?x>a:x<a)a=x;}
+      if(md==='avg')a=Math.round(a/cnt);
+      px[o++]=lut[a-mn];
+    };
+  }
   if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
@@ -1774,7 +2027,7 @@ function renderView(v){
   ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   if(v.id!=='ax'&&vol.nz<2){v.g=null;return;}
-  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}`;
+  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}`;
   if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
   const fit=Math.min(W/(g.w*g.pw),H/(g.h*g.ph)),s=fit*v.zoom,dw=g.w*g.pw*s,dh=g.h*g.ph*s,x0=(W-dw)/2+v.panx,y0=(H-dh)/2+v.pany;
   ctx.imageSmoothingEnabled=dw/g.w<3;ctx.drawImage(v.off,x0,y0,dw,dh);
@@ -1800,8 +2053,10 @@ function renderView(v){
     ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(mx-tw/2-4*dpr,my-11*dpr,tw+8*dpr,16*dpr);
     ctx.fillStyle='#ffe066';ctx.textAlign='center';ctx.fillText(txt,mx,my+1*dpr);ctx.textAlign='left';
   });
+  drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr);
   ctx.globalAlpha=.85;ctx.fillStyle='#c9d3dc';
   const narrow=W/dpr<300;
+  if(S.slab>0&&!vol.color&&!narrow){ctx.textAlign='left';ctx.fillText(TX({avg:'Ortalama',mip:'MIP',minip:'MinIP'}[S.slabMode])+' '+S.slab+' mm',8*dpr,H-22*dpr);}
   ctx.fillText(narrow?`${Math.round(S.ww)}/${Math.round(S.wl)}`:`W ${Math.round(S.ww)}  L ${Math.round(S.wl)}`,8*dpr,H-8*dpr);
   ctx.textAlign='right';if(!narrow)ctx.fillText(`×${v.zoom.toFixed(2)}`,W-8*dpr,H-8*dpr);
   if(vol.std){
@@ -1839,6 +2094,7 @@ function drawAngles(ctx,W,H,dpr){
   ctx.restore();
 }
 function renderAll(){if(S.mode==='grid'){renderGrid();return;}if(!S.cur)return;ensureLUT(S.cur.vol);VIEWS.forEach(renderView);}
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 /* ---------- Arayüz: kontrast, füzyon, işaret, etiket, fare, yükleme ---------- */
 const NAMES={0x00020010:'Transfer Syntax',0x00080005:'Karakter Seti',0x00080008:'Image Type',0x00080016:'SOP Class',0x00080020:'Study Date',0x00080060:'Modality',0x00080070:'Manufacturer',0x00080080:'Institution',0x00080090:'Referring Physician',0x0008103E:'Series Description',0x00100010:'Patient Name',0x00100020:'Patient ID',0x00100030:'Birth Date',0x00100040:'Sex',0x00180050:'Slice Thickness',0x00180060:'kVp',0x00180088:'Spacing Between Slices',0x00181164:'Imager Pixel Spacing',0x00200013:'Instance Number',0x00200032:'Image Position',0x00200037:'Image Orientation',0x00200052:'Frame of Reference',0x00201041:'Slice Location',0x00280002:'Samples/Pixel',0x00280004:'Photometric',0x00280010:'Rows',0x00280011:'Columns',0x00280030:'Pixel Spacing',0x00280100:'Bits Allocated',0x00280101:'Bits Stored',0x00280103:'Pixel Representation',0x00281050:'Window Center',0x00281051:'Window Width',0x00281052:'Rescale Intercept',0x00281053:'Rescale Slope',0x00541001:'Units (PET)'};
 const PRESET_GROUPS=[
@@ -1890,7 +2146,7 @@ function setSeries(s){
   const pre=defaultPreset(vol);
   $('#preset').value=pre;applyPreset(pre);
   $('#cmap').value=S.cmap;$('#gamR').value=1;$('#gamO').textContent='1,00';$('#cmap').disabled=vol.color;$('#gamR').disabled=vol.color;
-  refreshOvSelect();updateOvUI();layout();renderMarks();renderRulers();syncUI();requestRender();markStudies();syncSeriesSel();
+  refreshOvSelect();updateOvUI();layout();renderMarks();renderRulers();syncUI();requestRender();markStudies();syncSeriesSel();updateKgUI();
   if(!vol.uniform)setStatus(`${s.name}. Uyarı: kesit aralığı düzensiz ya da kesitler aynı konumda, koronal ve sagittal görünümler bozuk olabilir.`);
 }
 
@@ -1973,10 +2229,11 @@ function renderRulers(){
     li.querySelector('.del').onclick=()=>{s.rulers.splice(i,1);renderRulers();requestRender();};
     ul.appendChild(li);
   });
+  renderRoiList(ul);
 }
-$('#mkClear').onclick=()=>{S.cur.markers.length=0;S.cur.rulers.length=0;S.cur.trul=[];renderMarks();renderRulers();};
+$('#mkClear').onclick=()=>{S.cur.markers.length=0;S.cur.rulers.length=0;S.cur.trul=[];S.cur.rois=[];S.cur.vois=[];renderMarks();renderRulers();};
 $('#mkCopy').onclick=async()=>{
-  const vol=S.cur.vol,rows=['ad,i,j,k,x_mm,y_mm,z_mm,deger,bindirme_degeri'];
+  const vol=S.cur.vol,rows=['# '+SIGN.full+' · '+VER,'ad,i,j,k,x_mm,y_mm,z_mm,deger,bindirme_degeri'];
   S.cur.markers.forEach(m=>{const ov=ovValueAt(m.c);rows.push([`"${m.name.replace(/"/g,'""')}"`,...m.c,(m.c[0]*vol.sx).toFixed(2),(m.c[1]*vol.sy).toFixed(2),(m.c[2]*vol.sz).toFixed(2),fmt(volAt(vol,m.c)),ov==null?'':fmt(ov)].join(','));});
   const txt=rows.join('\n'),box=$('#csvBox');
   try{await navigator.clipboard.writeText(txt);box.hidden=true;setStatus('İşaretler panoya kopyalandı.');}
@@ -1989,7 +2246,7 @@ function renderTags(){
   if($('#tabTags').hidden||!S.cur)return;
   const tg=S.cur.vol.sliceTags[S.c[2]],q=$('#tagQ').value.toLowerCase(),hide=$('#hidePHI').checked,rows=[];
   [...tg.entries()].sort((a,b)=>a[0]-b[0]).forEach(([t,e])=>{
-    const g=t>>>16;let val=e.v==null?'(ikili veri)':e.v.join(' \\ ');
+    const g=t>>>16;let val=e.items?`(dizi, ${e.items.length} öğe)`:e.v==null?'(ikili veri)':e.v.join(' \\ ');
     if(hide&&(g===0x10||t===0x00080080||t===0x00080090))val='••••••';
     const key=`(${hex4(g)},${hex4(t&0xFFFF)})`,nm=NAMES[t]||'';
     if(q&&!(key+nm+val).toLowerCase().includes(q))return;
@@ -1998,10 +2255,10 @@ function renderTags(){
   $('#tagTbl').innerHTML=rows.slice(0,400).join('')||'<tr><td>Etiket yok</td></tr>';
 }
 function showTab(t){
-  $('#tabMarks').hidden=t!=='m';$('#tabTags').hidden=t!=='t';
-  $('#tbMarks').setAttribute('aria-selected',t==='m');$('#tbTags').setAttribute('aria-selected',t==='t');renderTags();
+  $('#tabMarks').hidden=t!=='m';$('#tabTags').hidden=t!=='t';$('#tabRT').hidden=t!=='r';
+  $('#tbMarks').setAttribute('aria-selected',t==='m');$('#tbTags').setAttribute('aria-selected',t==='t');$('#tbRT').setAttribute('aria-selected',t==='r');renderTags();if(t==='r')renderRT();
 }
-$('#tbMarks').onclick=()=>showTab('m');$('#tbTags').onclick=()=>showTab('t');
+$('#tbMarks').onclick=()=>showTab('m');$('#tbTags').onclick=()=>showTab('t');$('#tbRT').onclick=()=>showTab('r');
 $('#tagQ').oninput=renderTags;$('#hidePHI').onchange=renderTags;
 
 /* --- fare, dokunma, klavye --- */
@@ -2037,6 +2294,8 @@ VIEWS.forEach(v=>{
     drag={mode:tool,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,ww:S.ww,wl:S.wl,px:v.panx,py:v.pany,sl:S.c[v.d]};
     if(tool==='cross'||tool==='mark')pointAction(v,e,tool==='mark');
     if(tool==='ruler'){const p=pickF(v,e);if(p){v.tmp={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
+    if(tool==='ell'){const p=pickF(v,e);if(p){v.tmpE={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
+    if(tool==='sph'){const p=pick(v,e),q=pickF(v,e);if(p&&q){v.tmpS={c:p.c,r:0,u:q.u,w:q.w,id:v.id};requestRender();}}
     e.preventDefault();
   });
   el.addEventListener('pointermove',e=>{
@@ -2048,6 +2307,8 @@ VIEWS.forEach(v=>{
       if(drag.mode==='cross')pointAction(v,e,false);
       else if(drag.mode==='scroll'){const n=dims3()[v.d],per=clamp(v.cv.getBoundingClientRect().height/n,1.5,14);S.c[v.d]=clamp(drag.sl+Math.round(dy/per),0,n-1);syncUI();requestRender();}
       else if(drag.mode==='ruler'){const p=pickF(v,e);if(p&&v.tmp){v.tmp.b=[p.u,p.w];requestRender();}}
+      else if(drag.mode==='ell'){const p=pickF(v,e);if(p&&v.tmpE){v.tmpE.b=[p.u,p.w];requestRender();}}
+      else if(drag.mode==='sph'){const p=pickF(v,e);if(p&&v.tmpS){const gg=geo[v.id](vol);v.tmpS.r=Math.hypot((p.u-v.tmpS.u)*gg.pw,(p.w-v.tmpS.w)*gg.ph);requestRender();}}
       else if(drag.mode==='wl'){const rg=Math.max(1e-6,vol.hmax-vol.hmin),sens=rg/400;setWL(clamp(drag.ww+dx*sens,rg/2000,rg*2),drag.wl+dy*sens);}
       else if(drag.mode==='zoom'){zoomAt(v,Math.exp(-(e.clientY-drag.y)*.01),v.cv.width/2,v.cv.height/2);drag.y=e.clientY;}
       else if(drag.mode==='pan'){v.panx=drag.px+dx*k;v.pany=drag.py+dy*k;requestRender();}
@@ -2060,13 +2321,15 @@ VIEWS.forEach(v=>{
     const p=pick(v,e);
     if(!p){$('#probe').textContent='';return;}
     const ov=ovValueAt(p.c);
-    $('#probe').textContent=`${v.name}  ·  x ${p.c[0]}  y ${p.c[1]}  kesit ${p.c[2]+1}  ·  ${S.cur.vol.color?'parlaklık':'değer'} ${fmt(volAt(S.cur.vol,p.c))}${ov==null?'':'  ·  bindirme '+fmt(ov)}`;
+    $('#probe').textContent=`${v.name}  ·  x ${p.c[0]}  y ${p.c[1]}  kesit ${p.c[2]+1}  ·  ${S.cur.vol.color?'parlaklık':'değer'} ${fmt(volAt(S.cur.vol,p.c))}${unitOf(S.cur.vol)}${ov==null?'':'  ·  bindirme '+fmt(ov)+unitOf(S.ov.vol)}`;
   });
   const up=e=>{
     if(drag&&drag.mode==='ruler'&&v.tmp){
       if(rulerLen(v.id,S.cur.vol,v.tmp)>0.3){S.cur.rulers.push(v.tmp);renderRulers();}
       v.tmp=null;requestRender();
     }
+    if(drag&&drag.mode==='ell'&&v.tmpE){finishEllipse(v);}
+    if(drag&&drag.mode==='sph'&&v.tmpS){finishSphere(v);}
     ptrs.delete(e.pointerId);if(!ptrs.size||(drag&&drag.mode==='pinch'))drag=null;};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   el.addEventListener('wheel',e=>{
@@ -2090,8 +2353,10 @@ $('#wwN').onchange=e=>setWL(+e.target.value||1,S.wl);$('#wlN').onchange=e=>setWL
 $('#inv').onchange=e=>{S.invert=e.target.checked;requestRender();};
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
-  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align'};
+  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph'};
   if(m[k]){if(k==='a'&&$('#alignBtn').hidden)return;setTool(m[k]);}
+  else if(k==='i'){S.invert=!S.invert;$('#inv').checked=S.invert;requestRender();}
+  else if(k===' '){e.preventDefault();toggleCine();}
   else if(k==='+'||k==='=')zoomAll(1.25);else if(k==='-')zoomAll(.8);else if(k==='0')$('#zReset').click();
   else if(k==='arrowup'||k==='arrowdown'){e.preventDefault();if(S.mode==='grid')stepCell(k==='arrowup'?1:-1);else step(VIEWS.find(v=>v.id===S.active),k==='arrowup'?1:-1);}
 });
@@ -2119,15 +2384,17 @@ async function loadFiles(list){
     }else files.push({name:f.name,read:()=>readFileBuf(f)});
   }
   if(!files.length){setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;}
-  const all=[],why=new Map();let ok=0,bad=0,lite=0;
+  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   for(let i=0;i<files.length;i++){
-    try{const m=await parseDicom(await files[i].read());if($('#lite').checked&&downsample2(m))lite++;m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;}
+    try{const m=await parseDicom(await files[i].read());if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;continue;}if($('#lite').checked&&downsample2(m))lite++;m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;}
     catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
     if(i%8===0||i===files.length-1){setStatus(`${i+1} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}
   }
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
+  if(!all.length&&nrt){renderRT();requestRender();setStatus(`${nrt} RT yapı seti yüklendi. Konturlar aynı referans çerçevesindeki BT üzerinde görünür. RT sekmesine bakın.`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
+  if(nrt)renderRT();
   const groups=new Map();
   for(const e of all){const k=`${e.m.suid}|${e.m.info.rows}x${e.m.info.cols}|${e.m.info.color?'c':'g'}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}
   const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m;
@@ -2135,11 +2402,11 @@ async function loadFiles(list){
     .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
   const old=S.series.filter(s=>!s.sample),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
-  if(!added.length){setStatus(`Seçilen seri${dup>1?'ler':''} zaten yüklü. Yeni seri eklenmedi.`,true);return;}
+  if(!added.length){if(nrt){requestRender();setStatus(`${nrt} RT yapı seti yüklendi. Konturlar aynı referans çerçevesindeki BT üzerinde görünür. RT sekmesine bakın.`);return;}setStatus(`Seçilen seri${dup>1?'ler':''} zaten yüklü. Yeni seri eklenmedi.`,true);return;}
   const first=!old.length;
   if(first){S.offs={};S.ov=null;}
   S.series=[...old,...added];
-  const msg=`${ok} dosya okundu${bad?`, ${bad} dosya atlandı${reason?` (${reason[0]})`:''}`:''}. ${added.length} yeni seri eklendi${dup?`, ${dup} seri zaten yüklüydü`:''}. Toplam ${S.series.length} seri.${lite?' Hafif mod: görüntüler yarı çözünürlükte, ölçümler yine mm cinsinden.':''}`;
+  const msg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${ok} dosya okundu${bad?`, ${bad} dosya atlandı${reason?` (${reason[0]})`:''}`:''}. ${added.length} yeni seri eklendi${dup?`, ${dup} seri zaten yüklüydü`:''}. Toplam ${S.series.length} seri.${lite?' Hafif mod: görüntüler yarı çözünürlükte, ölçümler yine mm cinsinden.':''}`;
   try{await initStudies(msg,{add:!first});}
   catch(err){setStatus('Seri açılamadı: '+err.message,true);return;}
 }
@@ -2185,6 +2452,7 @@ addEventListener('drop',async e=>{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!N.hidden){e.stopImmediatePropagation();closeN();}},true);
   N.hidden=false;document.getElementById('nClose').focus();
 })();
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 
 /* ---------- Seriler paneli, ızgara görünümleri, elle füzyon ---------- */
 const GRIDS=[[1,1],[1,2],[2,1],[2,2],[2,3],[3,3],[4,4],[6,6]];
@@ -2336,7 +2604,7 @@ function adoptCell(c){
   $('#preset').value=c.preset;$('#wwR').value=S.ww;$('#wlR').value=S.wl;$('#wwN').value=fmt(S.ww);$('#wlN').value=fmt(S.wl);
   $('#cmap').value=S.cmap;$('#cmap').disabled=vol.color;$('#gamR').value=S.gamma;$('#gamR').disabled=vol.color;
   $('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');$('#inv').checked=S.invert;
-  refreshOvSelect();renderTags();
+  refreshOvSelect();renderTags();updateKgUI();
 }
 function selectCell(i){
   const G=S.grid;G.sel=i;
@@ -2478,7 +2746,8 @@ function bindTile(c,i){
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
     if(tool==='mark')setStatus('İşaretleme için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
-    if(tool==='cross'||tool==='mark'||tool==='align')tool='scroll';
+    if(tool==='ell'||tool==='sph')setStatus('Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
+    if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
     if(tool==='ruler'){const p=pickT(c,e);if(p){c.tmp={k:c.k,a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     e.preventDefault();
@@ -2742,6 +3011,7 @@ async function initStudies(msg,opt){
 
 /* --- başlangıç: örnek BT + PET fantomu --- */
 function loadSample(){
+  if(S.rt){S.rt.sets=[];renderRT();}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
   S.series=[ct,pet];S.offs={};S.ov=null;S.cur=null;
   return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.').then(()=>{
@@ -2860,7 +3130,410 @@ fitHeights();
   b.onclick=()=>{S.angles=!S.angles;b.setAttribute('aria-pressed',S.angles);sel.hidden=!S.angles;requestRender();};
   sel.onchange=()=>{S.angDev=sel.value;try{localStorage.setItem('dicomAngDev',S.angDev);}catch(_){}requestRender();};
 })();
+
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
+
+/* ---------- V.5 araçları: SUV birimi, elips ROI, küre VOI, sine, kalın kesit, RT yapı ve doz, DVH ---------- */
+S.rt={sets:[],doseSi:-1};
+const unitOf=vol=>!vol?'':vol.units==='SUVbw'?' SUV':vol.mod==='RTDOSE'?' Gy':vol.mod==='CT'?' HU':'';
+const unitName=vol=>!vol?'':vol.units==='SUVbw'?'SUV':vol.mod==='RTDOSE'?'Gy':vol.mod==='CT'?'HU':'';
+
+/* --- istatistik yardımcıları --- */
+function statAcc(){return {n:0,s:0,s2:0,mn:Infinity,mx:-Infinity,on:0,os:0,omx:-Infinity,omn:Infinity};}
+function statAdd(a,v,o){a.n++;a.s+=v;a.s2+=v*v;if(v<a.mn)a.mn=v;if(v>a.mx)a.mx=v;if(o!=null){a.on++;a.os+=o;if(o>a.omx)a.omx=o;if(o<a.omn)a.omn=o;}}
+function statDone(a){
+  if(!a.n)return null;
+  const mean=a.s/a.n,sd=Math.sqrt(Math.max(0,a.s2/a.n-mean*mean));
+  return {n:a.n,mean,sd,min:a.mn,max:a.mx,ovMean:a.on?a.os/a.on:null,ovMax:a.on?a.omx:null,ovMin:a.on?a.omn:null};
+}
+function statText(st,vol,short){
+  if(!st)return '';
+  const u=unitName(vol),ou=S.ov?unitName(S.ov.vol):'';
+  if(short&&st.ovMax!=null)return `${S.ov?(S.ov.vol.mod||''):''} ${TX('Maks.')} ${fmt(st.ovMax)}${ou?' '+ou:''} · ${TX('Ort.')} ${fmt(st.ovMean)}`;
+  let t=`${TX('Ort.')} ${fmt(st.mean)}${u?' '+u:''} ± ${fmt(st.sd)} · ${TX('Maks.')} ${fmt(st.max)}`;
+  if(!short)t+=` · ${TX('Min.')} ${fmt(st.min)}`;
+  if(st.ovMax!=null)t+=` · ${S.ov?(S.ov.vol.mod||''):''} ${TX('Maks.')} ${fmt(st.ovMax)}${ou?' '+ou:''} ${TX('Ort.')} ${fmt(st.ovMean)}`;
+  return t;
+}
+
+/* --- elips ROI --- */
+function ellipseStats(r,vol){
+  const g=geo[r.id](vol),cu=(r.a[0]+r.b[0])/2,cw=(r.a[1]+r.b[1])/2,ru=Math.abs(r.b[0]-r.a[0])/2,rw=Math.abs(r.b[1]-r.a[1])/2;
+  if(ru<.5||rw<.5)return null;
+  const d=VIEWS.find(x=>x.id===r.id).d,base=[...S.c];base[d]=r.depth;
+  const acc=statAcc();
+  for(let w=Math.max(0,Math.floor(cw-rw));w<=Math.min(g.h-1,Math.ceil(cw+rw));w++)
+    for(let u=Math.max(0,Math.floor(cu-ru));u<=Math.min(g.w-1,Math.ceil(cu+ru));u++){
+      const a=(u+.5-cu)/ru,b=(w+.5-cw)/rw;if(a*a+b*b>1)continue;
+      const c=fromUV(r.id,u,w,base,vol);
+      statAdd(acc,volAt(vol,c),S.ov?ovValueAt(c):null);
+    }
+  const st=statDone(acc);if(st)st.area=st.n*g.pw*g.ph;
+  return st;
+}
+function finishEllipse(v){
+  const t=v.tmpE;v.tmpE=null;
+  const vol=S.cur.vol,g=geo[t.id](vol);
+  if(Math.abs(t.b[0]-t.a[0])*g.pw<1||Math.abs(t.b[1]-t.a[1])*g.ph<1){requestRender();return;}
+  t.st=ellipseStats(t,vol);
+  if(t.st){(S.cur.rois=S.cur.rois||[]).push(t);renderRulers();}
+  requestRender();
+}
+
+/* --- küre VOI (3B) --- */
+function sphereStats(sp,vol){
+  const {sx,sy,sz,nx,ny,nz}=vol,[ci,cj,ck]=sp.c,r=sp.r,acc=statAcc();
+  const di=Math.ceil(r/sx),dj=Math.ceil(r/sy),dk=Math.ceil(r/sz);
+  for(let k=Math.max(0,ck-dk);k<=Math.min(nz-1,ck+dk);k++)
+    for(let j=Math.max(0,cj-dj);j<=Math.min(ny-1,cj+dj);j++)
+      for(let i=Math.max(0,ci-di);i<=Math.min(nx-1,ci+di);i++){
+        const x=(i-ci)*sx,y=(j-cj)*sy,z=(k-ck)*sz;if(x*x+y*y+z*z>r*r)continue;
+        const c=[i,j,k];statAdd(acc,volAt(vol,c),S.ov?ovValueAt(c):null);
+      }
+  const st=statDone(acc);if(st)st.vol=st.n*sx*sy*sz/1000;
+  return st;
+}
+function finishSphere(v){
+  const t=v.tmpS;v.tmpS=null;
+  if(!(t.r>=1)){requestRender();return;}
+  const sp={c:[...t.c],r:t.r};sp.st=sphereStats(sp,S.cur.vol);
+  if(sp.st){(S.cur.vois=S.cur.vois||[]).push(sp);renderRulers();}
+  requestRender();
+}
+
+/* --- ölçüm listesine ROI ve VOI ekleme --- */
+function renderRoiList(ul){
+  const s=S.cur;if(!s)return;
+  const vol=s.vol;s.rois=s.rois||[];s.vois=s.vois||[];
+  let n=s.rulers.length;
+  s.rois.forEach((r,i)=>{
+    r.st=ellipseStats(r,vol);n++;
+    const li=document.createElement('li'),v=VIEWS.find(x=>x.id===r.id);
+    li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
+    li.querySelector('.go').textContent=`${TX('Elips')} ${i+1} · ${TX(v.name)} · ${TX('kesit '+(r.depth+1))} · ${r.st?(r.st.area).toFixed(1)+' mm² · '+statText(r.st,vol):''}`;
+    li.querySelector('.go').onclick=()=>{S.main=r.id;S.full=false;S.c[v.d]=r.depth;layout();syncUI();requestRender();};
+    li.querySelector('.del').onclick=()=>{s.rois.splice(i,1);renderRulers();requestRender();};
+    li.setAttribute('data-nt','');ul.appendChild(li);
+  });
+  s.vois.forEach((sp,i)=>{
+    sp.st=sphereStats(sp,vol);n++;
+    const li=document.createElement('li');
+    li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
+    li.querySelector('.go').textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol):''}`;
+    li.querySelector('.go').onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
+    li.querySelector('.del').onclick=()=>{s.vois.splice(i,1);renderRulers();requestRender();};
+    li.setAttribute('data-nt','');ul.appendChild(li);
+  });
+  $('#rlN').textContent=n;
+}
+
+/* --- görünüm üstü çizimler: elips, küre, RT konturları, izodoz --- */
+function labelAt(ctx,txt,x,y,col,dpr){
+  const tw=ctx.measureText(txt).width;
+  ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(x-3*dpr,y-12*dpr,tw+6*dpr,16*dpr);
+  ctx.fillStyle=col;ctx.fillText(txt,x,y);
+}
+function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
+  const sxp=dw/g.w,syp=dh/g.h,s=S.cur;
+  ctx.save();ctx.globalAlpha=1;ctx.textAlign='left';
+  /* izodoz çizgileri */
+  if(v.iso&&S.ov){
+    ctx.save();ctx.translate(x0,y0);ctx.scale(sxp,syp);
+    v.iso.forEach(L=>{ctx.strokeStyle=L.col;ctx.lineWidth=1.6*dpr/Math.max(sxp,syp);ctx.stroke(L.path);});
+    ctx.restore();
+    if(W_ok(v,dpr)){let yy=34*dpr;v.iso.forEach(L=>{labelAt(ctx,`${L.pct}% · ${fmt(L.val)} Gy`,v.cv.width-110*dpr,yy,L.col,dpr);yy+=16*dpr;});}
+  }
+  /* RT yapı konturları */
+  drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr);
+  /* elipsler */
+  const el=(s.rois||[]).filter(r=>r.id===v.id&&r.depth===S.c[v.d]);if(v.tmpE)el.push(v.tmpE);
+  el.forEach(r=>{
+    const cx=x0+(r.a[0]+r.b[0])/2*sxp,cy=y0+(r.a[1]+r.b[1])/2*syp,rx=Math.abs(r.b[0]-r.a[0])/2*sxp,ry=Math.abs(r.b[1]-r.a[1])/2*syp;
+    ctx.strokeStyle='#5fe3ff';ctx.lineWidth=1.6*dpr;ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();
+    if(r.st)labelAt(ctx,statText(r.st,vol,true),cx+rx+6*dpr,cy-ry+12*dpr,'#5fe3ff',dpr);
+  });
+  /* küreler: bu düzlemdeki kesit dairesi */
+  const sps=(s.vois||[]).slice();if(v.tmpS&&v.tmpS.id===v.id)sps.push(v.tmpS);
+  const spc=[vol.sx,vol.sy,vol.sz];
+  sps.forEach(sp=>{
+    const d=(S.c[v.d]-sp.c[v.d])*spc[v.d];if(Math.abs(d)>=sp.r)return;
+    const rin=Math.sqrt(sp.r*sp.r-d*d),[u,w]=toUV(v.id,sp.c,vol),cx=x0+(u+.5)*sxp,cy=y0+(w+.5)*syp;
+    const rx=rin/g.pw*sxp,ry=rin/g.ph*syp;
+    ctx.strokeStyle='#ff9be0';ctx.lineWidth=1.6*dpr;ctx.setLineDash(d===0?[]:[5*dpr,3*dpr]);
+    ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();ctx.setLineDash([]);
+    if(sp.st&&d===0)labelAt(ctx,statText(sp.st,vol,true),cx+rx+6*dpr,cy-ry+12*dpr,'#ff9be0',dpr);
+    else if(!sp.st)labelAt(ctx,`r ${sp.r.toFixed(1)} mm`,cx+rx+6*dpr,cy,'#ff9be0',dpr);
+  });
+  ctx.restore();
+}
+const W_ok=(v,dpr)=>v.cv.width/dpr>320;
+
+/* --- izodoz: kare yürüme (marching squares), görüntü pikseli biriminde Path2D --- */
+const ISO_LV=[[107,'#ff2bd6'],[100,'#ff3030'],[95,'#ff8c1a'],[90,'#ffe11a'],[80,'#7dff3a'],[70,'#1ad9ff'],[50,'#3a6bff'],[30,'#a07bff']];
+function isoPaths(vals,W,H,O){
+  const ref=S.refDose>0?S.refDose:O.hmax;if(!(ref>0))return null;
+  const out=[];
+  for(const [pct,col] of ISO_LV){
+    const t=ref*pct/100,p=new Path2D();let any=false;
+    for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){
+      const a=vals[y*W+x],b=vals[y*W+x+1],c=vals[(y+1)*W+x+1],d=vals[(y+1)*W+x];
+      if(a!==a||b!==b||c!==c||d!==d)continue;
+      const idx=(a>=t?8:0)|(b>=t?4:0)|(c>=t?2:0)|(d>=t?1:0);if(idx===0||idx===15)continue;
+      const X=x+.5,Y=y+.5,f=(p,q)=>(t-p)/(q-p);
+      const T_=[X+f(a,b),Y],R_=[X+1,Y+f(b,c)],B_=[X+f(d,c),Y+1],L_=[X,Y+f(a,d)];
+      const seg=(P,Q)=>{p.moveTo(P[0],P[1]);p.lineTo(Q[0],Q[1]);any=true;};
+      switch(idx){
+        case 1:case 14:seg(L_,B_);break;case 2:case 13:seg(B_,R_);break;case 3:case 12:seg(L_,R_);break;
+        case 4:case 11:seg(T_,R_);break;case 6:case 9:seg(T_,B_);break;case 7:case 8:seg(L_,T_);break;
+        case 5:seg(L_,T_);seg(B_,R_);break;case 10:seg(T_,R_);seg(L_,B_);break;
+      }
+    }
+    if(any)out.push({pct,col,val:t,path:p});
+  }
+  return out;
+}
+
+/* --- RT yapı setleri --- */
+function addStructSet(st){
+  if(!st||!st.rois.length)return false;
+  st.rois.forEach((r,i)=>{r.show=true;r.vox={};if(!r.color)r.color=[[255,80,80],[80,200,255],[120,255,120],[255,220,60],[220,120,255],[255,160,60]][i%6];r.css=`rgb(${r.color.join(',')})`;});
+  S.rt.sets.push(st);return true;
+}
+const structsFor=vol=>S.rt.sets.filter(st=>!st.forUid||!vol.forUid||st.forUid===vol.forUid);
+/* konturları bu hacmin voksel koordinatına çevir (önbellekli) */
+function roiVox(r,vol){
+  if(r.vox[vol.id])return r.vox[vol.id];
+  const G=vol.geom,O=G.O,inv=P=>{const d=[P[0]-O[0],P[1]-O[1],P[2]-O[2]];return [(d[0]*G.r[0]+d[1]*G.r[1]+d[2]*G.r[2])/vol.sx,(d[0]*G.c[0]+d[1]*G.c[1]+d[2]*G.c[2])/vol.sy,(d[0]*G.n[0]+d[1]*G.n[1]+d[2]*G.n[2])/vol.sz];};
+  const out=r.contours.map(ct=>{const p=ct.pts.map(inv);let k=0;p.forEach(q=>k+=q[2]);return {k:Math.round(k/p.length),pts:p};});
+  r.vox[vol.id]=out;return out;
+}
+function drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
+  if(!S.rt.sets.length||!vol.geom.hasPos||vol.color)return;
+  const sets=structsFor(vol);if(!sets.length)return;
+  ctx.lineWidth=1.5*dpr;
+  for(const st of sets)for(const r of st.rois){
+    if(!r.show)continue;ctx.strokeStyle=r.css;ctx.fillStyle=r.css;
+    const cs=roiVox(r,vol);
+    if(v.id==='ax'){
+      ctx.beginPath();
+      for(const ct of cs){if(ct.k!==S.c[2])continue;ct.pts.forEach((q,i)=>{const X=x0+(q[0]+.5)*sxp,Y=y0+(q[1]+.5)*syp;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();}
+      ctx.stroke();
+    }else{
+      /* koronal/sagittal: aksiyel konturların bu düzlemi kestiği noktalar kısa çizgi olarak */
+      const plane=v.id==='co'?S.c[1]+.0:S.c[0]+.0,ax=v.id==='co'?1:0,ot=v.id==='co'?0:1;
+      ctx.beginPath();
+      for(const ct of cs){
+        if(ct.k<0||ct.k>=vol.nz)continue;
+        const P=ct.pts,n=P.length,wy=vol.nz-1-ct.k;
+        for(let i=0;i<n;i++){
+          const a=P[i],b=P[(i+1)%n];
+          if((a[ax]<=plane)===(b[ax]<=plane))continue;
+          const t=(plane-a[ax])/(b[ax]-a[ax]),u=a[ot]+t*(b[ot]-a[ot]),X=x0+(u+.5)*sxp;
+          ctx.moveTo(X,y0+wy*syp);ctx.lineTo(X,y0+(wy+1)*syp);
+        }
+      }
+      ctx.stroke();
+    }
+  }
+}
+function renderRT(){
+  const ul=$('#rtList');if(!ul)return;ul.innerHTML='';let n=0;
+  S.rt.sets.forEach(st=>{
+    const h=document.createElement('li');h.className='set';h.textContent=st.label+(st.forUid&&S.cur&&S.cur.vol&&S.cur.vol.forUid&&st.forUid!==S.cur.vol.forUid?' · '+TX('başka referans çerçevesi'):'');ul.appendChild(h);
+    st.rois.forEach(r=>{
+      n++;const li=document.createElement('li');
+      li.innerHTML='<input type="checkbox"><span class="sw"></span><span class="nm"></span>';
+      li.querySelector('input').checked=r.show;li.querySelector('.sw').style.background=r.css;li.querySelector('.nm').textContent=r.name;
+      li.querySelector('input').onchange=e=>{r.show=e.target.checked;requestRender();};
+      ul.appendChild(li);
+    });
+  });
+  $('#rtN').textContent=n;
+  /* doz serileri */
+  const sel=$('#rtDoseSel'),cur=sel.value;sel.innerHTML='';
+  S.series.forEach((s,i)=>{if(s.mod==='RTDOSE')sel.add(new Option(s.desc||('RTDOSE '+(i+1)),i));});
+  if(!sel.options.length)sel.add(new Option(TX('Doz serisi yok'),''));
+  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
+  const has=sel.value!=='';['rtDoseOv','doseMode','refDose','dvhBtn'].forEach(id=>$('#'+id).disabled=!has&&id!=='dvhBtn');
+  $('#dvhBtn').disabled=!has||!n;
+  $('#doseMode').value=S.doseMode;
+  if(has&&!(S.refDose>0)){const d=S.series[+sel.value];$('#refDose').placeholder=d&&d.vol?fmt(d.vol.hmax):'';}
+  else $('#refDose').value=S.refDose>0?S.refDose:'';
+}
+$('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));renderRT();requestRender();};
+$('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};
+$('#doseMode').onchange=e=>{S.doseMode=e.target.value;requestRender();};
+$('#refDose').onchange=e=>{S.refDose=+e.target.value||0;requestRender();};
+$('#rtDoseOv').onclick=()=>{
+  const si=$('#rtDoseSel').value;if(si==='')return;const dose=S.series[+si];
+  let base=S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)?S.cur:null;
+  if(!base)base=S.series.find(s=>isAnat(s.mod)&&!s.color&&(!s.vol||!dose.vol||!s.vol.forUid||s.vol.forUid===dose.vol.forUid))||S.series.find(s=>isAnat(s.mod)&&!s.color);
+  if(!base){setStatus('Dozu göstermek için bir BT ya da MR serisi gerekli.',true);return;}
+  try{if(S.mode==='grid')S.lastGrid=[S.grid.r,S.grid.c];goMPR(base);setOverlay(dose);setStatus(`${shortName(base)} + ${shortName(dose)}`);}
+  catch(err){setStatus('Füzyon kurulamadı: '+err.message,true);}
+};
+
+/* --- DVH --- */
+function doseAtPatient(D,P){
+  const G=D.geom,d=[P[0]-G.O[0],P[1]-G.O[1],P[2]-G.O[2]];
+  const v=sampleVol(D,(d[0]*G.r[0]+d[1]*G.r[1]+d[2]*G.r[2])/D.sx,(d[0]*G.c[0]+d[1]*G.c[1]+d[2]*G.c[2])/D.sy,(d[0]*G.n[0]+d[1]*G.n[1]+d[2]*G.n[2])/D.sz);
+  return v!==v?0:v*D.slope+D.icpt;
+}
+/* yapı içini tarama çizgisiyle (çift-tek kuralı) örnekler; her örnek için cb(P) çağırır, döner: örnek başına hacim mm³ */
+function scanROI(r,cb){
+  /* düzlem koordinatları: kontur noktalarının ortalama normali (çoğunlukla z) */
+  const planes=new Map();
+  r.contours.forEach(ct=>{if(ct.type==='POINT'||ct.pts.length<3)return;const z=Math.round(ct.pts[0][2]*100)/100;if(!planes.has(z))planes.set(z,[]);planes.get(z).push(ct.pts);});
+  const zs=[...planes.keys()].sort((a,b)=>a-b);if(!zs.length)return 0;
+  const dz=zs.length>1?(()=>{const d=[];for(let i=1;i<zs.length;i++)d.push(zs[i]-zs[i-1]);d.sort((a,b)=>a-b);return d[d.length>>1]||1;})():1;
+  /* örnek aralığı: toplam alana göre (en çok ~2 milyon nokta) */
+  let area=0;planes.forEach(L=>L.forEach(p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[i],w=p[(i+1)%p.length];a+=q[0]*w[1]-w[0]*q[1];}area+=Math.abs(a)/2;}));
+  const h=clamp(Math.sqrt(area/2e6),.5,3);
+  for(const z of zs){
+    const polys=planes.get(z);let y0=Infinity,y1=-Infinity;
+    polys.forEach(p=>p.forEach(q=>{if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];}));
+    for(let y=Math.ceil(y0/h)*h+h/2;y<y1;y+=h){
+      const xs=[];
+      polys.forEach(p=>{for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];if((a[1]<=y)!==(b[1]<=y))xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]));}});
+      xs.sort((a,b)=>a-b);
+      for(let i=0;i+1<xs.length;i+=2){for(let x=Math.ceil((xs[i]-h/2)/h)*h+h/2;x<xs[i+1];x+=h)cb([x,y,z]);}
+    }
+  }
+  return h*h*dz;
+}
+async function computeDVH(){
+  const si=$('#rtDoseSel').value;if(si==='')return;
+  const ds=S.series[+si],D=ensureVol(ds),ref=S.refDose>0?S.refDose:null;
+  const rois=[];structsFor(D).forEach(st=>st.rois.forEach(r=>{if(r.show)rois.push(r);}));
+  if(!rois.length){setStatus('DVH için gösterilen bir yapı yok. RT sekmesinde yapı seçin.',true);return;}
+  const res=[],dmaxAll=D.hmax||1,NB=2000,bw=dmaxAll*1.05/NB;
+  for(let i=0;i<rois.length;i++){
+    const r=rois[i];setStatus(`DVH hesaplanıyor: ${r.name} (${i+1}/${rois.length})`);await tick();
+    const hist=new Float64Array(NB+1);let n=0,sum=0,mn=Infinity,mx=-Infinity;
+    const dv=scanROI(r,P=>{const d=doseAtPatient(D,P);hist[Math.min(NB,Math.max(0,Math.floor(d/bw)))]++;n++;sum+=d;if(d<mn)mn=d;if(d>mx)mx=d;});
+    if(!n)continue;
+    const cum=new Float64Array(NB+1);let acc=0;for(let b=NB;b>=0;b--){acc+=hist[b];cum[b]=acc/n*100;}
+    const Dx=p=>{for(let b=NB;b>=0;b--)if(cum[b]>=p)return (b+.5)*bw;return 0;};
+    const Vd=d=>cum[Math.min(NB,Math.max(0,Math.floor(d/bw)))];
+    res.push({r,cc:n*dv/1000,min:mn,max:mx,mean:sum/n,D98:Dx(98),D95:Dx(95),D50:Dx(50),D2:Dx(2),V95:ref?Vd(ref*.95):null,V100:ref?Vd(ref):null,cum});
+  }
+  showDVH(res,bw,ds,ref);setStatus(`DVH hazır: ${res.length} yapı.`);
+}
+let dvhRes=null;
+function showDVH(res,bw,ds,ref){
+  dvhRes={res,bw,ref};
+  const cv=$('#dvhCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=56,B=40,R=14,T=14;
+  const xmax=Math.max(...res.map(x=>x.max),ref||0)*1.05||1;
+  ctx.fillStyle='#05080a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#26313a';ctx.fillStyle='#9aa7b2';ctx.font='12px sans-serif';ctx.lineWidth=1;
+  for(let i=0;i<=10;i++){const y=T+(H-T-B)*i/10;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.textAlign='right';ctx.fillText((100-i*10)+'%',L-6,y+4);}
+  const st=xmax>40?10:xmax>15?5:xmax>6?2:xmax>2?.5:.1;
+  for(let d=0;d<=xmax;d+=st){const x=L+(W-L-R)*d/xmax;ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();ctx.textAlign='center';ctx.fillText(fmt(d),x,H-B+16);}
+  ctx.textAlign='center';ctx.fillText(TX('Doz (Gy)'),L+(W-L-R)/2,H-6);
+  ctx.save();ctx.translate(14,T+(H-T-B)/2);ctx.rotate(-Math.PI/2);ctx.fillText(TX('Hacim (%)'),0,0);ctx.restore();
+  if(ref){const x=L+(W-L-R)*ref/xmax;ctx.strokeStyle='#ffffff55';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();ctx.setLineDash([]);}
+  res.forEach(x=>{
+    ctx.strokeStyle=x.r.css;ctx.lineWidth=2;ctx.beginPath();
+    for(let b=0;b<x.cum.length;b++){const d=(b+.5)*bw;if(d>xmax)break;const X=L+(W-L-R)*d/xmax,Y=T+(H-T-B)*(1-x.cum[b]/100);b?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
+    ctx.stroke();
+  });
+  const hd=['Yapı','Hacim (cm³)','Dmin','Dort','Dmaks','D98','D95','D50','D2'].map(TX);if(ref)hd.push(`V95% (${fmt(ref*.95)} Gy)`,`V100% (${fmt(ref)} Gy)`);
+  ctx.fillStyle='#5c6b77';ctx.font='11px sans-serif';ctx.textAlign='right';ctx.fillText(SIGN.full,W-R-4,T+12);ctx.textAlign='left';
+  $('#dvhTbl').innerHTML='<tr>'+hd.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+res.map(x=>`<tr><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${x.r.css}"></span>${esc(x.r.name)}</td><td>${x.cc.toFixed(2)}</td>${[x.min,x.mean,x.max,x.D98,x.D95,x.D50,x.D2].map(v=>`<td>${v.toFixed(2)}</td>`).join('')}${ref?`<td>${x.V95.toFixed(1)}%</td><td>${x.V100.toFixed(1)}%</td>`:''}</tr>`).join('');
+  $('#dvhSub').textContent=`${shortName(ds)} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
+  $('#dvhWin').hidden=false;
+}
+$('#dvhBtn').onclick=()=>computeDVH().catch(err=>setStatus('DVH hesaplanamadı: '+err.message,true));
+$('#dvhClose').onclick=()=>{$('#dvhWin').hidden=true;};
+$('#dvhWin').addEventListener('click',e=>{if(e.target===$('#dvhWin'))$('#dvhWin').hidden=true;});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dvhWin').hidden)$('#dvhWin').hidden=true;});
+$('#dvhCopy').onclick=async()=>{
+  if(!dvhRes)return;const {res,bw,ref}=dvhRes;
+  const rows=['# '+SIGN.full+' · '+VER,'yapi,hacim_cm3,dmin_gy,dort_gy,dmaks_gy,d98_gy,d95_gy,d50_gy,d2_gy'+(ref?',v95_yuzde,v100_yuzde':'')];
+  res.forEach(x=>rows.push([`"${x.r.name.replace(/"/g,'""')}"`,x.cc.toFixed(3),...[x.min,x.mean,x.max,x.D98,x.D95,x.D50,x.D2].map(v=>v.toFixed(3)),...(ref?[x.V95.toFixed(2),x.V100.toFixed(2)]:[])].join(',')));
+  rows.push('','doz_gy,'+res.map(x=>`"${x.r.name.replace(/"/g,'""')}"`).join(','));
+  const n=res[0]?res[0].cum.length:0,stp=Math.max(1,Math.round(n/400));
+  for(let b=0;b<n;b+=stp)rows.push([((b+.5)*bw).toFixed(3),...res.map(x=>x.cum[b].toFixed(2))].join(','));
+  try{await navigator.clipboard.writeText(rows.join('\n'));setStatus('DVH tablosu panoya kopyalandı.');}
+  catch(_){setStatus('Pano erişimi reddedildi. Metni kutudan elle kopyalayın.',true);}
+};
+
+/* --- sine (oynatma) --- */
+let cineT=0;
+function toggleCine(){
+  const b=$('#cineBtn');
+  if(cineT){clearInterval(cineT);cineT=0;b.setAttribute('aria-pressed',false);b.textContent=TX('Oynat');return;}
+  if(!S.cur&&S.mode!=='grid')return;
+  const tickC=()=>{
+    if(S.mode==='grid'){const c=S.grid.cells[S.grid.sel];if(c&&c.vol)setCellK(c,(c.k+1)%c.vol.nz);return;}
+    if(!S.cur)return;const v=VIEWS.find(x=>x.id===S.active)||VIEWS[0],n=dimsOf(S.cur.vol)[v.d];
+    S.c[v.d]=(S.c[v.d]+1)%n;syncUI();requestRender();
+  };
+  cineT=setInterval(tickC,1000/(+$('#fps').value||10));b.setAttribute('aria-pressed',true);b.textContent=TX('Durdur');
+}
+$('#cineBtn').onclick=toggleCine;
+$('#fps').onchange=()=>{if(cineT){toggleCine();toggleCine();}};
+
+/* --- PET: dosyada kilo yoksa elle girilen kiloyla SUVbw --- */
+function applySUV(vol,kg){
+  const f=vol.suvPerKg*kg;
+  vol.slope*=f;vol.icpt*=f;vol.hmin*=f;vol.hmax*=f;if(vol.wc!=null)vol.wc*=f;if(vol.ww!=null)vol.ww*=f;
+  vol.units='SUVbw';vol.suv=true;vol.suvKg=kg;vol.suvPerKg=null;vol.lutKey='';
+}
+function updateKgUI(){
+  const v=S.cur&&S.cur.vol,show=!!(v&&v.suvPerKg);$('#kgLbl').hidden=!show;
+  if(show)$('#kgLbl').title=TX('Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin');
+}
+$('#kgIn').onchange=e=>{
+  const kg=+e.target.value;if(!(kg>0)||!S.cur||!S.cur.vol.suvPerKg)return;
+  const s=S.cur;applySUV(s.vol,kg);S.series.forEach(o=>{if(o!==s&&o.vol&&o.vol.suvPerKg&&o.vol.forUid===s.vol.forUid)applySUV(o.vol,kg);});
+  if(S.mode==='mpr'){const ov=S.ov&&S.ov.series;setSeries(s);if(ov)setOverlay(ov);}
+  S.grid.cells.forEach(c=>{c.lutKey='';if(c.vol){c.preset=defaultPreset(c.vol);[c.ww,c.wl]=presetWL(c.vol,c.preset);}});
+  updateKgUI();requestRender();setStatus(TX('SUVbw hesaplandı. Kilo: ')+kg+' kg');
+};
+
+/* --- kalın kesit --- */
+$('#slabT').onchange=e=>{S.slab=Math.max(0,+e.target.value||0);requestRender();};
+$('#slabMode').onchange=e=>{S.slabMode=e.target.value;requestRender();};
+
+/* --- etiketleri kopyala --- */
+$('#tagCopy').onclick=async()=>{
+  const rows=[...$('#tagTbl').querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>td.textContent).join('\t')).join('\n');
+  try{await navigator.clipboard.writeText(rows);setStatus('Etiketler panoya kopyalandı.');}
+  catch(_){setStatus('Pano erişimi reddedildi. Metni kutudan elle kopyalayın.',true);}
+};
+
+/* --- RT doz kaplaması: otomatik aralık ve renk --- */
+const _ovAuto=ovAuto;
+ovAuto=function(){
+  if(S.ov&&S.ov.vol.mod==='RTDOSE'){const O=S.ov.vol;S.ovHi=O.hmax;S.ovLo=O.hmax*.1;S.ovCmap='jet';updateOvUI();requestRender();return;}
+  _ovAuto();
+};
+$('#ovAuto').onclick=()=>ovAuto();
+
+/* ---------- İmza: Medikal Fizik Uzmanı Yemliha Enes Tüten. Bu bölüm imzayı korur. ---------- */
+/* © 2026 Yemliha Enes Tüten. DICOM GÖRÜNTÜLEYİCİ. Tüm hakları saklıdır. İmzanın kaldırılması lisansa aykırıdır. */
+const _yet=String.fromCharCode(89,101,109,108,105,104,97,32,69,110,101,115,32,84,252,116,101,110);
+const _yetS=(()=>{try{return new TextDecoder().decode(Uint8Array.from(atob('TWVkaWthbCBGaXppayBVem1hbsSxIFllbWxpaGEgRW5lcyBUw7x0ZW4gwrcgRElDT00gR8OWUsOcTlTDnExFWcSwQ8Sw'),c=>c.charCodeAt(0)));}catch(_){return 'Medikal Fizik Uzmanı '+_yet;}})();
+const SIGN=Object.freeze({name:_yet,full:_yetS,mail:MAIL,year:2026});
+try{Object.defineProperty(window,'DICOM_GORUNTULEYICI_IMZA',{value:SIGN,writable:false,configurable:false});}catch(_){}
+try{console.info('%c'+SIGN.full+' · '+VER,'color:#4cc2b0;font-weight:bold');}catch(_){}
+document.documentElement.setAttribute('data-author',_yet);
+function _yetCheck(){
+  /* alt bilgi, başlık ve karşılama imzası yoksa ya da değiştirildiyse yeniden yazılır */
+  try{
+    const ft=$('#foot');
+    if(ft&&!(ft.textContent||'').includes(_yet.slice(0,13))){fillFooter();if(!(ft.textContent||'').includes(_yet.slice(0,13)))ft.insertAdjacentHTML('beforeend','<div class="credit">'+esc(SIGN.full)+'</div>');}
+    const by=document.querySelector('.brand .by');
+    if(!by||!(by.textContent||'').includes(_yet.slice(0,7))){const b=document.querySelector('.brand');if(b){if(by)by.remove();const s=document.createElement('span');s.className='by';s.textContent=TX('Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir');const h=b.querySelector('h1');h?h.after(s):b.prepend(s);}}
+    const ws=$('#wSign');if(ws&&!(ws.textContent||'').includes(_yet.slice(0,7)))fillWelcome();
+  }catch(_){}
+}
+setInterval(_yetCheck,4000);
+addEventListener('load',_yetCheck);
+if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(_yetCheck,300);});['#foot','.brand','#wSign'].forEach(q=>{const e=document.querySelector(q);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true});});}
+
 loadSample();
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
 (function(){
   const btn=$('#updBtn');if(!btn)return;

@@ -250,6 +250,57 @@ const EXACT_ROWS=[
  ["Yeni sürüm şimdi indirilmedi. İstediğinizde Güncelle düğmesine basın.", "The new version was not downloaded now. Press the Update button whenever you like.", "Die neue Version wurde jetzt nicht heruntergeladen. Drücken Sie jederzeit auf Aktualisieren.", "새 버전을 지금 다운로드하지 않았습니다. 원할 때 업데이트 버튼을 누르세요.", "新しいバージョンは今はダウンロードしませんでした。必要なときに更新ボタンを押してください。", "Новая версия сейчас не скачана. Нажмите «Обновить», когда захотите."],
  ["Güncelleme indirilemedi. İnternet bağlantısını kontrol edin.", "The update could not be downloaded. Check your internet connection.", "Das Update konnte nicht heruntergeladen werden. Prüfen Sie die Internetverbindung.", "업데이트를 다운로드할 수 없습니다. 인터넷 연결을 확인하세요.", "更新をダウンロードできませんでした。インターネット接続を確認してください。", "Не удалось скачать обновление. Проверьте подключение к интернету."],
  ["Güncelleme tamamlanamadı. Sayfayı yenileyip tekrar deneyin.", "The update could not be completed. Reload the page and try again.", "Das Update konnte nicht abgeschlossen werden. Laden Sie die Seite neu und versuchen Sie es erneut.", "업데이트를 완료할 수 없습니다. 페이지를 새로 고친 후 다시 시도하세요.", "更新を完了できませんでした。ページを再読み込みしてもう一度お試しください。", "Не удалось завершить обновление. Обновите страницу и повторите попытку."],
+ ["Elips", "Ellipse", "Ellipse", "타원", "楕円", "Эллипс"],
+ ["Küre", "Sphere", "Kugel", "구", "球", "Сфера"],
+ ["Kısayol: E", "Shortcut: E", "Tastenkürzel: E", "단축키: E", "ショートカット: E", "Горячая клавиша: E"],
+ ["Kısayol: K", "Shortcut: K", "Tastenkürzel: K", "단축키: K", "ショートカット: K", "Горячая клавиша: K"],
+ ["Oynat", "Play", "Abspielen", "재생", "再生", "Воспроизвести"],
+ ["Durdur", "Stop", "Stopp", "정지", "停止", "Стоп"],
+ ["Oynatma hızı", "Playback speed", "Wiedergabegeschwindigkeit", "재생 속도", "再生速度", "Скорость воспроизведения"],
+ ["Kalın kesit", "Slab", "Schichtdicke", "슬랩", "スラブ", "Толстый срез"],
+ ["Gösterim", "Display", "Darstellung", "표시", "表示", "Отображение"],
+ ["Ortalama", "Average", "Mittelwert", "평균", "平均", "Среднее"],
+ ["Kalın kesit kalınlığı (mm). 0 ince kesittir", "Slab thickness (mm). 0 is a thin slice", "Schichtdicke (mm). 0 ist eine dünne Schicht", "슬랩 두께(mm). 0은 얇은 슬라이스입니다", "スラブ厚(mm)。0は薄いスライスです", "Толщина среза (мм). 0 — тонкий срез"],
+ ["RT", "RT", "RT", "RT", "RT", "RT"],
+ ["Yapılar", "Structures", "Strukturen", "구조", "ストラクチャ", "Структуры"],
+ ["Tümünü göster", "Show all", "Alle anzeigen", "모두 표시", "すべて表示", "Показать все"],
+ ["Tümünü gizle", "Hide all", "Alle ausblenden", "모두 숨기기", "すべて非表示", "Скрыть все"],
+ ["Doz", "Dose", "Dosis", "선량", "線量", "Доза"],
+ ["Doz serisi", "Dose series", "Dosisserie", "선량 시리즈", "線量シリーズ", "Серия дозы"],
+ ["Doz serisi yok", "No dose series", "Keine Dosisserie", "선량 시리즈 없음", "線量シリーズなし", "Нет серии дозы"],
+ ["BT üzerinde göster", "Show on CT", "Auf CT anzeigen", "CT 위에 표시", "CT上に表示", "Показать на КТ"],
+ ["Renkli doz", "Colour wash", "Farbdosis", "컬러 선량", "カラー線量", "Цветная доза"],
+ ["İzodoz çizgileri", "Isodose lines", "Isodosenlinien", "등선량선", "等線量曲線", "Изодозы"],
+ ["Renkli ve izodoz", "Colour wash and isodoses", "Farbdosis und Isodosen", "컬러 선량과 등선량선", "カラー線量と等線量曲線", "Цветная доза и изодозы"],
+ ["Referans doz", "Reference dose", "Referenzdosis", "기준 선량", "基準線量", "Опорная доза"],
+ ["DVH hesapla", "Calculate DVH", "DVH berechnen", "DVH 계산", "DVHを計算", "Рассчитать DVH"],
+ ["Doz-hacim histogramı (DVH)", "Dose-volume histogram (DVH)", "Dosis-Volumen-Histogramm (DVH)", "선량-체적 히스토그램(DVH)", "線量体積ヒストグラム(DVH)", "Гистограмма доза-объём (DVH)"],
+ ["DVH grafiği", "DVH chart", "DVH-Diagramm", "DVH 그래프", "DVHグラフ", "График DVH"],
+ ["Kopyala", "Copy", "Kopieren", "복사", "コピー", "Копировать"],
+ ["Yapı", "Structure", "Struktur", "구조", "ストラクチャ", "Структура"],
+ ["Hacim (cm³)", "Volume (cm³)", "Volumen (cm³)", "체적(cm³)", "体積(cm³)", "Объём (см³)"],
+ ["Dmin", "Dmin", "Dmin", "Dmin", "Dmin", "Dmin"],
+ ["Dort", "Dmean", "Dmittel", "Dmean", "Dmean", "Dср"],
+ ["Dmaks", "Dmax", "Dmax", "Dmax", "Dmax", "Dmax"],
+ ["Doz (Gy)", "Dose (Gy)", "Dosis (Gy)", "선량(Gy)", "線量(Gy)", "Доза (Гр)"],
+ ["Hacim (%)", "Volume (%)", "Volumen (%)", "체적(%)", "体積(%)", "Объём (%)"],
+ ["RT yapı (RTSTRUCT) ve RT doz (RTDOSE) dosyalarını hasta görüntüleriyle birlikte ZIP ekle ya da Klasör ekle ile yükleyin. Konturlar aynı referans çerçevesindeki seride görünür.", "Load RT structure (RTSTRUCT) and RT dose (RTDOSE) files together with the patient images using Add ZIP or Add folder. Contours appear on the series in the same frame of reference.", "Laden Sie RT-Struktur- (RTSTRUCT) und RT-Dosisdateien (RTDOSE) zusammen mit den Patientenbildern über ZIP hinzufügen oder Ordner hinzufügen. Konturen erscheinen auf der Serie im selben Bezugssystem.", "RT 구조(RTSTRUCT)와 RT 선량(RTDOSE) 파일을 환자 영상과 함께 ZIP 추가 또는 폴더 추가로 불러오세요. 윤곽은 같은 기준 좌표계의 시리즈에 표시됩니다.", "RTストラクチャ(RTSTRUCT)とRT線量(RTDOSE)のファイルを患者画像と一緒に「ZIPを追加」または「フォルダを追加」で読み込んでください。輪郭は同じ座標系のシリーズに表示されます。", "Загрузите файлы RT-структур (RTSTRUCT) и RT-дозы (RTDOSE) вместе с изображениями пациента через «Добавить ZIP» или «Добавить папку». Контуры отображаются на серии с той же системой координат."],
+ ["başka referans çerçevesi", "different frame of reference", "anderes Bezugssystem", "다른 기준 좌표계", "別の座標系", "другая система координат"],
+ ["Etkin görünümde kesitleri otomatik oynatır ya da durdurur. Kısayol: Boşluk", "Plays or stops the slices of the active view automatically. Shortcut: Space", "Spielt die Schichten der aktiven Ansicht automatisch ab oder stoppt sie. Tastenkürzel: Leertaste", "활성 보기의 슬라이스를 자동 재생하거나 정지합니다. 단축키: Space", "アクティブな表示のスライスを自動再生または停止します。ショートカット: Space", "Автоматически прокручивает срезы активного вида или останавливает. Клавиша: Пробел"],
+ ["Oynatma hızı (kare/sn)", "Playback speed (frames/s)", "Wiedergabegeschwindigkeit (Bilder/s)", "재생 속도(프레임/초)", "再生速度(フレーム/秒)", "Скорость (кадров/с)"],
+ ["Kalın kesit gösterimi: Ortalama, MIP (en yüksek) ya da MinIP (en düşük)", "Slab display: Average, MIP (maximum) or MinIP (minimum)", "Schichtdarstellung: Mittelwert, MIP (Maximum) oder MinIP (Minimum)", "슬랩 표시: 평균, MIP(최대) 또는 MinIP(최소)", "スラブ表示：平均、MIP(最大)、MinIP(最小)", "Толстый срез: среднее, MIP (максимум) или MinIP (минимум)"],
+ ["RT yapıları, doz ve DVH", "RT structures, dose and DVH", "RT-Strukturen, Dosis und DVH", "RT 구조, 선량, DVH", "RTストラクチャ、線量、DVH", "RT-структуры, доза и DVH"],
+ ["Doz dağılımını BT üzerinde renkli gösterir", "Shows the dose distribution in colour on the CT", "Zeigt die Dosisverteilung farbig auf dem CT", "선량 분포를 CT 위에 컬러로 표시합니다", "線量分布をCT上にカラーで表示します", "Показывает распределение дозы цветом на КТ"],
+ ["Doz gösterimi: renkli, izodoz çizgileri ya da ikisi", "Dose display: colour wash, isodose lines or both", "Dosisdarstellung: Farbe, Isodosenlinien oder beides", "선량 표시: 컬러, 등선량선 또는 둘 다", "線量表示：カラー、等線量曲線、または両方", "Отображение дозы: цвет, изодозы или оба"],
+ ["İzodoz yüzdeleri ve V95%/V100% için referans doz (Gy). Boşsa en yüksek doz kullanılır", "Reference dose (Gy) for isodose percentages and V95%/V100%. If empty, the maximum dose is used", "Referenzdosis (Gy) für Isodosen-Prozente und V95%/V100%. Wenn leer, wird die Maximaldosis verwendet", "등선량 백분율과 V95%/V100%의 기준 선량(Gy). 비어 있으면 최대 선량을 사용합니다", "等線量の割合とV95%/V100%の基準線量(Gy)。空欄なら最大線量を使います", "Опорная доза (Гр) для процентов изодоз и V95%/V100%. Если пусто, берётся максимальная доза"],
+ ["Gösterilen yapılar için kümülatif DVH hesaplar", "Calculates the cumulative DVH for the shown structures", "Berechnet das kumulative DVH für die angezeigten Strukturen", "표시된 구조의 누적 DVH를 계산합니다", "表示中のストラクチャの累積DVHを計算します", "Рассчитывает кумулятивную DVH для показанных структур"],
+ ["Görünen etiketleri panoya kopyalar", "Copies the visible tags to the clipboard", "Kopiert die sichtbaren Tags in die Zwischenablage", "보이는 태그를 클립보드에 복사합니다", "表示中のタグをクリップボードにコピーします", "Копирует видимые теги в буфер обмена"],
+ ["DVH tablosunu ve eğrilerini CSV olarak panoya kopyalar", "Copies the DVH table and curves to the clipboard as CSV", "Kopiert DVH-Tabelle und Kurven als CSV in die Zwischenablage", "DVH 표와 곡선을 CSV로 클립보드에 복사합니다", "DVH表と曲線をCSVとしてクリップボードにコピーします", "Копирует таблицу и кривые DVH в буфер обмена в формате CSV"],
+ ["Elips (E): sürükleyerek elips çizer. Alan, ortalama, standart sapma, en düşük ve en yüksek değeri yazar. PET'te SUV verir", "Ellipse (E): drag to draw an ellipse. Shows the area, mean, standard deviation, minimum and maximum. Gives SUV on PET", "Ellipse (E): Ziehen zeichnet eine Ellipse. Zeigt Fläche, Mittelwert, Standardabweichung, Minimum und Maximum. Bei PET als SUV", "타원 (E): 끌어서 타원을 그립니다. 면적, 평균, 표준편차, 최소값과 최대값을 표시합니다. PET에서는 SUV로 표시합니다", "楕円 (E)：ドラッグで楕円を描きます。面積、平均、標準偏差、最小値、最大値を表示します。PETではSUVで表示します", "Эллипс (E): потяните, чтобы нарисовать эллипс. Показывает площадь, среднее, стандартное отклонение, минимум и максимум. Для PET в SUV"],
+ ["Küre (K): merkeze tıklayıp yarıçapı sürükleyin. Küre içindeki 3B ortalama, en yüksek değer (SUVmaks) ve hacim hesaplanır", "Sphere (K): click the centre and drag the radius. The 3D mean, maximum (SUVmax) and volume inside the sphere are calculated", "Kugel (K): Mittelpunkt anklicken und Radius ziehen. Mittelwert, Maximum (SUVmax) und Volumen in der Kugel werden in 3D berechnet", "구 (K): 중심을 클릭하고 반지름을 끕니다. 구 안의 3D 평균, 최대값(SUVmax), 체적을 계산합니다", "球 (K)：中心をクリックして半径をドラッグします。球内の3D平均、最大値(SUVmax)、体積を計算します", "Сфера (K): щёлкните центр и потяните радиус. Рассчитываются 3D среднее, максимум (SUVmax) и объём внутри сферы"],
+ ["Kilo", "Weight", "Gewicht", "체중", "体重", "Вес"],
+ ["Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin", "This PET file has no patient weight. Enter the weight for SUV", "Diese PET-Datei enthält kein Patientengewicht. Geben Sie das Gewicht für den SUV ein", "이 PET 파일에는 환자 체중이 없습니다. SUV를 위해 체중을 입력하세요", "このPETファイルには患者の体重がありません。SUVのために体重を入力してください", "В этом файле PET нет веса пациента. Введите вес для SUV"],
+ ["SUVbw hesaplandı. Kilo: ", "SUVbw calculated. Weight: ", "SUVbw berechnet. Gewicht: ", "SUVbw를 계산했습니다. 체중: ", "SUVbwを計算しました。体重：", "SUVbw рассчитан. Вес: "],
 ];
 const EXACT={};LANGS.forEach(l=>{EXACT[l]={};});
 EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=r[i+1];}));
@@ -329,6 +380,26 @@ const PHR_ROWS=[
  [lit(". Dosyayı İndirilenler klasöründen açın. İndirme başlamadıysa Güncelle düğmesine tekrar basın."),". Open the file from your Downloads folder. If the download did not start, press the Update button again.",". Öffnen Sie die Datei aus dem Download-Ordner. Falls der Download nicht begonnen hat, drücken Sie erneut auf Aktualisieren.",". 다운로드 폴더에서 파일을 여세요. 다운로드가 시작되지 않았다면 업데이트 버튼을 다시 누르세요.","。ダウンロードフォルダーからファイルを開いてください。ダウンロードが始まらない場合は更新ボタンをもう一度押してください。",". Откройте файл из папки «Загрузки». Если загрузка не началась, нажмите кнопку «Обновить» ещё раз."],
  [lit("Yeni sürüm hazır: "),"New version ready: ","Neue Version bereit: ","새 버전 준비됨: ","新しいバージョンの準備ができました：","Новая версия готова: "],
  [lit(". Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın."),". Loaded images will be closed. Press the button again to update.",". Geladene Bilder werden geschlossen. Zum Aktualisieren die Schaltfläche erneut drücken.",". 불러온 이미지가 닫힙니다. 업데이트하려면 버튼을 다시 누르세요.","。読み込んだ画像は閉じられます。更新するにはもう一度ボタンを押してください。",". Загруженные изображения будут закрыты. Для обновления нажмите кнопку ещё раз."],
+ [lit("Ort. "),"Mean ","Mittel ","평균 ","平均 ","Ср. "],
+ [lit("Maks. "),"Max ","Max ","최대 ","最大 ","Макс. "],
+ [lit("Min. "),"Min ","Min ","최소 ","最小 ","Мин. "],
+ [new RegExp("Elips (\\d+)","g"),"Ellipse $1","Ellipse $1","타원 $1","楕円 $1","Эллипс $1"],
+ [new RegExp("Küre (\\d+)","g"),"Sphere $1","Kugel $1","구 $1","球 $1","Сфера $1"],
+ [new RegExp("(\\d+) kare/sn","g"),"$1 fps","$1 B/s","$1 fps","$1 fps","$1 кадр/с"],
+ [new RegExp("\\(dizi, (\\d+) öğe\\)","g"),"(sequence, $1 items)","(Sequenz, $1 Elemente)","(시퀀스, 항목 $1개)","(シーケンス、$1 項目)","(последовательность, элементов: $1)"],
+ [new RegExp("(\\d+) RT yapı seti yüklendi\\. ","g"),"$1 RT structure sets loaded. ","$1 RT-Struktursets geladen. ","RT 구조 세트 $1개를 불러왔습니다. ","RTストラクチャセットを $1 件読み込みました。","Загружено наборов RT-структур: $1. "],
+ [new RegExp("(\\d+) RT yapı seti yüklendi\\.","g"),"$1 RT structure sets loaded.","$1 RT-Struktursets geladen.","RT 구조 세트 $1개를 불러왔습니다.","RTストラクチャセットを $1 件読み込みました。","Загружено наборов RT-структур: $1."],
+ [lit("Konturlar aynı referans çerçevesindeki BT üzerinde görünür. RT sekmesine bakın."),"Contours appear on the CT in the same frame of reference. See the RT tab.","Konturen erscheinen auf dem CT im selben Bezugssystem. Siehe Registerkarte RT.","윤곽은 같은 기준 좌표계의 CT에 표시됩니다. RT 탭을 확인하세요.","輪郭は同じ座標系のCTに表示されます。RTタブを確認してください。","Контуры отображаются на КТ в той же системе координат. См. вкладку RT."],
+ [lit("DVH hesaplanıyor: "),"Calculating DVH: ","DVH wird berechnet: ","DVH 계산 중: ","DVHを計算中：","Расчёт DVH: "],
+ [new RegExp("DVH hazır: (\\d+) yapı\\.","g"),"DVH ready: $1 structures.","DVH fertig: $1 Strukturen.","DVH 완료: 구조 $1개.","DVH完了：$1 ストラクチャ。","DVH готова: структур $1."],
+ [lit("DVH için gösterilen bir yapı yok. RT sekmesinde yapı seçin."),"No structure is shown for the DVH. Select structures in the RT tab.","Für das DVH wird keine Struktur angezeigt. Wählen Sie Strukturen auf der Registerkarte RT.","DVH에 표시된 구조가 없습니다. RT 탭에서 구조를 선택하세요.","DVHに表示中のストラクチャがありません。RTタブでストラクチャを選択してください。","Для DVH не выбрано ни одной структуры. Выберите структуры на вкладке RT."],
+ [lit("DVH hesaplanamadı: "),"DVH could not be calculated: ","DVH konnte nicht berechnet werden: ","DVH를 계산할 수 없습니다: ","DVHを計算できませんでした：","Не удалось рассчитать DVH: "],
+ [lit("DVH tablosu panoya kopyalandı."),"DVH table copied to the clipboard.","DVH-Tabelle in die Zwischenablage kopiert.","DVH 표를 클립보드에 복사했습니다.","DVH表をクリップボードにコピーしました。","Таблица DVH скопирована в буфер обмена."],
+ [lit("Etiketler panoya kopyalandı."),"Tags copied to the clipboard.","Tags in die Zwischenablage kopiert.","태그를 클립보드에 복사했습니다.","タグをクリップボードにコピーしました。","Теги скопированы в буфер обмена."],
+ [lit("Dozu göstermek için bir BT ya da MR serisi gerekli."),"A CT or MR series is needed to show the dose.","Zur Dosisanzeige wird eine CT- oder MR-Serie benötigt.","선량을 표시하려면 CT 또는 MR 시리즈가 필요합니다.","線量を表示するにはCTまたはMRシリーズが必要です。","Для показа дозы нужна серия КТ или МР."],
+ [lit("Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır."),"For ellipse and sphere measurements, double-click a cell. The series opens in the 3-plane view.","Für Ellipsen- und Kugelmessungen ein Feld doppelklicken. Die Serie öffnet sich in der 3-Ebenen-Ansicht.","타원과 구 측정을 하려면 칸을 두 번 클릭하세요. 시리즈가 3단면 보기로 열립니다.","楕円と球の計測にはセルをダブルクリックしてください。シリーズが3断面表示で開きます。","Для измерений эллипсом и сферой дважды щёлкните ячейку. Серия откроется в трёх плоскостях."],
+ [lit("Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi."),"Dose unit Gy. D values are in Gy, V values are percentages of the structure volume.","Dosiseinheit Gy. D-Werte in Gy, V-Werte in Prozent des Strukturvolumens.","선량 단위 Gy. D 값은 Gy, V 값은 구조 체적의 백분율입니다.","線量単位Gy。D値はGy、V値はストラクチャ体積の割合です。","Единица дозы Гр. Значения D в Гр, значения V — процент объёма структуры."],
+ [lit("V95% ve V100% için RT sekmesinde referans doz girin."),"Enter a reference dose in the RT tab for V95% and V100%.","Für V95% und V100% eine Referenzdosis auf der Registerkarte RT eingeben.","V95%와 V100%를 보려면 RT 탭에 기준 선량을 입력하세요.","V95%とV100%にはRTタブで基準線量を入力してください。","Для V95% и V100% введите опорную дозу на вкладке RT."],
 ];
 const PHR={};LANGS.forEach((l,i)=>{PHR[l]=PHR_ROWS.map(r=>[r[0],r[i+1]]);});
 
@@ -378,6 +449,9 @@ body:`<h3>Nerelerde çalışır</h3>
 <li>Fareyle bir düğmenin üstüne gelince ne işe yaradığını yazar. <b>İlk görünüm</b> düğmesi ekranı dosya ilk yüklendiğinde tüm serilerin ayrı kutularda açıldığı haline döndürür.</li>
 <li>Tek dosya olarak da bir web adresinden de çevrimdışı çalışır. <b>Güncelle</b> düğmesi (masaüstünde üst şeritte, telefonda sayfanın altında) yeni sürümü indirir. Tek dosya olarak açıldığında yeni sürüm <i>DICOM GÖRÜNTÜLEYİCİ_tarih_sürüm.html</i> adıyla kaydedilir. Program açıldıktan sonraki ilk 1 dakika içinde yeni sürüme kendisi de bakar ve bulursa indirmeden önce sorar. İnternet yoksa düğmenin yanında <b>Çevrimdışısınız</b> yazar. Her güncellemeden sonra <b>Yenilikler</b> penceresi açılır.</li>
 <li>Masaüstünde program her ekranda tek sayfaya sığar, kaydırma gerekmez. İşaretler, ölçümler ve DICOM etiketleri araç çubuğundaki <b>İşaretler / Etiketler</b> düğmesiyle açılan yan paneldedir.</li>
+<li><b>RT</b> sekmesi: RT yapı konturlarını BT üzerinde gösterir, RT dozu renkli ya da izodoz çizgileriyle bindirir ve yapılar için DVH (doz-hacim histogramı) hesaplar.</li>
+<li>PET değerlerini SUV (SUVbw) olarak gösterir. <b>Elips</b> ve <b>Küre</b> araçlarıyla ortalama, standart sapma, SUVmaks ve hacim ölçer.</li>
+<li><b>Oynat</b> düğmesiyle kesitleri otomatik oynatır. Ayarlar bölümündeki <b>Kalın kesit</b> ile Ortalama, MIP ve MinIP gösterir.</li>
 </ul>
 <h3>Bilmeniz gerekenler</h3>
 <ul>
@@ -416,6 +490,9 @@ body:`<h3>Where it works</h3>
 <li>Hovering over a button with the mouse shows what it does. The <b>Initial view</b> button returns the screen to the layout shown when the file was first loaded, with all series open in separate cells.</li>
 <li>Works offline both as a single file and from a web address. The <b>Update</b> button (in the top bar on desktop, at the bottom of the page on phones) downloads the new version. When opened as a single file, the new version is saved as <i>DICOM GÖRÜNTÜLEYİCİ_date_version.html</i>. During the first minute after opening, the program also checks for a new version by itself and asks before downloading it. Without internet, <b>Offline</b> appears next to the button. After every update a <b>What's new</b> window opens.</li>
 <li>On desktop the program fits on one page on any screen, no scrolling needed. Markers, measurements and DICOM tags are in a side panel opened with the <b>Markers / Tags</b> button in the toolbar.</li>
+<li><b>RT</b> tab: shows RT structure contours on the CT, overlays the RT dose as a colour wash or isodose lines and calculates the DVH (dose-volume histogram) for the structures.</li>
+<li>Shows PET values as SUV (SUVbw). The <b>Ellipse</b> and <b>Sphere</b> tools measure the mean, standard deviation, SUVmax and volume.</li>
+<li>The <b>Play</b> button plays the slices automatically. <b>Slab</b> in Settings shows Average, MIP and MinIP.</li>
 </ul>
 <h3>Good to know</h3>
 <ul>
@@ -454,6 +531,9 @@ body:`<h3>Wo es funktioniert</h3>
 <li>Beim Überfahren einer Schaltfläche mit der Maus wird angezeigt, was sie tut. Die Schaltfläche <b>Ausgangsansicht</b> stellt die Ansicht wie beim ersten Laden der Datei wieder her, mit allen Serien in getrennten Feldern.</li>
 <li>Funktioniert offline, sowohl als einzelne Datei als auch von einer Webadresse. Die Schaltfläche <b>Aktualisieren</b> (am Desktop oben, am Telefon unten auf der Seite) lädt die neue Version herunter. Als einzelne Datei geöffnet, wird die neue Version als <i>DICOM GÖRÜNTÜLEYİCİ_Datum_Version.html</i> gespeichert. In der ersten Minute nach dem Öffnen prüft das Programm auch selbst auf eine neue Version und fragt vor dem Herunterladen. Ohne Internet steht neben der Schaltfläche <b>Offline</b>. Nach jedem Update öffnet sich das Fenster <b>Neuigkeiten</b>.</li>
 <li>Am Desktop passt das Programm auf jedem Bildschirm auf eine Seite, ohne Scrollen. Markierungen, Messungen und DICOM-Tags stehen in einem Seitenfeld, das die Schaltfläche <b>Markierungen / Tags</b> in der Werkzeugleiste öffnet.</li>
+<li>Registerkarte <b>RT</b>: zeigt Konturen der RT-Struktur auf dem CT, legt die RT-Dosis farbig oder als Isodosenlinien darüber und berechnet das DVH (Dosis-Volumen-Histogramm) der Strukturen.</li>
+<li>Zeigt PET-Werte als SUV (SUVbw). Die Werkzeuge <b>Ellipse</b> und <b>Kugel</b> messen Mittelwert, Standardabweichung, SUVmax und Volumen.</li>
+<li>Die Schaltfläche <b>Abspielen</b> spielt die Schichten automatisch ab. <b>Schichtdicke</b> in den Einstellungen zeigt Mittelwert, MIP und MinIP.</li>
 </ul>
 <h3>Gut zu wissen</h3>
 <ul>
@@ -492,6 +572,9 @@ body:`<h3>사용 가능한 환경</h3>
 <li>마우스를 버튼 위에 올리면 기능 설명이 표시됩니다. <b>초기 화면</b> 버튼은 파일을 처음 불러왔을 때의 화면, 즉 모든 시리즈가 개별 칸에 열린 상태로 되돌립니다.</li>
 <li>단일 파일로도 웹 주소에서도 오프라인으로 작동합니다. <b>업데이트</b> 버튼(데스크톱은 위쪽 막대, 휴대폰은 페이지 아래쪽)이 새 버전을 다운로드합니다. 단일 파일로 열었을 때는 새 버전이 <i>DICOM GÖRÜNTÜLEYİCİ_날짜_버전.html</i> 이름으로 저장됩니다. 프로그램을 연 후 처음 1분 동안은 프로그램이 스스로도 새 버전을 확인하고, 발견하면 다운로드 전에 묻습니다. 인터넷이 없으면 버튼 옆에 <b>오프라인</b>이 표시됩니다. 업데이트할 때마다 <b>새로운 기능</b> 창이 열립니다.</li>
 <li>데스크톱에서는 어떤 화면에서도 한 페이지에 맞춰져 스크롤이 필요 없습니다. 마커, 측정값, DICOM 태그는 도구 모음의 <b>마커 / 태그</b> 버튼으로 여는 측면 패널에 있습니다.</li>
+<li><b>RT</b> 탭: CT 위에 RT 구조 윤곽을 표시하고, RT 선량을 컬러 또는 등선량선으로 겹쳐 보여 주며, 구조별 DVH(선량-체적 히스토그램)를 계산합니다.</li>
+<li>PET 값을 SUV(SUVbw)로 표시합니다. <b>타원</b>과 <b>구</b> 도구로 평균, 표준편차, SUVmax, 체적을 측정합니다.</li>
+<li><b>재생</b> 버튼으로 슬라이스를 자동 재생합니다. 설정의 <b>슬랩</b>으로 평균, MIP, MinIP를 표시합니다.</li>
 </ul>
 <h3>알아 두세요</h3>
 <ul>
@@ -530,6 +613,9 @@ body:`<h3>動作環境</h3>
 <li>ボタンにマウスを重ねると、その機能が表示されます。<b>初期表示</b>ボタンは、ファイルを最初に読み込んだときの表示、つまりすべてのシリーズが別々のセルに開いた状態に戻します。</li>
 <li>単一ファイルでもWebアドレスからでもオフラインで動作します。<b>更新</b>ボタン（デスクトップは上部バー、スマートフォンはページ下部）で新しいバージョンをダウンロードします。単一ファイルとして開いた場合、新しいバージョンは<i>DICOM GÖRÜNTÜLEYİCİ_日付_バージョン.html</i>という名前で保存されます。起動後の最初の1分間はプログラム自身も新しいバージョンを確認し、見つかるとダウンロード前に確認します。インターネットがないとボタンの横に<b>オフライン</b>と表示されます。更新のたびに<b>新機能</b>ウィンドウが開きます。</li>
 <li>デスクトップではどの画面でも1ページに収まり、スクロールは不要です。マーカー、計測、DICOMタグはツールバーの<b>マーカー / タグ</b>ボタンで開くサイドパネルにあります。</li>
+<li><b>RT</b>タブ：CT上にRTストラクチャの輪郭を表示し、RT線量をカラーまたは等線量曲線で重ね、ストラクチャごとのDVH(線量体積ヒストグラム)を計算します。</li>
+<li>PETの値をSUV(SUVbw)で表示します。<b>楕円</b>と<b>球</b>ツールで平均、標準偏差、SUVmax、体積を計測します。</li>
+<li><b>再生</b>ボタンでスライスを自動再生します。設定の<b>スラブ</b>で平均、MIP、MinIPを表示します。</li>
 </ul>
 <h3>ご注意</h3>
 <ul>
@@ -568,6 +654,9 @@ body:`<h3>Где работает</h3>
 <li>При наведении мыши на кнопку показывается, для чего она нужна. Кнопка <b>Исходный вид</b> возвращает экран к виду при первой загрузке файла: все серии открыты в отдельных ячейках.</li>
 <li>Работает офлайн и как отдельный файл, и по веб-адресу. Кнопка <b>Обновить</b> (на компьютере вверху, на телефоне внизу страницы) скачивает новую версию. При открытии как отдельного файла новая версия сохраняется под именем <i>DICOM GÖRÜNTÜLEYİCİ_дата_версия.html</i>. В первую минуту после запуска программа также сама проверяет наличие новой версии и спрашивает перед скачиванием. Без интернета рядом с кнопкой появляется <b>Офлайн</b>. После каждого обновления открывается окно <b>Что нового</b>.</li>
 <li>На компьютере программа помещается на одну страницу на любом экране, без прокрутки. Метки, измерения и DICOM-теги находятся в боковой панели, которую открывает кнопка <b>Метки / Теги</b> на панели инструментов.</li>
+<li>Вкладка <b>RT</b>: показывает контуры RT-структур на КТ, накладывает RT-дозу цветом или изодозами и рассчитывает DVH (гистограмму доза-объём) для структур.</li>
+<li>Показывает значения PET в SUV (SUVbw). Инструменты <b>Эллипс</b> и <b>Сфера</b> измеряют среднее, стандартное отклонение, SUVmax и объём.</li>
+<li>Кнопка <b>Воспроизвести</b> листает срезы автоматически. <b>Толстый срез</b> в настройках показывает Среднее, MIP и MinIP.</li>
 </ul>
 <h3>Важно знать</h3>
 <ul>
@@ -588,41 +677,47 @@ ru:["Файлы обрабатываются только в вашем брау
 /* ---------- Yenilikler penceresi: her sürümde 6 dilde güncellenir ---------- */
 const NEWS={
 tr:{title:'Yenilikler',hide:'Bir daha gösterme',btn:'Tamam',items:[
- 'Masaüstünde işaretler, ölçümler ve DICOM etiketleri artık araç çubuğundaki <b>İşaretler / Etiketler</b> düğmesiyle açılan yan panelde. Tüm serilerin işaret listesi de bu panelde. Düğmedeki sayı işaret sayısını gösterir.',
- 'Masaüstünde program hangi ekranda açılırsa açılsın tek sayfaya sığar. Aşağı kaydırma gerekmez, görüntü alanı ekranı en iyi şekilde kullanır.',
- 'Telefon görünümü değişmedi.',
- 'Masaüstünde <b>Güncelle</b> düğmesi artık üst şeritte, dil seçiminin yanında. Yeni sürüm varsa düğmede <b>Güncelleme</b>, yoksa <b>Güncel</b> yazar.',
- 'Uygulamanın simgesi yenilendi.']},
+ "Yeni <b>RT</b> sekmesi: RT yapı (RTSTRUCT) konturları BT üzerinde renkleriyle görünür, tek tek açılıp kapatılır. RT doz (RTDOSE) BT üzerinde renkli ya da izodoz çizgileriyle gösterilir.",
+ "<b>DVH hesapla</b>: gösterilen yapılar için kümülatif doz-hacim histogramı, hacim, Dmin, Dort, Dmaks, D98, D95, D50, D2 ve referans doza göre V95% ile V100%. Tablo CSV olarak kopyalanır.",
+ "PET değerleri dosyadaki kilo, enjekte doz ve zamanla <b>SUV</b> (SUVbw) olarak gösterilir. Dosyada kilo yoksa Ayarlar bölümünde <b>Kilo</b> girilir.",
+ "<b>Elips</b> aracı: alan, ortalama, standart sapma, en düşük ve en yüksek değer. Füzyonda PET için SUVmaks ve SUVort da yazar. <b>Küre</b> aracı: merkeze tıklayıp yarıçapı sürükleyin, 3B SUVmaks ve hacim hesaplanır.",
+ "<b>Oynat</b> düğmesi kesitleri otomatik oynatır (Boşluk tuşu). Ayarlar bölümünde <b>Kalın kesit</b> ile Ortalama, MIP ve MinIP gösterimi.",
+ "Etiketler sekmesinde <b>Kopyala</b> düğmesi. Kısayollar: E elips, K küre, I ters çevir."]},
 en:{title:"What's new",hide:"Don't show again",btn:'OK',items:[
- 'On desktop, markers, measurements and DICOM tags now open in a side panel with the <b>Markers / Tags</b> button in the toolbar. The marker list of all series is in this panel too. The number on the button shows how many markers there are.',
- 'On desktop the program now fits on one page on any screen. No scrolling is needed and the image area makes the best use of the screen.',
- 'The phone layout is unchanged.',
- 'On desktop the <b>Update</b> button is now in the top bar, next to the language menu. It reads <b>Update available</b> when there is a new version and <b>Up to date</b> otherwise.',
- 'The app icon has been redesigned.']},
+ "New <b>RT</b> tab: RT structure (RTSTRUCT) contours appear on the CT in their colours and can be switched on and off one by one. RT dose (RTDOSE) is shown on the CT as a colour wash or as isodose lines.",
+ "<b>Calculate DVH</b>: cumulative dose-volume histogram for the shown structures with volume, Dmin, Dmean, Dmax, D98, D95, D50, D2 and V95% and V100% of the reference dose. The table can be copied as CSV.",
+ "PET values are shown as <b>SUV</b> (SUVbw) using the weight, injected dose and times in the file. If the file has no weight, enter it in <b>Weight</b> under Settings.",
+ "<b>Ellipse</b> tool: area, mean, standard deviation, minimum and maximum. In fusion it also shows SUVmax and SUVmean for the PET. <b>Sphere</b> tool: click the centre and drag the radius to get 3D SUVmax and volume.",
+ "The <b>Play</b> button plays the slices automatically (Space key). <b>Slab</b> in Settings gives Average, MIP and MinIP views.",
+ "A <b>Copy</b> button in the Tags tab. Shortcuts: E ellipse, K sphere, I invert."]},
 de:{title:'Neuigkeiten',hide:'Nicht mehr anzeigen',btn:'OK',items:[
- 'Am Desktop öffnen sich Markierungen, Messungen und DICOM-Tags jetzt in einem Seitenfeld über die Schaltfläche <b>Markierungen / Tags</b> in der Werkzeugleiste. Dort steht auch die Markierungsliste aller Serien. Die Zahl auf der Schaltfläche zeigt die Anzahl der Markierungen.',
- 'Am Desktop passt das Programm jetzt auf jedem Bildschirm auf eine Seite. Scrollen ist nicht nötig, der Bildbereich nutzt den Bildschirm optimal.',
- 'Die Telefonansicht bleibt unverändert.',
- 'Am Desktop steht die Schaltfläche <b>Aktualisieren</b> jetzt oben neben der Sprachauswahl. Gibt es eine neue Version, steht darauf <b>Update verfügbar</b>, sonst <b>Aktuell</b>.',
- 'Das App-Symbol wurde neu gestaltet.']},
+ "Neue Registerkarte <b>RT</b>: Konturen der RT-Struktur (RTSTRUCT) erscheinen farbig auf dem CT und lassen sich einzeln ein- und ausschalten. Die RT-Dosis (RTDOSE) wird auf dem CT farbig oder als Isodosenlinien gezeigt.",
+ "<b>DVH berechnen</b>: kumulatives Dosis-Volumen-Histogramm der angezeigten Strukturen mit Volumen, Dmin, Dmittel, Dmax, D98, D95, D50, D2 sowie V95% und V100% der Referenzdosis. Die Tabelle lässt sich als CSV kopieren.",
+ "PET-Werte werden mit Gewicht, injizierter Dosis und Zeiten aus der Datei als <b>SUV</b> (SUVbw) angezeigt. Fehlt das Gewicht in der Datei, wird es unter Einstellungen bei <b>Gewicht</b> eingegeben.",
+ "Werkzeug <b>Ellipse</b>: Fläche, Mittelwert, Standardabweichung, Minimum und Maximum. In der Fusion auch SUVmax und SUVmittel des PET. Werkzeug <b>Kugel</b>: Mittelpunkt anklicken und Radius ziehen, ergibt 3D-SUVmax und Volumen.",
+ "Die Schaltfläche <b>Abspielen</b> spielt die Schichten automatisch ab (Leertaste). <b>Schichtdicke</b> in den Einstellungen bietet Mittelwert, MIP und MinIP.",
+ "Schaltfläche <b>Kopieren</b> auf der Registerkarte Tags. Tastenkürzel: E Ellipse, K Kugel, I invertieren."]},
 ko:{title:'새로운 기능',hide:'다시 표시하지 않음',btn:'확인',items:[
- '데스크톱에서 마커, 측정값, DICOM 태그가 이제 도구 모음의 <b>마커 / 태그</b> 버튼으로 여는 측면 패널에 표시됩니다. 모든 시리즈의 마커 목록도 이 패널에 있습니다. 버튼의 숫자는 마커 수를 나타냅니다.',
- '데스크톱에서는 어떤 화면에서도 프로그램이 한 페이지에 맞춰집니다. 스크롤할 필요가 없고 영상 영역이 화면을 최대한 활용합니다.',
- '휴대폰 화면 구성은 바뀌지 않았습니다.',
- '데스크톱에서 <b>업데이트</b> 버튼이 이제 위쪽 막대의 언어 선택 옆에 있습니다. 새 버전이 있으면 <b>업데이트 있음</b>, 없으면 <b>최신</b>으로 표시됩니다.',
- '앱 아이콘이 새로워졌습니다.']},
+ "새 <b>RT</b> 탭: RT 구조(RTSTRUCT) 윤곽이 CT 위에 고유 색으로 표시되며 하나씩 켜고 끌 수 있습니다. RT 선량(RTDOSE)은 CT 위에 컬러 또는 등선량선으로 표시됩니다.",
+ "<b>DVH 계산</b>: 표시된 구조의 누적 선량-체적 히스토그램과 체적, Dmin, Dmean, Dmax, D98, D95, D50, D2, 기준 선량 대비 V95%와 V100%. 표는 CSV로 복사할 수 있습니다.",
+ "PET 값은 파일의 체중, 투여 선량, 시간으로 <b>SUV</b>(SUVbw)로 표시됩니다. 파일에 체중이 없으면 설정의 <b>체중</b>에 입력합니다.",
+ "<b>타원</b> 도구: 면적, 평균, 표준편차, 최소값과 최대값. 융합에서는 PET의 SUVmax와 SUVmean도 표시합니다. <b>구</b> 도구: 중심을 클릭하고 반지름을 끌면 3D SUVmax와 체적을 계산합니다.",
+ "<b>재생</b> 버튼은 슬라이스를 자동으로 넘깁니다(Space 키). 설정의 <b>슬랩</b>으로 평균, MIP, MinIP 표시를 사용할 수 있습니다.",
+ "태그 탭에 <b>복사</b> 버튼. 단축키: E 타원, K 구, I 반전."]},
 ja:{title:'新機能',hide:'今後表示しない',btn:'OK',items:[
- 'デスクトップでは、マーカー、計測、DICOMタグがツールバーの<b>マーカー / タグ</b>ボタンで開くサイドパネルに表示されるようになりました。全シリーズのマーカー一覧もこのパネルにあります。ボタンの数字はマーカーの数です。',
- 'デスクトップでは、どの画面でもプログラムが1ページに収まります。スクロールは不要で、画像エリアが画面を最大限に使います。',
- 'スマートフォンの表示は変わっていません。',
- 'デスクトップでは<b>更新</b>ボタンが上部バーの言語選択の横に移りました。新しいバージョンがあれば<b>更新あり</b>、なければ<b>最新</b>と表示されます。',
- 'アプリのアイコンを新しくしました。']},
+ "新しい<b>RT</b>タブ：RTストラクチャ(RTSTRUCT)の輪郭がCT上に色付きで表示され、1つずつ表示を切り替えられます。RT線量(RTDOSE)はCT上にカラーまたは等線量曲線で表示されます。",
+ "<b>DVHを計算</b>：表示中のストラクチャの累積線量体積ヒストグラムと、体積、Dmin、Dmean、Dmax、D98、D95、D50、D2、基準線量に対するV95%とV100%。表はCSVでコピーできます。",
+ "PETの値はファイル内の体重、投与量、時刻から<b>SUV</b>(SUVbw)で表示されます。 ファイルに体重がない場合は設定の<b>体重</b>に入力します。",
+ "<b>楕円</b>ツール：面積、平均、標準偏差、最小値、最大値。フュージョンではPETのSUVmaxとSUVmeanも表示します。<b>球</b>ツール：中心をクリックして半径をドラッグすると3DのSUVmaxと体積を計算します。",
+ "<b>再生</b>ボタンでスライスを自動再生します(Spaceキー)。設定の<b>スラブ</b>で平均、MIP、MinIPを表示できます。",
+ "タグタブに<b>コピー</b>ボタン。ショートカット：E 楕円、K 球、I 反転。"]},
 ru:{title:'Что нового',hide:'Больше не показывать',btn:'ОК',items:[
- 'На компьютере метки, измерения и DICOM-теги теперь открываются в боковой панели кнопкой <b>Метки / Теги</b> на панели инструментов. Там же список меток всех серий. Число на кнопке показывает количество меток.',
- 'На компьютере программа теперь помещается на одну страницу на любом экране. Прокрутка не нужна, область изображения максимально использует экран.',
- 'Вид на телефоне не изменился.',
- 'На компьютере кнопка <b>Обновить</b> теперь вверху, рядом с выбором языка. Если есть новая версия, на ней написано <b>Есть обновление</b>, иначе <b>Актуально</b>.',
- 'Значок приложения обновлён.']}
+ "Новая вкладка <b>RT</b>: контуры RT-структур (RTSTRUCT) показываются на КТ своими цветами и включаются по отдельности. RT-доза (RTDOSE) показывается на КТ цветом или изодозами.",
+ "<b>Рассчитать DVH</b>: кумулятивная гистограмма доза-объём для показанных структур с объёмом, Dmin, Dср, Dmax, D98, D95, D50, D2, а также V95% и V100% от опорной дозы. Таблицу можно скопировать как CSV.",
+ "Значения PET показываются как <b>SUV</b> (SUVbw) по весу, введённой активности и времени из файла. Если в файле нет веса, введите его в поле <b>Вес</b> в настройках.",
+ "Инструмент <b>Эллипс</b>: площадь, среднее, стандартное отклонение, минимум и максимум. При слиянии также SUVmax и SUVср для PET. Инструмент <b>Сфера</b>: щёлкните центр и потяните радиус, чтобы получить 3D SUVmax и объём.",
+ "Кнопка <b>Воспроизвести</b> листает срезы автоматически (пробел). <b>Толстый срез</b> в настройках даёт режимы Среднее, MIP и MinIP.",
+ "Кнопка <b>Копировать</b> на вкладке тегов. Клавиши: E эллипс, K сфера, I инверсия."]}
 };
 function fillNews(){
   const n=NEWS[LANG]||NEWS.tr,t=document.getElementById('nTitle');if(!t)return;
@@ -701,7 +796,21 @@ const TIPS=[
  ["#tbMarks","Konulan işaretleri ve ölçümleri listeler"],
  ["#tbTags","Dosyanın DICOM etiketlerini (başlık bilgilerini) gösterir"],
  ["#mkCopy","İşaretleri ve ölçümleri CSV olarak panoya kopyalar"],
- ["#mkClear","Bu seriye ait tüm işaret ve ölçümleri siler"]
+ ["#mkClear","Bu seriye ait tüm işaret ve ölçümleri siler"],
+ ["[data-tool=\"ell\"]","Elips (E): sürükleyerek elips çizer. Alan, ortalama, standart sapma, en düşük ve en yüksek değeri yazar. PET'te SUV verir"],
+ ["[data-tool=\"sph\"]","Küre (K): merkeze tıklayıp yarıçapı sürükleyin. Küre içindeki 3B ortalama, en yüksek değer (SUVmaks) ve hacim hesaplanır"],
+ ["#cineBtn","Etkin görünümde kesitleri otomatik oynatır ya da durdurur. Kısayol: Boşluk"],
+ ["#fps","Oynatma hızı (kare/sn)"],
+ ["#slabT","Kalın kesit kalınlığı (mm). 0 ince kesittir"],
+ ["#slabMode","Kalın kesit gösterimi: Ortalama, MIP (en yüksek) ya da MinIP (en düşük)"],
+ ["#tbRT","RT yapıları, doz ve DVH"],
+ ["#rtDoseOv","Doz dağılımını BT üzerinde renkli gösterir"],
+ ["#doseMode","Doz gösterimi: renkli, izodoz çizgileri ya da ikisi"],
+ ["#refDose","İzodoz yüzdeleri ve V95%/V100% için referans doz (Gy). Boşsa en yüksek doz kullanılır"],
+ ["#dvhBtn","Gösterilen yapılar için kümülatif DVH hesaplar"],
+ ["#tagCopy","Görünen etiketleri panoya kopyalar"],
+ ["#dvhCopy","DVH tablosunu ve eğrilerini CSV olarak panoya kopyalar"],
+ ["#kgIn","Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin"],
 ];
 
 const NUDGE=[['#nL','Sola'],['#nR','Sağa'],['#nU','Yukarı'],['#nD','Aşağı'],['#nZu','Kesit yönünde ileri'],['#nZd','Kesit yönünde geri']];

@@ -6,7 +6,7 @@
 
 <a id="tr"></a>
 
-# DICOM Görüntüleyici (V.4)
+# DICOM Görüntüleyici (V.5)
 
 Tomografi (BT), MR, röntgen ve PET görüntülerini tarayıcıda açan tek dosyalık ücretsiz DICOM görüntüleyici. Kurulum gerekmez. Görüntüler hiçbir yere yüklenmez, cihazda kalır. Tanı amaçlı değildir, yalnızca inceleme içindir.
 
@@ -30,6 +30,10 @@ Tomografi (BT), MR, röntgen ve PET görüntülerini tarayıcıda açan tek dosy
 - İşaret koyma. Tüm işaretler görüntü adıyla altta listelenir. Seri kapansa da işaretler kalır
 - PET/BT füzyonu ve elle hizalama
 - **Açı** düğmesi: görüntü kenarında 0-360° skala. Varian (180° altta) ve Elekta (0° altta)
+- **RT** sekmesi: RT yapı (RTSTRUCT) konturları, RT doz (RTDOSE) renkli ya da izodoz çizgileriyle, yapılar için DVH (hacim, Dmin, Dort, Dmaks, D98, D95, D50, D2, V95%, V100%)
+- PET değerleri SUV (SUVbw). Dosyada kilo yoksa Ayarlar bölümünde elle girilir
+- **Elips** ve **Küre** ölçümü: ortalama, standart sapma, en düşük, en yüksek, alan ya da hacim. Füzyonda PET için SUVmaks
+- **Oynat** (sine), **Kalın kesit** (Ortalama, MIP, MinIP), etiketleri kopyalama
 - **İlk görünüm** düğmesi, düğme açıklamaları
 - Masaüstünde her ekranda tek sayfa, kaydırma yok. İşaretler ve etiketler **İşaretler / Etiketler** düğmesiyle açılan yan panelde
 - Türkçe, English, Deutsch, 한국어, 日本語, Русский arayüz
@@ -46,7 +50,7 @@ Geliştiren: Medikal Fizik Uzmanı Yemliha Enes Tüten
 
 <a id="en"></a>
 
-# DICOM Viewer (V.4)
+# DICOM Viewer (V.5)
 
 A free single-file DICOM viewer that opens CT, MR, X-ray and PET images in the browser. No installation needed. Images are never uploaded and stay on your device. For review only, not for diagnosis.
 
@@ -70,6 +74,10 @@ A free single-file DICOM viewer that opens CT, MR, X-ray and PET images in the b
 - Markers. All markers are listed at the bottom with the image name. They stay when a series is closed
 - PET/CT fusion with manual alignment
 - **Angle** button: a 0-360° scale around the image edges. Varian (180° at the bottom) and Elekta (0° at the bottom)
+- **RT** tab: RT structure (RTSTRUCT) contours, RT dose (RTDOSE) as a colour wash or isodose lines, DVH for structures (volume, Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)
+- PET values as SUV (SUVbw). If the file has no weight, enter it under Settings
+- **Ellipse** and **Sphere** measurements: mean, standard deviation, minimum, maximum, area or volume. SUVmax for PET in fusion
+- **Play** (cine), **Slab** (Average, MIP, MinIP), copying tags
 - **Initial view** button and hover tooltips
 - On desktop everything fits on one page on any screen. Markers and tags are in a side panel opened with **Markers / Tags**
 - Interface in Türkçe, English, Deutsch, 한국어, 日本語, Русский
@@ -86,7 +94,7 @@ Developed by Yemliha Enes Tüten, Medical Physics Expert
 
 <a id="de"></a>
 
-# DICOM-Betrachter (V.4)
+# DICOM-Betrachter (V.5)
 
 Ein kostenloser Ein-Datei-DICOM-Betrachter, der CT-, MR-, Röntgen- und PET-Bilder im Browser öffnet. Keine Installation nötig. Bilder werden nicht hochgeladen und bleiben auf Ihrem Gerät. Nur zur Ansicht, nicht zur Diagnose.
 
@@ -110,6 +118,10 @@ Ein kostenloser Ein-Datei-DICOM-Betrachter, der CT-, MR-, Röntgen- und PET-Bild
 - Markierungen. Alle Markierungen stehen mit dem Bildnamen unten und bleiben beim Schließen einer Serie erhalten
 - PET/CT-Fusion mit manueller Ausrichtung
 - Schaltfläche **Winkel**: Skala von 0 bis 360° am Bildrand. Varian (180° unten) und Elekta (0° unten)
+- Registerkarte **RT**: Konturen der RT-Struktur (RTSTRUCT), RT-Dosis (RTDOSE) farbig oder als Isodosenlinien, DVH der Strukturen (Volumen, Dmin, Dmittel, Dmax, D98, D95, D50, D2, V95%, V100%)
+- PET-Werte als SUV (SUVbw). Fehlt das Gewicht in der Datei, wird es in den Einstellungen eingegeben
+- Messungen mit **Ellipse** und **Kugel**: Mittelwert, Standardabweichung, Minimum, Maximum, Fläche oder Volumen. SUVmax des PET in der Fusion
+- **Abspielen** (Cine), **Schichtdicke** (Mittelwert, MIP, MinIP), Tags kopieren
 - Schaltfläche **Ausgangsansicht** und Hinweise beim Überfahren mit der Maus
 - Am Desktop alles auf einer Seite ohne Scrollen. Markierungen und Tags im Seitenfeld über **Markierungen / Tags**
 - Oberfläche in Türkçe, English, Deutsch, 한국어, 日本語, Русский
@@ -126,7 +138,7 @@ Entwickelt von Yemliha Enes Tüten, Medizinphysik-Experte
 
 <a id="ko"></a>
 
-# DICOM 뷰어 (V.4)
+# DICOM 뷰어 (V.5)
 
 CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM 뷰어입니다. 설치가 필요 없습니다. 이미지는 업로드되지 않고 기기에 남습니다. 진단용이 아니라 열람용입니다.
 
@@ -150,6 +162,10 @@ CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM
 - 마커. 모든 마커가 이미지 이름과 함께 아래에 나열되며 시리즈를 닫아도 남습니다
 - PET/CT 융합 및 수동 정렬
 - **각도** 버튼: 이미지 가장자리에 0–360° 눈금. Varian(180° 아래)과 Elekta(0° 아래)
+- **RT** 탭: RT 구조(RTSTRUCT) 윤곽, RT 선량(RTDOSE) 컬러 또는 등선량선, 구조별 DVH(체적, Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)
+- PET 값을 SUV(SUVbw)로 표시. 파일에 체중이 없으면 설정에서 입력
+- **타원**과 **구** 측정: 평균, 표준편차, 최소, 최대, 면적 또는 체적. 융합 시 PET SUVmax
+- **재생**(시네), **슬랩**(평균, MIP, MinIP), 태그 복사
 - **초기 화면** 버튼과 마우스 오버 설명
 - 데스크톱에서는 어떤 화면에서도 한 페이지, 스크롤 없음. 마커와 태그는 **마커 / 태그** 버튼의 측면 패널에
 - Türkçe, English, Deutsch, 한국어, 日本語, Русский 인터페이스
@@ -166,7 +182,7 @@ CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM
 
 <a id="ja"></a>
 
-# DICOM ビューア (V.4)
+# DICOM ビューア (V.5)
 
 CT、MR、X線、PET画像をブラウザで開く無料の単一ファイルDICOMビューアです。インストールは不要です。画像はアップロードされず、お使いの端末内にとどまります。診断用ではなく閲覧専用です。
 
@@ -190,6 +206,10 @@ CT、MR、X線、PET画像をブラウザで開く無料の単一ファイルDIC
 - マーカー。すべてのマーカーが画像名とともに下部に一覧表示され、シリーズを閉じても残ります
 - PET/CTフュージョンと手動位置合わせ
 - **角度**ボタン：画像の端に0〜360°の目盛り。Varian（180°が下）とElekta（0°が下）
+- **RT**タブ：RTストラクチャ(RTSTRUCT)の輪郭、RT線量(RTDOSE)のカラー表示または等線量曲線、ストラクチャごとのDVH(体積、Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%)
+- PETの値をSUV(SUVbw)で表示。ファイルに体重がない場合は設定で入力
+- **楕円**と**球**の計測：平均、標準偏差、最小、最大、面積または体積。フュージョンではPETのSUVmax
+- **再生**(シネ)、**スラブ**(平均、MIP、MinIP)、タグのコピー
 - **初期表示**ボタンとマウスオーバーの説明
 - デスクトップではどの画面でも1ページ、スクロール不要。マーカーとタグは**マーカー / タグ**ボタンのサイドパネルに
 - Türkçe、English、Deutsch、한국어、日本語、Русскийのインターフェース
@@ -206,7 +226,7 @@ Webアドレスをインターネット接続中に一度開くと、その後�
 
 <a id="ru"></a>
 
-# DICOM-просмотрщик (V.4)
+# DICOM-просмотрщик (V.5)
 
 Бесплатный DICOM-просмотрщик в одном файле, открывающий изображения КТ, МРТ, рентгена и ПЭТ в браузере. Установка не нужна. Изображения не загружаются и остаются на вашем устройстве. Только для просмотра, не для диагностики.
 
@@ -230,6 +250,10 @@ Webアドレスをインターネット接続中に一度開くと、その後�
 - Метки. Все метки перечислены внизу с названием изображения и остаются при закрытии серии
 - Слияние ПЭТ/КТ с ручным совмещением
 - Кнопка **Угол**: шкала 0–360° по краям изображения. Varian (180° внизу) и Elekta (0° внизу)
+- Вкладка **RT**: контуры RT-структур (RTSTRUCT), RT-доза (RTDOSE) цветом или изодозами, DVH для структур (объём, Dmin, Dср, Dmax, D98, D95, D50, D2, V95%, V100%)
+- Значения PET в SUV (SUVbw). Если в файле нет веса, он вводится в настройках
+- Измерения **Эллипсом** и **Сферой**: среднее, стандартное отклонение, минимум, максимум, площадь или объём. SUVmax для PET при слиянии
+- **Воспроизвести** (кино), **Толстый срез** (Среднее, MIP, MinIP), копирование тегов
 - Кнопка **Исходный вид** и подсказки при наведении мыши
 - На компьютере всё на одной странице без прокрутки. Метки и теги — в боковой панели по кнопке **Метки / Теги**
 - Интерфейс на Türkçe, English, Deutsch, 한국어, 日本語, Русский

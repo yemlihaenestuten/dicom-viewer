@@ -8,8 +8,9 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d=root+'/src/'
 o=root+'/'
 os.makedirs(o,exist_ok=True)
-parts=['p1_head.html','p0_i18n.js','p2a_dicom.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3d_update.js','p4_tail.html']
-html=''.join(open(d+p,encoding='utf-8').read() for p in parts)
+parts=['p1_head.html','p0_i18n.js','p2a_dicom.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3d_update.js','p4_tail.html']
+SIG='/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */\n'
+html=''.join((SIG if p.endswith('.js') else '')+open(d+p,encoding='utf-8').read() for p in parts)
 assert len(re.findall(r"const VER='[^']*';",html))==1
 html=re.sub(r"const VER='[^']*';","const VER='%s';"%ver,html)
 html=html.replace("const UPDATE_URL='';","const UPDATE_URL=%s;"%json.dumps(url))
@@ -19,7 +20,7 @@ html=html.replace("const BUILD_DATE='';","const BUILD_DATE='%s';"%_dt.date.today
 open(o+'index.html','w',encoding='utf-8').write(html)
 open(o+'DICOM_Goruntuleyici.html','w',encoding='utf-8').write(html)
 open(o+'version.json','w').write(json.dumps({'version':ver,'date':__import__('datetime').date.today().isoformat(),'name':'DICOM Görüntüleyici'},ensure_ascii=False)+'\n')
-open(o+'sw.js','w',encoding='utf-8').write("""/* DICOM Görüntüleyici: çevrimdışı önbellek. Sürüm değişince bu dosya da değişir. */
+open(o+'sw.js','w',encoding='utf-8').write(SIG+"""/* DICOM Görüntüleyici: çevrimdışı önbellek. Sürüm değişince bu dosya da değişir. */
 const VERSION='%s';
 const CACHE='dicom-viewer-'+VERSION;
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];

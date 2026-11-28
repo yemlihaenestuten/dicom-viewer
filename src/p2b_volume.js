@@ -6,7 +6,7 @@ function buildVolume(entries){
   const nrm=[r[1]*cc[2]-r[2]*cc[1],r[2]*cc[0]-r[0]*cc[2],r[0]*cc[1]-r[1]*cc[0]];
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   const hasPos=entries.every(e=>e.m.ipp);
-  entries.forEach(e=>{e.pos=hasPos?dot(e.m.ipp,nrm)+e.fi*e.m.thick:(e.m.inst||0)*1000+e.fi;});
+  entries.forEach(e=>{e.pos=hasPos?dot(e.m.ipp,nrm)+(e.m.gfov?e.m.gfov[e.fi]:e.fi*e.m.thick):(e.m.inst||0)*1000+e.fi;});
   entries.sort((a,b)=>a.pos-b.pos);
   const list=entries;
   const nz=list.length;let sz=m0.thick||1,uniform=true;
@@ -35,10 +35,17 @@ function buildVolume(entries){
   for(let i=0;i<data.length;i++){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
   let hist=null;
   if(!color){hist=new Uint32Array(mx-mn+1);for(let i=0;i<data.length;i++)hist[data[i]-mn]++;}
+  /* PET: Bq/ml -> SUVbw (çarpan tüm kesitlerde aynıysa) */
+  let units=m0.units;
+  const sf=m0.suv&&m0.suv.f&&list.every(e=>e.m.suv&&e.m.suv.f&&Math.abs(e.m.suv.f-m0.suv.f)<=1e-6*m0.suv.f)?m0.suv.f:null;
+  const suvPerKg=!sf&&m0.suv&&m0.suv.perKg?m0.suv.perKg:null;
+  if(sf&&sf!==1){slope*=sf;icpt*=sf;}
+  if(sf)units='SUVbw';
   const hA=mn*slope+icpt,hB=mx*slope+icpt;
+  const e0=list[0],O0=hasPos?e0.m.ipp.map((x,i)=>x+nrm[i]*(e0.pos-dot(e0.m.ipp,nrm))):[0,0,0];
   return {id:++volCounter,nx,ny,nz,sx:m0.ps[1],sy:m0.ps[0],sz:Math.abs(sz)||1,data,color,stride,min:mn,max:mx,slope,icpt,hist,
-    psKnown:m0.psKnown,hmin:Math.min(hA,hB),hmax:Math.max(hA,hB),mono1:m0.info.photo==='MONOCHROME1',wc:m0.wc,ww:m0.ww,uniform,mod:m0.mod,units:m0.units,forUid:m0.forUid,
-    geom:{O:hasPos?list[0].m.ipp.slice():[0,0,0],r,c:cc,n:nrm,hasPos},
+    psKnown:m0.psKnown,hmin:Math.min(hA,hB),hmax:Math.max(hA,hB),mono1:m0.info.photo==='MONOCHROME1',wc:sf&&m0.wc!=null?m0.wc*sf:m0.wc,ww:sf&&m0.ww!=null?m0.ww*sf:m0.ww,uniform,mod:m0.mod,units,suv:!!sf,suvPerKg,forUid:m0.forUid,
+    geom:{O:O0,r,c:cc,n:nrm,hasPos},
     std:Math.abs(r[0]-1)<.05&&Math.abs(cc[1]-1)<.05&&nrm[2]>.95,sliceTags:list.map(e=>e.m.tags),lut:null,lutKey:''};
 }
 function ensureVol(s){if(!s.vol){s.vol=buildVolume(s.entries);s.entries=null;}return s.vol;}

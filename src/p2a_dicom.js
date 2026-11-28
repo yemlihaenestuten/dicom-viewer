@@ -8,6 +8,10 @@ const US_TAGS=new Set([0x00280002,0x00280006,0x00280010,0x00280011,0x00280100,0x
 const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:0x00280006,nf:0x00280008,ps:0x00280030,bits:0x00280100,pr:0x00280103,
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
+/* örtük VR'de dizi olduğu bilinen etiketler (RT ve PET için gerekenler) */
+const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0]);
+/* örtük VR'de uzun olabilecek metin değerleri */
+const IMPL_VR={0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -50,6 +54,20 @@ function skipSeq(c,p,end,explicit){
   }
   return p;
 }
+/* dizi (SQ): öğeler Map listesi olarak döner */
+function readSeq(c,p,end,explicit){
+  const {dv,le}=c,items=[];
+  while(p+8<=end){
+    const tag=((dv.getUint16(p,le)<<16)|dv.getUint16(p+2,le))>>>0,len=dv.getUint32(p+4,le);
+    if(tag===0xFFFEE0DD){p+=8;break;}
+    if(tag!==0xFFFEE000)break;
+    p+=8;const m=new Map();
+    if(len===0xFFFFFFFF)p=readElements(c,p,end,explicit,m,undefined,true).pos;
+    else{readElements(c,p,Math.min(end,p+len),explicit,m,undefined,true);p+=len;}
+    items.push(m);
+  }
+  return {items,pos:p};
+}
 function readElements(c,start,end,explicit,out,onlyGroup,nested){
   const {dv,u8,le}=c;let p=start;
   while(p+8<=end){
@@ -60,14 +78,19 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     if(explicit){
       vr=String.fromCharCode(u8[p+4],u8[p+5]);
       if(LONG_VR.has(vr)){len=dv.getUint32(p+8,le);hdr=12;}else{len=dv.getUint16(p+6,le);hdr=8;}
-    }else{vr=US_TAGS.has(tag)?'US':'UN';len=dv.getUint32(p+4,le);hdr=8;}
+    }else{vr=US_TAGS.has(tag)?'US':(IMPL_VR[tag]||'UN');len=dv.getUint32(p+4,le);hdr=8;}
     const vs=p+hdr;
     if(tag===T.pix&&!nested){
       if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;else c.pixel={start:vs,len:Math.min(len,end-vs)};
       return {pos:end};
     }
-    if(len===0xFFFFFFFF){p=(tag===T.pix)?readFragments(c,vs,end).pos:skipSeq(c,vs,end,explicit);continue;}
+    if(len===0xFFFFFFFF){
+      if(tag===T.pix){p=readFragments(c,vs,end).pos;continue;}
+      if(out){const r=readSeq(c,vs,end,explicit);out.set(tag,{vr:'SQ',v:null,items:r.items});p=r.pos;}else p=skipSeq(c,vs,end,explicit);
+      continue;
+    }
     if(vs+len>end)break;
+    if(out&&(vr==='SQ'||(!explicit&&SQ_TAGS.has(tag)))){out.set(tag,{vr:'SQ',v:null,items:readSeq(c,vs,vs+len,explicit).items});p=vs+len;continue;}
     if(out){
       if(PAL_DATA.has(tag)){const a=[];for(let i=0;i<(len>>1);i++)a.push(dv.getUint16(vs+2*i,le));out.set(tag,{vr:'OW',v:a});}
       else{
@@ -261,7 +284,11 @@ async function parseDicom(buf){
   const nums=(t)=>{const e=tags.get(t);if(!e||!e.v)return null;const a=e.v.map(Number);return a.every(Number.isFinite)?a:null;};
   const str=(t,d='')=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const info={rows:num(T.rows),cols:num(T.cols),spp:num(T.spp,0,1),bits:num(T.bits,0,16),pr:num(T.pr,0,0),nf:num(T.nf,0,1)||1,planar:num(T.planar,0,0),photo:str(T.photo,'MONOCHROME2')};
-  if(!info.rows||!info.cols)throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
+  const sop=str(0x00080016),mod0=str(T.mod);
+  if(!info.rows||!info.cols){
+    if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
+    throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
+  }
   if(info.photo==='PALETTE COLOR'){
     const d=tags.get(0x00281101),R=tags.get(0x00281201),G=tags.get(0x00281202),B=tags.get(0x00281203);
     if(d&&R&&G&&B)info.pal={first:d.v[1]|0,lr:R.v,lg:G.v,lb:B.v,shift:d.v[2]===16?8:0};
@@ -270,9 +297,56 @@ async function parseDicom(buf){
   const frames=await getFrames(c,info,ts,c.le);
   const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010),ps=psTag||[1,1];
   const vec=(t,n)=>{const a=nums(t);return a&&a.length>=n?a:null;};
-  return {frames,info,tags,ts,slope:num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,
-    thick:num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
+  /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
+  const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
+  const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
+  return {frames,info,tags,ts,slope:dgs||num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
+    thick:gthick||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
     wc:num(T.wc,0,null),ww:num(T.ww,0,null),mod:str(T.mod),desc:str(T.desc),units:str(T.units)};
+}
+
+/* ---------- PET SUVbw çarpanı (Bq/ml -> g/ml) ---------- */
+function dcmTime(t){/* HHMMSS.frac -> saniye */
+  if(!t)return null;t=String(t).replace(/:/g,'');if(t.length<2)return null;
+  const h=+t.slice(0,2),m=+(t.slice(2,4)||0),s=parseFloat(t.slice(4)||0);
+  return Number.isFinite(h+m+s)?h*3600+m*60+s:null;
+}
+function suvFactor(tags,str,num){
+  const units=str(T.units).toUpperCase();
+  if(units==='GML')return {f:1,perKg:null,w:null};
+  if(units&&units!=='BQML')return null;
+  const w=num(0x00101030,0,0);/* kg; anonim dosyalarda olmayabilir, sonra elle girilir */
+  const rs=tags.get(0x00540016),it=rs&&rs.items&&rs.items[0];
+  if(!it)return null;
+  const g=t=>{const e=it.get(t);return e&&e.v?e.v[0]:null;};
+  const dose=+g(0x00181074),half=+g(0x00181075);
+  let t0=dcmTime(g(0x00181072));const sdt=g(0x00181078);if(t0==null&&sdt&&sdt.length>=10)t0=dcmTime(sdt.slice(8));
+  const t1=dcmTime(str(0x00080031))??dcmTime(str(0x00080032));
+  if(!(dose>0)||!(half>0)||t0==null||t1==null)return null;
+  let dt=t1-t0;if(dt<0)dt+=86400;
+  const corr=str(0x00541102,'START').toUpperCase(),decayed=corr==='START'||corr==='NONE'?dose*Math.exp(-Math.LN2*dt/half):dose;
+  const perKg=1000/decayed;
+  return {f:w>0?w*perKg:null,perKg,w:w>0?w:null};
+}
+
+/* ---------- RT yapı seti (RTSTRUCT) ---------- */
+function parseRTStruct(tags){
+  const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
+  const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const names=new Map(),rois=[];let forUid='';
+  sq(tags,0x30060020).forEach(it=>{names.set(sv(it,0x30060022),sv(it,0x30060026,'?'));if(!forUid)forUid=sv(it,0x30060024);});
+  if(!forUid){const r=sq(tags,0x30060010)[0];if(r)forUid=sv(r,0x00200052);}
+  sq(tags,0x30060039).forEach(it=>{
+    const no=sv(it,0x30060084),ce=it.get(0x3006002A),col=ce&&ce.v&&ce.v.length>=3?ce.v.slice(0,3).map(Number):null;
+    const contours=[];
+    sq(it,0x30060040).forEach(ct=>{
+      const e=ct.get(0x30060050);if(!e||!e.v)return;
+      const a=e.v.map(Number),pts=[];for(let i=0;i+2<a.length;i+=3)pts.push([a[i],a[i+1],a[i+2]]);
+      if(pts.length)contours.push({type:sv(ct,0x30060042,'CLOSED_PLANAR'),pts});
+    });
+    if(contours.length)rois.push({no,name:names.get(no)||('ROI '+no),color:col,contours});
+  });
+  return {label:sv(tags,0x30060002,'RTSTRUCT'),forUid,rois};
 }
 
 /* Hafif mod: 384 pikselden büyük kesitleri 2x2 ortalamayla yarıya indirir */

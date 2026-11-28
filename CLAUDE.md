@@ -8,7 +8,7 @@ Kaynak `src/` altındaki parçalardır. Çıktı depo köküne yazılır (Pages 
     python3 tools/make_site.py V.2 https://yemlihaenestuten.github.io/dicom-viewer/
     python3 tools/make_readme.py https://yemlihaenestuten.github.io/dicom-viewer/
 
-`make_site.py` parçaları sırayla birleştirir (p1_head.html, p0_i18n.js, p2a_dicom.js, p2b_volume.js, p3a_core.js, p3b_ui.js, p3c_studies.js, p3d_update.js, p4_tail.html), sürümü `VER` sabitine yazar ve `index.html`, `DICOM_Goruntuleyici.html`, `version.json`, `sw.js`, `manifest.webmanifest`, simgeleri üretir. Kök dizindeki bu dosyalara elle dokunma, `src/` değiştirip yeniden derle.
+`make_site.py` parçaları sırayla birleştirir (p1_head.html, p0_i18n.js, p2a_dicom.js, p2b_volume.js, p3a_core.js, p3b_ui.js, p3c_studies.js, p3e_tools.js, p3d_update.js, p4_tail.html), sürümü `VER` sabitine yazar ve `index.html`, `DICOM_Goruntuleyici.html`, `version.json`, `sw.js`, `manifest.webmanifest`, simgeleri üretir. Kök dizindeki bu dosyalara elle dokunma, `src/` değiştirip yeniden derle.
 Sürüm yayınlama: derle, commit, push. İsteğe bağlı olarak `gh release create V.n DICOM_Goruntuleyici.html --latest` ile release açılır. README ve depo açıklamasındaki indirme bağlantısı `indir.html` (kaynağı `src/indir.html`): sitedeki güncel dosyayı `DICOM GÖRÜNTÜLEYİCİ_GG.AA.YYYY_V.n.html` adıyla indirir. GitHub release dosya adındaki Türkçe harfleri ve boşlukları sildiği için release bağlantısı kullanılmaz. `sw.js` içindeki sürüm değiştiği için tarayıcılar yeni sürümü algılar. Programdaki Güncelle düğmesi `version.json` ile `VER` değerini karşılaştırır.
 
 ## Kurallar (kullanıcının kalıcı istekleri)
@@ -27,8 +27,11 @@ Sürüm yayınlama: derle, commit, push. İsteğe bağlı olarak `gh release cre
 - Masaüstünde İşaretler/Etiketler paneli (`#side`) sabit yan paneldir, araç çubuğundaki `#mkBtn` ile açılır, `#sideX` ve Esc ile kapanır. Tüm işaretler listesi (`#allMk`) masaüstünde panelin içine taşınır, telefonda eski yerinde kalır. Düğmedeki sayı tüm işaret sayısıdır.
 - Simge: `make_site.py` içindeki `LOGO_SVG` (başlık logosu ve sekme simgesi, HTML'e data URI olarak gömülür) ve `icon()` (PNG simgeler). İkisi aynı çizimdir: koyu camgöbeği zemin, aksiyel beyin kesiti, nişangâh.
 
+- İmza: kodun birçok yerinde imza vardır ve silinmez: her JS parçasının başında `/*! ... */` (make_site.py `SIG`), `<meta name="author">`, `copyright`, `generator`, HTML yorumu, `p3e_tools.js` içinde kodlanmış `SIGN` ve `window.DICOM_GORUNTULEYICI_IMZA`, alt bilgi/başlık/karşılama imzasını 4 sn'de bir ve değişiklikte geri yazan `_yetCheck`, CSV ve DVH çıktılarındaki imza satırı. Yeni özellik eklerken bunlara dokunma.
+- V.5 araçları `p3e_tools.js` içinde: SUV (PET'te kilo yoksa Ayarlar'daki Kilo girişi), Elips (E) ve Küre (K) ölçümü, sine (Boşluk), kalın kesit (Ortalama/MIP/MinIP), RT sekmesi (RTSTRUCT konturları, RTDOSE renkli ya da izodoz, DVH). Ayrıştırıcı SQ dizilerini okur (`readSeq`), örtük VR için `SQ_TAGS` ve `IMPL_VR`.
+
 ## Test
-Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma, konsol hatası), ZIP/klasör yükleme, ızgara, füzyon, işaret, açı, seri kapatma, ilk görünüm, görüntüleri kaldırma, mobil taklit, çevrimdışı ve V.1→V.2 güncelleme. Gerçek telefonlarda ve gerçek hasta verisinde denenmedi.
+Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma, konsol hatası), ZIP/klasör yükleme, ızgara, füzyon, işaret, açı, seri kapatma, ilk görünüm, görüntüleri kaldırma, mobil taklit, çevrimdışı ve V.1→V.2 güncelleme. Gerçek telefonlarda denenmedi. V.5: yapay BT+PET+RTSTRUCT+RTDOSE (pydicom ile üretilen) ve gerçek PET/BT (kilosuz, anonim) verisiyle tarayıcı panelinde denendi. Gerçek RT planlama verisinde (RTSTRUCT/RTDOSE) denenmedi.
 
 ## Sıradaki işler
 - Yüklemeyi hızlandırma: Web Worker ile paralel okuma, ZIP için yerleşik DecompressionStream.

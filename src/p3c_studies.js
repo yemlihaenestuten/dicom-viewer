@@ -149,7 +149,7 @@ function adoptCell(c){
   $('#preset').value=c.preset;$('#wwR').value=S.ww;$('#wlR').value=S.wl;$('#wwN').value=fmt(S.ww);$('#wlN').value=fmt(S.wl);
   $('#cmap').value=S.cmap;$('#cmap').disabled=vol.color;$('#gamR').value=S.gamma;$('#gamR').disabled=vol.color;
   $('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');$('#inv').checked=S.invert;
-  refreshOvSelect();renderTags();
+  refreshOvSelect();renderTags();updateKgUI();
 }
 function selectCell(i){
   const G=S.grid;G.sel=i;
@@ -291,7 +291,8 @@ function bindTile(c,i){
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
     if(tool==='mark')setStatus('İşaretleme için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
-    if(tool==='cross'||tool==='mark'||tool==='align')tool='scroll';
+    if(tool==='ell'||tool==='sph')setStatus('Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
+    if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
     if(tool==='ruler'){const p=pickT(c,e);if(p){c.tmp={k:c.k,a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     e.preventDefault();
@@ -555,6 +556,7 @@ async function initStudies(msg,opt){
 
 /* --- başlangıç: örnek BT + PET fantomu --- */
 function loadSample(){
+  if(S.rt){S.rt.sets=[];renderRT();}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
   S.series=[ct,pet];S.offs={};S.ov=null;S.cur=null;
   return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.').then(()=>{
@@ -673,4 +675,4 @@ fitHeights();
   b.onclick=()=>{S.angles=!S.angles;b.setAttribute('aria-pressed',S.angles);sel.hidden=!S.angles;requestRender();};
   sel.onchange=()=>{S.angDev=sel.value;try{localStorage.setItem('dicomAngDev',S.angDev);}catch(_){}requestRender();};
 })();
-loadSample();
+
