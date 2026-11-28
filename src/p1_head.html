@@ -2,9 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<!-- DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. -->
+<!-- DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı. JPEG 2000 çözücü: Mozilla pdf.js (Apache 2.0). -->
 <meta name="author" content="Medikal Fizik Uzmanı Yemliha Enes Tüten">
-<meta name="copyright" content="© 2026 Yemliha Enes Tüten">
+<meta name="copyright" content="© 2026 Yemliha Enes Tüten · MIT License">
+<meta name="license" content="MIT">
 <meta name="generator" content="DICOM GÖRÜNTÜLEYİCİ · Yemliha Enes Tüten">
 <meta name="theme-color" content="#0d1013">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -165,6 +166,9 @@ footer{display:flex;flex-direction:column;gap:6px}
 .offl[hidden]{display:none}
 .nhide{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer}
 .nhide input{width:18px;height:18px;accent-color:var(--accent)}
+.wlang{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);font-weight:600}
+.wlang .wlg{font-size:16px}
+.wlang select{min-height:40px;padding:4px 8px;font-size:14px;width:auto;max-width:180px}
 .wfoot .btn.no{min-height:44px;padding:8px 16px}
 #helpBtn{min-height:28px;padding:2px 10px;font-size:12px;margin-left:6px}
 #langSel{min-height:28px;padding:2px 6px;font-size:12px;margin-left:6px;width:auto;max-width:110px}
@@ -276,6 +280,14 @@ footer{display:flex;flex-direction:column;gap:6px}
 .dvhtbl td,.dvhtbl th{padding:3px 8px;text-align:right;white-space:nowrap}
 .dvhtbl td:first-child,.dvhtbl th:first-child{text-align:left}
 #slabT,#kgIn{width:64px}
+#rtList .cc{color:var(--mute);font-size:12px;margin-inline-start:auto}
+#rtList input[type=radio]{margin:0}
+#planBox .pl{margin:4px 0;font-size:13px}
+.dcok{color:#4fd18b;font-weight:600}.dcno{color:#ff6b6b;font-weight:600}.dcna{color:var(--mute)}
+.dch{margin:14px 0 4px;font-size:14px;color:var(--accent)}
+.dcadd input[type=number]{width:72px}
+.dcdel{min-height:24px;padding:0 8px}
+label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6px}
 #foot .credit a.mail{color:inherit;opacity:.85;margin-inline-start:8px;text-decoration:underline;white-space:nowrap}
 /* sağdan sola dillerde (ar, fa) kaydırıcı, sayı ve etiket kodları soldan sağa kalır */
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] #tagTbl td:first-child,[dir=rtl] .probe,[dir=rtl] .sl{direction:ltr}
@@ -325,6 +337,7 @@ footer{display:flex;flex-direction:column;gap:6px}
     <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
     <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
     <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
+    <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
     <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
   </div>
   <div class="grp">
@@ -334,6 +347,9 @@ footer{display:flex;flex-direction:column;gap:6px}
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Açı</button>
     <button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button>
     <select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select>
+    <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
+    <button class="btn" id="pngBtn" type="button">PNG</button>
+    <button class="btn" id="repBtn" type="button">Rapor</button>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
   <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
@@ -392,6 +408,7 @@ footer{display:flex;flex-direction:column;gap:6px}
       <p class="hint">İşaretle aracıyla bir kesite dokunun, Cetvel aracıyla iki nokta arasını sürükleyin. Listeden bir öğeye basınca kesit oraya gider.</p>
       <ul id="markList"></ul>
       <h3 class="sub"><span>Ölçümler</span> (<span id="rlN">0</span>)</h3>
+      <label class="mtv">MTV eşiği <select id="mtvMode"><option value="p40">%40 SUVmaks</option><option value="p50">%50 SUVmaks</option><option value="s25">SUV 2,5</option></select></label>
       <ul id="rulerList"></ul>
       <div class="row" style="margin-top:8px">
         <button class="btn" id="mkCopy">CSV kopyala</button>
@@ -409,12 +426,21 @@ footer{display:flex;flex-direction:column;gap:6px}
       <h3 class="sub"><span>Yapılar</span> (<span id="rtN">0</span>)</h3>
       <div class="row"><button class="btn" id="rtAll" type="button">Tümünü göster</button><button class="btn" id="rtNone" type="button">Tümünü gizle</button></div>
       <ul id="rtList" data-nt></ul>
+      <h3 class="sub"><span>Kontur çizimi</span></h3>
+      <div class="row"><input id="newStName" type="text" placeholder="Yapı adı" aria-label="Yapı adı" style="flex:1"><button class="btn" id="newStBtn" type="button">Yeni yapı</button></div>
+      <div class="row"><button class="btn" id="interpBtn" type="button">Ara kesitleri doldur</button><button class="btn" id="delSliceBtn" type="button">Kesitteki konturu sil</button><button class="btn" id="undoPenBtn" type="button">Geri al</button><button class="btn" id="delStBtn" type="button">Yapıyı sil</button></div>
+      <p class="hint">Kalem aracıyla (D) aksiyel kesitte kapalı bir çizgi çizin. Çizim seçili yapıya eklenir. Birkaç kesitte çizdikten sonra Ara kesitleri doldur düğmesine basın.</p>
+      <h3 class="sub"><span>Plan</span></h3>
+      <div id="planBox"></div>
+      <label class="chk" id="beamLbl" hidden><input id="beamChk" type="checkbox" checked> Alanları göster</label>
       <h3 class="sub"><span>Doz</span></h3>
       <div class="rtdose">
         <label>Doz serisi <select id="rtDoseSel"></select></label>
         <button class="btn" id="rtDoseOv" type="button">BT üzerinde göster</button>
         <label>Gösterim <select id="doseMode"><option value="wash">Renkli doz</option><option value="iso">İzodoz çizgileri</option><option value="both">Renkli ve izodoz</option></select></label>
         <label>Referans doz <input id="refDose" type="number" min="0" step="0.1"> Gy</label>
+        <label>Karşılaştır <select id="rtDose2"></select></label>
+        <button class="btn" id="rtDiffBtn" type="button">Fark haritası (A−B)</button>
         <button class="btn go" id="dvhBtn" type="button">DVH hesapla</button>
       </div>
     </div>
@@ -441,7 +467,7 @@ footer{display:flex;flex-direction:column;gap:6px}
     <div class="wbody" id="wBody"></div>
     <div class="wsign" id="wSign"></div>
     <div class="wfoot">
-      <span></span>
+      <label class="wlang"><span class="wlg" aria-hidden="true">🌐</span><span id="wLangTx">Language</span><select id="wLang" data-nt aria-label="Language"></select></label>
       <button class="btn go" id="wClose" type="button"></button>
     </div>
   </div>
@@ -459,7 +485,20 @@ footer{display:flex;flex-direction:column;gap:6px}
 <div class="welcome" id="dvhWin" role="dialog" aria-modal="true" aria-labelledby="dvhTitle" hidden>
   <div class="wbox" style="width:min(980px,100%)">
     <header><h2 id="dvhTitle">Doz-hacim histogramı (DVH)</h2><p class="sub" id="dvhSub"></p></header>
-    <div class="wbody"><canvas id="dvhCv" width="900" height="420" aria-label="DVH grafiği"></canvas><div class="tagwrap"><table id="dvhTbl" class="dvhtbl"></table></div></div>
+    <div class="wbody"><canvas id="dvhCv" width="900" height="420" aria-label="DVH grafiği"></canvas><div class="tagwrap"><table id="dvhTbl" class="dvhtbl"></table></div>
+      <h3 class="dch">Doz kısıtları</h3>
+      <p class="hint">Yapı adına göre otomatik eşleşir. Varsayılanlar QUANTEC ve yaygın konvansiyonel fraksiyonlama kılavuz değerleridir. Kendi kurumunuzun protokolüyle karşılaştırın.</p>
+      <div class="tagwrap"><table id="dcTbl" class="dvhtbl"></table></div>
+      <div class="row dcadd">
+        <select id="dcRoi" aria-label="Yapı"></select>
+        <select id="dcM" aria-label="Ölçüt"><option value="Dmax">Dmax</option><option value="Dmean">Dort</option><option value="Dmin">Dmin</option><option value="D">D (% hacim)</option><option value="Dcc">D (cm³)</option><option value="V">V (Gy)</option><option value="Vrx">V (% reçete)</option></select>
+        <input id="dcX" type="number" step="any" placeholder="x" aria-label="x" disabled>
+        <select id="dcOp" aria-label="Koşul"><option value="<">&lt;</option><option value="<=">≤</option><option value=">">&gt;</option><option value=">=">≥</option></select>
+        <input id="dcV" type="number" step="any" placeholder="Sınır" aria-label="Sınır">
+        <select id="dcU" aria-label="Birim"><option value="Gy">Gy</option><option value="%Rx">% reçete</option><option value="%" disabled>%</option><option value="cm³" disabled>cm³</option></select>
+        <button class="btn" id="dcAdd" type="button">Kısıt ekle</button><button class="btn" id="dcReset" type="button">Varsayılan kısıtlar</button>
+      </div>
+    </div>
     <div class="wfoot"><button class="btn" id="dvhCopy" type="button">CSV kopyala</button><button class="btn go" id="dvhClose" type="button">Kapat</button></div>
   </div>
 </div>

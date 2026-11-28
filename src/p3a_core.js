@@ -66,15 +66,16 @@ function blendOverlay(v,vol,g,px){
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
   const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=CMAPS[S.ovCmap],a0=S.ovA,sl=O.slope,ic=O.icpt;
-  const dose=O.mod==='RTDOSE',keep=dose&&S.doseMode!=='wash',wash=!dose||S.doseMode!=='iso';
+  const dose=O.mod==='RTDOSE',keep=dose&&S.doseMode!=='wash',wash=!dose||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
   const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
   for(let w=0;w<g.h;w++)for(let u=0;u<g.w;u++){
     const val=sampleVol(O,xb+xu*u+xw*w,yb+yu*u+yw*w,zb+zu*u+zw*w);
     if(val!==val)continue;
     if(vals)vals[w*g.w+u]=val*sl+ic;
     if(!wash)continue;
-    let t=(val*sl+ic-lo)/rng;if(t<=0)continue;if(t>1)t=1;
-    const c=cm[Math.round(t*255)],a=a0*(t<.25?t*4:1),o=w*g.w+u,b=px[o];
+    const ph=val*sl+ic;if(diff&&Math.abs(ph)<S.diffThr)continue;
+    let t=(ph-lo)/rng;if(diff){t=t<0?0:t>1?1:t;}else{if(t<=0)continue;if(t>1)t=1;}
+    const c=cm[Math.round(t*255)],a=diff?a0:a0*(t<.25?t*4:1),o=w*g.w+u,b=px[o];
     const br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
     px[o]=0xFF000000|(((bb+(((c>>16)&255)-bb)*a)|0)<<16)|(((bg+(((c>>8)&255)-bg)*a)|0)<<8)|((br+((c&255)-br)*a)|0);
   }

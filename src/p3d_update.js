@@ -33,16 +33,19 @@
     setUpdState('new');if(!silent)setStatus('Yeni sürüm indiriliyor.');
     try{
       await reg.update();
-      waiting=reg.waiting||await waitInstalled(reg.installing);
-      ready(j.version);
+      waiting=reg.waiting||await waitInstalled(reg.installing).catch(()=>null);
+      /* henüz kendi görüntüsünü yüklememiş kullanıcı için kendiliğinden yenile */
+      const fresh=!S.series.length||S.series.every(s=>s.sample);
+      if(fresh){setStatus('Yeni sürüm yükleniyor: '+j.version);setTimeout(()=>location.reload(),600);return;}
+      if(waiting)ready(j.version);else{btn.classList.add('ready');setUpdState('new');setStatus('Yeni sürüm hazır: '+j.version+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');}
     }catch(_){waiting=null;if(!silent)setStatus('Güncelleme tamamlanamadı. Sayfayı yenileyip tekrar deneyin.',true);}
   }
   function apply(){
     let done=false;
     const go=()=>{if(done)return;done=true;location.reload();};
     navigator.serviceWorker.addEventListener('controllerchange',go);
-    try{waiting.postMessage('skip');}catch(_){}
-    setTimeout(go,4000);
+    try{if(waiting)waiting.postMessage('skip');}catch(_){}
+    setTimeout(go,waiting?4000:300);
   }
   btn.addEventListener('click',async()=>{
     if(busy)return;busy=true;btn.disabled=true;

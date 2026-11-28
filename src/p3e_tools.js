@@ -1,8 +1,8 @@
 
 /* ---------- V.5 araçları: SUV birimi, elips ROI, küre VOI, sine, kalın kesit, RT yapı ve doz, DVH ---------- */
 S.rt={sets:[],doseSi:-1};
-const unitOf=vol=>!vol?'':vol.units==='SUVbw'?' SUV':vol.mod==='RTDOSE'?' Gy':vol.mod==='CT'?' HU':'';
-const unitName=vol=>!vol?'':vol.units==='SUVbw'?'SUV':vol.mod==='RTDOSE'?'Gy':vol.mod==='CT'?'HU':'';
+const unitOf=vol=>!vol?'':vol.units==='SUVbw'?' SUV':(vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF')?' Gy':vol.mod==='CT'?' HU':'';
+const unitName=vol=>!vol?'':vol.units==='SUVbw'?'SUV':(vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF')?'Gy':vol.mod==='CT'?'HU':'';
 
 /* --- istatistik yardımcıları --- */
 function statAcc(){return {n:0,s:0,s2:0,mn:Infinity,mx:-Infinity,on:0,os:0,omx:-Infinity,omn:Infinity};}
@@ -56,7 +56,7 @@ function sphereStats(sp,vol){
         const x=(i-ci)*sx,y=(j-cj)*sy,z=(k-ck)*sz;if(x*x+y*y+z*z>r*r)continue;
         const c=[i,j,k];statAdd(acc,volAt(vol,c),S.ov?ovValueAt(c):null);
       }
-  const st=statDone(acc);if(st)st.vol=st.n*sx*sy*sz/1000;
+  const st=statDone(acc);if(st){st.vol=st.n*sx*sy*sz/1000;st.pet=petSphere(sp,vol);}
   return st;
 }
 function finishSphere(v){
@@ -85,7 +85,7 @@ function renderRoiList(ul){
     sp.st=sphereStats(sp,vol);n++;
     const li=document.createElement('li');
     li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
-    li.querySelector('.go').textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol):''}`;
+    li.querySelector('.go').textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol)+petText(sp.st.pet):''}`;
     li.querySelector('.go').onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
     li.querySelector('.del').onclick=()=>{s.vois.splice(i,1);renderRulers();requestRender();};
     li.setAttribute('data-nt','');ul.appendChild(li);
@@ -109,8 +109,11 @@ function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
     ctx.restore();
     if(W_ok(v,dpr)){let yy=34*dpr;v.iso.forEach(L=>{labelAt(ctx,`${L.pct}% · ${fmt(L.val)} Gy`,v.cv.width-110*dpr,yy,L.col,dpr);yy+=16*dpr;});}
   }
-  /* RT yapı konturları */
+  /* RT yapı konturları, plan alanları, kalem çizimi, hasta bilgisi */
   drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr);
+  drawPlan(v,ctx,vol,g,x0,y0,sxp,syp,dpr);
+  drawPenTmp(v,ctx,x0,y0,sxp,syp,dpr);
+  if(v.id===S.main)drawPatInfo(ctx,S.cur,v.cv.width,v.cv.height,dpr);
   /* elipsler */
   const el=(s.rois||[]).filter(r=>r.id===v.id&&r.depth===S.c[v.d]);if(v.tmpE)el.push(v.tmpE);
   el.forEach(r=>{
@@ -127,7 +130,7 @@ function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
     const rx=rin/g.pw*sxp,ry=rin/g.ph*syp;
     ctx.strokeStyle='#ff9be0';ctx.lineWidth=1.6*dpr;ctx.setLineDash(d===0?[]:[5*dpr,3*dpr]);
     ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();ctx.setLineDash([]);
-    if(sp.st&&d===0)labelAt(ctx,statText(sp.st,vol,true),cx+rx+6*dpr,cy-ry+12*dpr,'#ff9be0',dpr);
+    if(sp.st&&d===0){labelAt(ctx,statText(sp.st,vol,true),cx+rx+6*dpr,cy-ry+12*dpr,'#ff9be0',dpr);if(sp.st.pet)labelAt(ctx,petText(sp.st.pet).replace(/^ · /,''),cx+rx+6*dpr,cy-ry+30*dpr,'#ff9be0',dpr);}
     else if(!sp.st)labelAt(ctx,`r ${sp.r.toFixed(1)} mm`,cx+rx+6*dpr,cy,'#ff9be0',dpr);
   });
   ctx.restore();
@@ -202,30 +205,7 @@ function drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
     }
   }
 }
-function renderRT(){
-  const ul=$('#rtList');if(!ul)return;ul.innerHTML='';let n=0;
-  S.rt.sets.forEach(st=>{
-    const h=document.createElement('li');h.className='set';h.textContent=st.label+(st.forUid&&S.cur&&S.cur.vol&&S.cur.vol.forUid&&st.forUid!==S.cur.vol.forUid?' · '+TX('başka referans çerçevesi'):'');ul.appendChild(h);
-    st.rois.forEach(r=>{
-      n++;const li=document.createElement('li');
-      li.innerHTML='<input type="checkbox"><span class="sw"></span><span class="nm"></span>';
-      li.querySelector('input').checked=r.show;li.querySelector('.sw').style.background=r.css;li.querySelector('.nm').textContent=r.name;
-      li.querySelector('input').onchange=e=>{r.show=e.target.checked;requestRender();};
-      ul.appendChild(li);
-    });
-  });
-  $('#rtN').textContent=n;
-  /* doz serileri */
-  const sel=$('#rtDoseSel'),cur=sel.value;sel.innerHTML='';
-  S.series.forEach((s,i)=>{if(s.mod==='RTDOSE')sel.add(new Option(s.desc||('RTDOSE '+(i+1)),i));});
-  if(!sel.options.length)sel.add(new Option(TX('Doz serisi yok'),''));
-  if([...sel.options].some(o=>o.value===cur))sel.value=cur;
-  const has=sel.value!=='';['rtDoseOv','doseMode','refDose','dvhBtn'].forEach(id=>$('#'+id).disabled=!has&&id!=='dvhBtn');
-  $('#dvhBtn').disabled=!has||!n;
-  $('#doseMode').value=S.doseMode;
-  if(has&&!(S.refDose>0)){const d=S.series[+sel.value];$('#refDose').placeholder=d&&d.vol?fmt(d.vol.hmax):'';}
-  else $('#refDose').value=S.refDose>0?S.refDose:'';
-}
+/* renderRT: p3f_rt2.js içinde */
 $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));renderRT();requestRender();};
 $('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};
 $('#doseMode').onchange=e=>{S.doseMode=e.target.value;requestRender();};
@@ -251,7 +231,9 @@ function scanROI(r,cb){
   const planes=new Map();
   r.contours.forEach(ct=>{if(ct.type==='POINT'||ct.pts.length<3)return;const z=Math.round(ct.pts[0][2]*100)/100;if(!planes.has(z))planes.set(z,[]);planes.get(z).push(ct.pts);});
   const zs=[...planes.keys()].sort((a,b)=>a-b);if(!zs.length)return 0;
-  const dz=zs.length>1?(()=>{const d=[];for(let i=1;i<zs.length;i++)d.push(zs[i]-zs[i-1]);d.sort((a,b)=>a-b);return d[d.length>>1]||1;})():1;
+  /* katman kalınlığı: çizilen konturlarda görüntünün kesit kalınlığı, RTSTRUCT'ta düzlemler arası ortanca aralık */
+  const czs=r.contours.find(c=>c.sz>0);
+  const dz=czs?czs.sz:zs.length>1?(()=>{const d=[];for(let i=1;i<zs.length;i++)d.push(zs[i]-zs[i-1]);d.sort((a,b)=>a-b);return d[d.length>>1]||1;})():1;
   /* örnek aralığı: toplam alana göre (en çok ~2 milyon nokta) */
   let area=0;planes.forEach(L=>L.forEach(p=>{let a=0;for(let i=0;i<p.length;i++){const q=p[i],w=p[(i+1)%p.length];a+=q[0]*w[1]-w[0]*q[1];}area+=Math.abs(a)/2;}));
   const h=clamp(Math.sqrt(area/2e6),.5,3);
@@ -267,61 +249,7 @@ function scanROI(r,cb){
   }
   return h*h*dz;
 }
-async function computeDVH(){
-  const si=$('#rtDoseSel').value;if(si==='')return;
-  const ds=S.series[+si],D=ensureVol(ds),ref=S.refDose>0?S.refDose:null;
-  const rois=[];structsFor(D).forEach(st=>st.rois.forEach(r=>{if(r.show)rois.push(r);}));
-  if(!rois.length){setStatus('DVH için gösterilen bir yapı yok. RT sekmesinde yapı seçin.',true);return;}
-  const res=[],dmaxAll=D.hmax||1,NB=2000,bw=dmaxAll*1.05/NB;
-  for(let i=0;i<rois.length;i++){
-    const r=rois[i];setStatus(`DVH hesaplanıyor: ${r.name} (${i+1}/${rois.length})`);await tick();
-    const hist=new Float64Array(NB+1);let n=0,sum=0,mn=Infinity,mx=-Infinity;
-    const dv=scanROI(r,P=>{const d=doseAtPatient(D,P);hist[Math.min(NB,Math.max(0,Math.floor(d/bw)))]++;n++;sum+=d;if(d<mn)mn=d;if(d>mx)mx=d;});
-    if(!n)continue;
-    const cum=new Float64Array(NB+1);let acc=0;for(let b=NB;b>=0;b--){acc+=hist[b];cum[b]=acc/n*100;}
-    const Dx=p=>{for(let b=NB;b>=0;b--)if(cum[b]>=p)return (b+.5)*bw;return 0;};
-    const Vd=d=>cum[Math.min(NB,Math.max(0,Math.floor(d/bw)))];
-    res.push({r,cc:n*dv/1000,min:mn,max:mx,mean:sum/n,D98:Dx(98),D95:Dx(95),D50:Dx(50),D2:Dx(2),V95:ref?Vd(ref*.95):null,V100:ref?Vd(ref):null,cum});
-  }
-  showDVH(res,bw,ds,ref);setStatus(`DVH hazır: ${res.length} yapı.`);
-}
-let dvhRes=null;
-function showDVH(res,bw,ds,ref){
-  dvhRes={res,bw,ref};
-  const cv=$('#dvhCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=56,B=40,R=14,T=14;
-  const xmax=Math.max(...res.map(x=>x.max),ref||0)*1.05||1;
-  ctx.fillStyle='#05080a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#26313a';ctx.fillStyle='#9aa7b2';ctx.font='12px sans-serif';ctx.lineWidth=1;
-  for(let i=0;i<=10;i++){const y=T+(H-T-B)*i/10;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.textAlign='right';ctx.fillText((100-i*10)+'%',L-6,y+4);}
-  const st=xmax>40?10:xmax>15?5:xmax>6?2:xmax>2?.5:.1;
-  for(let d=0;d<=xmax;d+=st){const x=L+(W-L-R)*d/xmax;ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();ctx.textAlign='center';ctx.fillText(fmt(d),x,H-B+16);}
-  ctx.textAlign='center';ctx.fillText(TX('Doz (Gy)'),L+(W-L-R)/2,H-6);
-  ctx.save();ctx.translate(14,T+(H-T-B)/2);ctx.rotate(-Math.PI/2);ctx.fillText(TX('Hacim (%)'),0,0);ctx.restore();
-  if(ref){const x=L+(W-L-R)*ref/xmax;ctx.strokeStyle='#ffffff55';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();ctx.setLineDash([]);}
-  res.forEach(x=>{
-    ctx.strokeStyle=x.r.css;ctx.lineWidth=2;ctx.beginPath();
-    for(let b=0;b<x.cum.length;b++){const d=(b+.5)*bw;if(d>xmax)break;const X=L+(W-L-R)*d/xmax,Y=T+(H-T-B)*(1-x.cum[b]/100);b?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}
-    ctx.stroke();
-  });
-  const hd=['Yapı','Hacim (cm³)','Dmin','Dort','Dmaks','D98','D95','D50','D2'].map(TX);if(ref)hd.push(`V95% (${fmt(ref*.95)} Gy)`,`V100% (${fmt(ref)} Gy)`);
-  ctx.fillStyle='#5c6b77';ctx.font='11px sans-serif';ctx.textAlign='right';ctx.fillText(SIGN.full,W-R-4,T+12);ctx.textAlign='left';
-  $('#dvhTbl').innerHTML='<tr>'+hd.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+res.map(x=>`<tr><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${x.r.css}"></span>${esc(x.r.name)}</td><td>${x.cc.toFixed(2)}</td>${[x.min,x.mean,x.max,x.D98,x.D95,x.D50,x.D2].map(v=>`<td>${v.toFixed(2)}</td>`).join('')}${ref?`<td>${x.V95.toFixed(1)}%</td><td>${x.V100.toFixed(1)}%</td>`:''}</tr>`).join('');
-  $('#dvhSub').textContent=`${shortName(ds)} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
-  $('#dvhWin').hidden=false;
-}
-$('#dvhBtn').onclick=()=>computeDVH().catch(err=>setStatus('DVH hesaplanamadı: '+err.message,true));
-$('#dvhClose').onclick=()=>{$('#dvhWin').hidden=true;};
-$('#dvhWin').addEventListener('click',e=>{if(e.target===$('#dvhWin'))$('#dvhWin').hidden=true;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dvhWin').hidden)$('#dvhWin').hidden=true;});
-$('#dvhCopy').onclick=async()=>{
-  if(!dvhRes)return;const {res,bw,ref}=dvhRes;
-  const rows=['# '+SIGN.full+' · '+VER,'yapi,hacim_cm3,dmin_gy,dort_gy,dmaks_gy,d98_gy,d95_gy,d50_gy,d2_gy'+(ref?',v95_yuzde,v100_yuzde':'')];
-  res.forEach(x=>rows.push([`"${x.r.name.replace(/"/g,'""')}"`,x.cc.toFixed(3),...[x.min,x.mean,x.max,x.D98,x.D95,x.D50,x.D2].map(v=>v.toFixed(3)),...(ref?[x.V95.toFixed(2),x.V100.toFixed(2)]:[])].join(',')));
-  rows.push('','doz_gy,'+res.map(x=>`"${x.r.name.replace(/"/g,'""')}"`).join(','));
-  const n=res[0]?res[0].cum.length:0,stp=Math.max(1,Math.round(n/400));
-  for(let b=0;b<n;b+=stp)rows.push([((b+.5)*bw).toFixed(3),...res.map(x=>x.cum[b].toFixed(2))].join(','));
-  try{await navigator.clipboard.writeText(rows.join('\n'));setStatus('DVH tablosu panoya kopyalandı.');}
-  catch(_){setStatus('Pano erişimi reddedildi. Metni kutudan elle kopyalayın.',true);}
-};
+/* computeDVH, showDVH, CSV: p3f_rt2.js içinde */
 
 /* --- sine (oynatma) --- */
 let cineT=0;
@@ -372,15 +300,18 @@ $('#tagCopy').onclick=async()=>{
 const _ovAuto=ovAuto;
 ovAuto=function(){
   if(S.ov&&S.ov.vol.mod==='RTDOSE'){const O=S.ov.vol;S.ovHi=O.hmax;S.ovLo=O.hmax*.1;S.ovCmap='jet';updateOvUI();requestRender();return;}
+  if(S.ov&&S.ov.vol.mod==='DOSEDIFF'){const O=S.ov.vol,m=Math.max(Math.abs(O.hmin),Math.abs(O.hmax))||1;S.ovHi=m;S.ovLo=-m;S.diffThr=m*.02;S.ovCmap='coolwarm';S.ovA=.7;updateOvUI();requestRender();return;}
   _ovAuto();
 };
 $('#ovAuto').onclick=()=>ovAuto();
 
 /* ---------- İmza: Medikal Fizik Uzmanı Yemliha Enes Tüten. Bu bölüm imzayı korur. ---------- */
-/* © 2026 Yemliha Enes Tüten. DICOM GÖRÜNTÜLEYİCİ. Tüm hakları saklıdır. İmzanın kaldırılması lisansa aykırıdır. */
+/* © 2026 Yemliha Enes Tüten. DICOM GÖRÜNTÜLEYİCİ. MIT Lisansı: telif ve izin bildiriminin tüm kopyalarda korunması lisans koşuludur. */
 const _yet=String.fromCharCode(89,101,109,108,105,104,97,32,69,110,101,115,32,84,252,116,101,110);
 const _yetS=(()=>{try{return new TextDecoder().decode(Uint8Array.from(atob('TWVkaWthbCBGaXppayBVem1hbsSxIFllbWxpaGEgRW5lcyBUw7x0ZW4gwrcgRElDT00gR8OWUsOcTlTDnExFWcSwQ8Sw'),c=>c.charCodeAt(0)));}catch(_){return 'Medikal Fizik Uzmanı '+_yet;}})();
 const SIGN=Object.freeze({name:_yet,full:_yetS,mail:MAIL,year:2026});
+/* görünen imza: Türkçede tam unvan, diğer dillerde çevirisi (Medical Physicist vb.) */
+function signTx(){try{return LANG==='tr'?SIGN.full:TX('Medikal Fizik Uzmanı')+' '+_yet+' · '+TX('DICOM GÖRÜNTÜLEYİCİ');}catch(_){return SIGN.full;}}
 try{Object.defineProperty(window,'DICOM_GORUNTULEYICI_IMZA',{value:SIGN,writable:false,configurable:false});}catch(_){}
 try{console.info('%c'+SIGN.full+' · '+VER,'color:#4cc2b0;font-weight:bold');}catch(_){}
 document.documentElement.setAttribute('data-author',_yet);
@@ -388,7 +319,7 @@ function _yetCheck(){
   /* alt bilgi, başlık ve karşılama imzası yoksa ya da değiştirildiyse yeniden yazılır */
   try{
     const ft=$('#foot');
-    if(ft&&!(ft.textContent||'').includes(_yet.slice(0,13))){fillFooter();if(!(ft.textContent||'').includes(_yet.slice(0,13)))ft.insertAdjacentHTML('beforeend','<div class="credit">'+esc(SIGN.full)+'</div>');}
+    if(ft&&!(ft.textContent||'').includes(_yet.slice(0,13))){fillFooter();if(!(ft.textContent||'').includes(_yet.slice(0,13)))ft.insertAdjacentHTML('beforeend','<div class="credit">'+esc(signTx())+'</div>');}
     const by=document.querySelector('.brand .by');
     if(!by||!(by.textContent||'').includes(_yet.slice(0,7))){const b=document.querySelector('.brand');if(b){if(by)by.remove();const s=document.createElement('span');s.className='by';s.textContent=TX('Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir');const h=b.querySelector('h1');h?h.after(s):b.prepend(s);}}
     const ws=$('#wSign');if(ws&&!(ws.textContent||'').includes(_yet.slice(0,7)))fillWelcome();
@@ -398,4 +329,4 @@ setInterval(_yetCheck,4000);
 addEventListener('load',_yetCheck);
 if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>{clearTimeout(mo.t);mo.t=setTimeout(_yetCheck,300);});['#foot','.brand','#wSign'].forEach(q=>{const e=document.querySelector(q);if(e)mo.observe(e,{childList:true,subtree:true,characterData:true});});}
 
-loadSample();
+

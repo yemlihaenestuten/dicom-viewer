@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- DICOM ayrıştırıcı ---------- */
-const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70'};
+const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70',JLS:'1.2.840.10008.1.2.4.80',JLS2:'1.2.840.10008.1.2.4.81',J2K:'1.2.840.10008.1.2.4.90',J2K2:'1.2.840.10008.1.2.4.91',J2KM:'1.2.840.10008.1.2.4.92',J2KM2:'1.2.840.10008.1.2.4.93'};
 const TSNAME={'1.2.840.10008.1.2.4.51':'JPEG genişletilmiş','1.2.840.10008.1.2.4.80':'JPEG-LS kayıpsız','1.2.840.10008.1.2.4.81':'JPEG-LS','1.2.840.10008.1.2.4.90':'JPEG 2000 kayıpsız','1.2.840.10008.1.2.4.91':'JPEG 2000','1.2.840.10008.1.2.4.201':'HTJ2K','1.2.840.10008.1.2.4.202':'HTJ2K','1.2.840.10008.1.2.4.203':'HTJ2K'};
 const LONG_VR=new Set(['OB','OW','OF','OD','OL','OV','SQ','UC','UR','UT','UN']);
 const PAL_DESC=new Set([0x00281101,0x00281102,0x00281103]),PAL_DATA=new Set([0x00281201,0x00281202,0x00281203]);
@@ -9,9 +9,9 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT ve PET için gerekenler) */
-const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0]);
+const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS'};
+const IMPL_VR={0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -34,14 +34,16 @@ function decodeVal(c,vr,p,len){
 }
 
 function readFragments(c,p,end){
-  const {dv,le}=c;const frags=[];let first=true;
+  const {dv,le}=c;const frags=[],bot=[];let first=true;
   while(p+8<=end){
     const tag=((dv.getUint16(p,le)<<16)|dv.getUint16(p+2,le))>>>0,len=dv.getUint32(p+4,le);
     p+=8;
     if(tag!==0xFFFEE000)break;
-    if(!first)frags.push({start:p,len:Math.min(len,end-p)});
+    if(first){for(let i=0;i+4<=len&&p+i+4<=end;i+=4)bot.push(dv.getUint32(p+i,true));}
+    else frags.push({start:p,len:Math.min(len,end-p),item:p-8});
     first=false;p+=len;
   }
+  c.bot=bot;
   return {frags,pos:p};
 }
 function skipSeq(c,p,end,explicit){
@@ -195,6 +197,15 @@ function scanLossless(b,start,w,h,P,Nf,Ri,Ss,Pt,tabs){
   return {w,h,P,Nf,data:out};
 }
 
+/* çözülmüş tek kanal değerleri DICOM piksel tipine çevirir (imzalı veride işaret genişletme) */
+function packMono(src,info,prec,signedSrc){
+  const n=src.length,pr=!!info.pr,bs=info.stored||prec||info.bits;
+  if(info.bits<=8&&!pr){const o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=src[i];return o;}
+  const o=pr?new Int16Array(n):new Uint16Array(n);
+  if(pr&&!signedSrc){const lim=1<<(bs-1),full=1<<bs;for(let i=0;i<n;i++){let v=src[i];if(v>=lim)v-=full;o[i]=v;}}
+  else for(let i=0;i<n;i++)o[i]=src[i];
+  return o;
+}
 /* ---------- Piksel kareleri ---------- */
 function applyPal(idx,pal){
   const n=idx.length,o=new Uint8Array(n*3),L=pal.lr.length;
@@ -241,8 +252,19 @@ async function getFrames(c,info,ts,le){
     const fr=c.frags||[];
     if(!fr.length)throw new Error('Piksel verisi yok');
     const cat=(list)=>{let L=0;list.forEach(f=>L+=f.len);const o=new Uint8Array(L);let q=0;list.forEach(f=>{o.set(c.u8.subarray(f.start,f.start+f.len),q);q+=f.len;});return o;};
-    const groups=nf===1?[fr]:(fr.length===nf?fr.map(f=>[f]):null);
-    if(!groups)throw new Error('Çok kareli sıkıştırılmış veri desteklenmiyor');
+    let groups=nf===1?[fr]:(fr.length===nf?fr.map(f=>[f]):null);
+    if(!groups&&c.bot&&c.bot.length===nf&&fr.length){
+      /* temel ofset tablosu: her karenin ilk parçası */
+      const base=fr[0].item,starts=c.bot.map(o=>base+o);groups=starts.map(()=>[]);
+      let gi=-1;for(const f of fr){while(gi+1<nf&&f.item>=starts[gi+1])gi++;if(gi<0){groups=null;break;}groups[gi].push(f);}
+    }
+    if(!groups){
+      /* ofset tablosu yoksa: kare başı işaretine göre (JPEG FFD8, JPEG 2000 FF4F ya da jP kutusu) */
+      const isStart=f=>{const a=c.u8[f.start],b=c.u8[f.start+1];return (a===0xFF&&(b===0xD8||b===0x4F))||(c.u8[f.start+4]===0x6A&&c.u8[f.start+5]===0x50);};
+      const g=[];for(const f of fr){if(isStart(f)||!g.length)g.push([f]);else g[g.length-1].push(f);}
+      if(ts!==TS.RLE&&g.length===nf)groups=g;
+    }
+    if(!groups||groups.some(x=>!x.length))throw new Error('Çok kareli sıkıştırılmış veri desteklenmiyor');
     for(const g of groups){
       const bytes=cat(g);
       if(ts===TS.RLE){
@@ -255,6 +277,15 @@ async function getFrames(c,info,ts,le){
         if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
         if(r.Nf===1)frames.push(r.P<=8?Uint8Array.from(r.data):(info.pr?new Int16Array(r.data.buffer):r.data));
         else{const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];frames.push(o);}
+      }else if(ts===TS.JLS||ts===TS.JLS2){
+        const r=jlsDecode(bytes);
+        if(r.w*r.h!==n)throw new Error('JPEG-LS boyutu etiketle uyuşmuyor');
+        if(r.Nf===1)frames.push(packMono(r.data,info,r.P,false));
+        else{if(r.Nf!==3||spp!==3)throw new Error('JPEG-LS renk bileşeni eksik');const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];frames.push(o);}
+      }else if(ts===TS.J2K||ts===TS.J2K2||ts===TS.J2KM||ts===TS.J2KM2){
+        const r=jpxDecode(bytes,spp===3);
+        if(r.w*r.h!==n)throw new Error('JPEG 2000 boyutu etiketle uyuşmuyor');
+        frames.push(spp===3?r.data:packMono(r.data,info,r.precision,r.isSigned));
       }else throw new Error('Sıkıştırma desteklenmiyor: '+(TSNAME[ts]||ts)+'. Bu dosyayı sıkıştırılmamış (decompressed) dışa aktarın');
     }
   }
@@ -283,10 +314,11 @@ async function parseDicom(buf){
   const num=(t,i=0,d)=>{const e=tags.get(t);if(!e||!e.v)return d;const x=Number(e.v[i]);return Number.isFinite(x)&&e.v[i]!==''?x:d;};
   const nums=(t)=>{const e=tags.get(t);if(!e||!e.v)return null;const a=e.v.map(Number);return a.every(Number.isFinite)?a:null;};
   const str=(t,d='')=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
-  const info={rows:num(T.rows),cols:num(T.cols),spp:num(T.spp,0,1),bits:num(T.bits,0,16),pr:num(T.pr,0,0),nf:num(T.nf,0,1)||1,planar:num(T.planar,0,0),photo:str(T.photo,'MONOCHROME2')};
+  const info={rows:num(T.rows),cols:num(T.cols),spp:num(T.spp,0,1),bits:num(T.bits,0,16),stored:num(0x00280101,0,0),pr:num(T.pr,0,0),nf:num(T.nf,0,1)||1,planar:num(T.planar,0,0),photo:str(T.photo,'MONOCHROME2')};
   const sop=str(0x00080016),mod0=str(T.mod);
   if(!info.rows||!info.cols){
     if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
+    if(mod0==='RTPLAN'||sop==='1.2.840.10008.5.1.4.1.1.481.5')return {rtplan:parseRTPlan(tags),tags,mod:'RTPLAN'};
     throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
   }
   if(info.photo==='PALETTE COLOR'){
@@ -347,6 +379,30 @@ function parseRTStruct(tags){
     if(contours.length)rois.push({no,name:names.get(no)||('ROI '+no),color:col,contours});
   });
   return {label:sv(tags,0x30060002,'RTSTRUCT'),forUid,rois};
+}
+
+/* ---------- RT plan (RTPLAN): alanlar, açılar, MU, reçete ---------- */
+function parseRTPlan(tags){
+  const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
+  const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const nv=(m,t)=>{const v=parseFloat(sv(m,t,''));return Number.isFinite(v)?v:null;};
+  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),pos:'HFS',rx:null,fx:null,beams:[]};
+  const ps=sq(tags,0x300A0180)[0];if(ps)plan.pos=(sv(ps,0x00185100,'HFS')||'HFS').toUpperCase();
+  for(const d of sq(tags,0x300A0010)){const v=nv(d,0x300A0026);if(v!=null){plan.rx=v;break;}}
+  const fg=sq(tags,0x300A0070)[0],mu=new Map();
+  if(fg){plan.fx=nv(fg,0x300A0078);sq(fg,0x300C0004).forEach(rb=>mu.set(sv(rb,0x300C0006),nv(rb,0x300A0086)));}
+  sq(tags,0x300A00B0).forEach(b=>{
+    const cps=sq(b,0x300A0111);
+    const first=t=>{for(const c of cps){const v=nv(c,t);if(v!=null)return v;}return null;};
+    const last=t=>{for(let i=cps.length-1;i>=0;i--){const v=nv(cps[i],t);if(v!=null)return v;}return null;};
+    const isoE=cps.map(c=>c.get(0x300A012C)).find(e=>e&&e.v&&e.v.length>=3);
+    let dir='NONE';for(const c of cps){const v=sv(c,0x300A011F,'');if(v){dir=v;break;}}
+    const num=sv(b,0x300A00C0);
+    plan.beams.push({num,name:sv(b,0x300A00C2,'')||('#'+num),type:sv(b,0x300A00C6,''),machine:sv(b,0x300A00B2,''),treat:sv(b,0x300A00CE,''),
+      energy:first(0x300A0114),gantry:first(0x300A011E),gantryEnd:last(0x300A011E),dir,coll:first(0x300A0120),couch:first(0x300A0122),
+      iso:isoE?isoE.v.slice(0,3).map(Number):null,mu:mu.has(num)?mu.get(num):null});
+  });
+  return plan;
 }
 
 /* Hafif mod: 384 pikselden büyük kesitleri 2x2 ortalamayla yarıya indirir */

@@ -268,6 +268,7 @@ function renderTile(c){
   if(W/dpr>170)ctx.fillText(`W ${Math.round(c.ww)}  L ${Math.round(c.wl)}`,6*dpr,H-6*dpr);
   if(c.zoom!==1&&W/dpr>170){ctx.textAlign='right';ctx.fillText(`×${c.zoom.toFixed(2)}`,W-6*dpr,H-6*dpr);ctx.textAlign='left';}
   ctx.globalAlpha=1;
+  drawPatInfo(ctx,c.series,W,H,dpr);
   drawAngles(ctx,W,H,dpr);
   el.sl.textContent=`${c.k+1}/${vol.nz}`;
   const nm=shortName(c.series);if(el.nm.textContent!==nm)el.nm.textContent=nm;
@@ -291,8 +292,8 @@ function bindTile(c,i){
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
     if(tool==='mark')setStatus('İşaretleme için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
-    if(tool==='ell'||tool==='sph')setStatus('Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
-    if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph')tool='scroll';
+    if(tool==='ell'||tool==='sph'||tool==='pen')setStatus('Elips, küre ve kalem için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
+    if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph'||tool==='pen')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
     if(tool==='ruler'){const p=pickT(c,e);if(p){c.tmp={k:c.k,a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     e.preventDefault();

@@ -198,6 +198,11 @@ VIEWS.forEach(v=>{
     if(tool==='cross'||tool==='mark')pointAction(v,e,tool==='mark');
     if(tool==='ruler'){const p=pickF(v,e);if(p){v.tmp={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     if(tool==='ell'){const p=pickF(v,e);if(p){v.tmpE={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
+    if(tool==='pen'){
+      if(v.id!=='ax'){setStatus('Kalem yalnızca aksiyel görünümde çizer.',true);}
+      else if(!S.rt.active){setStatus('Önce RT sekmesinde Yeni yapı düğmesine basın.',true);}
+      else{const p=pickF(v,e);if(p){v.tmpP=[[p.u,p.w]];requestRender();}}
+    }
     if(tool==='sph'){const p=pick(v,e),q=pickF(v,e);if(p&&q){v.tmpS={c:p.c,r:0,u:q.u,w:q.w,id:v.id};requestRender();}}
     e.preventDefault();
   });
@@ -211,6 +216,7 @@ VIEWS.forEach(v=>{
       else if(drag.mode==='scroll'){const n=dims3()[v.d],per=clamp(v.cv.getBoundingClientRect().height/n,1.5,14);S.c[v.d]=clamp(drag.sl+Math.round(dy/per),0,n-1);syncUI();requestRender();}
       else if(drag.mode==='ruler'){const p=pickF(v,e);if(p&&v.tmp){v.tmp.b=[p.u,p.w];requestRender();}}
       else if(drag.mode==='ell'){const p=pickF(v,e);if(p&&v.tmpE){v.tmpE.b=[p.u,p.w];requestRender();}}
+      else if(drag.mode==='pen'){const p=pickF(v,e);if(p&&v.tmpP){const l=v.tmpP[v.tmpP.length-1];if(Math.hypot(p.u-l[0],p.w-l[1])>.35)v.tmpP.push([p.u,p.w]);requestRender();}}
       else if(drag.mode==='sph'){const p=pickF(v,e);if(p&&v.tmpS){const gg=geo[v.id](vol);v.tmpS.r=Math.hypot((p.u-v.tmpS.u)*gg.pw,(p.w-v.tmpS.w)*gg.ph);requestRender();}}
       else if(drag.mode==='wl'){const rg=Math.max(1e-6,vol.hmax-vol.hmin),sens=rg/400;setWL(clamp(drag.ww+dx*sens,rg/2000,rg*2),drag.wl+dy*sens);}
       else if(drag.mode==='zoom'){zoomAt(v,Math.exp(-(e.clientY-drag.y)*.01),v.cv.width/2,v.cv.height/2);drag.y=e.clientY;}
@@ -232,6 +238,7 @@ VIEWS.forEach(v=>{
       v.tmp=null;requestRender();
     }
     if(drag&&drag.mode==='ell'&&v.tmpE){finishEllipse(v);}
+    if(drag&&drag.mode==='pen'&&v.tmpP){finishPen(v);}
     if(drag&&drag.mode==='sph'&&v.tmpS){finishSphere(v);}
     ptrs.delete(e.pointerId);if(!ptrs.size||(drag&&drag.mode==='pinch'))drag=null;};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
@@ -256,7 +263,7 @@ $('#wwN').onchange=e=>setWL(+e.target.value||1,S.wl);$('#wlN').onchange=e=>setWL
 $('#inv').onchange=e=>{S.invert=e.target.checked;requestRender();};
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
-  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph'};
+  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen'};
   if(m[k]){if(k==='a'&&$('#alignBtn').hidden)return;setTool(m[k]);}
   else if(k==='i'){S.invert=!S.invert;$('#inv').checked=S.invert;requestRender();}
   else if(k===' '){e.preventDefault();toggleCine();}
@@ -280,24 +287,41 @@ async function loadFiles(list){
   const picked=[...list];if(!picked.length)return;
   const files=[];let zipErr='';
   setStatus('Dosyalar hazırlanıyor');
+  const skipName=n=>/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$)/i.test(n);
+  let dicomdir=0;
   for(const f of picked){
+    const nm=f.webkitRelativePath||f.name;
     if(/\.zip$/i.test(f.name)||f.type==='application/zip'||f.type==='application/x-zip-compressed'){
       try{zipEntries(await readFileBuf(f)).forEach(en=>files.push({name:en.name,read:en.read}));}
       catch(err){zipErr=`${f.name}: ${err.message}`;}
-    }else files.push({name:f.name,read:()=>readFileBuf(f)});
+    }else if(/\.7z$/i.test(f.name)){
+      try{(await sevenZipEntries(await readFileBuf(f))).forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/'))files.push({name:en.name,read:en.read});});}
+      catch(err){zipErr=`${f.name}: ${err.message}`;}
+    }else if(/\.(rar|tar|gz|tgz|bz2|xz|iso)$/i.test(f.name)){
+      zipErr=`${f.name}: ${TX('Bu arşiv türü desteklenmiyor. Arşivi ZIP ya da 7z olarak sıkıştırın')}`;
+    }else if(skipName(nm)){if(/DICOMDIR$/i.test(nm))dicomdir++;}
+    else files.push({name:f.name,read:()=>readFileBuf(f)});
   }
   if(!files.length){setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;}
-  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0;
+  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
-  for(let i=0;i<files.length;i++){
-    try{const m=await parseDicom(await files[i].read());if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;continue;}if($('#lite').checked&&downsample2(m))lite++;m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;}
+  /* paralel okuma: dosya okuma ve kare çözme aynı anda en çok 6 dosyada */
+  let next=0,done=0;
+  const one=async i=>{
+    try{const m=await parseDicom(await files[i].read());
+      if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
+      if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
+      if($('#lite').checked&&downsample2(m))lite++;m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;}
     catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
-    if(i%8===0||i===files.length-1){setStatus(`${i+1} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}
-  }
+  };
+  const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%8===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}}};
+  await Promise.all(Array.from({length:Math.min(6,files.length)},worker));
+  void dicomdir;
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
-  if(!all.length&&nrt){renderRT();requestRender();setStatus(`${nrt} RT yapı seti yüklendi. Konturlar aynı referans çerçevesindeki BT üzerinde görünür. RT sekmesine bakın.`);return;}
+  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}`;
+  if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
-  if(nrt)renderRT();
+  if(nrt||nplan)renderRT();
   const groups=new Map();
   for(const e of all){const k=`${e.m.suid}|${e.m.info.rows}x${e.m.info.cols}|${e.m.info.color?'c':'g'}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}
   const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m;
@@ -305,11 +329,11 @@ async function loadFiles(list){
     .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
   const old=S.series.filter(s=>!s.sample),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
-  if(!added.length){if(nrt){requestRender();setStatus(`${nrt} RT yapı seti yüklendi. Konturlar aynı referans çerçevesindeki BT üzerinde görünür. RT sekmesine bakın.`);return;}setStatus(`Seçilen seri${dup>1?'ler':''} zaten yüklü. Yeni seri eklenmedi.`,true);return;}
+  if(!added.length){if(nrt||nplan){requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}setStatus(`Seçilen seri${dup>1?'ler':''} zaten yüklü. Yeni seri eklenmedi.`,true);return;}
   const first=!old.length;
   if(first){S.offs={};S.ov=null;}
   S.series=[...old,...added];
-  const msg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${ok} dosya okundu${bad?`, ${bad} dosya atlandı${reason?` (${reason[0]})`:''}`:''}. ${added.length} yeni seri eklendi${dup?`, ${dup} seri zaten yüklüydü`:''}. Toplam ${S.series.length} seri.${lite?' Hafif mod: görüntüler yarı çözünürlükte, ölçümler yine mm cinsinden.':''}`;
+  const msg=`${rtMsg}${ok} dosya okundu${bad?`, ${bad} dosya atlandı${reason?` (${reason[0]})`:''}`:''}. ${added.length} yeni seri eklendi${dup?`, ${dup} seri zaten yüklüydü`:''}. Toplam ${S.series.length} seri.${lite?' Hafif mod: görüntüler yarı çözünürlükte, ölçümler yine mm cinsinden.':''}`;
   try{await initStudies(msg,{add:!first});}
   catch(err){setStatus('Seri açılamadı: '+err.message,true);return;}
 }

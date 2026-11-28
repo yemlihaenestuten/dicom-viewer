@@ -1,432 +1,877 @@
-# DICOM Görüntüleyici / DICOM Viewer
+<a id="top"></a>
 
-**[⬇ İndir / Download (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+<p align="center"><img src="docs/images/hero_en.png" alt="DICOM Viewer" width="100%"></p>
 
-[Türkçe](#tr) · [English](#en) · [中文](#zh) · [हिन्दी](#hi) · [Español](#es) · [العربية](#ar) · [Français](#fr) · [Português](#pt) · [Русский](#ru) · [Deutsch](#de) · [日本語](#ja) · [فارسی](#fa) · [한국어](#ko) · [Italiano](#it) · [Polski](#pl) · [Українська](#uk) · [Azərbaycanca](#az)
+<h1 align="center">DICOM Görüntüleyici · DICOM Viewer</h1>
+
+<p align="center">Tarayıcıda çalışan, kurulum gerektirmeyen ücretsiz DICOM görüntüleyici (BT, MR, röntgen, PET, RT).<br>A free, installation-free DICOM viewer that runs in the browser (CT, MR, X-ray, PET, RT).</p>
+
+<p align="center"><a href="https://yemlihaenestuten.github.io/dicom-viewer/indir.html"><b>⬇️ İndir / Download (HTML)</b></a> &nbsp;·&nbsp; <a href="https://yemlihaenestuten.github.io/dicom-viewer/"><b>🌐 Web</b></a> &nbsp;·&nbsp; <a href="LICENSE">MIT License</a> &nbsp;·&nbsp; V.7</p>
+
+<p align="center"><a href="#tr">Türkçe</a> · <a href="#en">English</a> · <a href="#zh">中文</a> · <a href="#hi">हिन्दी</a> · <a href="#es">Español</a> · <a href="#ar">العربية</a> · <a href="#fr">Français</a> · <a href="#pt">Português</a> · <a href="#ru">Русский</a> · <a href="#de">Deutsch</a> · <a href="#ja">日本語</a> · <a href="#fa">فارسی</a> · <a href="#ko">한국어</a> · <a href="#it">Italiano</a> · <a href="#pl">Polski</a> · <a href="#uk">Українська</a> · <a href="#az">Azərbaycanca</a></p>
+
+---
 
 <a id="tr"></a>
 
-# DICOM Görüntüleyici (V.6)
+## Türkçe · DICOM Görüntüleyici (V.7)
 
-Tomografi (BT), MR, röntgen ve PET görüntülerini tarayıcıda açan tek dosyalık ücretsiz DICOM görüntüleyici. Kurulum gerekmez. Görüntüler hiçbir yere yüklenmez, cihazda kalır. Tanı amaçlı değildir, yalnızca inceleme içindir.
+**[⬇️ İndir (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Çalıştığı yerler:** Windows, Mac, iPhone, iPad ve Android. Chrome, Safari, Edge ve Firefox.
+Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.
 
-## Nasıl açılır
-- Web adresi: https://yemlihaenestuten.github.io/dicom-viewer/
-- Ya da `DICOM_Goruntuleyici.html` dosyasını indirip tarayıcıyla açın. iPhone ve iPad'de dosyayı Dosyalar uygulamasında açmayın, Safari ile açın.
+**Desteklenen platformlar:** Windows, macOS, Android, iPhone ve iPad. Chrome, Safari, Edge ve Firefox.
 
-## Nasıl kullanılır
-1. **ZIP ekle** ile DICOM dosyalarını ya da tek bir ZIP'i seçin. **Klasör ekle** ile klasörün tamamını yükleyin. İstediğiniz kadar ekleyebilirsiniz.
-2. Seriler küçük resimle listelenir. **Düzen** listesinden 1×1'den 6×6'ya kadar ızgara seçin. Serileri sürükleyip kutulara bırakın.
-3. Kesitler arasında fare tekerleğiyle ya da parmakla gezin. Bir kutuya çift tıklayınca seri 3 kesitte açılır.
-4. Yeni hastaya geçmek için **Görüntüleri kaldır** düğmesine basın.
+### Nasıl açılır
 
-## Özellikler
-- Aksiyel, koronal ve sagittal 3 kesit aynı anda
-- Seri paneli, ızgara görünümü, lokalizer çizgisi, kesit eşleme
-- Yakınlaştırma, kaydırma, pencere seviyesi ve genişliği (hazır BT, MR, PET ayarları)
-- Cetvel ile mm cinsinden ölçüm
-- İşaret koyma. Tüm işaretler görüntü adıyla altta listelenir. Seri kapansa da işaretler kalır
-- PET/BT füzyonu ve elle hizalama
-- **Açı** düğmesi: görüntü kenarında 0-360° skala. Varian (180° altta) ve Elekta (0° altta)
-- **RT** sekmesi: RT yapı (RTSTRUCT) konturları, RT doz (RTDOSE) renkli ya da izodoz çizgileriyle, yapılar için DVH (hacim, Dmin, Dort, Dmaks, D98, D95, D50, D2, V95%, V100%)
-- PET değerleri SUV (SUVbw). Dosyada kilo yoksa Ayarlar bölümünde elle girilir
-- **Elips** ve **Küre** ölçümü: ortalama, standart sapma, en düşük, en yüksek, alan ya da hacim. Füzyonda PET için SUVmaks
-- **Oynat** (sine), **Kalın kesit** (Ortalama, MIP, MinIP), etiketleri kopyalama
-- **İlk görünüm** düğmesi, düğme açıklamaları
-- Masaüstünde her ekranda tek sayfa, kaydırma yok. İşaretler ve etiketler **İşaretler / Etiketler** düğmesiyle açılan yan panelde
-- 17 dilde arayüz
+- Web adresinden doğrudan açılabilir: https://yemlihaenestuten.github.io/dicom-viewer/
+- Ya da yukarıdaki **İndir** bağlantısıyla HTML dosyası indirilip tarayıcıda açılabilir. iPhone ve iPad'de dosya Safari ile açılmalıdır.
 
-## Çevrimdışı çalışma ve güncelleme
-Web adresi bir kez internetle açıldıktan sonra program internetsiz de çalışır. Sayfanın altındaki **Güncelle** düğmesi yeni sürüm olup olmadığına bakar. Varsa indirir. Güncellemeden önce yüklü görüntülerin kapanacağı sorulur. Güncellemeden sonra program yine çevrimdışı çalışır. `DICOM_Goruntuleyici.html` dosyası tek başına açıldığında **Güncelle** düğmesi yeni sürümü indirip `DICOM GÖRÜNTÜLEYİCİ_tarih_sürüm.html` adıyla kaydeder. Program açıldıktan sonraki ilk 1 dakika içinde yeni sürüme kendisi de bakar ve bulursa indirmeden önce sorar. Sonra yalnızca düğmeyle kontrol edilir. İnternet yoksa düğmenin yanında **Çevrimdışısınız** yazar. Her güncellemeden sonra **Yenilikler** penceresi açılır, **Bir daha gösterme** işaretlenirse o sürüm için bir daha açılmaz. Telefonda ana ekrana eklemek için iPhone/iPad'de Safari'de **Paylaş > Ana Ekrana Ekle**, Android'de Chrome'da **⋮ > Ana ekrana ekle** seçeneğini kullanın.
+### Özellikler
 
-## Geri bildirim
-Eksik gördüğünüz bir özellik ya da hata için: yemlihaenestutenwork@gmail.com
+- BT, MR, röntgen, PET ve RT DICOM dosyaları. ZIP, 7z ve klasör yükleme. Sıkıştırılmış JPEG, JPEG-LS ve JPEG 2000 görüntüler
+- Aksiyel, koronal ve sagittal kesitler bir arada (MPR). 1×1'den 6×6'ya ızgara düzeni, küçük resimli seri paneli
+- Hazır pencere ayarları, yakınlaştırma, kaydırma, ters çevirme, lokalizer çizgisi, kesit eşleme, sine ve kalın kesit (Ortalama, MIP, MinIP)
+- Cetvel, işaret, elips ve küre ölçümü (ortalama, standart sapma, en düşük, en yüksek, alan, hacim)
+- PET/BT füzyonu ve elle hizalama. SUV (SUVbw), SUVmaks, MTV ve TLG
+- RT yapı (RTSTRUCT) konturları, RT doz (RTDOSE) renkli ya da izodoz çizgileriyle, RT plan (RTPLAN) bilgisi ve alan yönleri
+- Kalemle kontur çizimi, kesitler arası ara değerleme ve hacim hesabı
+- DVH (Dmin, Dort, Dmaks, D98, D95, D50, D2, V95%, V100%). İki planın karşılaştırılması ve doz farkı haritası. QUANTEC doz kısıtlarının yeşil/kırmızı denetimi
+- Varian ve Elekta açı skalası
+- PNG olarak kaydetme, yazdırılabilir rapor, hasta adını gizleme, etiket ve DVH tablosunu CSV olarak kopyalama
+- İlk açılıştan sonra internetsiz çalışma, kendiliğinden güncelleme, telefonda ana ekrana ekleme
+- 17 dilde arayüz. Arapça ve Farsçada sağdan sola yerleşim
 
-Geliştiren: Medikal Fizik Uzmanı Yemliha Enes Tüten
+### Ekran görüntüleri
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_tr.png" alt="RT yapılar, doz ve alan yönleri üç kesitte"><br><sub>RT yapılar, doz ve alan yönleri üç kesitte</sub></td><td width="50%"><img src="docs/images/pet_tr.png" alt="PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG"><br><sub>PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_tr.png" alt="Birden çok serinin ızgara düzeni"><br><sub>Birden çok serinin ızgara düzeni</sub></td><td width="50%"><img src="docs/images/dvh_tr.png" alt="İki planın DVH karşılaştırması ve doz kısıtları"><br><sub>İki planın DVH karşılaştırması ve doz kısıtları</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_tr.png" width="260" alt="Telefon görünümü"><br><sub>Telefon görünümü</sub></p>
+
+### Lisans
+
+[MIT Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 çözücüsü Mozilla pdf.js projesinden alınmıştır (Apache 2.0), ayrıntılar [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır.
+
+İletişim ve geri bildirim: yemlihaenestutenwork@gmail.com  
+**Medikal Fizik Uzmanı Yemliha Enes Tüten tarafından geliştirilmiştir.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="en"></a>
 
-# DICOM Viewer (V.6)
+## English · DICOM Viewer (V.7)
 
-A free single-file DICOM viewer that opens CT, MR, X-ray and PET images in the browser. No installation needed. Images are never uploaded and stay on your device. For review only, not for diagnosis.
+**[⬇️ Download (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Works on:** Windows, Mac, iPhone, iPad and Android. Chrome, Safari, Edge and Firefox.
+A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.
 
-## How to open
-- Web address: https://yemlihaenestuten.github.io/dicom-viewer/
-- Or download `DICOM_Goruntuleyici.html` and open it with a browser. On iPhone and iPad do not open the file in the Files app preview. Open it with Safari.
+**Supported platforms:** Windows, macOS, Android, iPhone and iPad. Chrome, Safari, Edge and Firefox.
 
-## How to use
-1. Use **Add ZIP** to choose DICOM files or a single ZIP. Use **Add folder** to load a whole folder. Add as many as you like.
-2. Series are listed with thumbnails. Choose a grid from 1×1 to 6×6 in the **Layout** list. Drag series into the cells.
-3. Scroll through slices with the mouse wheel or your finger. Double-clicking a cell opens that series in 3 planes.
-4. Press **Remove images** to move on to a new patient.
+### Getting started
 
-## Features
-- Axial, coronal and sagittal planes at once
-- Series panel, grid view, localizer line, slice sync
-- Zoom, pan, window level and width (ready-made CT, MR, PET presets)
-- Ruler for measuring in mm
-- Markers. All markers are listed at the bottom with the image name. They stay when a series is closed
-- PET/CT fusion with manual alignment
-- **Angle** button: a 0-360° scale around the image edges. Varian (180° at the bottom) and Elekta (0° at the bottom)
-- **RT** tab: RT structure (RTSTRUCT) contours, RT dose (RTDOSE) as a colour wash or isodose lines, DVH for structures (volume, Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)
-- PET values as SUV (SUVbw). If the file has no weight, enter it under Settings
-- **Ellipse** and **Sphere** measurements: mean, standard deviation, minimum, maximum, area or volume. SUVmax for PET in fusion
-- **Play** (cine), **Slab** (Average, MIP, MinIP), copying tags
-- **Initial view** button and hover tooltips
-- On desktop everything fits on one page on any screen. Markers and tags are in a side panel opened with **Markers / Tags**
-- Interface in 17 languages
+- Open it directly from the web address: https://yemlihaenestuten.github.io/dicom-viewer/
+- Alternatively, download the HTML file with the **Download** link above and open it in a browser. On iPhone and iPad, open the file with Safari.
 
-## Offline use and updates
-After the web address has been opened once with internet, the program also works without internet. The **Update** button at the bottom of the page checks for a new version and downloads it. It warns that loaded images will be closed. After the update the program works offline again. When `DICOM_Goruntuleyici.html` is opened as a single file, the **Update** button downloads the new version and saves it as `DICOM GÖRÜNTÜLEYİCİ_date_version.html`. During the first minute after opening the program also checks by itself and asks before downloading; after that only the button checks. Without internet, **Offline** appears next to the button. After every update a **What's new** window opens; tick **Don't show again** to hide it for that version. To add it to the home screen use **Share > Add to Home Screen** in Safari on iPhone/iPad or **⋮ > Add to Home screen** in Chrome on Android.
+### Features
 
-## Feedback
-Missing a feature or found a bug? yemlihaenestutenwork@gmail.com
+- CT, MR, X-ray, PET and RT DICOM files. Loading from ZIP, 7z and folders. Compressed JPEG, JPEG-LS and JPEG 2000 images
+- Axial, coronal and sagittal planes together (MPR). Grid layouts from 1×1 to 6×6 and a series panel with thumbnails
+- Window presets, zoom, pan, invert, localizer lines, slice synchronisation, cine and thick slab (Average, MIP, MinIP)
+- Ruler, markers, ellipse and sphere measurements (mean, standard deviation, minimum, maximum, area, volume)
+- PET/CT fusion with manual alignment. SUV (SUVbw), SUVmax, MTV and TLG
+- RT structure (RTSTRUCT) contours, RT dose (RTDOSE) as a colour wash or isodose lines, RT plan (RTPLAN) details and beam directions
+- Contouring with the pen, interpolation between slices and volume calculation
+- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Comparison of two plans with a dose difference map. Green/red evaluation of QUANTEC dose constraints
+- Varian and Elekta angle scales
+- PNG export, printable report, hiding of patient names, copying tags and DVH tables as CSV
+- Works offline after the first visit, updates itself and can be added to the phone home screen
+- Interface in 17 languages, with right-to-left layout for Arabic and Persian
 
-Developed by Yemliha Enes Tüten, Medical Physics Expert
+### Screenshots
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="RT structures, dose and beam directions in three planes"><br><sub>RT structures, dose and beam directions in three planes</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/CT fusion with sphere measurement: SUVmax, MTV and TLG"><br><sub>PET/CT fusion with sphere measurement: SUVmax, MTV and TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Grid layout with several series"><br><sub>Grid layout with several series</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="DVH comparison of two plans and dose constraints"><br><sub>DVH comparison of two plans and dose constraints</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Phone layout"><br><sub>Phone layout</sub></p>
+
+### License
+
+Released under the [MIT License](LICENSE). The JPEG 2000 decoder is taken from Mozilla pdf.js (Apache 2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contact and feedback: yemlihaenestutenwork@gmail.com  
+**Developed by Medical Physicist Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="zh"></a>
 
-# DICOM 查看器 (V.6)
+## 中文 · DICOM 查看器 (V.7)
 
-在浏览器中打开 CT、MR、X 线和 PET 图像的免费单文件 DICOM 查看器。无需安装，图像不会上传，始终保留在您的设备上。仅供查看，不可用于诊断。
+**[⬇️ 下载 (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- 网址：https://yemlihaenestuten.github.io/dicom-viewer/
-- 或下载 `DICOM_Goruntuleyici.html` 并用浏览器打开。
+一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
-**功能：** 三平面 MPR、序列网格、PET/CT 融合与 SUV、椭圆和球体测量、厚层 (MIP/MinIP)、RT 结构与剂量、DVH、角度刻度、17 种界面语言、离线使用和更新。
+**支持的平台：** Windows、macOS、Android、iPhone 和 iPad。Chrome、Safari、Edge 和 Firefox。
 
-反馈：yemlihaenestutenwork@gmail.com · 开发者：医学物理专家 Yemliha Enes Tüten
+### 使用方法
+
+- 可直接通过网址打开：https://yemlihaenestuten.github.io/dicom-viewer/
+- 也可以通过上方的**下载**链接下载 HTML 文件并在浏览器中打开。在 iPhone 和 iPad 上请使用 Safari 打开该文件。
+
+### 功能
+
+- CT、MR、X 射线、PET 和 RT DICOM 文件。支持 ZIP、7z 和文件夹加载。支持 JPEG、JPEG-LS 和 JPEG 2000 压缩图像
+- 轴位、冠状位和矢状位同时显示（MPR）。1×1 至 6×6 网格布局及带缩略图的序列面板
+- 预设窗宽窗位、缩放、平移、反色、定位线、层面同步、电影播放和厚层（平均、MIP、MinIP）
+- 标尺、标记、椭圆和球体测量（平均值、标准差、最小值、最大值、面积、体积）
+- PET/CT 融合及手动配准。SUV（SUVbw）、SUVmax、MTV 和 TLG
+- RT 结构（RTSTRUCT）轮廓，RT 剂量（RTDOSE）以彩色或等剂量线显示，RT 计划（RTPLAN）信息及射野方向
+- 画笔勾画轮廓、层间插值和体积计算
+- DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。两个计划的比较及剂量差值图。QUANTEC 剂量限值的绿/红评估
+- Varian 和 Elekta 角度刻度
+- 导出 PNG、可打印报告、隐藏患者姓名、以 CSV 复制标签和 DVH 表
+- 首次访问后可离线使用，自动更新，可添加到手机主屏幕
+- 17 种界面语言，阿拉伯语和波斯语采用从右到左布局
+
+### 屏幕截图
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="三个平面中的 RT 结构、剂量和射野方向"><br><sub>三个平面中的 RT 结构、剂量和射野方向</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/CT 融合与球体测量：SUVmax、MTV 和 TLG"><br><sub>PET/CT 融合与球体测量：SUVmax、MTV 和 TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="多个序列的网格布局"><br><sub>多个序列的网格布局</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="两个计划的 DVH 比较与剂量限值"><br><sub>两个计划的 DVH 比较与剂量限值</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="手机界面"><br><sub>手机界面</sub></p>
+
+### 许可证
+
+本程序依据 [MIT 许可证](LICENSE) 发布。JPEG 2000 解码器来自 Mozilla pdf.js（Apache 2.0），详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+联系与反馈：yemlihaenestutenwork@gmail.com  
+**由医学物理师 Yemliha Enes Tüten 开发。**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="hi"></a>
 
-# DICOM व्यूअर (V.6)
+## हिन्दी · DICOM व्यूअर (V.7)
 
-CT, MR, एक्स-रे और PET चित्रों को ब्राउज़र में खोलने वाला मुफ़्त एक-फ़ाइल DICOM व्यूअर। इंस्टॉलेशन की ज़रूरत नहीं। चित्र अपलोड नहीं होते और आपके डिवाइस पर रहते हैं। केवल देखने के लिए है, निदान के लिए नहीं।
+**[⬇️ डाउनलोड (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- वेब पता: https://yemlihaenestuten.github.io/dicom-viewer/
-- या `DICOM_Goruntuleyici.html` डाउनलोड करके ब्राउज़र में खोलें।
+एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
-**सुविधाएँ:** 3 तल (MPR), सीरीज़ ग्रिड, PET/CT फ़्यूज़न और SUV, दीर्घवृत्त और गोला माप, मोटी स्लाइस (MIP/MinIP), RT संरचना और डोज़, DVH, कोण पैमाना, 17 भाषाएँ, ऑफ़लाइन उपयोग और अपडेट।
+**समर्थित प्लेटफ़ॉर्म:** Windows, macOS, Android, iPhone और iPad। Chrome, Safari, Edge और Firefox।
 
-प्रतिक्रिया: yemlihaenestutenwork@gmail.com · विकसितकर्ता: चिकित्सा भौतिकी विशेषज्ञ Yemliha Enes Tüten
+### शुरुआत कैसे करें
+
+- वेब पते से सीधे खोलें: https://yemlihaenestuten.github.io/dicom-viewer/
+- या ऊपर दिए **डाउनलोड** लिंक से HTML फ़ाइल डाउनलोड करके ब्राउज़र में खोलें। iPhone और iPad पर फ़ाइल को Safari से खोलें।
+
+### विशेषताएँ
+
+- CT, MR, एक्स-रे, PET और RT DICOM फ़ाइलें। ZIP, 7z और फ़ोल्डर से लोडिंग। संपीड़ित JPEG, JPEG-LS और JPEG 2000 छवियाँ
+- अक्षीय, कोरोनल और सैजिटल तल एक साथ (MPR)। 1×1 से 6×6 तक ग्रिड लेआउट और थंबनेल सहित सीरीज़ पैनल
+- विंडो प्रीसेट, ज़ूम, पैन, इनवर्ट, लोकलाइज़र रेखाएँ, स्लाइस सिंक, सिने और मोटी स्लाइस (औसत, MIP, MinIP)
+- रूलर, चिह्न, दीर्घवृत्त और गोला माप (औसत, मानक विचलन, न्यूनतम, अधिकतम, क्षेत्रफल, आयतन)
+- मैनुअल संरेखण के साथ PET/CT फ़्यूज़न। SUV (SUVbw), SUVmax, MTV और TLG
+- RT संरचना (RTSTRUCT) कंटूर, RT डोज़ (RTDOSE) रंगीन या आइसोडोज़ रेखाओं के रूप में, RT प्लान (RTPLAN) विवरण और बीम दिशाएँ
+- पेन से कंटूरिंग, स्लाइसों के बीच इंटरपोलेशन और आयतन गणना
+- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)। दो प्लानों की तुलना और डोज़ अंतर मानचित्र। QUANTEC डोज़ सीमाओं का हरा/लाल मूल्यांकन
+- Varian और Elekta कोण स्केल
+- PNG निर्यात, प्रिंट योग्य रिपोर्ट, रोगी के नाम छिपाना, टैग और DVH तालिका को CSV के रूप में कॉपी करना
+- पहली बार खोलने के बाद ऑफ़लाइन काम करता है, स्वयं अपडेट होता है और फ़ोन की होम स्क्रीन पर जोड़ा जा सकता है
+- 17 भाषाओं में इंटरफ़ेस, अरबी और फ़ारसी के लिए दाएँ से बाएँ लेआउट
+
+### स्क्रीनशॉट
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="तीन तलों में RT संरचनाएँ, डोज़ और बीम दिशाएँ"><br><sub>तीन तलों में RT संरचनाएँ, डोज़ और बीम दिशाएँ</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/CT फ़्यूज़न और गोला माप: SUVmax, MTV और TLG"><br><sub>PET/CT फ़्यूज़न और गोला माप: SUVmax, MTV और TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="कई सीरीज़ का ग्रिड लेआउट"><br><sub>कई सीरीज़ का ग्रिड लेआउट</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="दो प्लानों की DVH तुलना और डोज़ सीमाएँ"><br><sub>दो प्लानों की DVH तुलना और डोज़ सीमाएँ</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="फ़ोन लेआउट"><br><sub>फ़ोन लेआउट</sub></p>
+
+### लाइसेंस
+
+[MIT लाइसेंस](LICENSE) के अंतर्गत जारी। JPEG 2000 डिकोडर Mozilla pdf.js (Apache 2.0) से लिया गया है; विवरण [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) में है।
+
+संपर्क और सुझाव: yemlihaenestutenwork@gmail.com  
+**चिकित्सा भौतिकविद् Yemliha Enes Tüten द्वारा विकसित।**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="es"></a>
 
-# Visor DICOM (V.6)
+## Español · Visor DICOM (V.7)
 
-Visor DICOM gratuito de un solo archivo que abre imágenes de TC, RM, rayos X y PET en el navegador. Sin instalación. Las imágenes no se suben y quedan en su dispositivo. Solo para revisión, no para diagnóstico.
+**[⬇️ Descargar (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Dirección web: https://yemlihaenestuten.github.io/dicom-viewer/
-- O descargue `DICOM_Goruntuleyici.html` y ábralo con el navegador.
+Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
-**Funciones:** 3 planos (MPR), cuadrícula de series, fusión PET/TC y SUV, medición con elipse y esfera, corte grueso (MIP/MinIP), estructuras y dosis RT, HDV, escala de ángulos, 17 idiomas, uso sin conexión y actualización.
+**Plataformas compatibles:** Windows, macOS, Android, iPhone y iPad. Chrome, Safari, Edge y Firefox.
 
-Comentarios: yemlihaenestutenwork@gmail.com · Desarrollado por Yemliha Enes Tüten, experto en física médica
+### Cómo empezar
+
+- Puede abrirse directamente desde la dirección web: https://yemlihaenestuten.github.io/dicom-viewer/
+- También puede descargar el archivo HTML con el enlace **Descargar** de arriba y abrirlo en un navegador. En iPhone y iPad, abra el archivo con Safari.
+
+### Funciones
+
+- Archivos DICOM de TC, RM, rayos X, PET y RT. Carga desde ZIP, 7z y carpetas. Imágenes comprimidas JPEG, JPEG-LS y JPEG 2000
+- Planos axial, coronal y sagital a la vez (MPR). Cuadrículas de 1×1 a 6×6 y panel de series con miniaturas
+- Ajustes de ventana predefinidos, zoom, desplazamiento, inversión, líneas localizadoras, sincronización de cortes, cine y corte grueso (Promedio, MIP, MinIP)
+- Regla, marcadores y mediciones con elipse y esfera (media, desviación estándar, mínimo, máximo, área, volumen)
+- Fusión PET/TC con alineación manual. SUV (SUVbw), SUVmáx, MTV y TLG
+- Contornos de estructuras de RT (RTSTRUCT), dosis de RT (RTDOSE) en color o con isodosis, datos del plan de RT (RTPLAN) y direcciones de los haces
+- Contorneo con lápiz, interpolación entre cortes y cálculo de volumen
+- HDV (Dmín, Dmedia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparación de dos planes con mapa de diferencias de dosis. Evaluación en verde/rojo de las restricciones de dosis de QUANTEC
+- Escalas de ángulos Varian y Elekta
+- Exportación a PNG, informe imprimible, ocultación de nombres de pacientes y copia de etiquetas y tablas HDV en CSV
+- Funciona sin conexión tras la primera visita, se actualiza solo y puede añadirse a la pantalla de inicio del teléfono
+- Interfaz en 17 idiomas, con disposición de derecha a izquierda para árabe y persa
+
+### Capturas de pantalla
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="Estructuras de RT, dosis y direcciones de los haces en tres planos"><br><sub>Estructuras de RT, dosis y direcciones de los haces en tres planos</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Fusión PET/TC con medición en esfera: SUVmáx, MTV y TLG"><br><sub>Fusión PET/TC con medición en esfera: SUVmáx, MTV y TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Cuadrícula con varias series"><br><sub>Cuadrícula con varias series</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Comparación de HDV de dos planes y restricciones de dosis"><br><sub>Comparación de HDV de dos planes y restricciones de dosis</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Vista en el teléfono"><br><sub>Vista en el teléfono</sub></p>
+
+### Licencia
+
+Publicado bajo la [Licencia MIT](LICENSE). El decodificador JPEG 2000 procede de Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contacto y comentarios: yemlihaenestutenwork@gmail.com  
+**Desarrollado por el físico médico Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="ar"></a>
 
-# عارض DICOM (V.6)
+## العربية · عارض DICOM (V.7)
 
-عارض DICOM مجاني من ملف واحد يفتح صور التصوير المقطعي والرنين والأشعة السينية وPET في المتصفح. لا يحتاج إلى تثبيت. لا تُرفع الصور وتبقى على جهازك. للمراجعة فقط وليس للتشخيص.
+**[⬇️ تنزيل (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- العنوان: https://yemlihaenestuten.github.io/dicom-viewer/
-- أو نزّل `DICOM_Goruntuleyici.html` وافتحه بالمتصفح.
+<div dir="rtl">
 
-**الميزات:** ثلاثة مستويات (MPR)، شبكة السلاسل، دمج PET/CT وSUV، القياس بالقطع الناقص والكرة، المقطع السميك (MIP/MinIP)، بنى RT والجرعة، DVH، مقياس الزوايا، 17 لغة، العمل دون اتصال والتحديث.
+عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
-الملاحظات: yemlihaenestutenwork@gmail.com · من تطوير Yemliha Enes Tüten، خبير الفيزياء الطبية
+**المنصات المدعومة:** Windows وmacOS وAndroid وiPhone وiPad. Chrome وSafari وEdge وFirefox.
+
+### طريقة البدء
+
+- يمكن فتحه مباشرة من عنوان الويب: https://yemlihaenestuten.github.io/dicom-viewer/
+- أو نزّل ملف HTML من رابط **تنزيل** أعلاه وافتحه في المتصفح. على iPhone وiPad افتح الملف باستخدام Safari.
+
+### الميزات
+
+- ملفات DICOM للتصوير المقطعي والرنين المغناطيسي والأشعة السينية وPET والعلاج الإشعاعي. التحميل من ZIP و7z والمجلدات. صور مضغوطة بصيغ JPEG وJPEG-LS وJPEG 2000
+- المستويات المحوري والإكليلي والسهمي معًا (MPR). تخطيطات شبكية من 1×1 إلى 6×6 ولوحة سلاسل بصور مصغّرة
+- إعدادات نافذة جاهزة، تكبير، تحريك، عكس، خطوط تحديد الموضع، مزامنة المقاطع، عرض متتابع ومقطع سميك (متوسط، MIP، MinIP)
+- مسطرة وعلامات وقياس بالقطع الناقص والكرة (المتوسط، الانحراف المعياري، الأدنى، الأعلى، المساحة، الحجم)
+- دمج PET/CT مع محاذاة يدوية. SUV (SUVbw) وSUVmax وMTV وTLG
+- محيطات بنى العلاج الإشعاعي (RTSTRUCT)، جرعة العلاج الإشعاعي (RTDOSE) ملونة أو بخطوط تساوي الجرعة، بيانات خطة العلاج (RTPLAN) واتجاهات الحزم
+- رسم المحيطات بالقلم، والاستيفاء بين المقاطع، وحساب الحجم
+- DVH (Dmin وDmean وDmax وD98 وD95 وD50 وD2 وV95% وV100%). مقارنة خطتين مع خريطة فرق الجرعة. تقييم قيود الجرعة لـ QUANTEC بالأخضر والأحمر
+- مقياسا الزاوية Varian وElekta
+- الحفظ بصيغة PNG، تقرير قابل للطباعة، إخفاء أسماء المرضى، نسخ الوسوم وجداول DVH بصيغة CSV
+- يعمل دون اتصال بعد الزيارة الأولى، ويحدّث نفسه، ويمكن إضافته إلى الشاشة الرئيسية للهاتف
+- واجهة بـ 17 لغة، مع تخطيط من اليمين إلى اليسار للعربية والفارسية
+
+### لقطات الشاشة
+
+</div>
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="بنى العلاج الإشعاعي والجرعة واتجاهات الحزم في ثلاثة مستويات"><br><sub>بنى العلاج الإشعاعي والجرعة واتجاهات الحزم في ثلاثة مستويات</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="دمج PET/CT مع قياس الكرة: SUVmax وMTV وTLG"><br><sub>دمج PET/CT مع قياس الكرة: SUVmax وMTV وTLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="تخطيط شبكي لعدة سلاسل"><br><sub>تخطيط شبكي لعدة سلاسل</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="مقارنة DVH لخطتين وقيود الجرعة"><br><sub>مقارنة DVH لخطتين وقيود الجرعة</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="واجهة الهاتف"><br><sub>واجهة الهاتف</sub></p>
+
+<div dir="rtl">
+
+### الترخيص
+
+منشور بموجب [ترخيص MIT](LICENSE). مفكك ترميز JPEG 2000 مأخوذ من Mozilla pdf.js (Apache 2.0)؛ انظر [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+للتواصل والملاحظات: yemlihaenestutenwork@gmail.com  
+**من تطوير الفيزيائي الطبي Yemliha Enes Tüten.**
+
+</div>
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="fr"></a>
 
-# Visionneuse DICOM (V.6)
+## Français · Visionneuse DICOM (V.7)
 
-Visionneuse DICOM gratuite en un seul fichier qui ouvre les images scanner, IRM, radiographie et TEP dans le navigateur. Sans installation. Les images ne sont pas envoyées et restent sur votre appareil. Pour consultation uniquement, pas pour le diagnostic.
+**[⬇️ Télécharger (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Adresse web : https://yemlihaenestuten.github.io/dicom-viewer/
-- Ou téléchargez `DICOM_Goruntuleyici.html` et ouvrez-le dans le navigateur.
+Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
-**Fonctions :** 3 plans (MPR), grille de séries, fusion TEP/scanner et SUV, mesures ellipse et sphère, coupe épaisse (MIP/MinIP), structures et dose RT, HDV, échelle d'angle, 17 langues, usage hors ligne et mise à jour.
+**Plateformes prises en charge :** Windows, macOS, Android, iPhone et iPad. Chrome, Safari, Edge et Firefox.
 
-Retours : yemlihaenestutenwork@gmail.com · Développé par Yemliha Enes Tüten, expert en physique médicale
+### Prise en main
+
+- Ouverture directe depuis l'adresse web : https://yemlihaenestuten.github.io/dicom-viewer/
+- Vous pouvez aussi télécharger le fichier HTML avec le lien **Télécharger** ci-dessus et l'ouvrir dans un navigateur. Sur iPhone et iPad, ouvrez le fichier avec Safari.
+
+### Fonctionnalités
+
+- Fichiers DICOM de TDM, IRM, radiographie, TEP et RT. Chargement depuis ZIP, 7z et dossiers. Images compressées JPEG, JPEG-LS et JPEG 2000
+- Plans axial, coronal et sagittal simultanés (MPR). Grilles de 1×1 à 6×6 et panneau des séries avec miniatures
+- Préréglages de fenêtre, zoom, déplacement, inversion, lignes de repérage, synchronisation des coupes, ciné et coupe épaisse (Moyenne, MIP, MinIP)
+- Règle, repères et mesures par ellipse et sphère (moyenne, écart type, minimum, maximum, surface, volume)
+- Fusion TEP/TDM avec recalage manuel. SUV (SUVbw), SUVmax, MTV et TLG
+- Contours des structures de RT (RTSTRUCT), dose de RT (RTDOSE) en couleur ou en isodoses, données du plan de RT (RTPLAN) et directions des faisceaux
+- Contourage au crayon, interpolation entre les coupes et calcul du volume
+- HDV (Dmin, Dmoy, Dmax, D98, D95, D50, D2, V95%, V100%). Comparaison de deux plans avec carte des différences de dose. Évaluation vert/rouge des contraintes de dose QUANTEC
+- Échelles d'angles Varian et Elekta
+- Export PNG, rapport imprimable, masquage des noms des patients, copie des balises et des tableaux HDV au format CSV
+- Fonctionne hors ligne après la première visite, se met à jour automatiquement et peut être ajoutée à l'écran d'accueil du téléphone
+- Interface en 17 langues, avec mise en page de droite à gauche pour l'arabe et le persan
+
+### Captures d'écran
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="Structures de RT, dose et directions des faisceaux dans les trois plans"><br><sub>Structures de RT, dose et directions des faisceaux dans les trois plans</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Fusion TEP/TDM et mesure dans une sphère : SUVmax, MTV et TLG"><br><sub>Fusion TEP/TDM et mesure dans une sphère : SUVmax, MTV et TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Grille avec plusieurs séries"><br><sub>Grille avec plusieurs séries</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Comparaison des HDV de deux plans et contraintes de dose"><br><sub>Comparaison des HDV de deux plans et contraintes de dose</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Affichage sur téléphone"><br><sub>Affichage sur téléphone</sub></p>
+
+### Licence
+
+Publié sous [licence MIT](LICENSE). Le décodeur JPEG 2000 provient de Mozilla pdf.js (Apache 2.0) ; voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contact et commentaires : yemlihaenestutenwork@gmail.com  
+**Développé par le physicien médical Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="pt"></a>
 
-# Visualizador DICOM (V.6)
+## Português · Visualizador DICOM (V.7)
 
-Visualizador DICOM gratuito de um único arquivo que abre imagens de TC, RM, raio X e PET no navegador. Sem instalação. As imagens não são enviadas e ficam no seu dispositivo. Apenas para revisão, não para diagnóstico.
+**[⬇️ Baixar (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Endereço web: https://yemlihaenestuten.github.io/dicom-viewer/
-- Ou baixe `DICOM_Goruntuleyici.html` e abra no navegador.
+Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
-**Recursos:** 3 planos (MPR), grade de séries, fusão PET/TC e SUV, medição com elipse e esfera, corte espesso (MIP/MinIP), estruturas e dose RT, HDV, escala de ângulo, 17 idiomas, uso offline e atualização.
+**Plataformas compatíveis:** Windows, macOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
 
-Contato: yemlihaenestutenwork@gmail.com · Desenvolvido por Yemliha Enes Tüten, especialista em física médica
+### Como começar
+
+- Abra diretamente pelo endereço web: https://yemlihaenestuten.github.io/dicom-viewer/
+- Ou baixe o arquivo HTML pelo link **Baixar** acima e abra-o em um navegador. No iPhone e no iPad, abra o arquivo com o Safari.
+
+### Recursos
+
+- Arquivos DICOM de TC, RM, raios X, PET e RT. Carregamento de ZIP, 7z e pastas. Imagens comprimidas JPEG, JPEG-LS e JPEG 2000
+- Planos axial, coronal e sagital ao mesmo tempo (MPR). Grades de 1×1 a 6×6 e painel de séries com miniaturas
+- Predefinições de janela, zoom, deslocamento, inversão, linhas localizadoras, sincronização de cortes, cine e corte espesso (Média, MIP, MinIP)
+- Régua, marcadores e medições com elipse e esfera (média, desvio padrão, mínimo, máximo, área, volume)
+- Fusão PET/TC com alinhamento manual. SUV (SUVbw), SUVmáx, MTV e TLG
+- Contornos de estruturas de RT (RTSTRUCT), dose de RT (RTDOSE) em cores ou isodoses, dados do plano de RT (RTPLAN) e direções dos campos
+- Contorno com caneta, interpolação entre cortes e cálculo de volume
+- HDV (Dmín, Dmédia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparação de dois planos com mapa de diferença de dose. Avaliação em verde/vermelho das restrições de dose do QUANTEC
+- Escalas de ângulo Varian e Elekta
+- Exportação em PNG, relatório para impressão, ocultação de nomes de pacientes e cópia de tags e tabelas HDV em CSV
+- Funciona offline após o primeiro acesso, atualiza-se sozinho e pode ser adicionado à tela inicial do telefone
+- Interface em 17 idiomas, com layout da direita para a esquerda em árabe e persa
+
+### Capturas de tela
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="Estruturas de RT, dose e direções dos campos em três planos"><br><sub>Estruturas de RT, dose e direções dos campos em três planos</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Fusão PET/TC com medição em esfera: SUVmáx, MTV e TLG"><br><sub>Fusão PET/TC com medição em esfera: SUVmáx, MTV e TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Grade com várias séries"><br><sub>Grade com várias séries</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Comparação de HDV de dois planos e restrições de dose"><br><sub>Comparação de HDV de dois planos e restrições de dose</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Layout no telefone"><br><sub>Layout no telefone</sub></p>
+
+### Licença
+
+Distribuído sob a [Licença MIT](LICENSE). O decodificador JPEG 2000 vem do Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contato e sugestões: yemlihaenestutenwork@gmail.com  
+**Desenvolvido pelo físico médico Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="ru"></a>
 
-# DICOM-просмотрщик (V.6)
+## Русский · DICOM-просмотрщик (V.7)
 
-Бесплатный DICOM-просмотрщик в одном файле, открывающий изображения КТ, МРТ, рентгена и ПЭТ в браузере. Установка не нужна. Изображения не загружаются и остаются на вашем устройстве. Только для просмотра, не для диагностики.
+**[⬇️ Скачать (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Работает на:** Windows, Mac, iPhone, iPad и Android. Chrome, Safari, Edge и Firefox.
+Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
-## Как открыть
-- Веб-адрес: https://yemlihaenestuten.github.io/dicom-viewer/
-- Или скачайте файл `DICOM_Goruntuleyici.html` и откройте его в браузере. На iPhone и iPad не открывайте файл в предпросмотре приложения «Файлы», а откройте его в Safari.
+**Поддерживаемые платформы:** Windows, macOS, Android, iPhone и iPad. Chrome, Safari, Edge и Firefox.
 
-## Как пользоваться
-1. Кнопкой **Добавить ZIP** выберите файлы DICOM или один ZIP. Кнопкой **Добавить папку** загрузите папку целиком. Можно добавлять сколько угодно.
-2. Серии показаны с миниатюрами. В списке **Раскладка** выберите сетку от 1×1 до 6×6 и перетащите серии в ячейки.
-3. Листайте срезы колесом мыши или пальцем. Двойной щелчок по ячейке открывает серию в 3 плоскостях.
-4. Чтобы перейти к новому пациенту, нажмите **Удалить изображения**.
+### Начало работы
 
-## Возможности
-- Аксиальная, корональная и сагиттальная плоскости одновременно
-- Панель серий, сетка, линия локализатора, синхронизация срезов
-- Масштаб, сдвиг, уровень и ширина окна (готовые пресеты КТ, МР, ПЭТ)
-- Линейка для измерений в мм
-- Метки. Все метки перечислены внизу с названием изображения и остаются при закрытии серии
-- Слияние ПЭТ/КТ с ручным совмещением
-- Кнопка **Угол**: шкала 0–360° по краям изображения. Varian (180° внизу) и Elekta (0° внизу)
-- Вкладка **RT**: контуры RT-структур (RTSTRUCT), RT-доза (RTDOSE) цветом или изодозами, DVH для структур (объём, Dmin, Dср, Dmax, D98, D95, D50, D2, V95%, V100%)
-- Значения PET в SUV (SUVbw). Если в файле нет веса, он вводится в настройках
-- Измерения **Эллипсом** и **Сферой**: среднее, стандартное отклонение, минимум, максимум, площадь или объём. SUVmax для PET при слиянии
-- **Воспроизвести** (кино), **Толстый срез** (Среднее, MIP, MinIP), копирование тегов
-- Кнопка **Исходный вид** и подсказки при наведении мыши
-- На компьютере всё на одной странице без прокрутки. Метки и теги — в боковой панели по кнопке **Метки / Теги**
-- Интерфейс на 17 языках
+- Откройте программу по веб-адресу: https://yemlihaenestuten.github.io/dicom-viewer/
+- Либо скачайте HTML-файл по ссылке **Скачать** выше и откройте его в браузере. На iPhone и iPad открывайте файл в Safari.
 
-## Работа офлайн и обновление
-Если один раз открыть веб-адрес при наличии интернета, дальше программа работает и без него. Кнопка **Обновить** внизу страницы проверяет наличие новой версии и скачивает её. Она предупреждает, что загруженные изображения будут закрыты. После обновления программа снова работает офлайн. Если открыть `DICOM_Goruntuleyici.html` как отдельный файл, кнопка **Обновить** скачивает новую версию и сохраняет её под именем `DICOM GÖRÜNTÜLEYİCİ_дата_версия.html`. В первую минуту после запуска программа проверяет и сама и спрашивает перед скачиванием, затем — только по кнопке. Без интернета рядом с кнопкой появляется **Офлайн**. После каждого обновления открывается окно **Что нового**; если отметить **Больше не показывать**, для этой версии оно не откроется. Чтобы добавить на главный экран, в Safari на iPhone/iPad используйте **Поделиться > На экран «Домой»**, в Chrome на Android — **⋮ > Добавить на главный экран**.
+### Возможности
 
-## Обратная связь
-Не хватает функции или нашли ошибку? yemlihaenestutenwork@gmail.com
+- DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и RT. Загрузка из ZIP, 7z и папок. Сжатые изображения JPEG, JPEG-LS и JPEG 2000
+- Аксиальная, корональная и сагиттальная плоскости одновременно (MPR). Сетки от 1×1 до 6×6 и панель серий с миниатюрами
+- Готовые настройки окна, масштаб, сдвиг, инверсия, линии локализации, синхронизация срезов, кино-режим и толстый срез (Среднее, MIP, MinIP)
+- Линейка, метки, измерения эллипсом и сферой (среднее, стандартное отклонение, минимум, максимум, площадь, объём)
+- Совмещение ПЭТ/КТ с ручным выравниванием. SUV (SUVbw), SUVmax, MTV и TLG
+- Контуры RT-структур (RTSTRUCT), доза (RTDOSE) в цвете или изодозами, данные RT-плана (RTPLAN) и направления пучков
+- Оконтуривание карандашом, интерполяция между срезами и расчёт объёма
+- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Сравнение двух планов с картой разности доз. Оценка дозовых ограничений QUANTEC зелёным и красным
+- Шкалы углов Varian и Elekta
+- Сохранение в PNG, печатный отчёт, скрытие имён пациентов, копирование тегов и таблиц DVH в CSV
+- Работает без интернета после первого открытия, обновляется самостоятельно и добавляется на главный экран телефона
+- Интерфейс на 17 языках, для арабского и персидского — справа налево
 
-Разработал Yemliha Enes Tüten, специалист по медицинской физике
+### Снимки экрана
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="RT-структуры, доза и направления пучков в трёх плоскостях"><br><sub>RT-структуры, доза и направления пучков в трёх плоскостях</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Совмещение ПЭТ/КТ и измерение сферой: SUVmax, MTV и TLG"><br><sub>Совмещение ПЭТ/КТ и измерение сферой: SUVmax, MTV и TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Сетка с несколькими сериями"><br><sub>Сетка с несколькими сериями</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Сравнение DVH двух планов и дозовые ограничения"><br><sub>Сравнение DVH двух планов и дозовые ограничения</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Вид на телефоне"><br><sub>Вид на телефоне</sub></p>
+
+### Лицензия
+
+Распространяется по [лицензии MIT](LICENSE). Декодер JPEG 2000 взят из Mozilla pdf.js (Apache 2.0); см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Контакты и отзывы: yemlihaenestutenwork@gmail.com  
+**Разработал медицинский физик Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="de"></a>
 
-# DICOM-Betrachter (V.6)
+## Deutsch · DICOM-Betrachter (V.7)
 
-Ein kostenloser Ein-Datei-DICOM-Betrachter, der CT-, MR-, Röntgen- und PET-Bilder im Browser öffnet. Keine Installation nötig. Bilder werden nicht hochgeladen und bleiben auf Ihrem Gerät. Nur zur Ansicht, nicht zur Diagnose.
+**[⬇️ Herunterladen (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Läuft auf:** Windows, Mac, iPhone, iPad und Android. Chrome, Safari, Edge und Firefox.
+Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
-## So öffnen Sie es
-- Webadresse: https://yemlihaenestuten.github.io/dicom-viewer/
-- Oder laden Sie `DICOM_Goruntuleyici.html` herunter und öffnen Sie die Datei im Browser. Auf iPhone und iPad die Datei nicht in der Vorschau der Dateien-App öffnen, sondern mit Safari.
+**Unterstützte Plattformen:** Windows, macOS, Android, iPhone und iPad. Chrome, Safari, Edge und Firefox.
 
-## Anleitung
-1. Mit **ZIP hinzufügen** wählen Sie DICOM-Dateien oder eine einzelne ZIP. Mit **Ordner hinzufügen** laden Sie einen ganzen Ordner. Sie können beliebig viel hinzufügen.
-2. Die Serien erscheinen mit Vorschaubildern. Wählen Sie in der Liste **Layout** ein Raster von 1×1 bis 6×6. Ziehen Sie Serien in die Felder.
-3. Blättern Sie mit dem Mausrad oder dem Finger durch die Schichten. Ein Doppelklick auf ein Feld öffnet die Serie in 3 Ebenen.
-4. Mit **Bilder entfernen** wechseln Sie zu einem neuen Patienten.
+### Erste Schritte
 
-## Funktionen
-- Axiale, koronale und sagittale Ebene gleichzeitig
-- Serienpanel, Rasteransicht, Localizer-Linie, Schichtsynchronisation
-- Zoom, Verschieben, Fensterlage und -breite (fertige CT-, MR-, PET-Voreinstellungen)
-- Lineal zum Messen in mm
-- Markierungen. Alle Markierungen stehen mit dem Bildnamen unten und bleiben beim Schließen einer Serie erhalten
-- PET/CT-Fusion mit manueller Ausrichtung
-- Schaltfläche **Winkel**: Skala von 0 bis 360° am Bildrand. Varian (180° unten) und Elekta (0° unten)
-- Registerkarte **RT**: Konturen der RT-Struktur (RTSTRUCT), RT-Dosis (RTDOSE) farbig oder als Isodosenlinien, DVH der Strukturen (Volumen, Dmin, Dmittel, Dmax, D98, D95, D50, D2, V95%, V100%)
-- PET-Werte als SUV (SUVbw). Fehlt das Gewicht in der Datei, wird es in den Einstellungen eingegeben
-- Messungen mit **Ellipse** und **Kugel**: Mittelwert, Standardabweichung, Minimum, Maximum, Fläche oder Volumen. SUVmax des PET in der Fusion
-- **Abspielen** (Cine), **Schichtdicke** (Mittelwert, MIP, MinIP), Tags kopieren
-- Schaltfläche **Ausgangsansicht** und Hinweise beim Überfahren mit der Maus
-- Am Desktop alles auf einer Seite ohne Scrollen. Markierungen und Tags im Seitenfeld über **Markierungen / Tags**
-- Oberfläche in 17 Sprachen
+- Direkt über die Webadresse öffnen: https://yemlihaenestuten.github.io/dicom-viewer/
+- Alternativ die HTML-Datei über den Link **Herunterladen** oben laden und im Browser öffnen. Auf iPhone und iPad die Datei mit Safari öffnen.
 
-## Offline-Nutzung und Updates
-Nachdem die Webadresse einmal mit Internet geöffnet wurde, läuft das Programm auch ohne Internet. Die Schaltfläche **Aktualisieren** unten auf der Seite prüft, ob es eine neue Version gibt, und lädt sie herunter. Sie warnt, dass geladene Bilder geschlossen werden. Nach dem Update läuft das Programm wieder offline. Wird `DICOM_Goruntuleyici.html` als einzelne Datei geöffnet, lädt **Aktualisieren** die neue Version herunter und speichert sie als `DICOM GÖRÜNTÜLEYİCİ_Datum_Version.html`. In der ersten Minute nach dem Öffnen prüft das Programm auch selbst und fragt vor dem Herunterladen, danach nur noch über die Schaltfläche. Ohne Internet steht neben der Schaltfläche **Offline**. Nach jedem Update öffnet sich **Neuigkeiten**; mit **Nicht mehr anzeigen** bleibt es für diese Version geschlossen. Zum Startbildschirm hinzufügen: auf iPhone/iPad in Safari **Teilen > Zum Home-Bildschirm**, auf Android in Chrome **⋮ > Zum Startbildschirm hinzufügen**.
+### Funktionen
 
-## Rückmeldung
-Eine Funktion fehlt oder ein Fehler aufgefallen? yemlihaenestutenwork@gmail.com
+- DICOM-Dateien aus CT, MR, Röntgen, PET und RT. Laden aus ZIP, 7z und Ordnern. Komprimierte JPEG-, JPEG-LS- und JPEG-2000-Bilder
+- Axiale, koronale und sagittale Ebene gleichzeitig (MPR). Rasteransichten von 1×1 bis 6×6 und Serienleiste mit Vorschaubildern
+- Fenstervorgaben, Zoom, Verschieben, Invertieren, Lokalisierungslinien, Schichtsynchronisation, Cine und Schichtdicke (Mittelwert, MIP, MinIP)
+- Lineal, Markierungen sowie Ellipsen- und Kugelmessung (Mittelwert, Standardabweichung, Minimum, Maximum, Fläche, Volumen)
+- PET/CT-Fusion mit manueller Ausrichtung. SUV (SUVbw), SUVmax, MTV und TLG
+- Konturen von RT-Strukturen (RTSTRUCT), RT-Dosis (RTDOSE) farbig oder als Isodosen, Angaben zum RT-Plan (RTPLAN) und Feldrichtungen
+- Konturieren mit dem Stift, Interpolation zwischen Schichten und Volumenberechnung
+- DVH (Dmin, Dmittel, Dmax, D98, D95, D50, D2, V95%, V100%). Vergleich zweier Pläne mit Dosisdifferenzkarte. Grün/rot-Bewertung der QUANTEC-Dosisvorgaben
+- Winkelskalen nach Varian und Elekta
+- PNG-Export, druckbarer Bericht, Ausblenden von Patientennamen, Kopieren von Tags und DVH-Tabellen als CSV
+- Funktioniert nach dem ersten Aufruf offline, aktualisiert sich selbst und lässt sich zum Startbildschirm des Telefons hinzufügen
+- Oberfläche in 17 Sprachen, Rechts-nach-links-Layout für Arabisch und Persisch
 
-Entwickelt von Yemliha Enes Tüten, Medizinphysik-Experte
+### Bildschirmfotos
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="RT-Strukturen, Dosis und Feldrichtungen in drei Ebenen"><br><sub>RT-Strukturen, Dosis und Feldrichtungen in drei Ebenen</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/CT-Fusion mit Kugelmessung: SUVmax, MTV und TLG"><br><sub>PET/CT-Fusion mit Kugelmessung: SUVmax, MTV und TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Rasteransicht mit mehreren Serien"><br><sub>Rasteransicht mit mehreren Serien</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="DVH-Vergleich zweier Pläne und Dosisvorgaben"><br><sub>DVH-Vergleich zweier Pläne und Dosisvorgaben</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Ansicht auf dem Telefon"><br><sub>Ansicht auf dem Telefon</sub></p>
+
+### Lizenz
+
+Veröffentlicht unter der [MIT-Lizenz](LICENSE). Der JPEG-2000-Decoder stammt aus Mozilla pdf.js (Apache 2.0); siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com  
+**Entwickelt von Medizinphysiker Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="ja"></a>
 
-# DICOM ビューア (V.6)
+## 日本語 · DICOM ビューア (V.7)
 
-CT、MR、X線、PET画像をブラウザで開く無料の単一ファイルDICOMビューアです。インストールは不要です。画像はアップロードされず、お使いの端末内にとどまります。診断用ではなく閲覧専用です。
+**[⬇️ ダウンロード (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**動作環境：** Windows、Mac、iPhone、iPad、Android。Chrome、Safari、Edge、Firefox。
+CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
-## 開き方
-- Webアドレス：https://yemlihaenestuten.github.io/dicom-viewer/
-- または `DICOM_Goruntuleyici.html` をダウンロードしてブラウザで開きます。iPhoneとiPadでは「ファイル」アプリのプレビューで開かず、Safariで開いてください。
+**対応環境：** Windows、macOS、Android、iPhone、iPad。Chrome、Safari、Edge、Firefox。
 
-## 使い方
-1. **ZIPを追加**でDICOMファイルまたは1つのZIPを選択します。**フォルダを追加**でフォルダ全体を読み込めます。いくつでも追加できます。
-2. シリーズはサムネイル付きで一覧表示されます。**レイアウト**のリストで1×1から6×6のグリッドを選び、シリーズをセルにドラッグします。
-3. マウスホイールまたは指でスライスをスクロールします。セルをダブルクリックするとそのシリーズが3断面で開きます。
-4. 新しい患者に切り替えるには**画像を削除**ボタンを押します。
+### 使い始め方
 
-## 機能
-- アキシャル、コロナル、サジタルの3断面を同時表示
-- シリーズパネル、グリッド表示、ローカライザ線、スライス同期
-- ズーム、パン、ウィンドウレベルと幅（CT、MR、PETのプリセット付き）
-- 定規でmm単位の計測
-- マーカー。すべてのマーカーが画像名とともに下部に一覧表示され、シリーズを閉じても残ります
-- PET/CTフュージョンと手動位置合わせ
-- **角度**ボタン：画像の端に0〜360°の目盛り。Varian（180°が下）とElekta（0°が下）
-- **RT**タブ：RTストラクチャ(RTSTRUCT)の輪郭、RT線量(RTDOSE)のカラー表示または等線量曲線、ストラクチャごとのDVH(体積、Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%)
-- PETの値をSUV(SUVbw)で表示。ファイルに体重がない場合は設定で入力
-- **楕円**と**球**の計測：平均、標準偏差、最小、最大、面積または体積。フュージョンではPETのSUVmax
-- **再生**(シネ)、**スラブ**(平均、MIP、MinIP)、タグのコピー
-- **初期表示**ボタンとマウスオーバーの説明
-- デスクトップではどの画面でも1ページ、スクロール不要。マーカーとタグは**マーカー / タグ**ボタンのサイドパネルに
-- 17言語のインターフェース
+- Web アドレスから直接開けます：https://yemlihaenestuten.github.io/dicom-viewer/
+- または上の**ダウンロード**リンクから HTML ファイルを保存し、ブラウザで開いてください。iPhone と iPad では Safari で開いてください。
 
-## オフライン利用と更新
-Webアドレスをインターネット接続中に一度開くと、その後はインターネットなしでも動作します。ページ下部の**更新**ボタンは新しいバージョンを確認してダウンロードします。読み込んだ画像が閉じられる旨の警告が表示されます。更新後も引き続きオフラインで動作します。`DICOM_Goruntuleyici.html`を単一ファイルとして開いた場合、**更新**ボタンは新しいバージョンをダウンロードし`DICOM GÖRÜNTÜLEYİCİ_日付_バージョン.html`という名前で保存します。起動後の最初の1分間はプログラム自身も確認し、ダウンロード前に確認を求めます。その後はボタンでのみ確認します。インターネットがないとボタンの横に**オフライン**と表示されます。更新のたびに**新機能**ウィンドウが開き、**今後表示しない**にチェックするとそのバージョンでは開きません。ホーム画面に追加するには、iPhone/iPadのSafariで**共有 > ホーム画面に追加**、AndroidのChromeで**⋮ > ホーム画面に追加**を使用します。
+### 機能
 
-## フィードバック
-不足している機能や不具合がありましたらご連絡ください：yemlihaenestutenwork@gmail.com
+- CT、MR、X 線、PET、RT の DICOM ファイル。ZIP、7z、フォルダからの読み込み。JPEG、JPEG-LS、JPEG 2000 の圧縮画像
+- アキシャル、コロナル、サジタルの同時表示（MPR）。1×1 から 6×6 のグリッド表示とサムネイル付きシリーズパネル
+- ウィンドウプリセット、拡大、移動、反転、ローカライザー線、スライス同期、シネ、スラブ（平均、MIP、MinIP）
+- 定規、マーカー、楕円と球による計測（平均、標準偏差、最小、最大、面積、体積）
+- 手動位置合わせ付き PET/CT フュージョン。SUV（SUVbw）、SUVmax、MTV、TLG
+- RT 構造（RTSTRUCT）の輪郭、RT 線量（RTDOSE）のカラー表示または等線量曲線、RT プラン（RTPLAN）の情報とビーム方向
+- ペンによる輪郭作成、スライス間補間、体積計算
+- DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。線量差分マップによる 2 プランの比較。QUANTEC 線量制約の緑/赤評価
+- Varian と Elekta の角度スケール
+- PNG 保存、印刷用レポート、患者名の非表示、タグと DVH 表の CSV コピー
+- 初回表示後はオフラインで動作し、自動で更新され、スマートフォンのホーム画面に追加できます
+- 17 言語のインターフェース。アラビア語とペルシア語は右から左のレイアウト
 
-開発：医学物理専門家 Yemliha Enes Tüten
+### スクリーンショット
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="3 断面での RT 構造、線量、ビーム方向"><br><sub>3 断面での RT 構造、線量、ビーム方向</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/CT フュージョンと球計測：SUVmax、MTV、TLG"><br><sub>PET/CT フュージョンと球計測：SUVmax、MTV、TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="複数シリーズのグリッド表示"><br><sub>複数シリーズのグリッド表示</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="2 プランの DVH 比較と線量制約"><br><sub>2 プランの DVH 比較と線量制約</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="スマートフォン表示"><br><sub>スマートフォン表示</sub></p>
+
+### ライセンス
+
+[MIT ライセンス](LICENSE)で公開されています。JPEG 2000 デコーダーは Mozilla pdf.js（Apache 2.0）に由来します。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) をご覧ください。
+
+お問い合わせ・ご意見：yemlihaenestutenwork@gmail.com  
+**医学物理士 Yemliha Enes Tüten が開発しました。**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="fa"></a>
 
-# نمایشگر DICOM (V.6)
+## فارسی · نمایشگر DICOM (V.7)
 
-نمایشگر رایگان و تک‌فایلی DICOM که تصاویر CT، MR، رادیوگرافی و PET را در مرورگر باز می‌کند. نیازی به نصب نیست. تصاویر بارگذاری نمی‌شوند و روی دستگاه شما می‌مانند. فقط برای مشاهده است، نه برای تشخیص.
+**[⬇️ دانلود (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- نشانی وب: https://yemlihaenestuten.github.io/dicom-viewer/
-- یا `DICOM_Goruntuleyici.html` را دانلود کنید و با مرورگر باز کنید.
+<div dir="rtl">
 
-**امکانات:** سه صفحه (MPR)، شبکه سری‌ها، فیوژن PET/CT و SUV، اندازه‌گیری با بیضی و کره، برش ضخیم (MIP/MinIP)، ساختارها و دوز RT، DVH، مقیاس زاویه، ۱۷ زبان، کار آفلاین و به‌روزرسانی.
+نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
-بازخورد: yemlihaenestutenwork@gmail.com · ساخته‌شده توسط Yemliha Enes Tüten، متخصص فیزیک پزشکی
+**سکوهای پشتیبانی‌شده:** Windows، macOS، Android، iPhone و iPad. Chrome، Safari، Edge و Firefox.
+
+### شروع کار
+
+- مستقیم از نشانی وب باز کنید: https://yemlihaenestuten.github.io/dicom-viewer/
+- یا فایل HTML را با پیوند **دانلود** بالا دریافت کنید و در مرورگر باز کنید. در iPhone و iPad فایل را با Safari باز کنید.
+
+### قابلیت‌ها
+
+- فایل‌های DICOM سی‌تی، MR، رادیوگرافی، PET و پرتودرمانی. بارگذاری از ZIP، 7z و پوشه. تصاویر فشرده JPEG، JPEG-LS و JPEG 2000
+- نماهای محوری، کرونال و ساژیتال به‌طور هم‌زمان (MPR). چیدمان شبکه‌ای از ۱×۱ تا ۶×۶ و پنل سری‌ها با تصاویر کوچک
+- تنظیمات آماده پنجره، بزرگ‌نمایی، جابه‌جایی، وارونه‌سازی، خطوط مکان‌یاب، همگام‌سازی برش‌ها، پخش پیاپی و برش ضخیم (میانگین، MIP، MinIP)
+- خط‌کش، نشانه‌گذاری و اندازه‌گیری با بیضی و کره (میانگین، انحراف معیار، کمینه، بیشینه، مساحت، حجم)
+- هم‌جوشی PET/CT با هم‌ترازی دستی. SUV (SUVbw)، SUVmax، MTV و TLG
+- کانتورهای ساختارهای پرتودرمانی (RTSTRUCT)، دوز پرتودرمانی (RTDOSE) به‌صورت رنگی یا خطوط هم‌دوز، اطلاعات طرح درمان (RTPLAN) و جهت میدان‌ها
+- کانتورگذاری با قلم، درون‌یابی میان برش‌ها و محاسبه حجم
+- DVH (Dmin، Dmean، Dmax، D98، D95، D50، D2، V95%، V100%). مقایسه دو طرح با نقشه تفاوت دوز. ارزیابی سبز/قرمز محدودیت‌های دوز QUANTEC
+- مقیاس‌های زاویه Varian و Elekta
+- ذخیره PNG، گزارش قابل چاپ، پنهان کردن نام بیماران، کپی تگ‌ها و جدول‌های DVH به‌صورت CSV
+- پس از نخستین بازدید بدون اینترنت کار می‌کند، خودکار به‌روز می‌شود و به صفحه اصلی تلفن افزودنی است
+- رابط کاربری به ۱۷ زبان، با چیدمان راست‌به‌چپ برای عربی و فارسی
+
+### تصاویر صفحه
+
+</div>
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="ساختارهای پرتودرمانی، دوز و جهت میدان‌ها در سه نما"><br><sub>ساختارهای پرتودرمانی، دوز و جهت میدان‌ها در سه نما</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="هم‌جوشی PET/CT و اندازه‌گیری کره: SUVmax، MTV و TLG"><br><sub>هم‌جوشی PET/CT و اندازه‌گیری کره: SUVmax، MTV و TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="چیدمان شبکه‌ای چند سری"><br><sub>چیدمان شبکه‌ای چند سری</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="مقایسه DVH دو طرح و محدودیت‌های دوز"><br><sub>مقایسه DVH دو طرح و محدودیت‌های دوز</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="نمای تلفن"><br><sub>نمای تلفن</sub></p>
+
+<div dir="rtl">
+
+### مجوز
+
+تحت [مجوز MIT](LICENSE) منتشر شده است. رمزگشای JPEG 2000 از Mozilla pdf.js (Apache 2.0) گرفته شده است؛ به [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) مراجعه کنید.
+
+تماس و بازخورد: yemlihaenestutenwork@gmail.com  
+**ساخته‌شده توسط فیزیک‌دان پزشکی Yemliha Enes Tüten.**
+
+</div>
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="ko"></a>
 
-# DICOM 뷰어 (V.6)
+## 한국어 · DICOM 뷰어 (V.7)
 
-CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM 뷰어입니다. 설치가 필요 없습니다. 이미지는 업로드되지 않고 기기에 남습니다. 진단용이 아니라 열람용입니다.
+**[⬇️ 다운로드 (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**사용 환경:** Windows, Mac, iPhone, iPad, Android. Chrome, Safari, Edge, Firefox.
+CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
-## 여는 방법
-- 웹 주소: https://yemlihaenestuten.github.io/dicom-viewer/
-- 또는 `DICOM_Goruntuleyici.html` 파일을 내려받아 브라우저로 여세요. iPhone과 iPad에서는 파일 앱 미리보기로 열지 말고 Safari로 여세요.
+**지원 플랫폼:** Windows, macOS, Android, iPhone, iPad. Chrome, Safari, Edge, Firefox.
 
-## 사용 방법
-1. **ZIP 추가**로 DICOM 파일 또는 ZIP 하나를 선택하세요. **폴더 추가**로 폴더 전체를 불러올 수 있습니다. 원하는 만큼 추가할 수 있습니다.
-2. 시리즈가 썸네일과 함께 나열됩니다. **레이아웃** 목록에서 1×1부터 6×6까지 격자를 선택하고 시리즈를 칸으로 끌어다 놓으세요.
-3. 마우스 휠이나 손가락으로 슬라이스를 넘기세요. 칸을 더블클릭하면 해당 시리즈가 3개 평면으로 열립니다.
-4. 새 환자로 넘어가려면 **이미지 제거** 버튼을 누르세요.
+### 시작하기
 
-## 기능
-- 축상, 관상, 시상 평면 동시 표시
-- 시리즈 패널, 격자 보기, 로컬라이저 선, 슬라이스 동기화
-- 확대, 이동, 윈도우 레벨과 폭(CT, MR, PET 프리셋 제공)
-- 자로 mm 단위 측정
-- 마커. 모든 마커가 이미지 이름과 함께 아래에 나열되며 시리즈를 닫아도 남습니다
-- PET/CT 융합 및 수동 정렬
-- **각도** 버튼: 이미지 가장자리에 0–360° 눈금. Varian(180° 아래)과 Elekta(0° 아래)
-- **RT** 탭: RT 구조(RTSTRUCT) 윤곽, RT 선량(RTDOSE) 컬러 또는 등선량선, 구조별 DVH(체적, Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)
-- PET 값을 SUV(SUVbw)로 표시. 파일에 체중이 없으면 설정에서 입력
-- **타원**과 **구** 측정: 평균, 표준편차, 최소, 최대, 면적 또는 체적. 융합 시 PET SUVmax
-- **재생**(시네), **슬랩**(평균, MIP, MinIP), 태그 복사
-- **초기 화면** 버튼과 마우스 오버 설명
-- 데스크톱에서는 어떤 화면에서도 한 페이지, 스크롤 없음. 마커와 태그는 **마커 / 태그** 버튼의 측면 패널에
-- 17개 언어 인터페이스
+- 웹 주소에서 바로 열 수 있습니다: https://yemlihaenestuten.github.io/dicom-viewer/
+- 또는 위의 **다운로드** 링크로 HTML 파일을 받아 브라우저에서 여십시오. iPhone과 iPad에서는 Safari로 여십시오.
 
-## 오프라인 사용과 업데이트
-웹 주소를 인터넷에 연결된 상태에서 한 번 열면 이후에는 인터넷 없이도 작동합니다. 페이지 아래쪽의 **업데이트** 버튼은 새 버전이 있는지 확인하고 다운로드합니다. 불러온 이미지가 닫힌다는 경고가 표시됩니다. 업데이트 후에도 오프라인으로 작동합니다. `DICOM_Goruntuleyici.html` 파일을 단독으로 열면 **업데이트** 버튼이 새 버전을 다운로드하여 `DICOM GÖRÜNTÜLEYİCİ_날짜_버전.html` 이름으로 저장합니다. 프로그램을 연 후 처음 1분 동안은 스스로도 확인하고 다운로드 전에 묻습니다. 그 후에는 버튼으로만 확인합니다. 인터넷이 없으면 버튼 옆에 **오프라인**이 표시됩니다. 업데이트할 때마다 **새로운 기능** 창이 열리며 **다시 표시하지 않음**을 선택하면 해당 버전에서는 열리지 않습니다. 홈 화면에 추가하려면 iPhone/iPad의 Safari에서 **공유 > 홈 화면에 추가**, Android의 Chrome에서 **⋮ > 홈 화면에 추가**를 사용하세요.
+### 기능
 
-## 의견
-부족한 기능이나 오류가 있으면 알려 주세요: yemlihaenestutenwork@gmail.com
+- CT, MR, X선, PET, RT DICOM 파일. ZIP, 7z, 폴더에서 불러오기. JPEG, JPEG-LS, JPEG 2000 압축 영상
+- 축상, 관상, 시상 단면 동시 표시(MPR). 1×1부터 6×6까지의 격자 배치와 썸네일이 있는 시리즈 패널
+- 창 사전 설정, 확대, 이동, 반전, 위치선, 단면 동기화, 시네 및 슬랩(평균, MIP, MinIP)
+- 자, 마커, 타원 및 구 측정(평균, 표준편차, 최소, 최대, 면적, 체적)
+- 수동 정렬이 가능한 PET/CT 융합. SUV(SUVbw), SUVmax, MTV, TLG
+- RT 구조(RTSTRUCT) 윤곽, 컬러 또는 등선량선으로 표시되는 RT 선량(RTDOSE), RT 계획(RTPLAN) 정보와 빔 방향
+- 펜을 이용한 윤곽 그리기, 단면 간 보간 및 체적 계산
+- DVH(Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). 선량 차이 지도를 이용한 두 계획 비교. QUANTEC 선량 제한의 녹색/빨간색 평가
+- Varian 및 Elekta 각도 눈금
+- PNG 저장, 인쇄용 보고서, 환자 이름 숨기기, 태그와 DVH 표의 CSV 복사
+- 처음 연 후에는 오프라인으로 작동하고, 자동으로 업데이트되며, 휴대전화 홈 화면에 추가할 수 있습니다
+- 17개 언어 인터페이스, 아랍어와 페르시아어는 오른쪽에서 왼쪽 배치
 
-개발: 의학물리 전문가 Yemliha Enes Tüten
+### 스크린샷
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="세 단면의 RT 구조, 선량 및 빔 방향"><br><sub>세 단면의 RT 구조, 선량 및 빔 방향</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/CT 융합과 구 측정: SUVmax, MTV, TLG"><br><sub>PET/CT 융합과 구 측정: SUVmax, MTV, TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="여러 시리즈의 격자 배치"><br><sub>여러 시리즈의 격자 배치</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="두 계획의 DVH 비교와 선량 제한"><br><sub>두 계획의 DVH 비교와 선량 제한</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="휴대전화 화면"><br><sub>휴대전화 화면</sub></p>
+
+### 라이선스
+
+[MIT 라이선스](LICENSE)로 배포됩니다. JPEG 2000 디코더는 Mozilla pdf.js(Apache 2.0)에서 가져왔습니다. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하십시오.
+
+문의 및 의견: yemlihaenestutenwork@gmail.com  
+**의학물리학자 Yemliha Enes Tüten이 개발했습니다.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="it"></a>
 
-# Visualizzatore DICOM (V.6)
+## Italiano · Visualizzatore DICOM (V.7)
 
-Visualizzatore DICOM gratuito in un solo file che apre immagini TC, RM, radiografie e PET nel browser. Senza installazione. Le immagini non vengono caricate e restano sul tuo dispositivo. Solo per consultazione, non per la diagnosi.
+**[⬇️ Scarica (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Indirizzo web: https://yemlihaenestuten.github.io/dicom-viewer/
-- Oppure scarica `DICOM_Goruntuleyici.html` e aprilo con il browser.
+Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
-**Funzioni:** 3 piani (MPR), griglia di serie, fusione PET/TC e SUV, misure con ellisse e sfera, strato spesso (MIP/MinIP), strutture e dose RT, DVH, scala angolare, 17 lingue, uso offline e aggiornamento.
+**Piattaforme supportate:** Windows, macOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
 
-Contatti: yemlihaenestutenwork@gmail.com · Sviluppato da Yemliha Enes Tüten, esperto in fisica medica
+### Come iniziare
+
+- Apertura diretta dall'indirizzo web: https://yemlihaenestuten.github.io/dicom-viewer/
+- In alternativa, scaricare il file HTML con il collegamento **Scarica** qui sopra e aprirlo in un browser. Su iPhone e iPad aprire il file con Safari.
+
+### Funzionalità
+
+- File DICOM di TC, RM, radiografia, PET e RT. Caricamento da ZIP, 7z e cartelle. Immagini compresse JPEG, JPEG-LS e JPEG 2000
+- Piani assiale, coronale e sagittale contemporaneamente (MPR). Griglie da 1×1 a 6×6 e pannello delle serie con miniature
+- Preimpostazioni di finestra, zoom, spostamento, inversione, linee di riferimento, sincronizzazione degli strati, cine e strato spesso (Media, MIP, MinIP)
+- Righello, marcatori e misure con ellisse e sfera (media, deviazione standard, minimo, massimo, area, volume)
+- Fusione PET/TC con allineamento manuale. SUV (SUVbw), SUVmax, MTV e TLG
+- Contorni delle strutture RT (RTSTRUCT), dose RT (RTDOSE) a colori o con isodosi, dati del piano RT (RTPLAN) e direzioni dei fasci
+- Contornamento con la penna, interpolazione tra gli strati e calcolo del volume
+- DVH (Dmin, Dmedia, Dmax, D98, D95, D50, D2, V95%, V100%). Confronto tra due piani con mappa delle differenze di dose. Valutazione verde/rossa dei vincoli di dose QUANTEC
+- Scale angolari Varian ed Elekta
+- Esportazione PNG, referto stampabile, occultamento dei nomi dei pazienti, copia di tag e tabelle DVH in formato CSV
+- Funziona offline dopo la prima visita, si aggiorna automaticamente e può essere aggiunto alla schermata iniziale del telefono
+- Interfaccia in 17 lingue, con layout da destra a sinistra per arabo e persiano
+
+### Schermate
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="Strutture RT, dose e direzioni dei fasci nei tre piani"><br><sub>Strutture RT, dose e direzioni dei fasci nei tre piani</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Fusione PET/TC con misura nella sfera: SUVmax, MTV e TLG"><br><sub>Fusione PET/TC con misura nella sfera: SUVmax, MTV e TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Griglia con più serie"><br><sub>Griglia con più serie</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Confronto DVH di due piani e vincoli di dose"><br><sub>Confronto DVH di due piani e vincoli di dose</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Visualizzazione su telefono"><br><sub>Visualizzazione su telefono</sub></p>
+
+### Licenza
+
+Distribuito con [Licenza MIT](LICENSE). Il decodificatore JPEG 2000 proviene da Mozilla pdf.js (Apache 2.0); vedere [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contatti e segnalazioni: yemlihaenestutenwork@gmail.com  
+**Sviluppato dal fisico medico Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="pl"></a>
 
-# Przeglądarka DICOM (V.6)
+## Polski · Przeglądarka DICOM (V.7)
 
-Bezpłatna przeglądarka DICOM w jednym pliku, która otwiera obrazy TK, MR, RTG i PET w przeglądarce. Bez instalacji. Obrazy nie są wysyłane i zostają na Twoim urządzeniu. Tylko do przeglądania, nie do diagnozy.
+**[⬇️ Pobierz (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Adres: https://yemlihaenestuten.github.io/dicom-viewer/
-- Albo pobierz `DICOM_Goruntuleyici.html` i otwórz w przeglądarce.
+Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
-**Funkcje:** 3 płaszczyzny (MPR), siatka serii, fuzja PET/TK i SUV, pomiary elipsą i kulą, gruba warstwa (MIP/MinIP), struktury i dawka RT, DVH, skala kątów, 17 języków, praca offline i aktualizacja.
+**Obsługiwane platformy:** Windows, macOS, Android, iPhone i iPad. Chrome, Safari, Edge i Firefox.
 
-Kontakt: yemlihaenestutenwork@gmail.com · Autor: Yemliha Enes Tüten, ekspert fizyki medycznej
+### Pierwsze kroki
+
+- Można ją otworzyć bezpośrednio pod adresem: https://yemlihaenestuten.github.io/dicom-viewer/
+- Można też pobrać plik HTML za pomocą łącza **Pobierz** powyżej i otworzyć go w przeglądarce. Na iPhonie i iPadzie plik należy otworzyć w Safari.
+
+### Funkcje
+
+- Pliki DICOM z TK, MR, radiografii, PET i RT. Wczytywanie z ZIP, 7z i folderów. Obrazy skompresowane JPEG, JPEG-LS i JPEG 2000
+- Płaszczyzny osiowa, czołowa i strzałkowa jednocześnie (MPR). Siatki od 1×1 do 6×6 i panel serii z miniaturami
+- Gotowe ustawienia okna, powiększanie, przesuwanie, odwracanie, linie lokalizacyjne, synchronizacja warstw, tryb cine i gruba warstwa (Średnia, MIP, MinIP)
+- Linijka, znaczniki oraz pomiary elipsą i kulą (średnia, odchylenie standardowe, minimum, maksimum, pole, objętość)
+- Fuzja PET/TK z ręcznym dopasowaniem. SUV (SUVbw), SUVmax, MTV i TLG
+- Kontury struktur RT (RTSTRUCT), dawka RT (RTDOSE) w kolorze lub jako izodozy, dane planu RT (RTPLAN) i kierunki wiązek
+- Konturowanie piórem, interpolacja między warstwami i obliczanie objętości
+- DVH (Dmin, Dśr, Dmax, D98, D95, D50, D2, V95%, V100%). Porównanie dwóch planów z mapą różnic dawki. Ocena ograniczeń dawki QUANTEC w kolorach zielonym i czerwonym
+- Skale kątów Varian i Elekta
+- Zapis do PNG, raport do druku, ukrywanie nazwisk pacjentów, kopiowanie tagów i tabel DVH jako CSV
+- Działa offline po pierwszym otwarciu, aktualizuje się samoczynnie i można ją dodać do ekranu głównego telefonu
+- Interfejs w 17 językach, z układem od prawej do lewej dla arabskiego i perskiego
+
+### Zrzuty ekranu
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="Struktury RT, dawka i kierunki wiązek w trzech płaszczyznach"><br><sub>Struktury RT, dawka i kierunki wiązek w trzech płaszczyznach</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Fuzja PET/TK z pomiarem kulą: SUVmax, MTV i TLG"><br><sub>Fuzja PET/TK z pomiarem kulą: SUVmax, MTV i TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Siatka z kilkoma seriami"><br><sub>Siatka z kilkoma seriami</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Porównanie DVH dwóch planów i ograniczenia dawki"><br><sub>Porównanie DVH dwóch planów i ograniczenia dawki</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Widok na telefonie"><br><sub>Widok na telefonie</sub></p>
+
+### Licencja
+
+Udostępniono na [licencji MIT](LICENSE). Dekoder JPEG 2000 pochodzi z Mozilla pdf.js (Apache 2.0); zob. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Kontakt i uwagi: yemlihaenestutenwork@gmail.com  
+**Autor: fizyk medyczny Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="uk"></a>
 
-# Переглядач DICOM (V.6)
+## Українська · Переглядач DICOM (V.7)
 
-Безкоштовний переглядач DICOM в одному файлі, що відкриває знімки КТ, МРТ, рентгену та ПЕТ у браузері. Без встановлення. Зображення не завантажуються й лишаються на вашому пристрої. Лише для перегляду, не для діагностики.
+**[⬇️ Завантажити (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Адреса: https://yemlihaenestuten.github.io/dicom-viewer/
-- Або завантажте `DICOM_Goruntuleyici.html` і відкрийте в браузері.
+Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
-**Можливості:** 3 площини (MPR), сітка серій, злиття ПЕТ/КТ і SUV, вимірювання еліпсом і сферою, товстий зріз (MIP/MinIP), RT-структури й доза, DVH, шкала кутів, 17 мов, робота офлайн і оновлення.
+**Підтримувані платформи:** Windows, macOS, Android, iPhone та iPad. Chrome, Safari, Edge і Firefox.
 
-Відгуки: yemlihaenestutenwork@gmail.com · Розробник: Yemliha Enes Tüten, експерт з медичної фізики
+### Початок роботи
+
+- Відкрийте програму за вебадресою: https://yemlihaenestuten.github.io/dicom-viewer/
+- Або завантажте HTML-файл за посиланням **Завантажити** вище й відкрийте його в браузері. На iPhone та iPad відкривайте файл у Safari.
+
+### Можливості
+
+- DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і RT. Завантаження з ZIP, 7z і папок. Стиснені зображення JPEG, JPEG-LS і JPEG 2000
+- Аксіальна, корональна й сагітальна площини одночасно (MPR). Сітки від 1×1 до 6×6 і панель серій з мініатюрами
+- Готові налаштування вікна, масштабування, зсув, інверсія, лінії локалізації, синхронізація зрізів, кінорежим і товстий зріз (Середнє, MIP, MinIP)
+- Лінійка, мітки, вимірювання еліпсом і сферою (середнє, стандартне відхилення, мінімум, максимум, площа, об'єм)
+- Суміщення ПЕТ/КТ з ручним вирівнюванням. SUV (SUVbw), SUVmax, MTV і TLG
+- Контури RT-структур (RTSTRUCT), доза (RTDOSE) кольором або ізодозами, дані RT-плану (RTPLAN) і напрямки пучків
+- Оконтурювання олівцем, інтерполяція між зрізами та обчислення об'єму
+- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Порівняння двох планів із картою різниці доз. Оцінка дозових обмежень QUANTEC зеленим і червоним
+- Шкали кутів Varian та Elekta
+- Збереження в PNG, звіт для друку, приховування імен пацієнтів, копіювання тегів і таблиць DVH у CSV
+- Працює без інтернету після першого відкриття, оновлюється самостійно й додається на головний екран телефона
+- Інтерфейс 17 мовами, для арабської та перської — справа наліво
+
+### Знімки екрана
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="RT-структури, доза й напрямки пучків у трьох площинах"><br><sub>RT-структури, доза й напрямки пучків у трьох площинах</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="Суміщення ПЕТ/КТ і вимірювання сферою: SUVmax, MTV і TLG"><br><sub>Суміщення ПЕТ/КТ і вимірювання сферою: SUVmax, MTV і TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Сітка з кількома серіями"><br><sub>Сітка з кількома серіями</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="Порівняння DVH двох планів і дозові обмеження"><br><sub>Порівняння DVH двох планів і дозові обмеження</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Вигляд на телефоні"><br><sub>Вигляд на телефоні</sub></p>
+
+### Ліцензія
+
+Поширюється за [ліцензією MIT](LICENSE). Декодер JPEG 2000 узято з Mozilla pdf.js (Apache 2.0); див. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Контакти та відгуки: yemlihaenestutenwork@gmail.com  
+**Розробник: медичний фізик Yemliha Enes Tüten.**
+
+<p align="right"><a href="#top">↑</a></p>
 
 ---
 
 <a id="az"></a>
 
-# DICOM baxıcı (V.6)
+## Azərbaycanca · DICOM baxıcı (V.7)
 
-KT, MR, rentgen və PET şəkillərini brauzerdə açan pulsuz, tək fayllı DICOM baxıcı. Quraşdırma lazım deyil. Şəkillər heç yerə yüklənmir, cihazınızda qalır. Diaqnoz üçün deyil, yalnız baxış üçündür.
+**[⬇️ Endir (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-- Veb ünvan: https://yemlihaenestuten.github.io/dicom-viewer/
-- Və ya `DICOM_Goruntuleyici.html` faylını endirib brauzerlə açın.
+Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
-**İmkanlar:** 3 kəsik (MPR), seriya şəbəkəsi, PET/KT füzyonu və SUV, ellips və kürə ölçməsi, qalın kəsik (MIP/MinIP), RT strukturları və doza, DVH, bucaq şkalası, 17 dil, internetsiz iş və yeniləmə.
+**Dəstəklənən platformalar:** Windows, macOS, Android, iPhone və iPad. Chrome, Safari, Edge və Firefox.
 
-Əlaqə: yemlihaenestutenwork@gmail.com · Tibbi fizika mütəxəssisi Yemliha Enes Tüten tərəfindən hazırlanıb
+### Necə başlamalı
+
+- Veb ünvandan birbaşa açmaq olar: https://yemlihaenestuten.github.io/dicom-viewer/
+- Və ya yuxarıdakı **Endir** keçidi ilə HTML faylını endirib brauzerdə açın. iPhone və iPad-də faylı Safari ilə açın.
+
+### İmkanlar
+
+- KT, MR, rentgen, PET və RT DICOM faylları. ZIP, 7z və qovluqdan yükləmə. Sıxılmış JPEG, JPEG-LS və JPEG 2000 şəkilləri
+- Aksial, koronal və sagittal kəsiklər birlikdə (MPR). 1×1-dən 6×6-ya qədər şəbəkə düzəni və kiçik şəkilli seriya paneli
+- Hazır pəncərə ayarları, böyütmə, sürüşdürmə, tərsinə çevirmə, lokalizator xətləri, kəsiklərin sinxronlaşdırılması, sine və qalın kəsik (Orta, MIP, MinIP)
+- Xətkeş, işarələr, ellips və kürə ölçməsi (orta, standart sapma, minimum, maksimum, sahə, həcm)
+- Əl ilə uyğunlaşdırma ilə PET/KT füzyonu. SUV (SUVbw), SUVmax, MTV və TLG
+- RT struktur (RTSTRUCT) konturları, RT doza (RTDOSE) rəngli və ya izodoza xətləri ilə, RT plan (RTPLAN) məlumatları və sahə istiqamətləri
+- Qələmlə kontur çəkmə, kəsiklər arası interpolyasiya və həcm hesablanması
+- DVH (Dmin, Dorta, Dmaks, D98, D95, D50, D2, V95%, V100%). Doza fərqi xəritəsi ilə iki planın müqayisəsi. QUANTEC doza məhdudiyyətlərinin yaşıl/qırmızı qiymətləndirilməsi
+- Varian və Elekta bucaq şkalaları
+- PNG kimi yadda saxlama, çap üçün hesabat, xəstə adlarını gizlətmə, teqləri və DVH cədvəlini CSV kimi kopyalama
+- İlk açılışdan sonra internetsiz işləyir, özü yenilənir və telefonun əsas ekranına əlavə edilə bilər
+- 17 dildə interfeys, ərəb və fars dilləri üçün sağdan sola düzən
+
+### Ekran görüntüləri
+
+<table>
+<tr><td width="50%"><img src="docs/images/rt_en.png" alt="Üç kəsikdə RT strukturları, doza və sahə istiqamətləri"><br><sub>Üç kəsikdə RT strukturları, doza və sahə istiqamətləri</sub></td><td width="50%"><img src="docs/images/pet_en.png" alt="PET/KT füzyonu və kürə ölçməsi: SUVmax, MTV və TLG"><br><sub>PET/KT füzyonu və kürə ölçməsi: SUVmax, MTV və TLG</sub></td></tr>
+<tr><td width="50%"><img src="docs/images/grid_en.png" alt="Bir neçə seriyanın şəbəkə düzəni"><br><sub>Bir neçə seriyanın şəbəkə düzəni</sub></td><td width="50%"><img src="docs/images/dvh_en.png" alt="İki planın DVH müqayisəsi və doza məhdudiyyətləri"><br><sub>İki planın DVH müqayisəsi və doza məhdudiyyətləri</sub></td></tr>
+</table>
+
+<p align="center"><img src="docs/images/mobile_en.png" width="260" alt="Telefon görünüşü"><br><sub>Telefon görünüşü</sub></p>
+
+### Lisenziya
+
+[MIT Lisenziyası](LICENSE) ilə yayımlanır. JPEG 2000 dekoderi Mozilla pdf.js layihəsindən götürülüb (Apache 2.0); ətraflı məlumat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) faylındadır.
+
+Əlaqə və rəy: yemlihaenestutenwork@gmail.com  
+**Tibbi fizik Yemliha Enes Tüten tərəfindən hazırlanıb.**
+
+<p align="right"><a href="#top">↑</a></p>

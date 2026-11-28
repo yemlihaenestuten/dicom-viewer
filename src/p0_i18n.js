@@ -14,8 +14,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 const EXACT_ROWS=[
  ["DICOM GÖRÜNTÜLEYİCİ", "DICOM VIEWER", "DICOM-BETRACHTER", "DICOM 뷰어", "DICOM ビューア", "DICOM-ПРОСМОТРЩИК"],
  ["DICOM Görüntüleyici", "DICOM Viewer", "DICOM-Betrachter", "DICOM 뷰어", "DICOM ビューア", "DICOM-просмотрщик"],
- ["Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir", "Developed by Yemliha Enes Tüten, Medical Physics Expert", "Entwickelt von Yemliha Enes Tüten, Medizinphysik-Experte", "의학물리 전문가 Yemliha Enes Tüten 개발", "医学物理専門家 Yemliha Enes Tüten 開発", "Разработал Yemliha Enes Tüten, специалист по медицинской физике"],
- ["Medikal Fizik Uzmanı", "Medical Physics Expert", "Medizinphysik-Experte", "의학물리 전문가", "医学物理専門家", "Специалист по медицинской физике"],
+ ["Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir", "Developed by Medical Physicist Yemliha Enes Tüten", "Entwickelt von Medizinphysiker Yemliha Enes Tüten", "의학물리학자 Yemliha Enes Tüten 개발", "医学物理士 Yemliha Enes Tüten 開発", "Разработал медицинский физик Yemliha Enes Tüten"],
+ ["Medikal Fizik Uzmanı", "Medical Physicist", "Medizinphysiker", "의학물리학자", "医学物理士", "Медицинский физик"],
  ["Yardım", "Help", "Hilfe", "도움말", "ヘルプ", "Справка"],
  ["Dil", "Language", "Sprache", "언어", "言語", "Язык"],
  ["ZIP ekle", "Add ZIP", "ZIP hinzufügen", "ZIP 추가", "ZIPを追加", "Добавить ZIP"],
@@ -261,6 +261,8 @@ const EXACT_ROWS=[
  ["Kalın kesit", "Slab", "Schichtdicke", "슬랩", "スラブ", "Толстый срез"],
  ["Gösterim", "Display", "Darstellung", "표시", "表示", "Отображение"],
  ["Ortalama", "Average", "Mittelwert", "평균", "平均", "Среднее"],
+ ["Ort.", "Mean", "Mittel", "평균", "平均", "Ср."],
+ ["Maks.", "Max", "Max", "최대", "最大", "Макс."],
  ["Kalın kesit kalınlığı (mm). 0 ince kesittir", "Slab thickness (mm). 0 is a thin slice", "Schichtdicke (mm). 0 ist eine dünne Schicht", "슬랩 두께(mm). 0은 얇은 슬라이스입니다", "スラブ厚(mm)。0は薄いスライスです", "Толщина среза (мм). 0 — тонкий срез"],
  ["RT", "RT", "RT", "RT", "RT", "RT"],
  ["Yapılar", "Structures", "Strukturen", "구조", "ストラクチャ", "Структуры"],
@@ -303,6 +305,103 @@ const EXACT_ROWS=[
  ["Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin", "This PET file has no patient weight. Enter the weight for SUV", "Diese PET-Datei enthält kein Patientengewicht. Geben Sie das Gewicht für den SUV ein", "이 PET 파일에는 환자 체중이 없습니다. SUV를 위해 체중을 입력하세요", "このPETファイルには患者の体重がありません。SUVのために体重を入力してください", "В этом файле PET нет веса пациента. Введите вес для SUV"],
  ["SUVbw hesaplandı. Kilo: ", "SUVbw calculated. Weight: ", "SUVbw berechnet. Gewicht: ", "SUVbw를 계산했습니다. 체중: ", "SUVbwを計算しました。体重：", "SUVbw рассчитан. Вес: "],
  ["İletişim", "Contact", "Kontakt", "연락처", "連絡先", "Контакты"],
+ ["Kalem", "Pen", "Stift", "펜", "ペン", "Карандаш"],
+ ["Kısayol: D", "Shortcut: D", "Tastenkürzel: D", "단축키: D", "ショートカット: D", "Горячая клавиша: D"],
+ ["Adları gizle", "Hide names", "Namen ausblenden", "이름 숨기기", "氏名を隠す", "Скрыть имена"],
+ ["Adları göster", "Show names", "Namen anzeigen", "이름 표시", "氏名を表示", "Показать имена"],
+ ["Rapor", "Report", "Bericht", "보고서", "レポート", "Отчёт"],
+ ["MTV eşiği", "MTV threshold", "MTV-Schwelle", "MTV 임계값", "MTV閾値", "Порог MTV"],
+ ["%40 SUVmaks", "40% SUVmax", "40 % SUVmax", "SUVmax 40%", "SUVmax 40%", "40% SUVmax"],
+ ["%50 SUVmaks", "50% SUVmax", "50 % SUVmax", "SUVmax 50%", "SUVmax 50%", "50% SUVmax"],
+ ["SUV 2,5", "SUV 2.5", "SUV 2,5", "SUV 2.5", "SUV 2.5", "SUV 2,5"],
+ ["Kontur çizimi", "Contouring", "Konturierung", "윤곽 그리기", "輪郭描画", "Оконтуривание"],
+ ["Yapı adı", "Structure name", "Strukturname", "구조 이름", "ストラクチャ名", "Имя структуры"],
+ ["Yeni yapı", "New structure", "Neue Struktur", "새 구조", "新規ストラクチャ", "Новая структура"],
+ ["Ara kesitleri doldur", "Interpolate slices", "Schichten interpolieren", "슬라이스 보간", "スライスを補間", "Интерполировать срезы"],
+ ["Kesitteki konturu sil", "Delete on slice", "Auf Schicht löschen", "이 슬라이스에서 삭제", "このスライスで削除", "Удалить на срезе"],
+ ["Geri al", "Undo", "Rückgängig", "실행 취소", "元に戻す", "Отменить"],
+ ["Yapıyı sil", "Delete structure", "Struktur löschen", "구조 삭제", "ストラクチャを削除", "Удалить структуру"],
+ ["Kalem aracıyla (D) aksiyel kesitte kapalı bir çizgi çizin. Çizim seçili yapıya eklenir. Birkaç kesitte çizdikten sonra Ara kesitleri doldur düğmesine basın.", "Draw a closed outline on an axial slice with the Pen tool (D). The drawing is added to the selected structure. After drawing on several slices, press Interpolate slices.", "Zeichnen Sie mit dem Stift (D) eine geschlossene Kontur auf einer axialen Schicht. Die Zeichnung wird der gewählten Struktur hinzugefügt. Nach Zeichnungen auf mehreren Schichten auf Schichten interpolieren drücken.", "펜 도구(D)로 축상 슬라이스에 닫힌 윤곽을 그리세요. 그림은 선택한 구조에 추가됩니다. 여러 슬라이스에 그린 뒤 슬라이스 보간을 누르세요.", "ペンツール(D)でアキシャルスライスに閉じた輪郭を描きます。描画は選択中のストラクチャに追加されます。複数のスライスに描いたら「スライスを補間」を押してください。", "Нарисуйте карандашом (D) замкнутый контур на аксиальном срезе. Рисунок добавляется к выбранной структуре. Нарисовав на нескольких срезах, нажмите «Интерполировать срезы»."],
+ ["Plan", "Plan", "Plan", "계획", "プラン", "План"],
+ ["Alanları göster", "Show beams", "Felder anzeigen", "빔 표시", "ビームを表示", "Показать поля"],
+ ["Karşılaştır", "Compare", "Vergleichen", "비교", "比較", "Сравнить"],
+ ["Fark haritası (A−B)", "Difference map (A−B)", "Differenzkarte (A−B)", "차이 지도 (A−B)", "差分マップ (A−B)", "Карта разности (A−B)"],
+ ["Doz kısıtları", "Dose constraints", "Dosisvorgaben", "선량 제한", "線量制約", "Дозовые ограничения"],
+ ["Yapı adına göre otomatik eşleşir. Varsayılanlar QUANTEC ve yaygın konvansiyonel fraksiyonlama kılavuz değerleridir. Kendi kurumunuzun protokolüyle karşılaştırın.", "Matched automatically by structure name. The defaults are QUANTEC and common conventional fractionation guideline values. Compare them with your own institution's protocol.", "Automatische Zuordnung über den Strukturnamen. Die Standardwerte sind QUANTEC- und gängige Richtwerte für konventionelle Fraktionierung. Gleichen Sie sie mit dem Protokoll Ihrer Einrichtung ab.", "구조 이름으로 자동 매칭됩니다. 기본값은 QUANTEC 및 일반적인 통상 분할 조사 지침 값입니다. 소속 기관의 프로토콜과 비교하세요.", "ストラクチャ名で自動的に照合します。既定値はQUANTECおよび一般的な通常分割照射の指針値です。所属施設のプロトコルと照合してください。", "Сопоставление выполняется автоматически по имени структуры. Значения по умолчанию соответствуют QUANTEC и распространённым рекомендациям для стандартного фракционирования. Сверьте их с протоколом вашего учреждения."],
+ ["Ölçüt", "Metric", "Kenngröße", "지표", "指標", "Показатель"],
+ ["Koşul", "Condition", "Bedingung", "조건", "条件", "Условие"],
+ ["Sınır", "Limit", "Grenzwert", "한계", "限度", "Предел"],
+ ["Birim", "Unit", "Einheit", "단위", "単位", "Единица"],
+ ["D (% hacim)", "D (% volume)", "D (% Volumen)", "D (% 체적)", "D (% 体積)", "D (% объёма)"],
+ ["D (cm³)", "D (cm³)", "D (cm³)", "D (cm³)", "D (cm³)", "D (см³)"],
+ ["V (Gy)", "V (Gy)", "V (Gy)", "V (Gy)", "V (Gy)", "V (Гр)"],
+ ["V (% reçete)", "V (% prescription)", "V (% Verschreibung)", "V (% 처방)", "V (% 処方)", "V (% предписания)"],
+ ["% reçete", "% prescription", "% Verschreibung", "% 처방", "% 処方", "% предписания"],
+ ["reçete", "prescription", "Verschreibung", "처방", "処方", "предписания"],
+ ["Kısıt ekle", "Add constraint", "Vorgabe hinzufügen", "제한 추가", "制約を追加", "Добавить ограничение"],
+ ["Varsayılan kısıtlar", "Default constraints", "Standardvorgaben", "기본 제한", "既定の制約", "Ограничения по умолчанию"],
+ ["Çizilen yapılar", "Drawn structures", "Gezeichnete Strukturen", "그린 구조", "描画したストラクチャ", "Нарисованные структуры"],
+ ["Kalemle çizilen konturlar bu yapıya eklenir", "Contours drawn with the pen are added to this structure", "Mit dem Stift gezeichnete Konturen werden dieser Struktur hinzugefügt", "펜으로 그린 윤곽이 이 구조에 추가됩니다", "ペンで描いた輪郭はこのストラクチャに追加されます", "Контуры, нарисованные карандашом, добавляются к этой структуре"],
+ ["Değer", "Value", "Wert", "값", "値", "Значение"],
+ ["Sonuç", "Result", "Ergebnis", "결과", "結果", "Результат"],
+ ["Değer (A)", "Value (A)", "Wert (A)", "값 (A)", "値 (A)", "Значение (A)"],
+ ["Sonuç (A)", "Result (A)", "Ergebnis (A)", "결과 (A)", "結果 (A)", "Результат (A)"],
+ ["Değer (B)", "Value (B)", "Wert (B)", "값 (B)", "値 (B)", "Значение (B)"],
+ ["Sonuç (B)", "Result (B)", "Ergebnis (B)", "결과 (B)", "結果 (B)", "Результат (B)"],
+ ["Kısıt", "Constraint", "Vorgabe", "제한", "制約", "Ограничение"],
+ ["Uygun", "Pass", "Erfüllt", "통과", "適合", "Соответствует"],
+ ["Aşıldı", "Exceeded", "Überschritten", "초과", "超過", "Превышено"],
+ ["Kısıtı sil", "Delete constraint", "Vorgabe löschen", "제한 삭제", "制約を削除", "Удалить ограничение"],
+ ["Yapı adlarıyla eşleşen kısıt yok. Aşağıdan kısıt ekleyin.", "No constraint matches the structure names. Add one below.", "Keine Vorgabe passt zu den Strukturnamen. Fügen Sie unten eine hinzu.", "구조 이름과 일치하는 제한이 없습니다. 아래에서 추가하세요.", "ストラクチャ名に一致する制約がありません。下で追加してください。", "Нет ограничений, совпадающих с именами структур. Добавьте ниже."],
+ ["referans doz gerekli", "reference dose required", "Referenzdosis erforderlich", "기준 선량 필요", "基準線量が必要", "нужна опорная доза"],
+ ["RT plan (RTPLAN) dosyası yüklenmedi.", "No RT plan (RTPLAN) file loaded.", "Keine RT-Plan-Datei (RTPLAN) geladen.", "RT 계획(RTPLAN) 파일이 없습니다.", "RTプラン(RTPLAN)ファイルは読み込まれていません。", "Файл RT-плана (RTPLAN) не загружен."],
+ ["Reçete", "Prescription", "Verschreibung", "처방", "処方", "Предписание"],
+ ["Fraksiyon", "Fractions", "Fraktionen", "분할 횟수", "分割回数", "Фракции"],
+ ["Pozisyon", "Position", "Lagerung", "자세", "体位", "Положение"],
+ ["Alan", "Beam", "Feld", "빔", "ビーム", "Поле"],
+ ["Tür", "Type", "Art", "유형", "種類", "Тип"],
+ ["Enerji", "Energy", "Energie", "에너지", "エネルギー", "Энергия"],
+ ["Gantri", "Gantry", "Gantry", "갠트리", "ガントリ", "Гантри"],
+ ["Kolimatör", "Collimator", "Kollimator", "콜리메이터", "コリメータ", "Коллиматор"],
+ ["Masa", "Couch", "Tisch", "테이블", "寝台", "Стол"],
+ ["Doğum", "Born", "Geb.", "생년월일", "生年月日", "Дата рожд."],
+ ["Çekim", "Study", "Aufnahme", "촬영일", "撮影日", "Исследование"],
+ ["Konum", "Position", "Position", "위치", "位置", "Положение"],
+ ["Tanı amaçlı değildir.", "Not for diagnostic use.", "Nicht für diagnostische Zwecke.", "진단용이 아닙니다.", "診断目的ではありません。", "Не для диагностики."],
+ ["Doz farkı", "Dose difference", "Dosisdifferenz", "선량 차이", "線量差", "Разность доз"],
+ ["en büyük fark", "largest difference", "größte Differenz", "최대 차이", "最大差", "наибольшая разность"],
+ ["Doz farkı hesaplanıyor", "Calculating dose difference", "Dosisdifferenz wird berechnet", "선량 차이 계산 중", "線量差を計算中", "Расчёт разности доз"],
+ ["Yeni yapı: ", "New structure: ", "Neue Struktur: ", "새 구조: ", "新規ストラクチャ：", "Новая структура: "],
+ ["Kalem aracıyla aksiyel kesitte kapalı bir çizgi çizin.", "Draw a closed outline on an axial slice with the Pen tool.", "Zeichnen Sie mit dem Stift eine geschlossene Kontur auf einer axialen Schicht.", "펜 도구로 축상 슬라이스에 닫힌 윤곽을 그리세요.", "ペンツールでアキシャルスライスに閉じた輪郭を描いてください。", "Нарисуйте карандашом замкнутый контур на аксиальном срезе."],
+ ["Ara kesitler dolduruldu: ", "Slices interpolated: ", "Interpolierte Schichten: ", "보간된 슬라이스: ", "補間したスライス：", "Интерполировано срезов: "],
+ ["Doldurulacak ara kesit yok. En az iki ayrı kesitte kontur çizin.", "There are no slices to interpolate. Draw contours on at least two separate slices.", "Keine Schichten zum Interpolieren. Zeichnen Sie Konturen auf mindestens zwei getrennten Schichten.", "보간할 슬라이스가 없습니다. 서로 떨어진 두 개 이상의 슬라이스에 윤곽을 그리세요.", "補間するスライスがありません。離れた2枚以上のスライスに輪郭を描いてください。", "Нет срезов для интерполяции. Нарисуйте контуры минимум на двух разных срезах."],
+ ["Kontur çizmek için konum bilgisi olan bir BT ya da MR serisi açın.", "Open a CT or MR series with position information to draw contours.", "Öffnen Sie zum Konturieren eine CT- oder MR-Serie mit Positionsangaben.", "윤곽을 그리려면 위치 정보가 있는 CT 또는 MR 시리즈를 여세요.", "輪郭を描くには位置情報のあるCTまたはMRシリーズを開いてください。", "Для оконтуривания откройте серию КТ или МР с данными о положении."],
+ ["Kalem yalnızca aksiyel görünümde çizer.", "The pen draws only in the axial view.", "Der Stift zeichnet nur in der axialen Ansicht.", "펜은 축상 보기에서만 그립니다.", "ペンはアキシャル表示でのみ描画します。", "Карандаш рисует только в аксиальной проекции."],
+ ["Önce RT sekmesinde Yeni yapı düğmesine basın.", "First press New structure in the RT tab.", "Drücken Sie zuerst auf der Registerkarte RT auf Neue Struktur.", "먼저 RT 탭에서 새 구조를 누르세요.", "まずRTタブで「新規ストラクチャ」を押してください。", "Сначала нажмите «Новая структура» на вкладке RT."],
+ ["Elips, küre ve kalem için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.", "For the ellipse, sphere and pen, double-click a cell. The series opens in the 3-plane view.", "Für Ellipse, Kugel und Stift ein Feld doppelklicken. Die Serie öffnet sich in der 3-Ebenen-Ansicht.", "타원, 구, 펜을 쓰려면 칸을 두 번 클릭하세요. 시리즈가 3단면 보기로 열립니다.", "楕円、球、ペンを使うにはセルをダブルクリックしてください。シリーズが3断面表示で開きます。", "Для эллипса, сферы и карандаша дважды щёлкните ячейку. Серия откроется в трёх плоскостях."],
+ ["Kısıt için değerleri girin.", "Enter the values for the constraint.", "Geben Sie die Werte für die Vorgabe ein.", "제한 값을 입력하세요.", "制約の値を入力してください。", "Введите значения ограничения."],
+ ["Görüntü PNG olarak kaydedildi.", "Image saved as PNG.", "Bild als PNG gespeichert.", "이미지를 PNG로 저장했습니다.", "画像をPNGで保存しました。", "Изображение сохранено в PNG."],
+ ["Görüntü kaydedilemedi: ", "Image could not be saved: ", "Bild konnte nicht gespeichert werden: ", "이미지를 저장할 수 없습니다: ", "画像を保存できませんでした：", "Не удалось сохранить изображение: "],
+ ["Rapor açıldı. PDF için yazdır penceresinde PDF olarak kaydet seçin.", "Report opened. For a PDF, choose Save as PDF in the print dialog.", "Bericht geöffnet. Für ein PDF im Druckdialog Als PDF speichern wählen.", "보고서를 열었습니다. PDF로 저장하려면 인쇄 창에서 PDF로 저장을 선택하세요.", "レポートを開きました。PDFにするには印刷ダイアログで「PDFとして保存」を選んでください。", "Отчёт открыт. Для PDF выберите «Сохранить как PDF» в окне печати."],
+ ["Açılır pencere engellendi. Rapor HTML dosyası olarak indirildi.", "The pop-up was blocked. The report was downloaded as an HTML file.", "Das Pop-up wurde blockiert. Der Bericht wurde als HTML-Datei heruntergeladen.", "팝업이 차단되었습니다. 보고서를 HTML 파일로 내려받았습니다.", "ポップアップがブロックされました。レポートをHTMLファイルとしてダウンロードしました。", "Всплывающее окно заблокировано. Отчёт скачан как HTML-файл."],
+ ["Rapor oluşturulamadı: ", "Report could not be created: ", "Bericht konnte nicht erstellt werden: ", "보고서를 만들 수 없습니다: ", "レポートを作成できませんでした：", "Не удалось создать отчёт: "],
+ ["RT sekmesine bakın.", "See the RT tab.", "Siehe Registerkarte RT.", "RT 탭을 확인하세요.", "RTタブを確認してください。", "См. вкладку RT."],
+ ["Bu arşiv türü desteklenmiyor. Arşivi ZIP ya da 7z olarak sıkıştırın", "This archive type is not supported. Compress the archive as ZIP or 7z", "Dieser Archivtyp wird nicht unterstützt. Packen Sie das Archiv als ZIP oder 7z", "이 압축 형식은 지원되지 않습니다. ZIP 또는 7z로 압축하세요", "この形式のアーカイブには対応していません。ZIPまたは7zで圧縮してください", "Этот тип архива не поддерживается. Сожмите архив в ZIP или 7z"],
+ ["Kalem (D): aksiyel kesitte kapalı bir kontur çizer. Çizim RT sekmesinde seçili yapıya eklenir", "Pen (D): draws a closed contour on an axial slice. The drawing is added to the structure selected in the RT tab", "Stift (D): zeichnet eine geschlossene Kontur auf einer axialen Schicht. Die Zeichnung wird der auf der Registerkarte RT gewählten Struktur hinzugefügt", "펜 (D): 축상 슬라이스에 닫힌 윤곽을 그립니다. RT 탭에서 선택한 구조에 추가됩니다", "ペン (D)：アキシャルスライスに閉じた輪郭を描きます。RTタブで選択中のストラクチャに追加されます", "Карандаш (D): рисует замкнутый контур на аксиальном срезе. Рисунок добавляется к структуре, выбранной на вкладке RT"],
+ ["Hasta adını, kimlik numarasını ve tarihleri ekranda, PNG'de ve raporda gizler ya da gösterir", "Hides or shows the patient name, ID and dates on screen, in the PNG and in the report", "Blendet Patientenname, ID und Daten auf dem Bildschirm, im PNG und im Bericht aus oder ein", "화면, PNG, 보고서에서 환자 이름, ID, 날짜를 숨기거나 표시합니다", "画面、PNG、レポートで患者名、ID、日付を隠すか表示します", "Скрывает или показывает имя пациента, ID и даты на экране, в PNG и в отчёте"],
+ ["Görünen görüntüleri tek bir PNG dosyası olarak kaydeder", "Saves the visible images as a single PNG file", "Speichert die sichtbaren Bilder als eine PNG-Datei", "보이는 영상을 하나의 PNG 파일로 저장합니다", "表示中の画像を1つのPNGファイルとして保存します", "Сохраняет видимые изображения в один файл PNG"],
+ ["Görüntü, ölçümler, DVH, doz kısıtları ve plan bilgisiyle yazdırılabilir rapor açar. Yazdır penceresinden PDF olarak kaydedilebilir", "Opens a printable report with the image, measurements, DVH, dose constraints and plan details. It can be saved as PDF from the print dialog", "Öffnet einen druckbaren Bericht mit Bild, Messungen, DVH, Dosisvorgaben und Planangaben. Er kann im Druckdialog als PDF gespeichert werden", "영상, 측정값, DVH, 선량 제한, 계획 정보가 담긴 인쇄용 보고서를 엽니다. 인쇄 창에서 PDF로 저장할 수 있습니다", "画像、計測値、DVH、線量制約、プラン情報を含む印刷用レポートを開きます。印刷ダイアログからPDFとして保存できます", "Открывает отчёт для печати с изображением, измерениями, DVH, дозовыми ограничениями и данными плана. Его можно сохранить в PDF из окна печати"],
+ ["Kalemle çizmek için yeni bir yapı oluşturur", "Creates a new structure to draw with the pen", "Legt eine neue Struktur zum Zeichnen mit dem Stift an", "펜으로 그릴 새 구조를 만듭니다", "ペンで描くための新しいストラクチャを作成します", "Создаёт новую структуру для рисования карандашом"],
+ ["Çizilen kesitler arasındaki boş kesitleri şekil tabanlı ara değerlemeyle doldurur", "Fills the empty slices between drawn slices by shape-based interpolation", "Füllt leere Schichten zwischen gezeichneten Schichten durch formbasierte Interpolation", "그린 슬라이스 사이의 빈 슬라이스를 형상 기반 보간으로 채웁니다", "描いたスライス間の空のスライスを形状ベース補間で埋めます", "Заполняет пустые срезы между нарисованными с помощью интерполяции по форме"],
+ ["Seçili yapının bu aksiyel kesitteki konturlarını siler", "Deletes the selected structure's contours on this axial slice", "Löscht die Konturen der gewählten Struktur auf dieser axialen Schicht", "이 축상 슬라이스에서 선택한 구조의 윤곽을 삭제합니다", "このアキシャルスライス上の選択中ストラクチャの輪郭を削除します", "Удаляет контуры выбранной структуры на этом аксиальном срезе"],
+ ["Son kontur işlemini geri alır. Kısayol: Ctrl + Z", "Undoes the last contour action. Shortcut: Ctrl + Z", "Macht die letzte Konturaktion rückgängig. Tastenkürzel: Strg + Z", "마지막 윤곽 작업을 취소합니다. 단축키: Ctrl + Z", "最後の輪郭操作を元に戻します。ショートカット: Ctrl + Z", "Отменяет последнее действие с контуром. Клавиши: Ctrl + Z"],
+ ["Seçili çizilen yapıyı siler", "Deletes the selected drawn structure", "Löscht die gewählte gezeichnete Struktur", "선택한 그린 구조를 삭제합니다", "選択中の描画ストラクチャを削除します", "Удаляет выбранную нарисованную структуру"],
+ ["Plan alanlarının merkez eksenlerini ve izomerkezi aksiyel kesitte gösterir", "Shows the central axes of the plan beams and the isocentre on the axial slice", "Zeigt die Zentralstrahlen der Planfelder und das Isozentrum auf der axialen Schicht", "축상 슬라이스에 계획 빔의 중심축과 아이소센터를 표시합니다", "アキシャルスライスにプランのビーム中心軸とアイソセンタを表示します", "Показывает центральные оси полей плана и изоцентр на аксиальном срезе"],
+ ["DVH'de ve fark haritasında karşılaştırılacak ikinci doz (B)", "Second dose (B) to compare in the DVH and difference map", "Zweite Dosis (B) für den Vergleich im DVH und in der Differenzkarte", "DVH와 차이 지도에서 비교할 두 번째 선량 (B)", "DVHと差分マップで比較する2つ目の線量 (B)", "Вторая доза (B) для сравнения в DVH и на карте разности"],
+ ["İki doz arasındaki farkı (A−B) BT üzerinde renkli gösterir", "Shows the difference between the two doses (A−B) in colour on the CT", "Zeigt die Differenz der beiden Dosen (A−B) farbig auf dem CT", "두 선량의 차이 (A−B)를 CT 위에 컬러로 표시합니다", "2つの線量の差 (A−B) をCT上にカラーで表示します", "Показывает разность двух доз (A−B) цветом на КТ"],
+ ["Küre içinde metabolik tümör hacmi (MTV) eşiği", "Metabolic tumour volume (MTV) threshold inside the sphere", "Schwelle für das metabolische Tumorvolumen (MTV) in der Kugel", "구 안의 대사 종양 체적(MTV) 임계값", "球内の代謝腫瘍体積(MTV)の閾値", "Порог метаболического объёма опухоли (MTV) внутри сферы"],
+ ["Seçili yapı için yeni doz kısıtı ekler", "Adds a new dose constraint for the selected structure", "Fügt eine neue Dosisvorgabe für die gewählte Struktur hinzu", "선택한 구조에 새 선량 제한을 추가합니다", "選択したストラクチャに新しい線量制約を追加します", "Добавляет новое дозовое ограничение для выбранной структуры"],
+ ["Doz kısıtlarını varsayılan listeye döndürür", "Resets the dose constraints to the default list", "Setzt die Dosisvorgaben auf die Standardliste zurück", "선량 제한을 기본 목록으로 되돌립니다", "線量制約を既定のリストに戻します", "Возвращает дозовые ограничения к списку по умолчанию"],
 ];
 const EXACT={};LANGS.forEach(l=>{EXACT[l]={};});
 EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=i<5?r[i+1]:((I18N_MORE[l]&&I18N_MORE[l].ex[r[0]])||r[1]);}));
@@ -403,6 +502,23 @@ const PHR_ROWS=[
  [lit("Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi."),"Dose unit Gy. D values are in Gy, V values are percentages of the structure volume.","Dosiseinheit Gy. D-Werte in Gy, V-Werte in Prozent des Strukturvolumens.","선량 단위 Gy. D 값은 Gy, V 값은 구조 체적의 백분율입니다.","線量単位Gy。D値はGy、V値はストラクチャ体積の割合です。","Единица дозы Гр. Значения D в Гр, значения V — процент объёма структуры."],
  [lit("V95% ve V100% için RT sekmesinde referans doz girin."),"Enter a reference dose in the RT tab for V95% and V100%.","Für V95% und V100% eine Referenzdosis auf der Registerkarte RT eingeben.","V95%와 V100%를 보려면 RT 탭에 기준 선량을 입력하세요.","V95%とV100%にはRTタブで基準線量を入力してください。","Для V95% и V100% введите опорную дозу на вкладке RT."],
  [new RegExp("Kesit (\\d+)","g"),"Slice $1","Schicht $1","슬라이스 $1","スライス $1","Срез $1"],
+ [lit("JPEG-LS verisi çözülemedi"),"The JPEG-LS data could not be decoded","Die JPEG-LS-Daten konnten nicht dekodiert werden","JPEG-LS 데이터를 디코딩할 수 없습니다","JPEG-LSデータをデコードできませんでした","Не удалось декодировать данные JPEG-LS"],
+ [lit("JPEG-LS eşleme tabloları desteklenmiyor"),"JPEG-LS mapping tables are not supported","JPEG-LS-Zuordnungstabellen werden nicht unterstützt","JPEG-LS 매핑 테이블은 지원되지 않습니다","JPEG-LSのマッピングテーブルには対応していません","Таблицы отображения JPEG-LS не поддерживаются"],
+ [lit("JPEG-LS örnek aralıklı renk desteklenmiyor"),"Sample-interleaved colour JPEG-LS is not supported","Farb-JPEG-LS mit Sample-Verschachtelung wird nicht unterstützt","샘플 인터리브 컬러 JPEG-LS는 지원되지 않습니다","サンプルインターリーブのカラーJPEG-LSには対応していません","Цветной JPEG-LS с чередованием отсчётов не поддерживается"],
+ [lit("JPEG-LS boyutu etiketle uyuşmuyor"),"JPEG-LS size does not match the tag","JPEG-LS-Größe stimmt nicht mit dem Tag überein","JPEG-LS 크기가 태그와 일치하지 않습니다","JPEG-LSのサイズがタグと一致しません","Размер JPEG-LS не соответствует тегу"],
+ [lit("JPEG-LS renk bileşeni eksik"),"JPEG-LS colour component missing","JPEG-LS-Farbkomponente fehlt","JPEG-LS 색 성분이 없습니다","JPEG-LSの色成分が不足しています","Отсутствует цветовой компонент JPEG-LS"],
+ [lit("JPEG 2000 verisi çözülemedi"),"The JPEG 2000 data could not be decoded","Die JPEG-2000-Daten konnten nicht dekodiert werden","JPEG 2000 데이터를 디코딩할 수 없습니다","JPEG 2000データをデコードできませんでした","Не удалось декодировать данные JPEG 2000"],
+ [lit("JPEG 2000 renk bileşeni eksik"),"JPEG 2000 colour component missing","JPEG-2000-Farbkomponente fehlt","JPEG 2000 색 성분이 없습니다","JPEG 2000の色成分が不足しています","Отсутствует цветовой компонент JPEG 2000"],
+ [lit("JPEG 2000 boyutu etiketle uyuşmuyor"),"JPEG 2000 size does not match the tag","JPEG-2000-Größe stimmt nicht mit dem Tag überein","JPEG 2000 크기가 태그와 일치하지 않습니다","JPEG 2000のサイズがタグと一致しません","Размер JPEG 2000 не соответствует тегу"],
+ [lit("7z dosyası okunamadı"),"The 7z file could not be read","Die 7z-Datei konnte nicht gelesen werden","7z 파일을 읽을 수 없습니다","7zファイルを読み込めませんでした","Не удалось прочитать файл 7z"],
+ [lit("7z dosyası eksik ya da bozuk"),"The 7z file is incomplete or corrupt","Die 7z-Datei ist unvollständig oder beschädigt","7z 파일이 불완전하거나 손상되었습니다","7zファイルが不完全か破損しています","Файл 7z неполный или повреждён"],
+ [lit("7z başlığı okunamadı"),"The 7z header could not be read","Der 7z-Header konnte nicht gelesen werden","7z 헤더를 읽을 수 없습니다","7zヘッダーを読み込めませんでした","Не удалось прочитать заголовок 7z"],
+ [lit("7z verisi bozuk"),"The 7z data is corrupt","Die 7z-Daten sind beschädigt","7z 데이터가 손상되었습니다","7zデータが破損しています","Данные 7z повреждены"],
+ [lit("7z sıkıştırma yöntemi desteklenmiyor (filtre zinciri)"),"7z compression method not supported (filter chain)","7z-Komprimierungsmethode wird nicht unterstützt (Filterkette)","7z 압축 방식이 지원되지 않습니다(필터 체인)","7zの圧縮方式に対応していません(フィルターチェーン)","Метод сжатия 7z не поддерживается (цепочка фильтров)"],
+ [lit("7z sıkıştırma yöntemi desteklenmiyor"),"7z compression method not supported","7z-Komprimierungsmethode wird nicht unterstützt","7z 압축 방식이 지원되지 않습니다","7zの圧縮方式に対応していません","Метод сжатия 7z не поддерживается"],
+ [lit("Şifreli 7z arşivi açılamaz"),"Encrypted 7z archives cannot be opened","Verschlüsselte 7z-Archive können nicht geöffnet werden","암호화된 7z 압축 파일은 열 수 없습니다","暗号化された7zアーカイブは開けません","Зашифрованные архивы 7z не открываются"],
+ [new RegExp("^Yeni sürüm yükleniyor: ","g"),"Loading the new version: ","Neue Version wird geladen: ","새 버전을 불러오는 중: ","新しいバージョンを読み込み中: ","Загрузка новой версии: "],
+ [new RegExp("(\\d+) RT plan yüklendi\\. ","g"),"$1 RT plans loaded. ","$1 RT-Pläne geladen. ","RT 계획 $1개를 불러왔습니다. ","RTプランを $1 件読み込みました。","Загружено RT-планов: $1. "],
 ];
 const PHR={};LANGS.forEach((l,i)=>{const mp=new Map(((I18N_MORE[l]||{}).ph||[]).filter(x=>x[1]!=null));PHR[l]=PHR_ROWS.map(r=>[r[0],i<5?r[i+1]:(mp.has(r[1])?mp.get(r[1]):r[1])]);});
 
@@ -464,7 +580,7 @@ body:`<h3>Nerelerde çalışır</h3>
 <li>iPhone ve iPad'de dosyaya Dosyalar uygulamasında dokunursanız önizleme açılır ve görüntüler okunmaz. Dosyayı Safari ya da Chrome ile açın.</li>
 </ul>`},
 en:{title:'DICOM VIEWER',sub:VER+' · A single-file program that opens CT, MR, X-ray and PET images in the browser. No installation or internet needed.',btn:'Got it, start',
-sign:`Developed by Yemliha Enes Tüten, Medical Physics Expert. Open source and free to use. Contact: <a href="mailto:${MAIL}">${MAIL}</a>`,
+sign:`Developed by Medical Physicist Yemliha Enes Tüten. Open source and free to use. Contact: <a href="mailto:${MAIL}">${MAIL}</a>`,
 body:`<h3>Where it works</h3>
 <p>Windows, Mac, Android phones and tablets, iPhone and iPad. It opens in Chrome, Safari, Edge and Firefox.</p>
 <h3>How to use</h3>
@@ -505,7 +621,7 @@ body:`<h3>Where it works</h3>
 <li>On iPhone and iPad, tapping the file in the Files app opens a preview and the images cannot be read. Open the file with Safari or Chrome.</li>
 </ul>`},
 de:{title:'DICOM-BETRACHTER',sub:VER+' · Ein Ein-Datei-Programm, das CT-, MR-, Röntgen- und PET-Bilder im Browser öffnet. Keine Installation und kein Internet nötig.',btn:'Verstanden, los',
-sign:`Entwickelt von Yemliha Enes Tüten, Medizinphysik-Experte. Open Source und kostenlos nutzbar. Kontakt: <a href="mailto:${MAIL}">${MAIL}</a>`,
+sign:`Entwickelt von Medizinphysiker Yemliha Enes Tüten. Open Source und kostenlos nutzbar. Kontakt: <a href="mailto:${MAIL}">${MAIL}</a>`,
 body:`<h3>Wo es funktioniert</h3>
 <p>Windows, Mac, Android-Handys und -Tablets, iPhone und iPad. Es öffnet sich in Chrome, Safari, Edge und Firefox.</p>
 <h3>Anleitung</h3>
@@ -546,7 +662,7 @@ body:`<h3>Wo es funktioniert</h3>
 <li>Tippen Sie auf iPhone und iPad in der Dateien-App auf die Datei, öffnet sich eine Vorschau und die Bilder werden nicht gelesen. Öffnen Sie die Datei mit Safari oder Chrome.</li>
 </ul>`},
 ko:{title:"DICOM 뷰어",sub:VER+" · CT, MR, X선, PET 영상을 브라우저에서 여는 단일 파일 프로그램입니다. 설치와 인터넷이 필요 없습니다.",btn:"확인, 시작하기",
-sign:`의학물리 전문가 Yemliha Enes Tüten이 개발했습니다. 오픈 소스이며 무료로 사용할 수 있습니다. 문의: <a href="mailto:${MAIL}">${MAIL}</a>`,
+sign:`의학물리학자 Yemliha Enes Tüten이 개발했습니다. 오픈 소스이며 무료로 사용할 수 있습니다. 문의: <a href="mailto:${MAIL}">${MAIL}</a>`,
 body:`<h3>사용 가능한 환경</h3>
 <p>Windows, Mac, Android 휴대폰과 태블릿, iPhone과 iPad. Chrome, Safari, Edge, Firefox에서 열립니다.</p>
 <h3>사용 방법</h3>
@@ -587,7 +703,7 @@ body:`<h3>사용 가능한 환경</h3>
 <li>iPhone과 iPad에서 파일 앱의 파일을 탭하면 미리보기가 열려 이미지를 읽을 수 없습니다. 파일을 Safari 또는 Chrome으로 여세요.</li>
 </ul>`},
 ja:{title:"DICOM ビューア",sub:VER+" · CT、MR、X線、PET画像をブラウザで開く単一ファイルのプログラムです。インストールもインターネットも不要です。",btn:"了解、開始",
-sign:`医学物理専門家 Yemliha Enes Tüten が開発しました。オープンソースで無料でご利用いただけます。連絡先：<a href="mailto:${MAIL}">${MAIL}</a>`,
+sign:`医学物理士 Yemliha Enes Tüten が開発しました。オープンソースで無料でご利用いただけます。連絡先：<a href="mailto:${MAIL}">${MAIL}</a>`,
 body:`<h3>動作環境</h3>
 <p>Windows、Mac、Androidのスマートフォンとタブレット、iPhone、iPad。Chrome、Safari、Edge、Firefoxで開けます。</p>
 <h3>使い方</h3>
@@ -628,7 +744,7 @@ body:`<h3>動作環境</h3>
 <li>iPhoneとiPadで「ファイル」アプリのファイルをタップするとプレビューが開き、画像を読み込めません。ファイルはSafariまたはChromeで開いてください。</li>
 </ul>`},
 ru:{title:"DICOM-ПРОСМОТРЩИК",sub:VER+" · Программа в одном файле, открывающая изображения КТ, МРТ, рентгена и ПЭТ в браузере. Установка и интернет не нужны.",btn:"Понятно, начать",
-sign:`Разработал Yemliha Enes Tüten, специалист по медицинской физике. Открытый исходный код, бесплатное использование. Контакты: <a href="mailto:${MAIL}">${MAIL}</a>`,
+sign:`Разработал медицинский физик Yemliha Enes Tüten. Открытый исходный код, бесплатное использование. Контакты: <a href="mailto:${MAIL}">${MAIL}</a>`,
 body:`<h3>Где работает</h3>
 <p>Windows, Mac, телефоны и планшеты Android, iPhone и iPad. Открывается в Chrome, Safari, Edge и Firefox.</p>
 <h3>Как пользоваться</h3>
@@ -743,9 +859,11 @@ function fillNews(){
   document.getElementById('nHideTx').textContent=n.hide;
   document.getElementById('nClose').textContent=n.btn;
 }
+/* yetenek listesine (ilk <ul>) V.7 maddeleri eklenir */
+function welBody(b){const it=(typeof V7NEWS!=='undefined'&&(V7NEWS[LANG]||V7NEWS.en))||[];const i=b.indexOf('</ul>');return i<0||!it.length?b:b.slice(0,i)+it.slice(0,8).map(x=>'<li>'+x+'</li>').join('')+b.slice(i);}
 function fillWelcome(){
   const w=WELCOME[LANG];
-  $('#wTitle').textContent=w.title;$('#wSub').textContent=w.sub;$('#wBody').innerHTML=w.body;$('#wSign').innerHTML=w.sign;$('#wClose').textContent=w.btn;
+  $('#wTitle').textContent=w.title;$('#wSub').textContent=w.sub;$('#wBody').innerHTML=welBody(w.body);$('#wSign').innerHTML=w.sign;$('#wClose').textContent=w.btn;
 }
 /* Güncelle düğmesinin yazısı: yeni sürüm varsa "Güncelleme", yoksa "Güncel", henüz bilinmiyorsa "Güncelle" */
 let UPD_STATE='';
@@ -827,6 +945,21 @@ const TIPS=[
  ["#tagCopy","Görünen etiketleri panoya kopyalar"],
  ["#dvhCopy","DVH tablosunu ve eğrilerini CSV olarak panoya kopyalar"],
  ["#kgIn","Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin"],
+ ["[data-tool=\"pen\"]","Kalem (D): aksiyel kesitte kapalı bir kontur çizer. Çizim RT sekmesinde seçili yapıya eklenir"],
+ ["#phiBtn","Hasta adını, kimlik numarasını ve tarihleri ekranda, PNG'de ve raporda gizler ya da gösterir"],
+ ["#pngBtn","Görünen görüntüleri tek bir PNG dosyası olarak kaydeder"],
+ ["#repBtn","Görüntü, ölçümler, DVH, doz kısıtları ve plan bilgisiyle yazdırılabilir rapor açar. Yazdır penceresinden PDF olarak kaydedilebilir"],
+ ["#newStBtn","Kalemle çizmek için yeni bir yapı oluşturur"],
+ ["#interpBtn","Çizilen kesitler arasındaki boş kesitleri şekil tabanlı ara değerlemeyle doldurur"],
+ ["#delSliceBtn","Seçili yapının bu aksiyel kesitteki konturlarını siler"],
+ ["#undoPenBtn","Son kontur işlemini geri alır. Kısayol: Ctrl + Z"],
+ ["#delStBtn","Seçili çizilen yapıyı siler"],
+ ["#beamChk","Plan alanlarının merkez eksenlerini ve izomerkezi aksiyel kesitte gösterir"],
+ ["#rtDose2","DVH'de ve fark haritasında karşılaştırılacak ikinci doz (B)"],
+ ["#rtDiffBtn","İki doz arasındaki farkı (A−B) BT üzerinde renkli gösterir"],
+ ["#mtvMode","Küre içinde metabolik tümör hacmi (MTV) eşiği"],
+ ["#dcAdd","Seçili yapı için yeni doz kısıtı ekler"],
+ ["#dcReset","Doz kısıtlarını varsayılan listeye döndürür"],
 ];
 
 const NUDGE=[['#nL','Sola'],['#nR','Sağa'],['#nU','Yukarı'],['#nD','Aşağı'],['#nZu','Kesit yönünde ileri'],['#nZd','Kesit yönünde geri']];
@@ -914,6 +1047,7 @@ function applyLang(l,keepStore){
   document.documentElement.dir=RTL_LANGS.includes(LANG)?'rtl':'ltr';
   document.title=TX('DICOM Görüntüleyici');
   const sel=document.getElementById('langSel');if(sel){sel.value=LANG;sel.title=TX('Arayüz dilini seçin');sel.ariaLabel=TX('Dil');}
+  const ws=document.getElementById('wLang');if(ws&&sel){if(!ws.options.length)ws.innerHTML=sel.innerHTML;ws.value=LANG;ws.title=TX('Arayüz dilini seçin');const wt=document.getElementById('wLangTx');if(wt){const d=TX('Dil');wt.textContent=d==='Language'?'Language':'Language · '+d;}}
   fillWelcome();fillNews();fillFooter();placeUpd();
   trTree(document.body);
   startObs();
