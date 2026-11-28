@@ -8,7 +8,14 @@ self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dicom-viewer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('dicom-viewer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())
+    .then(()=>self.clients.matchAll({type:'window'})).then(cs=>Promise.all(cs.map(c=>new Promise(res=>{
+      /* V.7 ve sonraki sayfalar yanıt verir ve yenilemeye kendisi karar verir (görüntü yüklüyse yenilemez).
+         Yanıt vermeyen eski sürüm sekmesi yeni sürümle bir kez yeniden açılır. */
+      let ok=false;const ch=new MessageChannel();ch.port1.onmessage=()=>{ok=true;res();};
+      try{c.postMessage({t:'swnew',v:VERSION},[ch.port2]);}catch(_){}
+      setTimeout(()=>{if(!ok&&c.navigate)c.navigate(c.url).catch(()=>{});res();},2000);
+    })))).catch(()=>{}));
 });
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting();});
 self.addEventListener('fetch',e=>{

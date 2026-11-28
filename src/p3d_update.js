@@ -52,6 +52,16 @@
     try{if(waiting&&btn.classList.contains('ready'))apply();else await check(false);}
     finally{busy=false;btn.disabled=false;}
   });
+  /* yeni service worker etkinleşince haber verir: yanıtla, kendi görüntüsü yoksa yeni sürümle yenile */
+  navigator.serviceWorker.addEventListener('message',e=>{
+    const d=e.data;if(!d||d.t!=='swnew')return;
+    try{if(e.ports&&e.ports[0])e.ports[0].postMessage('ok');}catch(_){}
+    if(d.v===VER)return;
+    const fresh=!S.series.length||S.series.every(s=>s.sample);
+    if(fresh){setStatus('Yeni sürüm yükleniyor: '+d.v);setTimeout(()=>location.reload(),600);}
+    else{btn.classList.add('ready');setUpdState('new');setStatus('Yeni sürüm hazır: '+d.v+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');}
+  });
+  try{navigator.serviceWorker.startMessages();}catch(_){}
   navigator.serviceWorker.register('sw.js').then(r=>{
     reg=r;btn.hidden=false;
     head('link',{rel:'manifest',href:'manifest.webmanifest'});

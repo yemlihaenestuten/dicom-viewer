@@ -521,7 +521,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
 const VER='V.7';
-const BUILD_DATE='28.11.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const BUILD_DATE='29.11.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
@@ -7449,6 +7449,16 @@ loadSample();
     try{if(waiting&&btn.classList.contains('ready'))apply();else await check(false);}
     finally{busy=false;btn.disabled=false;}
   });
+  /* yeni service worker etkinleşince haber verir: yanıtla, kendi görüntüsü yoksa yeni sürümle yenile */
+  navigator.serviceWorker.addEventListener('message',e=>{
+    const d=e.data;if(!d||d.t!=='swnew')return;
+    try{if(e.ports&&e.ports[0])e.ports[0].postMessage('ok');}catch(_){}
+    if(d.v===VER)return;
+    const fresh=!S.series.length||S.series.every(s=>s.sample);
+    if(fresh){setStatus('Yeni sürüm yükleniyor: '+d.v);setTimeout(()=>location.reload(),600);}
+    else{btn.classList.add('ready');setUpdState('new');setStatus('Yeni sürüm hazır: '+d.v+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');}
+  });
+  try{navigator.serviceWorker.startMessages();}catch(_){}
   navigator.serviceWorker.register('sw.js').then(r=>{
     reg=r;btn.hidden=false;
     head('link',{rel:'manifest',href:'manifest.webmanifest'});
