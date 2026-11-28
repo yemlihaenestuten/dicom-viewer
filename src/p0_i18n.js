@@ -4,7 +4,8 @@ const VER='V.4';
 const BUILD_DATE='';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL='';/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
-const LANGS=['en','de','ko','ja','ru'];
+const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
+const RTL_LANGS=['ar','fa'];
 let LANG='tr';
 try{const l=localStorage.getItem('dicomLang');if(LANGS.includes(l))LANG=l;}catch(_){}
 const MAIL='yemlihaenestutenwork@gmail.com';
@@ -301,9 +302,10 @@ const EXACT_ROWS=[
  ["Kilo", "Weight", "Gewicht", "체중", "体重", "Вес"],
  ["Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin", "This PET file has no patient weight. Enter the weight for SUV", "Diese PET-Datei enthält kein Patientengewicht. Geben Sie das Gewicht für den SUV ein", "이 PET 파일에는 환자 체중이 없습니다. SUV를 위해 체중을 입력하세요", "このPETファイルには患者の体重がありません。SUVのために体重を入力してください", "В этом файле PET нет веса пациента. Введите вес для SUV"],
  ["SUVbw hesaplandı. Kilo: ", "SUVbw calculated. Weight: ", "SUVbw berechnet. Gewicht: ", "SUVbw를 계산했습니다. 체중: ", "SUVbwを計算しました。体重：", "SUVbw рассчитан. Вес: "],
+ ["İletişim", "Contact", "Kontakt", "연락처", "連絡先", "Контакты"],
 ];
 const EXACT={};LANGS.forEach(l=>{EXACT[l]={};});
-EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=r[i+1];}));
+EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=i<5?r[i+1]:((I18N_MORE[l]&&I18N_MORE[l].ex[r[0]])||r[1]);}));
 
 /* ifade kalıpları: [kaynak (düz metin ya da RegExp), EN, DE, KO, JA, RU] */
 const lit=s=>new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
@@ -317,6 +319,7 @@ const PHR_ROWS=[
  [lit("Bazı seriler açılamadı. "),"Some series could not be opened. ","Einige Serien konnten nicht geöffnet werden. ","일부 시리즈를 열 수 없었습니다. ","一部のシリーズを開けませんでした。","Некоторые серии не удалось открыть. "],
  [new RegExp("(\\d+) × (\\d+) düzen\\. Bir kutuya dokunarak seçin\\. Çift dokunma o seriyi 3 kesitte açar\\.","g"),"$1 × $2 layout. Tap a cell to select it. A double tap opens that series in 3 planes.","$1 × $2 Layout. Tippen Sie auf ein Feld, um es zu wählen. Doppeltippen öffnet die Serie in 3 Ebenen.","$1 × $2 레이아웃. 칸을 탭하여 선택하세요. 두 번 탭하면 해당 시리즈가 3개 평면으로 열립니다.","$1 × $2 レイアウト。セルをタップして選択します。ダブルタップするとそのシリーズが3断面で開きます。","Раскладка $1 × $2. Нажмите на ячейку, чтобы выбрать её. Двойное нажатие открывает серию в 3 плоскостях."],
  [lit("İşaretleme için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır."),"To place markers, double-click a cell. The series opens in the 3-plane view.","Zum Markieren ein Feld doppelklicken. Die Serie öffnet sich in der 3-Ebenen-Ansicht.","마커를 찍으려면 칸을 더블클릭하세요. 시리즈가 3개 평면 보기로 열립니다.","マーカーを置くには、セルをダブルクリックしてください。シリーズが3断面表示で開きます。","Чтобы поставить метку, дважды щёлкните по ячейке. Серия откроется в виде 3 плоскостей."],
+ [lit("Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır."),"For ellipse and sphere measurements, double-click a cell. The series opens in the 3-plane view.","Für Ellipsen- und Kugelmessungen ein Feld doppelklicken. Die Serie öffnet sich in der 3-Ebenen-Ansicht.","타원과 구 측정을 하려면 칸을 두 번 클릭하세요. 시리즈가 3단면 보기로 열립니다.","楕円と球の計測にはセルをダブルクリックしてください。シリーズが3断面表示で開きます。","Для измерений эллипсом и сферой дважды щёлкните ячейку. Серия откроется в трёх плоскостях."],
  [lit("Füzyon için bir BT ya da MR serisi ile bir PET serisi gerekli."),"Fusion needs a CT or MR series and a PET series.","Für die Fusion werden eine CT- oder MR-Serie und eine PET-Serie benötigt.","융합에는 CT 또는 MR 시리즈와 PET 시리즈가 필요합니다.","フュージョンにはCTまたはMRシリーズとPETシリーズが必要です。","Для слияния нужны серия КТ или МР и серия ПЭТ."],
  [lit(". Hizala aracını ya da Ayarlar bölümündeki Kaydırma alanlarını kullanın. Başka PET için Kaplama listesini kullanın."),". Use the Align tool or the Shift fields under Settings to align. Use the Overlay list for a different PET.",". Zum Ausrichten das Werkzeug Ausrichten oder die Felder Verschiebung unter Einstellungen verwenden. Für ein anderes PET die Overlay-Liste benutzen.",". 정렬하려면 정렬 도구 또는 설정의 이동 입력란을 사용하세요. 다른 PET은 오버레이 목록에서 선택하세요.","。位置合わせには「位置合わせ」ツール、または設定のシフト欄を使用してください。別のPETはオーバーレイのリストから選択します。",". Для совмещения используйте инструмент «Совместить» или поля «Сдвиг» в настройках. Для другой серии ПЭТ выберите её в списке «Наложение»."],
  [lit("Füzyon: "),"Fusion: ","Fusion: ","융합: ","フュージョン：","Слияние: "],
@@ -397,11 +400,11 @@ const PHR_ROWS=[
  [lit("DVH tablosu panoya kopyalandı."),"DVH table copied to the clipboard.","DVH-Tabelle in die Zwischenablage kopiert.","DVH 표를 클립보드에 복사했습니다.","DVH表をクリップボードにコピーしました。","Таблица DVH скопирована в буфер обмена."],
  [lit("Etiketler panoya kopyalandı."),"Tags copied to the clipboard.","Tags in die Zwischenablage kopiert.","태그를 클립보드에 복사했습니다.","タグをクリップボードにコピーしました。","Теги скопированы в буфер обмена."],
  [lit("Dozu göstermek için bir BT ya da MR serisi gerekli."),"A CT or MR series is needed to show the dose.","Zur Dosisanzeige wird eine CT- oder MR-Serie benötigt.","선량을 표시하려면 CT 또는 MR 시리즈가 필요합니다.","線量を表示するにはCTまたはMRシリーズが必要です。","Для показа дозы нужна серия КТ или МР."],
- [lit("Elips ve küre ölçümü için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır."),"For ellipse and sphere measurements, double-click a cell. The series opens in the 3-plane view.","Für Ellipsen- und Kugelmessungen ein Feld doppelklicken. Die Serie öffnet sich in der 3-Ebenen-Ansicht.","타원과 구 측정을 하려면 칸을 두 번 클릭하세요. 시리즈가 3단면 보기로 열립니다.","楕円と球の計測にはセルをダブルクリックしてください。シリーズが3断面表示で開きます。","Для измерений эллипсом и сферой дважды щёлкните ячейку. Серия откроется в трёх плоскостях."],
  [lit("Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi."),"Dose unit Gy. D values are in Gy, V values are percentages of the structure volume.","Dosiseinheit Gy. D-Werte in Gy, V-Werte in Prozent des Strukturvolumens.","선량 단위 Gy. D 값은 Gy, V 값은 구조 체적의 백분율입니다.","線量単位Gy。D値はGy、V値はストラクチャ体積の割合です。","Единица дозы Гр. Значения D в Гр, значения V — процент объёма структуры."],
  [lit("V95% ve V100% için RT sekmesinde referans doz girin."),"Enter a reference dose in the RT tab for V95% and V100%.","Für V95% und V100% eine Referenzdosis auf der Registerkarte RT eingeben.","V95%와 V100%를 보려면 RT 탭에 기준 선량을 입력하세요.","V95%とV100%にはRTタブで基準線量を入力してください。","Для V95% и V100% введите опорную дозу на вкладке RT."],
+ [new RegExp("Kesit (\\d+)","g"),"Slice $1","Schicht $1","슬라이스 $1","スライス $1","Срез $1"],
 ];
-const PHR={};LANGS.forEach((l,i)=>{PHR[l]=PHR_ROWS.map(r=>[r[0],r[i+1]]);});
+const PHR={};LANGS.forEach((l,i)=>{const mp=new Map(((I18N_MORE[l]||{}).ph||[]).filter(x=>x[1]!=null));PHR[l]=PHR_ROWS.map(r=>[r[0],i<5?r[i+1]:(mp.has(r[1])?mp.get(r[1]):r[1])]);});
 
 const TC={};LANGS.forEach(l=>{TC[l]=new Map();});
 function TX(s){
@@ -410,7 +413,8 @@ function TX(s){
   const d=EXACT[LANG][s];if(d!==undefined)return d;
   const c=TC[LANG].get(s);if(c!==undefined)return c;
   let r=s;for(const [re,rep] of PHR[LANG])r=r.replace(re,rep);
-  if(LANG==='ja')r=r.replace(/([\u3040-\u30ff\u4e00-\u9fff）])\.(?=\s|$)/g,'$1。').replace(/。\s+/g,'。');
+  if(LANG==='ja'||LANG==='zh')r=r.replace(/([\u3040-\u30ff\u4e00-\u9fff）])\.(?=\s|$)/g,'$1。').replace(/。\s+/g,'。');
+  if(LANG==='hi')r=r.replace(/([\u0900-\u097f])\.(?=\s|$)/g,'$1।');
   if(TC[LANG].size>3000)TC[LANG].clear();
   TC[LANG].set(s,r);
   return r;
@@ -431,7 +435,7 @@ body:`<h3>Nerelerde çalışır</h3>
 <li>Bir seriyi küçük resminden tutup istediğiniz kutuya sürükleyin. Telefonda küçük resme biraz basılı tutup sürükleyin. Kutudaki simgeye dokunarak da seri seçebilirsiniz.</li>
 <li>Fareyle ya da parmakla kesitler arasında gezin. Bir kutuya çift dokunursanız o seri 3 kesitte açılır.</li>
 <li>PET ve BT ayrı görünürken <b>Füzyon</b> düğmesine basın. İki seri üst üste birleşir.</li>
-<li>Arayüz dilini <b>Yardım</b> düğmesinin yanındaki listeden seçin: Türkçe, English, Deutsch, 한국어, 日本語 ya da Русский.</li>
+<li>Arayüz dilini <b>Yardım</b> düğmesinin yanındaki listeden seçin (17 dil).</li>
 </ol>
 <h3>Neler yapabilir</h3>
 <ul>
@@ -444,7 +448,7 @@ body:`<h3>Nerelerde çalışır</h3>
 <li>Cetvelle iki nokta arasındaki mesafeyi ölçer.</li>
 <li>Önemli yerlere işaret koyar. Tüm işaretler görüntü adıyla birlikte sayfanın altında listelenir. Bir seriyi kartındaki × ile kapatsanız da işaretleri kalır. İşarete basınca seri yeniden açılır ve o kesite gidilir.</li>
 <li>PET ve BT görüntüsünü elle hizalayıp üst üste koyarak füzyon gösterir. Hizala aracıyla sürükleyebilir ya da mm cinsinden kaydırabilirsiniz.</li>
-<li>Türkçe, İngilizce, Almanca, Korece, Japonca ve Rusça arayüz sunar.</li>
+<li>Arayüzü 17 dilde sunar: Türkçe, İngilizce, Çince, Hintçe, İspanyolca, Arapça, Fransızca, Portekizce, Rusça, Almanca, Japonca, Farsça, Korece, İtalyanca, Lehçe, Ukraynaca ve Azerbaycanca.</li>
 <li><b>Açı</b> düğmesi tüm kesitlerin kenarında 0-360° açı skalasını gösterir. Cihaz listesinden Varian (180° altta) ya da Elekta (0° altta) seçilir.</li>
 <li>Fareyle bir düğmenin üstüne gelince ne işe yaradığını yazar. <b>İlk görünüm</b> düğmesi ekranı dosya ilk yüklendiğinde tüm serilerin ayrı kutularda açıldığı haline döndürür.</li>
 <li>Tek dosya olarak da bir web adresinden de çevrimdışı çalışır. <b>Güncelle</b> düğmesi (masaüstünde üst şeritte, telefonda sayfanın altında) yeni sürümü indirir. Tek dosya olarak açıldığında yeni sürüm <i>DICOM GÖRÜNTÜLEYİCİ_tarih_sürüm.html</i> adıyla kaydedilir. Program açıldıktan sonraki ilk 1 dakika içinde yeni sürüme kendisi de bakar ve bulursa indirmeden önce sorar. İnternet yoksa düğmenin yanında <b>Çevrimdışısınız</b> yazar. Her güncellemeden sonra <b>Yenilikler</b> penceresi açılır.</li>
@@ -472,7 +476,7 @@ body:`<h3>Where it works</h3>
 <li>Grab a series by its thumbnail and drag it into any cell. On a phone, press and hold the thumbnail for a moment, then drag. You can also tap the icon in a cell to choose a series.</li>
 <li>Scroll through slices with the mouse or your finger. Double-tapping a cell opens that series in 3 planes.</li>
 <li>While PET and CT are shown separately, press the <b>Fusion</b> button. The two series are overlaid.</li>
-<li>Choose the interface language from the list next to the <b>Help</b> button: Türkçe, English, Deutsch, 한국어, 日本語 or Русский.</li>
+<li>Choose the interface language from the list next to the <b>Help</b> button (17 languages).</li>
 </ol>
 <h3>What it can do</h3>
 <ul>
@@ -485,7 +489,7 @@ body:`<h3>Where it works</h3>
 <li>Measures the distance between two points with a ruler.</li>
 <li>Places markers on important spots. All markers are listed at the bottom of the page together with the image name. A series closed with the × on its card keeps its markers. Clicking a marker reopens the series and jumps to that slice.</li>
 <li>Aligns PET and CT by hand and shows the fusion. You can drag with the Align tool or shift in mm.</li>
-<li>Offers the interface in Turkish, English, German, Korean, Japanese and Russian.</li>
+<li>Offers the interface in 17 languages.</li>
 <li>The <b>Angle</b> button shows a 0-360° angle scale around the edges of every view. Choose Varian (180° at the bottom) or Elekta (0° at the bottom) from the device list.</li>
 <li>Hovering over a button with the mouse shows what it does. The <b>Initial view</b> button returns the screen to the layout shown when the file was first loaded, with all series open in separate cells.</li>
 <li>Works offline both as a single file and from a web address. The <b>Update</b> button (in the top bar on desktop, at the bottom of the page on phones) downloads the new version. When opened as a single file, the new version is saved as <i>DICOM GÖRÜNTÜLEYİCİ_date_version.html</i>. During the first minute after opening, the program also checks for a new version by itself and asks before downloading it. Without internet, <b>Offline</b> appears next to the button. After every update a <b>What's new</b> window opens.</li>
@@ -513,7 +517,7 @@ body:`<h3>Wo es funktioniert</h3>
 <li>Ziehen Sie eine Serie am Vorschaubild in ein beliebiges Feld. Auf dem Handy das Vorschaubild kurz gedrückt halten und dann ziehen. Alternativ tippen Sie auf das Symbol im Feld und wählen eine Serie.</li>
 <li>Blättern Sie mit der Maus oder dem Finger durch die Schichten. Ein Doppeltipp auf ein Feld öffnet die Serie in 3 Ebenen.</li>
 <li>Solange PET und CT getrennt angezeigt werden, drücken Sie auf <b>Fusion</b>. Beide Serien werden übereinandergelegt.</li>
-<li>Wählen Sie die Sprache der Oberfläche in der Liste neben <b>Hilfe</b>: Türkçe, English, Deutsch, 한국어, 日本語 oder Русский.</li>
+<li>Wählen Sie die Sprache der Oberfläche in der Liste neben <b>Hilfe</b> (17 Sprachen).</li>
 </ol>
 <h3>Was es kann</h3>
 <ul>
@@ -526,7 +530,7 @@ body:`<h3>Wo es funktioniert</h3>
 <li>Misst mit dem Lineal den Abstand zwischen zwei Punkten.</li>
 <li>Setzt Markierungen auf wichtige Stellen. Alle Markierungen stehen mit dem Bildnamen unten auf der Seite. Eine mit dem × auf der Karte geschlossene Serie behält ihre Markierungen. Ein Klick auf eine Markierung öffnet die Serie wieder und springt zur Schicht.</li>
 <li>Richtet PET und CT von Hand aus und zeigt die Fusion. Sie können mit dem Werkzeug Ausrichten ziehen oder in mm verschieben.</li>
-<li>Bietet die Oberfläche auf Türkisch, Englisch, Deutsch, Koreanisch, Japanisch und Russisch.</li>
+<li>Bietet die Oberfläche in 17 Sprachen.</li>
 <li>Die Schaltfläche <b>Winkel</b> zeigt am Rand jeder Ansicht eine Winkelskala von 0 bis 360°. In der Geräteliste wählen Sie Varian (180° unten) oder Elekta (0° unten).</li>
 <li>Beim Überfahren einer Schaltfläche mit der Maus wird angezeigt, was sie tut. Die Schaltfläche <b>Ausgangsansicht</b> stellt die Ansicht wie beim ersten Laden der Datei wieder her, mit allen Serien in getrennten Feldern.</li>
 <li>Funktioniert offline, sowohl als einzelne Datei als auch von einer Webadresse. Die Schaltfläche <b>Aktualisieren</b> (am Desktop oben, am Telefon unten auf der Seite) lädt die neue Version herunter. Als einzelne Datei geöffnet, wird die neue Version als <i>DICOM GÖRÜNTÜLEYİCİ_Datum_Version.html</i> gespeichert. In der ersten Minute nach dem Öffnen prüft das Programm auch selbst auf eine neue Version und fragt vor dem Herunterladen. Ohne Internet steht neben der Schaltfläche <b>Offline</b>. Nach jedem Update öffnet sich das Fenster <b>Neuigkeiten</b>.</li>
@@ -554,7 +558,7 @@ body:`<h3>사용 가능한 환경</h3>
 <li>시리즈의 썸네일을 잡고 원하는 칸으로 끌어다 놓으세요. 휴대폰에서는 썸네일을 잠시 길게 누른 뒤 끌어 주세요. 칸의 아이콘을 눌러 시리즈를 선택할 수도 있습니다.</li>
 <li>마우스나 손가락으로 슬라이스를 넘기세요. 칸을 두 번 탭하면 해당 시리즈가 3개 평면으로 열립니다.</li>
 <li>PET과 CT가 따로 표시될 때 <b>융합</b> 버튼을 누르면 두 시리즈가 겹쳐집니다.</li>
-<li><b>도움말</b> 버튼 옆의 목록에서 인터페이스 언어를 선택하세요: Türkçe, English, Deutsch, 한국어, 日本語, Русский.</li>
+<li><b>도움말</b> 버튼 옆의 목록에서 인터페이스 언어를 선택하세요(17개 언어).</li>
 </ol>
 <h3>할 수 있는 일</h3>
 <ul>
@@ -567,7 +571,7 @@ body:`<h3>사용 가능한 환경</h3>
 <li>자로 두 점 사이의 거리를 측정합니다.</li>
 <li>중요한 위치에 마커를 찍습니다. 모든 마커는 이미지 이름과 함께 페이지 아래쪽에 나열됩니다. 카드의 ×로 시리즈를 닫아도 마커는 남습니다. 마커를 누르면 시리즈가 다시 열리고 해당 슬라이스로 이동합니다.</li>
 <li>PET과 CT를 수동으로 정렬해 융합을 표시합니다. 정렬 도구로 끌거나 mm 단위로 이동할 수 있습니다.</li>
-<li>터키어, 영어, 독일어, 한국어, 일본어, 러시아어 인터페이스를 제공합니다.</li>
+<li>17개 언어로 인터페이스를 제공합니다.</li>
 <li><b>각도</b> 버튼은 모든 화면의 가장자리에 0–360° 각도 눈금을 표시합니다. 장비 목록에서 Varian(180° 아래) 또는 Elekta(0° 아래)를 선택하세요.</li>
 <li>마우스를 버튼 위에 올리면 기능 설명이 표시됩니다. <b>초기 화면</b> 버튼은 파일을 처음 불러왔을 때의 화면, 즉 모든 시리즈가 개별 칸에 열린 상태로 되돌립니다.</li>
 <li>단일 파일로도 웹 주소에서도 오프라인으로 작동합니다. <b>업데이트</b> 버튼(데스크톱은 위쪽 막대, 휴대폰은 페이지 아래쪽)이 새 버전을 다운로드합니다. 단일 파일로 열었을 때는 새 버전이 <i>DICOM GÖRÜNTÜLEYİCİ_날짜_버전.html</i> 이름으로 저장됩니다. 프로그램을 연 후 처음 1분 동안은 프로그램이 스스로도 새 버전을 확인하고, 발견하면 다운로드 전에 묻습니다. 인터넷이 없으면 버튼 옆에 <b>오프라인</b>이 표시됩니다. 업데이트할 때마다 <b>새로운 기능</b> 창이 열립니다.</li>
@@ -595,7 +599,7 @@ body:`<h3>動作環境</h3>
 <li>シリーズのサムネイルをつかんで、好きなセルにドラッグします。スマートフォンではサムネイルを少し長押ししてからドラッグします。セル内のアイコンをタップしてシリーズを選ぶこともできます。</li>
 <li>マウスまたは指でスライスをスクロールします。セルをダブルタップすると、そのシリーズが3断面で開きます。</li>
 <li>PETとCTが別々に表示されている状態で<b>フュージョン</b>ボタンを押すと、2つのシリーズが重なります。</li>
-<li><b>ヘルプ</b>ボタンの横のリストから表示言語を選択します：Türkçe、English、Deutsch、한국어、日本語、Русский。</li>
+<li><b>ヘルプ</b>ボタンの横のリストから表示言語を選択します(17言語)。</li>
 </ol>
 <h3>できること</h3>
 <ul>
@@ -608,7 +612,7 @@ body:`<h3>動作環境</h3>
 <li>定規で2点間の距離を測定します。</li>
 <li>重要な位置にマーカーを置きます。すべてのマーカーは画像名とともにページ下部に一覧表示されます。カードの×でシリーズを閉じてもマーカーは残ります。マーカーを押すとシリーズが再び開き、そのスライスへ移動します。</li>
 <li>PETとCTを手動で位置合わせし、フュージョンを表示します。位置合わせツールでドラッグするか、mm単位でシフトできます。</li>
-<li>トルコ語、英語、ドイツ語、韓国語、日本語、ロシア語のインターフェースに対応しています。</li>
+<li>17言語のインターフェースに対応しています。</li>
 <li><b>角度</b>ボタンは、すべてのビューの端に0〜360°の角度目盛りを表示します。装置のリストからVarian（180°が下）またはElekta（0°が下）を選択します。</li>
 <li>ボタンにマウスを重ねると、その機能が表示されます。<b>初期表示</b>ボタンは、ファイルを最初に読み込んだときの表示、つまりすべてのシリーズが別々のセルに開いた状態に戻します。</li>
 <li>単一ファイルでもWebアドレスからでもオフラインで動作します。<b>更新</b>ボタン（デスクトップは上部バー、スマートフォンはページ下部）で新しいバージョンをダウンロードします。単一ファイルとして開いた場合、新しいバージョンは<i>DICOM GÖRÜNTÜLEYİCİ_日付_バージョン.html</i>という名前で保存されます。起動後の最初の1分間はプログラム自身も新しいバージョンを確認し、見つかるとダウンロード前に確認します。インターネットがないとボタンの横に<b>オフライン</b>と表示されます。更新のたびに<b>新機能</b>ウィンドウが開きます。</li>
@@ -636,7 +640,7 @@ body:`<h3>Где работает</h3>
 <li>Возьмите серию за миниатюру и перетащите в любую ячейку. На телефоне миниатюру нужно немного подержать, а затем перетащить. Серию можно также выбрать, нажав значок в ячейке.</li>
 <li>Листайте срезы мышью или пальцем. Двойное нажатие на ячейку открывает эту серию в 3 плоскостях.</li>
 <li>Пока ПЭТ и КТ показаны отдельно, нажмите кнопку <b>Слияние</b>. Две серии будут наложены друг на друга.</li>
-<li>Язык интерфейса выбирается в списке рядом с кнопкой <b>Справка</b>: Türkçe, English, Deutsch, 한국어, 日本語, Русский.</li>
+<li>Язык интерфейса выбирается в списке рядом с кнопкой <b>Справка</b> (17 языков).</li>
 </ol>
 <h3>Возможности</h3>
 <ul>
@@ -649,7 +653,7 @@ body:`<h3>Где работает</h3>
 <li>Измеряет расстояние между двумя точками линейкой.</li>
 <li>Ставит метки в важных местах. Все метки перечислены внизу страницы вместе с названием изображения. Если закрыть серию крестиком на её карточке, метки сохраняются. Нажатие на метку снова открывает серию и переходит к нужному срезу.</li>
 <li>Вручную совмещает ПЭТ и КТ и показывает слияние. Можно перетаскивать инструментом «Совместить» или сдвигать в мм.</li>
-<li>Интерфейс доступен на турецком, английском, немецком, корейском, японском и русском языках.</li>
+<li>Интерфейс доступен на 17 языках.</li>
 <li>Кнопка <b>Угол</b> показывает шкалу углов 0–360° по краям всех изображений. В списке аппаратов выберите Varian (180° внизу) или Elekta (0° внизу).</li>
 <li>При наведении мыши на кнопку показывается, для чего она нужна. Кнопка <b>Исходный вид</b> возвращает экран к виду при первой загрузке файла: все серии открыты в отдельных ячейках.</li>
 <li>Работает офлайн и как отдельный файл, и по веб-адресу. Кнопка <b>Обновить</b> (на компьютере вверху, на телефоне внизу страницы) скачивает новую версию. При открытии как отдельного файла новая версия сохраняется под именем <i>DICOM GÖRÜNTÜLEYİCİ_дата_версия.html</i>. В первую минуту после запуска программа также сама проверяет наличие новой версии и спрашивает перед скачиванием. Без интернета рядом с кнопкой появляется <b>Офлайн</b>. После каждого обновления открывается окно <b>Что нового</b>.</li>
@@ -677,6 +681,7 @@ ru:["Файлы обрабатываются только в вашем брау
 /* ---------- Yenilikler penceresi: her sürümde 6 dilde güncellenir ---------- */
 const NEWS={
 tr:{title:'Yenilikler',hide:'Bir daha gösterme',btn:'Tamam',items:[
+ "Arayüz artık <b>17 dilde</b>: İspanyolca, Fransızca, Portekizce, İtalyanca, Çince, Arapça, Farsça, Azerbaycanca, Ukraynaca, Lehçe ve Hintçe eklendi. Arapça ve Farsçada sayfa sağdan sola gösterilir.",
  "Yeni <b>RT</b> sekmesi: RT yapı (RTSTRUCT) konturları BT üzerinde renkleriyle görünür, tek tek açılıp kapatılır. RT doz (RTDOSE) BT üzerinde renkli ya da izodoz çizgileriyle gösterilir.",
  "<b>DVH hesapla</b>: gösterilen yapılar için kümülatif doz-hacim histogramı, hacim, Dmin, Dort, Dmaks, D98, D95, D50, D2 ve referans doza göre V95% ile V100%. Tablo CSV olarak kopyalanır.",
  "PET değerleri dosyadaki kilo, enjekte doz ve zamanla <b>SUV</b> (SUVbw) olarak gösterilir. Dosyada kilo yoksa Ayarlar bölümünde <b>Kilo</b> girilir.",
@@ -684,6 +689,7 @@ tr:{title:'Yenilikler',hide:'Bir daha gösterme',btn:'Tamam',items:[
  "<b>Oynat</b> düğmesi kesitleri otomatik oynatır (Boşluk tuşu). Ayarlar bölümünde <b>Kalın kesit</b> ile Ortalama, MIP ve MinIP gösterimi.",
  "Etiketler sekmesinde <b>Kopyala</b> düğmesi. Kısayollar: E elips, K küre, I ters çevir."]},
 en:{title:"What's new",hide:"Don't show again",btn:'OK',items:[
+ "The interface is now in <b>17 languages</b>: Spanish, French, Portuguese, Italian, Chinese, Arabic, Persian, Azerbaijani, Ukrainian, Polish and Hindi were added. In Arabic and Persian the page is shown right to left.",
  "New <b>RT</b> tab: RT structure (RTSTRUCT) contours appear on the CT in their colours and can be switched on and off one by one. RT dose (RTDOSE) is shown on the CT as a colour wash or as isodose lines.",
  "<b>Calculate DVH</b>: cumulative dose-volume histogram for the shown structures with volume, Dmin, Dmean, Dmax, D98, D95, D50, D2 and V95% and V100% of the reference dose. The table can be copied as CSV.",
  "PET values are shown as <b>SUV</b> (SUVbw) using the weight, injected dose and times in the file. If the file has no weight, enter it in <b>Weight</b> under Settings.",
@@ -691,6 +697,7 @@ en:{title:"What's new",hide:"Don't show again",btn:'OK',items:[
  "The <b>Play</b> button plays the slices automatically (Space key). <b>Slab</b> in Settings gives Average, MIP and MinIP views.",
  "A <b>Copy</b> button in the Tags tab. Shortcuts: E ellipse, K sphere, I invert."]},
 de:{title:'Neuigkeiten',hide:'Nicht mehr anzeigen',btn:'OK',items:[
+ "Die Oberfläche gibt es jetzt in <b>17 Sprachen</b>: Spanisch, Französisch, Portugiesisch, Italienisch, Chinesisch, Arabisch, Persisch, Aserbaidschanisch, Ukrainisch, Polnisch und Hindi kamen hinzu. Auf Arabisch und Persisch wird die Seite von rechts nach links angezeigt.",
  "Neue Registerkarte <b>RT</b>: Konturen der RT-Struktur (RTSTRUCT) erscheinen farbig auf dem CT und lassen sich einzeln ein- und ausschalten. Die RT-Dosis (RTDOSE) wird auf dem CT farbig oder als Isodosenlinien gezeigt.",
  "<b>DVH berechnen</b>: kumulatives Dosis-Volumen-Histogramm der angezeigten Strukturen mit Volumen, Dmin, Dmittel, Dmax, D98, D95, D50, D2 sowie V95% und V100% der Referenzdosis. Die Tabelle lässt sich als CSV kopieren.",
  "PET-Werte werden mit Gewicht, injizierter Dosis und Zeiten aus der Datei als <b>SUV</b> (SUVbw) angezeigt. Fehlt das Gewicht in der Datei, wird es unter Einstellungen bei <b>Gewicht</b> eingegeben.",
@@ -698,6 +705,7 @@ de:{title:'Neuigkeiten',hide:'Nicht mehr anzeigen',btn:'OK',items:[
  "Die Schaltfläche <b>Abspielen</b> spielt die Schichten automatisch ab (Leertaste). <b>Schichtdicke</b> in den Einstellungen bietet Mittelwert, MIP und MinIP.",
  "Schaltfläche <b>Kopieren</b> auf der Registerkarte Tags. Tastenkürzel: E Ellipse, K Kugel, I invertieren."]},
 ko:{title:'새로운 기능',hide:'다시 표시하지 않음',btn:'확인',items:[
+ "인터페이스가 이제 <b>17개 언어</b>를 지원합니다. 스페인어, 프랑스어, 포르투갈어, 이탈리아어, 중국어, 아랍어, 페르시아어, 아제르바이잔어, 우크라이나어, 폴란드어, 힌디어가 추가되었습니다. 아랍어와 페르시아어에서는 페이지가 오른쪽에서 왼쪽으로 표시됩니다.",
  "새 <b>RT</b> 탭: RT 구조(RTSTRUCT) 윤곽이 CT 위에 고유 색으로 표시되며 하나씩 켜고 끌 수 있습니다. RT 선량(RTDOSE)은 CT 위에 컬러 또는 등선량선으로 표시됩니다.",
  "<b>DVH 계산</b>: 표시된 구조의 누적 선량-체적 히스토그램과 체적, Dmin, Dmean, Dmax, D98, D95, D50, D2, 기준 선량 대비 V95%와 V100%. 표는 CSV로 복사할 수 있습니다.",
  "PET 값은 파일의 체중, 투여 선량, 시간으로 <b>SUV</b>(SUVbw)로 표시됩니다. 파일에 체중이 없으면 설정의 <b>체중</b>에 입력합니다.",
@@ -705,6 +713,7 @@ ko:{title:'새로운 기능',hide:'다시 표시하지 않음',btn:'확인',item
  "<b>재생</b> 버튼은 슬라이스를 자동으로 넘깁니다(Space 키). 설정의 <b>슬랩</b>으로 평균, MIP, MinIP 표시를 사용할 수 있습니다.",
  "태그 탭에 <b>복사</b> 버튼. 단축키: E 타원, K 구, I 반전."]},
 ja:{title:'新機能',hide:'今後表示しない',btn:'OK',items:[
+ "インターフェースが<b>17言語</b>に対応しました。スペイン語、フランス語、ポルトガル語、イタリア語、中国語、アラビア語、ペルシア語、アゼルバイジャン語、ウクライナ語、ポーランド語、ヒンディー語を追加しました。アラビア語とペルシア語では右から左に表示されます。",
  "新しい<b>RT</b>タブ：RTストラクチャ(RTSTRUCT)の輪郭がCT上に色付きで表示され、1つずつ表示を切り替えられます。RT線量(RTDOSE)はCT上にカラーまたは等線量曲線で表示されます。",
  "<b>DVHを計算</b>：表示中のストラクチャの累積線量体積ヒストグラムと、体積、Dmin、Dmean、Dmax、D98、D95、D50、D2、基準線量に対するV95%とV100%。表はCSVでコピーできます。",
  "PETの値はファイル内の体重、投与量、時刻から<b>SUV</b>(SUVbw)で表示されます。 ファイルに体重がない場合は設定の<b>体重</b>に入力します。",
@@ -712,6 +721,7 @@ ja:{title:'新機能',hide:'今後表示しない',btn:'OK',items:[
  "<b>再生</b>ボタンでスライスを自動再生します(Spaceキー)。設定の<b>スラブ</b>で平均、MIP、MinIPを表示できます。",
  "タグタブに<b>コピー</b>ボタン。ショートカット：E 楕円、K 球、I 反転。"]},
 ru:{title:'Что нового',hide:'Больше не показывать',btn:'ОК',items:[
+ "Интерфейс теперь доступен на <b>17 языках</b>: добавлены испанский, французский, португальский, итальянский, китайский, арабский, персидский, азербайджанский, украинский, польский и хинди. На арабском и персидском страница отображается справа налево.",
  "Новая вкладка <b>RT</b>: контуры RT-структур (RTSTRUCT) показываются на КТ своими цветами и включаются по отдельности. RT-доза (RTDOSE) показывается на КТ цветом или изодозами.",
  "<b>Рассчитать DVH</b>: кумулятивная гистограмма доза-объём для показанных структур с объёмом, Dmin, Dср, Dmax, D98, D95, D50, D2, а также V95% и V100% от опорной дозы. Таблицу можно скопировать как CSV.",
  "Значения PET показываются как <b>SUV</b> (SUVbw) по весу, введённой активности и времени из файла. Если в файле нет веса, введите его в поле <b>Вес</b> в настройках.",
@@ -719,6 +729,12 @@ ru:{title:'Что нового',hide:'Больше не показывать',bt
  "Кнопка <b>Воспроизвести</b> листает срезы автоматически (пробел). <b>Толстый срез</b> в настройках даёт режимы Среднее, MIP и MinIP.",
  "Кнопка <b>Копировать</b> на вкладке тегов. Клавиши: E эллипс, K сфера, I инверсия."]}
 };
+/* 11 ek dilin karşılama, yenilikler ve alt bilgi metinleri */
+Object.keys(I18N_MORE).forEach(l=>{
+  const d=I18N_MORE[l];
+  WELCOME[l]={title:d.wel.title,sub:VER+' · '+d.wel.sub,btn:d.wel.btn,sign:d.wel.sign.replace('{MAIL}',`<a href="mailto:${MAIL}">${MAIL}</a>`),body:d.wel.body};
+  NEWS[l]=d.news;FOOT[l]=d.foot;
+});
 function fillNews(){
   const n=NEWS[LANG]||NEWS.tr,t=document.getElementById('nTitle');if(!t)return;
   t.textContent=n.title;
@@ -742,7 +758,7 @@ let NET_OFF=false;
 function setNetOff(v){NET_OFF=!!v;const e=document.getElementById('offl');if(e)e.hidden=!NET_OFF;}
 function fillFooter(){
   const f=FOOT[LANG],ub=$('#updBtn');
-  $('#foot').innerHTML=`${esc(f[0])}\n  <span class="only-mouse">${esc(f[1])}</span>\n  <span class="only-touch">${esc(f[2])}</span>\n  <div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
+  $('#foot').innerHTML=`${esc(f[0])}\n  <span class="only-mouse">${esc(f[1])}</span>\n  <span class="only-touch">${esc(f[2])}</span>\n  <div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
   if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
 }
 /* Güncelle düğmesi masaüstünde üst şeritte (dil seçiminin yanında), telefonda alt bilgide durur */
@@ -895,6 +911,7 @@ function applyLang(l,keepStore){
   if(!keepStore){try{localStorage.setItem('dicomLang',LANG);}catch(_){}}
   setTips();
   document.documentElement.lang=LANG;
+  document.documentElement.dir=RTL_LANGS.includes(LANG)?'rtl':'ltr';
   document.title=TX('DICOM Görüntüleyici');
   const sel=document.getElementById('langSel');if(sel){sel.value=LANG;sel.title=TX('Arayüz dilini seçin');sel.ariaLabel=TX('Dil');}
   fillWelcome();fillNews();fillFooter();placeUpd();

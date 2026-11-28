@@ -5,7 +5,7 @@ link=url if url else 'https://KULLANICI.github.io/dicom-viewer/'
 mail='yemlihaenestutenwork@gmail.com'
 # © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · DICOM GÖRÜNTÜLEYİCİ
 L={}
-L['tr']=('Türkçe','''# DICOM Görüntüleyici (V.5)
+L['tr']=('Türkçe','''# DICOM Görüntüleyici (V.6)
 
 Tomografi (BT), MR, röntgen ve PET görüntülerini tarayıcıda açan tek dosyalık ücretsiz DICOM görüntüleyici. Kurulum gerekmez. Görüntüler hiçbir yere yüklenmez, cihazda kalır. Tanı amaçlı değildir, yalnızca inceleme içindir.
 
@@ -35,7 +35,7 @@ Tomografi (BT), MR, röntgen ve PET görüntülerini tarayıcıda açan tek dosy
 - **Oynat** (sine), **Kalın kesit** (Ortalama, MIP, MinIP), etiketleri kopyalama
 - **İlk görünüm** düğmesi, düğme açıklamaları
 - Masaüstünde her ekranda tek sayfa, kaydırma yok. İşaretler ve etiketler **İşaretler / Etiketler** düğmesiyle açılan yan panelde
-- Türkçe, English, Deutsch, 한국어, 日本語, Русский arayüz
+- 17 dilde arayüz
 
 ## Çevrimdışı çalışma ve güncelleme
 Web adresi bir kez internetle açıldıktan sonra program internetsiz de çalışır. Sayfanın altındaki **Güncelle** düğmesi yeni sürüm olup olmadığına bakar. Varsa indirir. Güncellemeden önce yüklü görüntülerin kapanacağı sorulur. Güncellemeden sonra program yine çevrimdışı çalışır. `DICOM_Goruntuleyici.html` dosyası tek başına açıldığında **Güncelle** düğmesi yeni sürümü indirip `DICOM GÖRÜNTÜLEYİCİ_tarih_sürüm.html` adıyla kaydeder. Program açıldıktan sonraki ilk 1 dakika içinde yeni sürüme kendisi de bakar ve bulursa indirmeden önce sorar. Sonra yalnızca düğmeyle kontrol edilir. İnternet yoksa düğmenin yanında **Çevrimdışısınız** yazar. Her güncellemeden sonra **Yenilikler** penceresi açılır, **Bir daha gösterme** işaretlenirse o sürüm için bir daha açılmaz. Telefonda ana ekrana eklemek için iPhone/iPad'de Safari'de **Paylaş > Ana Ekrana Ekle**, Android'de Chrome'da **⋮ > Ana ekrana ekle** seçeneğini kullanın.
@@ -44,7 +44,7 @@ Web adresi bir kez internetle açıldıktan sonra program internetsiz de çalı�
 Eksik gördüğünüz bir özellik ya da hata için: {mail}
 
 Geliştiren: Medikal Fizik Uzmanı Yemliha Enes Tüten''')
-L['en']=('English','''# DICOM Viewer (V.5)
+L['en']=('English','''# DICOM Viewer (V.6)
 
 A free single-file DICOM viewer that opens CT, MR, X-ray and PET images in the browser. No installation needed. Images are never uploaded and stay on your device. For review only, not for diagnosis.
 
@@ -74,7 +74,7 @@ A free single-file DICOM viewer that opens CT, MR, X-ray and PET images in the b
 - **Play** (cine), **Slab** (Average, MIP, MinIP), copying tags
 - **Initial view** button and hover tooltips
 - On desktop everything fits on one page on any screen. Markers and tags are in a side panel opened with **Markers / Tags**
-- Interface in Türkçe, English, Deutsch, 한국어, 日本語, Русский
+- Interface in 17 languages
 
 ## Offline use and updates
 After the web address has been opened once with internet, the program also works without internet. The **Update** button at the bottom of the page checks for a new version and downloads it. It warns that loaded images will be closed. After the update the program works offline again. When `DICOM_Goruntuleyici.html` is opened as a single file, the **Update** button downloads the new version and saves it as `DICOM GÖRÜNTÜLEYİCİ_date_version.html`. During the first minute after opening the program also checks by itself and asks before downloading; after that only the button checks. Without internet, **Offline** appears next to the button. After every update a **What's new** window opens; tick **Don't show again** to hide it for that version. To add it to the home screen use **Share > Add to Home Screen** in Safari on iPhone/iPad or **⋮ > Add to Home screen** in Chrome on Android.
@@ -83,7 +83,7 @@ After the web address has been opened once with internet, the program also works
 Missing a feature or found a bug? {mail}
 
 Developed by Yemliha Enes Tüten, Medical Physics Expert''')
-L['de']=('Deutsch','''# DICOM-Betrachter (V.5)
+L['de']=('Deutsch','''# DICOM-Betrachter (V.6)
 
 Ein kostenloser Ein-Datei-DICOM-Betrachter, der CT-, MR-, Röntgen- und PET-Bilder im Browser öffnet. Keine Installation nötig. Bilder werden nicht hochgeladen und bleiben auf Ihrem Gerät. Nur zur Ansicht, nicht zur Diagnose.
 
@@ -113,7 +113,7 @@ Ein kostenloser Ein-Datei-DICOM-Betrachter, der CT-, MR-, Röntgen- und PET-Bild
 - **Abspielen** (Cine), **Schichtdicke** (Mittelwert, MIP, MinIP), Tags kopieren
 - Schaltfläche **Ausgangsansicht** und Hinweise beim Überfahren mit der Maus
 - Am Desktop alles auf einer Seite ohne Scrollen. Markierungen und Tags im Seitenfeld über **Markierungen / Tags**
-- Oberfläche in Türkçe, English, Deutsch, 한국어, 日本語, Русский
+- Oberfläche in 17 Sprachen
 
 ## Offline-Nutzung und Updates
 Nachdem die Webadresse einmal mit Internet geöffnet wurde, läuft das Programm auch ohne Internet. Die Schaltfläche **Aktualisieren** unten auf der Seite prüft, ob es eine neue Version gibt, und lädt sie herunter. Sie warnt, dass geladene Bilder geschlossen werden. Nach dem Update läuft das Programm wieder offline. Wird `DICOM_Goruntuleyici.html` als einzelne Datei geöffnet, lädt **Aktualisieren** die neue Version herunter und speichert sie als `DICOM GÖRÜNTÜLEYİCİ_Datum_Version.html`. In der ersten Minute nach dem Öffnen prüft das Programm auch selbst und fragt vor dem Herunterladen, danach nur noch über die Schaltfläche. Ohne Internet steht neben der Schaltfläche **Offline**. Nach jedem Update öffnet sich **Neuigkeiten**; mit **Nicht mehr anzeigen** bleibt es für diese Version geschlossen. Zum Startbildschirm hinzufügen: auf iPhone/iPad in Safari **Teilen > Zum Home-Bildschirm**, auf Android in Chrome **⋮ > Zum Startbildschirm hinzufügen**.
@@ -122,7 +122,7 @@ Nachdem die Webadresse einmal mit Internet geöffnet wurde, läuft das Programm 
 Eine Funktion fehlt oder ein Fehler aufgefallen? {mail}
 
 Entwickelt von Yemliha Enes Tüten, Medizinphysik-Experte''')
-L['ko']=('한국어','''# DICOM 뷰어 (V.5)
+L['ko']=('한국어','''# DICOM 뷰어 (V.6)
 
 CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM 뷰어입니다. 설치가 필요 없습니다. 이미지는 업로드되지 않고 기기에 남습니다. 진단용이 아니라 열람용입니다.
 
@@ -152,7 +152,7 @@ CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM
 - **재생**(시네), **슬랩**(평균, MIP, MinIP), 태그 복사
 - **초기 화면** 버튼과 마우스 오버 설명
 - 데스크톱에서는 어떤 화면에서도 한 페이지, 스크롤 없음. 마커와 태그는 **마커 / 태그** 버튼의 측면 패널에
-- Türkçe, English, Deutsch, 한국어, 日本語, Русский 인터페이스
+- 17개 언어 인터페이스
 
 ## 오프라인 사용과 업데이트
 웹 주소를 인터넷에 연결된 상태에서 한 번 열면 이후에는 인터넷 없이도 작동합니다. 페이지 아래쪽의 **업데이트** 버튼은 새 버전이 있는지 확인하고 다운로드합니다. 불러온 이미지가 닫힌다는 경고가 표시됩니다. 업데이트 후에도 오프라인으로 작동합니다. `DICOM_Goruntuleyici.html` 파일을 단독으로 열면 **업데이트** 버튼이 새 버전을 다운로드하여 `DICOM GÖRÜNTÜLEYİCİ_날짜_버전.html` 이름으로 저장합니다. 프로그램을 연 후 처음 1분 동안은 스스로도 확인하고 다운로드 전에 묻습니다. 그 후에는 버튼으로만 확인합니다. 인터넷이 없으면 버튼 옆에 **오프라인**이 표시됩니다. 업데이트할 때마다 **새로운 기능** 창이 열리며 **다시 표시하지 않음**을 선택하면 해당 버전에서는 열리지 않습니다. 홈 화면에 추가하려면 iPhone/iPad의 Safari에서 **공유 > 홈 화면에 추가**, Android의 Chrome에서 **⋮ > 홈 화면에 추가**를 사용하세요.
@@ -161,7 +161,7 @@ CT, MR, X선, PET 영상을 브라우저에서 여는 무료 단일 파일 DICOM
 부족한 기능이나 오류가 있으면 알려 주세요: {mail}
 
 개발: 의학물리 전문가 Yemliha Enes Tüten''')
-L['ja']=('日本語','''# DICOM ビューア (V.5)
+L['ja']=('日本語','''# DICOM ビューア (V.6)
 
 CT、MR、X線、PET画像をブラウザで開く無料の単一ファイルDICOMビューアです。インストールは不要です。画像はアップロードされず、お使いの端末内にとどまります。診断用ではなく閲覧専用です。
 
@@ -191,7 +191,7 @@ CT、MR、X線、PET画像をブラウザで開く無料の単一ファイルDIC
 - **再生**(シネ)、**スラブ**(平均、MIP、MinIP)、タグのコピー
 - **初期表示**ボタンとマウスオーバーの説明
 - デスクトップではどの画面でも1ページ、スクロール不要。マーカーとタグは**マーカー / タグ**ボタンのサイドパネルに
-- Türkçe、English、Deutsch、한국어、日本語、Русскийのインターフェース
+- 17言語のインターフェース
 
 ## オフライン利用と更新
 Webアドレスをインターネット接続中に一度開くと、その後はインターネットなしでも動作します。ページ下部の**更新**ボタンは新しいバージョンを確認してダウンロードします。読み込んだ画像が閉じられる旨の警告が表示されます。更新後も引き続きオフラインで動作します。`DICOM_Goruntuleyici.html`を単一ファイルとして開いた場合、**更新**ボタンは新しいバージョンをダウンロードし`DICOM GÖRÜNTÜLEYİCİ_日付_バージョン.html`という名前で保存します。起動後の最初の1分間はプログラム自身も確認し、ダウンロード前に確認を求めます。その後はボタンでのみ確認します。インターネットがないとボタンの横に**オフライン**と表示されます。更新のたびに**新機能**ウィンドウが開き、**今後表示しない**にチェックするとそのバージョンでは開きません。ホーム画面に追加するには、iPhone/iPadのSafariで**共有 > ホーム画面に追加**、AndroidのChromeで**⋮ > ホーム画面に追加**を使用します。
@@ -200,7 +200,7 @@ Webアドレスをインターネット接続中に一度開くと、その後�
 不足している機能や不具合がありましたらご連絡ください：{mail}
 
 開発：医学物理専門家 Yemliha Enes Tüten''')
-L['ru']=('Русский','''# DICOM-просмотрщик (V.5)
+L['ru']=('Русский','''# DICOM-просмотрщик (V.6)
 
 Бесплатный DICOM-просмотрщик в одном файле, открывающий изображения КТ, МРТ, рентгена и ПЭТ в браузере. Установка не нужна. Изображения не загружаются и остаются на вашем устройстве. Только для просмотра, не для диагностики.
 
@@ -230,7 +230,7 @@ L['ru']=('Русский','''# DICOM-просмотрщик (V.5)
 - **Воспроизвести** (кино), **Толстый срез** (Среднее, MIP, MinIP), копирование тегов
 - Кнопка **Исходный вид** и подсказки при наведении мыши
 - На компьютере всё на одной странице без прокрутки. Метки и теги — в боковой панели по кнопке **Метки / Теги**
-- Интерфейс на Türkçe, English, Deutsch, 한국어, 日本語, Русский
+- Интерфейс на 17 языках
 
 ## Работа офлайн и обновление
 Если один раз открыть веб-адрес при наличии интернета, дальше программа работает и без него. Кнопка **Обновить** внизу страницы проверяет наличие новой версии и скачивает её. Она предупреждает, что загруженные изображения будут закрыты. После обновления программа снова работает офлайн. Если открыть `DICOM_Goruntuleyici.html` как отдельный файл, кнопка **Обновить** скачивает новую версию и сохраняет её под именем `DICOM GÖRÜNTÜLEYİCİ_дата_версия.html`. В первую минуту после запуска программа проверяет и сама и спрашивает перед скачиванием, затем — только по кнопке. Без интернета рядом с кнопкой появляется **Офлайн**. После каждого обновления открывается окно **Что нового**; если отметить **Больше не показывать**, для этой версии оно не откроется. Чтобы добавить на главный экран, в Safari на iPhone/iPad используйте **Поделиться > На экран «Домой»**, в Chrome на Android — **⋮ > Добавить на главный экран**.
@@ -239,7 +239,117 @@ L['ru']=('Русский','''# DICOM-просмотрщик (V.5)
 Не хватает функции или нашли ошибку? {mail}
 
 Разработал Yemliha Enes Tüten, специалист по медицинской физике''')
-order=['tr','en','de','ko','ja','ru']
+L['zh']=('中文','''# DICOM 查看器 (V.6)
+
+在浏览器中打开 CT、MR、X 线和 PET 图像的免费单文件 DICOM 查看器。无需安装，图像不会上传，始终保留在您的设备上。仅供查看，不可用于诊断。
+
+- 网址：{link}
+- 或下载 `DICOM_Goruntuleyici.html` 并用浏览器打开。
+
+**功能：** 三平面 MPR、序列网格、PET/CT 融合与 SUV、椭圆和球体测量、厚层 (MIP/MinIP)、RT 结构与剂量、DVH、角度刻度、17 种界面语言、离线使用和更新。
+
+反馈：{mail} · 开发者：医学物理专家 Yemliha Enes Tüten''')
+L['hi']=('हिन्दी','''# DICOM व्यूअर (V.6)
+
+CT, MR, एक्स-रे और PET चित्रों को ब्राउज़र में खोलने वाला मुफ़्त एक-फ़ाइल DICOM व्यूअर। इंस्टॉलेशन की ज़रूरत नहीं। चित्र अपलोड नहीं होते और आपके डिवाइस पर रहते हैं। केवल देखने के लिए है, निदान के लिए नहीं।
+
+- वेब पता: {link}
+- या `DICOM_Goruntuleyici.html` डाउनलोड करके ब्राउज़र में खोलें।
+
+**सुविधाएँ:** 3 तल (MPR), सीरीज़ ग्रिड, PET/CT फ़्यूज़न और SUV, दीर्घवृत्त और गोला माप, मोटी स्लाइस (MIP/MinIP), RT संरचना और डोज़, DVH, कोण पैमाना, 17 भाषाएँ, ऑफ़लाइन उपयोग और अपडेट।
+
+प्रतिक्रिया: {mail} · विकसितकर्ता: चिकित्सा भौतिकी विशेषज्ञ Yemliha Enes Tüten''')
+L['es']=('Español','''# Visor DICOM (V.6)
+
+Visor DICOM gratuito de un solo archivo que abre imágenes de TC, RM, rayos X y PET en el navegador. Sin instalación. Las imágenes no se suben y quedan en su dispositivo. Solo para revisión, no para diagnóstico.
+
+- Dirección web: {link}
+- O descargue `DICOM_Goruntuleyici.html` y ábralo con el navegador.
+
+**Funciones:** 3 planos (MPR), cuadrícula de series, fusión PET/TC y SUV, medición con elipse y esfera, corte grueso (MIP/MinIP), estructuras y dosis RT, HDV, escala de ángulos, 17 idiomas, uso sin conexión y actualización.
+
+Comentarios: {mail} · Desarrollado por Yemliha Enes Tüten, experto en física médica''')
+L['ar']=('العربية','''# عارض DICOM (V.6)
+
+عارض DICOM مجاني من ملف واحد يفتح صور التصوير المقطعي والرنين والأشعة السينية وPET في المتصفح. لا يحتاج إلى تثبيت. لا تُرفع الصور وتبقى على جهازك. للمراجعة فقط وليس للتشخيص.
+
+- العنوان: {link}
+- أو نزّل `DICOM_Goruntuleyici.html` وافتحه بالمتصفح.
+
+**الميزات:** ثلاثة مستويات (MPR)، شبكة السلاسل، دمج PET/CT وSUV، القياس بالقطع الناقص والكرة، المقطع السميك (MIP/MinIP)، بنى RT والجرعة، DVH، مقياس الزوايا، 17 لغة، العمل دون اتصال والتحديث.
+
+الملاحظات: {mail} · من تطوير Yemliha Enes Tüten، خبير الفيزياء الطبية''')
+L['fr']=('Français','''# Visionneuse DICOM (V.6)
+
+Visionneuse DICOM gratuite en un seul fichier qui ouvre les images scanner, IRM, radiographie et TEP dans le navigateur. Sans installation. Les images ne sont pas envoyées et restent sur votre appareil. Pour consultation uniquement, pas pour le diagnostic.
+
+- Adresse web : {link}
+- Ou téléchargez `DICOM_Goruntuleyici.html` et ouvrez-le dans le navigateur.
+
+**Fonctions :** 3 plans (MPR), grille de séries, fusion TEP/scanner et SUV, mesures ellipse et sphère, coupe épaisse (MIP/MinIP), structures et dose RT, HDV, échelle d'angle, 17 langues, usage hors ligne et mise à jour.
+
+Retours : {mail} · Développé par Yemliha Enes Tüten, expert en physique médicale''')
+L['pt']=('Português','''# Visualizador DICOM (V.6)
+
+Visualizador DICOM gratuito de um único arquivo que abre imagens de TC, RM, raio X e PET no navegador. Sem instalação. As imagens não são enviadas e ficam no seu dispositivo. Apenas para revisão, não para diagnóstico.
+
+- Endereço web: {link}
+- Ou baixe `DICOM_Goruntuleyici.html` e abra no navegador.
+
+**Recursos:** 3 planos (MPR), grade de séries, fusão PET/TC e SUV, medição com elipse e esfera, corte espesso (MIP/MinIP), estruturas e dose RT, HDV, escala de ângulo, 17 idiomas, uso offline e atualização.
+
+Contato: {mail} · Desenvolvido por Yemliha Enes Tüten, especialista em física médica''')
+L['fa']=('فارسی','''# نمایشگر DICOM (V.6)
+
+نمایشگر رایگان و تک‌فایلی DICOM که تصاویر CT، MR، رادیوگرافی و PET را در مرورگر باز می‌کند. نیازی به نصب نیست. تصاویر بارگذاری نمی‌شوند و روی دستگاه شما می‌مانند. فقط برای مشاهده است، نه برای تشخیص.
+
+- نشانی وب: {link}
+- یا `DICOM_Goruntuleyici.html` را دانلود کنید و با مرورگر باز کنید.
+
+**امکانات:** سه صفحه (MPR)، شبکه سری‌ها، فیوژن PET/CT و SUV، اندازه‌گیری با بیضی و کره، برش ضخیم (MIP/MinIP)، ساختارها و دوز RT، DVH، مقیاس زاویه، ۱۷ زبان، کار آفلاین و به‌روزرسانی.
+
+بازخورد: {mail} · ساخته‌شده توسط Yemliha Enes Tüten، متخصص فیزیک پزشکی''')
+L['it']=('Italiano','''# Visualizzatore DICOM (V.6)
+
+Visualizzatore DICOM gratuito in un solo file che apre immagini TC, RM, radiografie e PET nel browser. Senza installazione. Le immagini non vengono caricate e restano sul tuo dispositivo. Solo per consultazione, non per la diagnosi.
+
+- Indirizzo web: {link}
+- Oppure scarica `DICOM_Goruntuleyici.html` e aprilo con il browser.
+
+**Funzioni:** 3 piani (MPR), griglia di serie, fusione PET/TC e SUV, misure con ellisse e sfera, strato spesso (MIP/MinIP), strutture e dose RT, DVH, scala angolare, 17 lingue, uso offline e aggiornamento.
+
+Contatti: {mail} · Sviluppato da Yemliha Enes Tüten, esperto in fisica medica''')
+L['pl']=('Polski','''# Przeglądarka DICOM (V.6)
+
+Bezpłatna przeglądarka DICOM w jednym pliku, która otwiera obrazy TK, MR, RTG i PET w przeglądarce. Bez instalacji. Obrazy nie są wysyłane i zostają na Twoim urządzeniu. Tylko do przeglądania, nie do diagnozy.
+
+- Adres: {link}
+- Albo pobierz `DICOM_Goruntuleyici.html` i otwórz w przeglądarce.
+
+**Funkcje:** 3 płaszczyzny (MPR), siatka serii, fuzja PET/TK i SUV, pomiary elipsą i kulą, gruba warstwa (MIP/MinIP), struktury i dawka RT, DVH, skala kątów, 17 języków, praca offline i aktualizacja.
+
+Kontakt: {mail} · Autor: Yemliha Enes Tüten, ekspert fizyki medycznej''')
+L['uk']=('Українська','''# Переглядач DICOM (V.6)
+
+Безкоштовний переглядач DICOM в одному файлі, що відкриває знімки КТ, МРТ, рентгену та ПЕТ у браузері. Без встановлення. Зображення не завантажуються й лишаються на вашому пристрої. Лише для перегляду, не для діагностики.
+
+- Адреса: {link}
+- Або завантажте `DICOM_Goruntuleyici.html` і відкрийте в браузері.
+
+**Можливості:** 3 площини (MPR), сітка серій, злиття ПЕТ/КТ і SUV, вимірювання еліпсом і сферою, товстий зріз (MIP/MinIP), RT-структури й доза, DVH, шкала кутів, 17 мов, робота офлайн і оновлення.
+
+Відгуки: {mail} · Розробник: Yemliha Enes Tüten, експерт з медичної фізики''')
+L['az']=('Azərbaycanca','''# DICOM baxıcı (V.6)
+
+KT, MR, rentgen və PET şəkillərini brauzerdə açan pulsuz, tək fayllı DICOM baxıcı. Quraşdırma lazım deyil. Şəkillər heç yerə yüklənmir, cihazınızda qalır. Diaqnoz üçün deyil, yalnız baxış üçündür.
+
+- Veb ünvan: {link}
+- Və ya `DICOM_Goruntuleyici.html` faylını endirib brauzerlə açın.
+
+**İmkanlar:** 3 kəsik (MPR), seriya şəbəkəsi, PET/KT füzyonu və SUV, ellips və kürə ölçməsi, qalın kəsik (MIP/MinIP), RT strukturları və doza, DVH, bucaq şkalası, 17 dil, internetsiz iş və yeniləmə.
+
+Əlaqə: {mail} · Tibbi fizika mütəxəssisi Yemliha Enes Tüten tərəfindən hazırlanıb''')
+order=['tr','en','zh','hi','es','ar','fr','pt','ru','de','ja','fa','ko','it','pl','uk','az']
 DL='https://yemlihaenestuten.github.io/dicom-viewer/indir.html'
 out='# DICOM Görüntüleyici / DICOM Viewer\n\n'+'**[⬇ İndir / Download (HTML)](%s)**'%DL+('  ·  **[🌐 Web](%s)**'%url if url else '')+'\n\n'+' · '.join('[%s](#%s)'%(L[k][0],k) for k in order)+'\n\n'
 for k in order:

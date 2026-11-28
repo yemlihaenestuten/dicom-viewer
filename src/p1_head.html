@@ -276,6 +276,9 @@ footer{display:flex;flex-direction:column;gap:6px}
 .dvhtbl td,.dvhtbl th{padding:3px 8px;text-align:right;white-space:nowrap}
 .dvhtbl td:first-child,.dvhtbl th:first-child{text-align:left}
 #slabT,#kgIn{width:64px}
+#foot .credit a.mail{color:inherit;opacity:.85;margin-inline-start:8px;text-decoration:underline;white-space:nowrap}
+/* sağdan sola dillerde (ar, fa) kaydırıcı, sayı ve etiket kodları soldan sağa kalır */
+[dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] #tagTbl td:first-child,[dir=rtl] .probe,[dir=rtl] .sl{direction:ltr}
 .brand .upd{font-size:12px;padding:3px 11px;margin-left:6px;align-self:center}
 .brand .offl{align-self:center}
 #mkBtn .cnt:not(:empty){margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--mark);color:#241a05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
@@ -297,7 +300,7 @@ footer{display:flex;flex-direction:column;gap:6px}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="de">Deutsch</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="ru">Русский</option></select></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <label class="btn" for="fileIn" title="DICOM dosyalarını ya da ZIP seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
   <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
   <button class="btn" id="clearBtn" type="button" title="Yüklenen tüm görüntüleri ve işaretleri kaldırır. Yeni bir hastaya geçerken kullanın" hidden>Görüntüleri kaldır</button>

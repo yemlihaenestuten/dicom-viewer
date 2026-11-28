@@ -8,7 +8,7 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d=root+'/src/'
 o=root+'/'
 os.makedirs(o,exist_ok=True)
-parts=['p1_head.html','p0_i18n.js','p2a_dicom.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3d_update.js','p4_tail.html']
+parts=['p1_head.html','p0b_i18n_more.js','p0_i18n.js','p2a_dicom.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3d_update.js','p4_tail.html']
 SIG='/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · Tüm hakları saklıdır. */\n'
 html=''.join((SIG if p.endswith('.js') else '')+open(d+p,encoding='utf-8').read() for p in parts)
 assert len(re.findall(r"const VER='[^']*';",html))==1
