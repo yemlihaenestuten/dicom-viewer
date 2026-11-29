@@ -217,7 +217,7 @@ const XCALC={
       S2('Faz','bP',[['u','Kontrastsız'],['p','Portal venöz']]),
     run:()=>{const e=$('#bE').value==='1',t=num('bT'),ns=num('bS')||0,irr=$('#bI').value==='1',nod=$('#bN').value==='1',hu=num('bH'),ph=$('#bP').value;let c,why;
       /* yağ yoğunluğu: kistik kitle değil, Bosniak uygulanmaz */
-      if(hu!=null&&hu<=-10)return [TX('Yağ yoğunluğu (−10 HU ve altı): anjiyomiyolipom düşünülür. Bosniak sınıflaması yağ içeren kitlelere uygulanmaz.')];
+      if(hu!=null&&hu<=-10)return [TX('Yağ yoğunluğu (−10 HU ve altı): anjiyomiyolipom düşünülür. Bosniak sınıflaması yağ içeren kitlelere uygulanmaz.'),...(nod||e||irr?[TX('Nodül ya da kontrastlanan kısım varsa AML ile RCC ayırımı için MR önerilir.')]:[])];
       if(nod&&e){c='IV';why='Kontrastlanan nodül.';}
       else if(e&&((t!=null&&t>=4)||irr)){c='III';why='Kontrastlanan kalın (≥ 4 mm) ya da düzensiz duvar veya septa.';}
       else if(e&&((t!=null&&t>=3)||ns>=4)){c='IIF';why='Düzgün, hafif kalın (3 mm) kontrastlanan duvar ya da septa veya 4 ve üstü ince septa.';}

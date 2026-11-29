@@ -12,6 +12,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Nodül ya da kontrastlanan kısım varsa AML ile RCC ayırımı için MR önerilir.", "If there is a nodule or an enhancing component, MRI is recommended to distinguish AML from RCC.", "Bei Knoten oder kontrastmittelaufnehmendem Anteil wird zur Abgrenzung AML gegen RCC eine MRT empfohlen.", "결절이나 조영증강 부분이 있으면 AML과 RCC 감별을 위해 MRI를 권고합니다.", "結節や造影される部分がある場合、AML と RCC の鑑別のため MRI が推奨されます。", "При наличии узла или контрастирующегося компонента для дифференциации АМЛ и ПКР рекомендуется МРТ."],
+
  ["Yağ yoğunluğu (−10 HU ve altı): anjiyomiyolipom düşünülür. Bosniak sınıflaması yağ içeren kitlelere uygulanmaz.", "Fat attenuation (−10 HU or lower): angiomyolipoma is likely. The Bosniak classification does not apply to fat-containing masses.", "Fettdichte (−10 HU oder weniger): an ein Angiomyolipom denken. Die Bosniak-Klassifikation gilt nicht für fetthaltige Raumforderungen.", "지방 감쇠(−10 HU 이하): 혈관근지방종을 고려합니다. Bosniak 분류는 지방을 포함한 종괴에 적용하지 않습니다.", "脂肪濃度(−10 HU 以下): 血管筋脂肪腫が考えられます。Bosniak 分類は脂肪を含む腫瘤には適用しません。", "Жировая плотность (−10 HU и ниже): вероятна ангиомиолипома. Классификация Bosniak не применяется к жиросодержащим образованиям."],
 
  ["Sil", "Delete", "Löschen", "삭제", "削除", "Удалить"],
