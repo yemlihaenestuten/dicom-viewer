@@ -286,6 +286,7 @@ function showDVH(res,ds,ref,res2,ds2){
   $('#dvhSub').textContent=`${shortName(ds)}${ds2?' / '+shortName(ds2):''} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
   renderConstraints();
   try{renderPlanIdx();}catch(_){}
+  $('#dvhWin')._redraw=()=>showDVH(res,ds,ref,res2,ds2);
   $('#dvhWin').hidden=false;
 }
 $('#dvhBtn').onclick=()=>computeDVH().catch(err=>setStatus('DVH hesaplanamadı: '+err.message,true));
@@ -457,7 +458,7 @@ function setHideNames(h,init){
   const b=$('#phiBtn');b.setAttribute('aria-pressed',S.hideNames);b.textContent=TX(S.hideNames?'Adları göster':'Adları gizle');
   const c=$('#hidePHI');/* açılışta etiket kutusunun varsayılanı (işaretli) korunur; kullanıcı düğmeye basınca kutu düğmeyle eşlenir */
   if(c)c.checked=init?(S.hideNames||c.checked):S.hideNames;
-  renderTags();requestRender();
+  renderTags();requestRender();try{renderStudies();}catch(_){}
 }
 $('#phiBtn').onclick=()=>setHideNames(!S.hideNames);
 
@@ -503,7 +504,7 @@ $('#repBtn').onclick=()=>{
     {const rr=recistRows();if(rr.length>1||(rr.length===1&&rr[0].n))body+=`<h2>${T_('Lezyon takibi (RECIST 1.1)')}</h2>`+tbl([TX('Tetkik'),TX('Lezyon'),TX('Uzun çap toplamı'),TX('Başlangıca göre'),TX('En düşüğe göre'),TX('Sonuç')],rr.map(r=>[(r.date?r.date+' · ':'')+shortName(r.s),String(r.n),r.sum.toFixed(1)+(r.mm?' mm':' px'),r.chB==null?'–':(r.chB>0?'+':'')+r.chB.toFixed(1)+' %',r.chN==null?'–':(r.chN>0?'+':'')+r.chN.toFixed(1)+' %',r.res]));}
     if(S.keys&&S.keys.length)body+=`<h2>${T_('Anahtar görüntüler')}</h2>`+S.keys.map((k,i)=>`<p class="m">${i+1}. ${esc(keyName(k))}</p><img src="${k.img}" alt="">`).join('');
     if(dvhRes){
-      body+=`<h2>${T_('Doz-hacim histogramı (DVH)')}</h2><img src="${$('#dvhCv').toDataURL('image/png')}" alt=""><div>${$('#dvhTbl').outerHTML}</div><h2>${T_('Doz kısıtları')}</h2><div>${$('#dcTbl').outerHTML}</div>`;
+      body+=`<h2>${T_('Doz-hacim histogramı (DVH)')}</h2><img src="${$('#dvhCv').toDataURL('image/png')}" alt=""><div>${$('#dvhTbl').outerHTML}</div><h2>${T_('Doz kısıtları')}</h2><div>${$('#dcTbl').outerHTML}</div>`+($('#piBox')&&$('#piBox').querySelector('table')?$('#piBox').outerHTML:'');
     }
     if(S.rt.plans.length)body+=`<h2>${T_('Plan')}</h2>${$('#planBox').innerHTML}`;
     body+=`<p class="m">${esc(signTx())} · ${esc(VER)} · ${T_('Tanı amaçlı değildir.')}</p>`;

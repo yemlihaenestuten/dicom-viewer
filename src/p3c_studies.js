@@ -590,6 +590,9 @@ function loadSample(){
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(S.keys)S.keys=[];S.cmp=null;S.xref=null;
+  /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
+  try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;

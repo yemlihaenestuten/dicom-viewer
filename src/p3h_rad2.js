@@ -277,7 +277,11 @@ function calcWin(){
   const w=mkWin('calcWin','Hesaplayıcılar',680);w.querySelector('h2').textContent=TX('Hesaplayıcılar');w.querySelector('.sub').textContent=TX('Sonuçlar kılavuz özetidir. Karar için ilgili kılavuzu esas alın.');
   const b=w.querySelector('.wbody');
   b.innerHTML=`<div class="row"><select id="calcSel" aria-label="Hesaplayıcı"><option value="fl">Fleischner 2017</option><option value="lr">Lung-RADS v2022</option><option value="adr">${esc(TX('Sürrenal yıkanma'))}</option><option value="ctr">${esc(TX('Kardiyotorasik oran'))}</option>${Object.entries(typeof XCALC!=='undefined'?XCALC:{}).map(([k,o])=>`<option value="${k}">${esc(TX(o.label))}</option>`).join('')}</select></div><div id="calcBody" class="calcbody"></div><div id="calcRes" class="calcres" role="status"></div>`;
-  const sel=b.querySelector('#calcSel');sel.onchange=()=>calcForm(sel.value);calcForm(sel.value);w.hidden=false;
+  const sel=b.querySelector('#calcSel');sel.onchange=()=>calcForm(sel.value);calcForm(sel.value);
+  /* dil değişince: seçili hesaplayıcı ve girilen değerler korunarak yeniden kurulur */
+  w._redraw=()=>{const t=sel.value,vals=[...b.querySelectorAll('#calcBody input,#calcBody select')].map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]);
+    calcWin();const s2=$('#calcSel');s2.value=t;calcForm(t);vals.forEach(([id,v])=>{const x=document.getElementById(id);if(x){if(x.type==='checkbox')x.checked=v;else x.value=v;}});calcRun(t);};
+  w.hidden=false;
 }
 const num=id=>{const v=parseFloat(String(($('#'+id)||{}).value||'').replace(',','.'));return isFinite(v)?v:null;};
 function lastRecMean(){const s=S.cur;if(!s||!s.recs||!s.recs.length)return null;const o=s.recs[s.recs.length-1],g=geo[o.id](s.vol),L=lenMM(g,...o.long);return o.short?(L+lenMM(g,...o.short))/2:L;}

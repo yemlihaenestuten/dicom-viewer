@@ -307,7 +307,7 @@ $('#kgIn').onchange=e=>{
   applySUV(v,kg);S.series.forEach(o=>{if(o.vol&&o.vol!==v&&kgAble(o.vol)&&o.vol.forUid===v.forUid)applySUV(o.vol,kg);});
   if(S.mode==='mpr'&&S.cur){const ov=S.ov&&S.ov.series;setSeries(S.cur);if(ov)setOverlay(ov);}
   S.grid.cells.forEach(c=>{c.lutKey='';if(c.vol){c.preset=defaultPreset(c.vol);[c.ww,c.wl]=presetWL(c.vol,c.preset);}});
-  updateKgUI();requestRender();setStatus(TX('SUVbw hesaplandı. Kilo: ')+kg+' kg');
+  updateKgUI();requestRender();setStatus(()=>TX('SUVbw hesaplandı. Kilo: ')+kg+' kg');
 };
 
 /* --- kalın kesit --- */

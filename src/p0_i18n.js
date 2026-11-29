@@ -12,6 +12,10 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Turuncu kesikli çizgi: füzyon kaplaması (sağ eksen)", "Orange dashed line: fusion overlay (right axis)", "Orange gestrichelte Linie: Fusionsüberlagerung (rechte Achse)", "주황색 점선: 융합 오버레이 (오른쪽 축)", "オレンジの破線: フュージョンオーバーレイ(右軸)", "Оранжевая пунктирная линия: наложение слияния (правая ось)"],
+ ["Kontrastsız BT'de 21-69 HU tanısal değildir. Kontrastlı BT ya da MR gerekir.", "21-69 HU at unenhanced CT is not diagnostic. Contrast-enhanced CT or MRI is needed.", "21-69 HU in der nativen CT sind nicht diagnostisch. Eine kontrastverstärkte CT oder MRT ist nötig.", "비조영 CT의 21-69 HU는 진단적이지 않습니다. 조영 CT 또는 MRI가 필요합니다.", "単純 CT の 21-69 HU は診断的ではありません。造影 CT または MRI が必要です。", "21-69 HU на нативной КТ не являются диагностическими. Нужна КТ с контрастом или МРТ."],
+ ["Min.", "Min.", "Min.", "최소", "最小", "Мин."],
+
  ["Profil", "Profile", "Profil", "프로파일", "プロファイル", "Профиль"],
  ["Uzaklık (mm)", "Distance (mm)", "Abstand (mm)", "거리 (mm)", "距離 (mm)", "Расстояние (мм)"],
  ["Uzunluk", "Length", "Länge", "길이", "長さ", "Длина"],
@@ -1280,7 +1284,8 @@ function setTips(){
     const el=document.querySelector(sel);if(!el)return;
     const tg=(el.tagName==='INPUT'||el.tagName==='SELECT')&&el.closest('label')?el.closest('label'):el;
     if(tg.hasAttribute('title')&&tg!==el&&!tg._tipSet)tg.title=tg.title; /* mevcut başlığı koru */
-    if(!tg.hasAttribute('title')||tg===el||tg._tipSet){tg.setAttribute('title',txt);tg._tipSet=1;}
+    /* data-nt bölümlerinde (Yenilikler) gözlemci çevirmez: açıklama burada TX ile yazılır */
+    if(!tg.hasAttribute('title')||tg===el||tg._tipSet){tg.setAttribute('title',noTr(tg)?TX(txt):txt);tg._tipSet=1;}
   });
   NUDGE.forEach(([sel,txt])=>{const el=document.querySelector(sel);if(el&&!el.hasAttribute('title'))el.setAttribute('title',txt);});
 }
@@ -1366,6 +1371,8 @@ function applyLang(l,keepStore){
   if(typeof renderAll==='function'&&typeof S!=='undefined'&&S.cur)try{renderAll();}catch(_){}
   /* ölçüm listesi ve anahtar görüntüler yeni dille yeniden yazılır */
   if(typeof renderRulers==='function'&&typeof S!=='undefined'&&S.cur)try{renderRulers();}catch(_){}
+  /* seri panelindeki Hasta/Tetkik başlıkları (data-nt) dile göre yeniden yazılır */
+  if(typeof renderStudies==='function'&&typeof S!=='undefined'&&S.series&&S.series.length)try{renderStudies();}catch(_){}
   /* RT sekmesindeki seçenekler TX ile yazıldığı için dil değişince yeniden kurulur */
   if(typeof renderRT==='function'&&typeof S!=='undefined'&&S.rt)try{renderRT();}catch(_){}
   /* ST_F p3b_ui.js içinde tanımlı; açılışta henüz yoksa (TDZ) atlanır */

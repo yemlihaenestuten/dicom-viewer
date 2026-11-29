@@ -57,6 +57,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 - Cetvel, işaret, elips ve küre ölçümü (ortalama, standart sapma, en düşük, en yüksek, alan, hacim)
 - Radyoloji araçları: döndürme ve aynalama, açı ve Cobb açısı, RECIST ile lezyon takibi, ok ve not, büyüteç, tek tıkla lezyon hacmi (3B bölge büyütme), eğik kesit
 - Diğer menüsü: BT pencere kısayolları, çıkarma görüntüsü, kalibrasyon, anahtar görüntü, önceki tetkikle karşılaştırma, hesaplayıcılar (Fleischner, Lung-RADS, sürrenal yıkanma, kardiyotorasik oran), anonim DICOM dışa aktarma, omurga numaralama ve bölge histogramı
+- **Profil, 3B imleç, eğriler:** cetvel boyunca profil grafiği, ızgarada 3B imleç (aynı referans çerçevesindeki kutular aynı noktaya gider), dinamik MR zaman-yoğunluk eğrisi (Tip I/II/III), Dixon yağ oranı, dönen 3B MIP, PSA dansitesi, ACR TI-RADS ve Bosniak 2019 hesaplayıcıları
 
 **PET**
 
@@ -68,12 +69,14 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 - Kalemle kontur çizimi, kesitler arası ara değerleme ve hacim hesabı
 - DVH (Dmin, Dort, Dmaks, D98, D95, D50, D2, V95%, V100%). İki planın karşılaştırılması ve doz farkı haritası. QUANTEC doz kısıtlarının yeşil/kırmızı denetimi
 - Varian ve Elekta açı skalası
+- **Plan kalitesi:** DVH penceresinde CI RTOG, CI Paddick, HI (ICRU 83), GI Paddick; EQD2/BED hesaplayıcı; profilde FWHM, %20-%80 penumbra ve düzlük
 
 **Kullanım**
 
 - PNG olarak kaydetme, yazdırılabilir rapor, hasta adını gizleme, etiket ve DVH tablosunu CSV olarak kopyalama
 - İlk açılıştan sonra internetsiz çalışma, kendiliğinden güncelleme, telefonda ana ekrana ekleme
 - 17 dilde arayüz. Arapça ve Farsçada sağdan sola yerleşim
+- **Oturum ve düzen:** ölçümler, işaretler ve çizilen yapılar JSON olarak kaydedilip geri yüklenir; seri panelinde hasta ve tetkik gruplaması
 
 ### Ekran görüntüleri
 
@@ -153,6 +156,7 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 - Ruler, markers, ellipse and sphere measurements (mean, standard deviation, minimum, maximum, area, volume)
 - Radiology tools: rotation and flipping, angle and Cobb angle, RECIST lesion follow-up, arrow notes, magnifier, one-click lesion volume (3D region growing), oblique slices
 - More menu: CT window shortcuts, subtraction image, calibration, key images, comparison with a prior study, calculators (Fleischner, Lung-RADS, adrenal washout, cardiothoracic ratio), anonymised DICOM export, spine labelling and region histograms
+- **Profile, 3D cursor, curves:** profile plot along a ruler, 3D cursor in the grid (tiles in the same frame of reference jump to the same point), dynamic MR time-intensity curve (type I/II/III), Dixon fat fraction, rotating 3D MIP, PSA density, ACR TI-RADS and Bosniak 2019 calculators
 
 **PET**
 
@@ -164,12 +168,14 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 - Contouring with the pen, interpolation between slices and volume calculation
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Comparison of two plans with a dose difference map. Green/red evaluation of QUANTEC dose constraints
 - Varian and Elekta angle scales
+- **Plan quality:** CI RTOG, CI Paddick, HI (ICRU 83) and GI Paddick in the DVH window; EQD2/BED calculator; FWHM, 20-80% penumbra and flatness on profiles
 
 **Everyday use**
 
 - PNG export, printable report, hiding of patient names, copying tags and DVH tables as CSV
 - Works offline after the first visit, updates itself and can be added to the phone home screen
 - Interface in 17 languages, with right-to-left layout for Arabic and Persian
+- **Session and layout:** measurements, markers and drawn structures are saved to and restored from JSON; patient and study grouping in the series panel
 
 ### Screenshots
 
@@ -249,6 +255,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 - 标尺、标记、椭圆和球体测量（平均值、标准差、最小值、最大值、面积、体积）
 - 放射学工具：旋转和翻转、角度与 Cobb 角、RECIST 病灶随访、箭头注释、放大镜、一键病灶体积（3D 区域生长）、斜位层面
 - 更多菜单：CT 窗口快捷键、减影图像、校准、关键图像、与既往检查比较、计算器（Fleischner、Lung-RADS、肾上腺廓清、心胸比）、匿名 DICOM 导出、脊柱编号和区域直方图
+- **剖面、3D 光标、曲线:**沿标尺的剖面曲线、网格中的 3D 光标(同一参考坐标系的格子跳到同一点)、动态 MR 时间-信号强度曲线(I/II/III 型)、Dixon 脂肪分数、旋转 3D MIP、PSA 密度、ACR TI-RADS 和 Bosniak 2019 计算器
 
 **PET**
 
@@ -260,12 +267,14 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 - 画笔勾画轮廓、层间插值和体积计算
 - DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。两个计划的比较及剂量差值图。QUANTEC 剂量限值的绿/红评估
 - Varian 和 Elekta 角度刻度
+- **计划质量:**DVH 窗口中的 CI RTOG、CI Paddick、HI(ICRU 83)、GI Paddick;EQD2/BED 计算器;剖面上的 FWHM、20-80% 半影和平坦度
 
 **日常使用**
 
 - 导出 PNG、可打印报告、隐藏患者姓名、以 CSV 复制标签和 DVH 表
 - 首次访问后可离线使用，自动更新，可添加到手机主屏幕
 - 17 种界面语言，阿拉伯语和波斯语采用从右到左布局
+- **会话与布局:**测量、标记和绘制的结构可保存为 JSON 并恢复;序列面板按患者和检查分组
 
 ### 屏幕截图
 
@@ -345,6 +354,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 - रूलर, चिह्न, दीर्घवृत्त और गोला माप (औसत, मानक विचलन, न्यूनतम, अधिकतम, क्षेत्रफल, आयतन)
 - रेडियोलॉजी उपकरण: घुमाना और पलटना, कोण और कॉब कोण, RECIST घाव अनुवर्तन, तीर नोट, आवर्धक, एक क्लिक में घाव आयतन (3D क्षेत्र वृद्धि), तिरछी स्लाइस
 - अधिक मेनू: CT विंडो शॉर्टकट, घटाव छवि, अंशांकन, मुख्य छवियाँ, पिछले अध्ययन से तुलना, कैलकुलेटर (Fleischner, Lung-RADS, अधिवृक्क वॉशआउट, कार्डियोथोरेसिक अनुपात), अनाम DICOM निर्यात, मेरुदंड क्रमांकन और क्षेत्र हिस्टोग्राम
+- **प्रोफ़ाइल, 3D कर्सर, वक्र:** रूलर के साथ प्रोफ़ाइल ग्राफ़, ग्रिड में 3D कर्सर (एक ही संदर्भ फ़्रेम की टाइलें उसी बिंदु पर जाती हैं), डायनामिक MR समय-तीव्रता वक्र (टाइप I/II/III), Dixon वसा अंश, घूमता 3D MIP, PSA घनत्व, ACR TI-RADS और Bosniak 2019 कैलकुलेटर
 
 **PET**
 
@@ -356,12 +366,14 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 - पेन से कंटूरिंग, स्लाइसों के बीच इंटरपोलेशन और आयतन गणना
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)। दो प्लानों की तुलना और डोज़ अंतर मानचित्र। QUANTEC डोज़ सीमाओं का हरा/लाल मूल्यांकन
 - Varian और Elekta कोण स्केल
+- **प्लान गुणवत्ता:** DVH विंडो में CI RTOG, CI Paddick, HI (ICRU 83), GI Paddick; EQD2/BED कैलकुलेटर; प्रोफ़ाइल पर FWHM, 20-80% पेनम्ब्रा और समतलता
 
 **रोज़मर्रा उपयोग**
 
 - PNG निर्यात, प्रिंट योग्य रिपोर्ट, रोगी के नाम छिपाना, टैग और DVH तालिका को CSV के रूप में कॉपी करना
 - पहली बार खोलने के बाद ऑफ़लाइन काम करता है, स्वयं अपडेट होता है और फ़ोन की होम स्क्रीन पर जोड़ा जा सकता है
 - 17 भाषाओं में इंटरफ़ेस, अरबी और फ़ारसी के लिए दाएँ से बाएँ लेआउट
+- **सत्र और व्यवस्था:** माप, चिह्न और बनाई गई संरचनाएँ JSON में सहेजी और वापस लोड की जाती हैं; सीरीज़ पैनल में मरीज़ और जाँच के अनुसार समूह
 
 ### स्क्रीनशॉट
 
@@ -441,6 +453,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 - Regla, marcadores y mediciones con elipse y esfera (media, desviación estándar, mínimo, máximo, área, volumen)
 - Herramientas de radiología: giro y volteo, ángulo y ángulo de Cobb, seguimiento de lesiones con RECIST, flechas con notas, lupa, volumen de lesión con un clic (crecimiento de región 3D), cortes oblicuos
 - Menú Más: atajos de ventana de TC, imagen de sustracción, calibración, imágenes clave, comparación con estudio previo, calculadoras (Fleischner, Lung-RADS, lavado suprarrenal, índice cardiotorácico), exportación de DICOM anonimizado, numeración de la columna e histogramas de región
+- **Perfil, cursor 3D, curvas:** perfil a lo largo de una regla, cursor 3D en la cuadrícula (las celdas del mismo marco de referencia saltan al mismo punto), curva tiempo-intensidad de RM dinámica (tipo I/II/III), fracción grasa Dixon, MIP 3D giratoria, calculadoras de densidad de PSA, ACR TI-RADS y Bosniak 2019
 
 **PET**
 
@@ -452,12 +465,14 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 - Contorneo con lápiz, interpolación entre cortes y cálculo de volumen
 - HDV (Dmín, Dmedia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparación de dos planes con mapa de diferencias de dosis. Evaluación en verde/rojo de las restricciones de dosis de QUANTEC
 - Escalas de ángulos Varian y Elekta
+- **Calidad del plan:** CI RTOG, CI Paddick, HI (ICRU 83) y GI Paddick en la ventana DVH; calculadora EQD2/BED; FWHM, penumbra 20-80% y planitud en los perfiles
 
 **Uso diario**
 
 - Exportación a PNG, informe imprimible, ocultación de nombres de pacientes y copia de etiquetas y tablas HDV en CSV
 - Funciona sin conexión tras la primera visita, se actualiza solo y puede añadirse a la pantalla de inicio del teléfono
 - Interfaz en 17 idiomas, con disposición de derecha a izquierda para árabe y persa
+- **Sesión y orden:** mediciones, marcas y estructuras dibujadas se guardan en JSON y se restauran; agrupación por paciente y estudio en el panel de series
 
 ### Capturas de pantalla
 
@@ -539,6 +554,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 - مسطرة وعلامات وقياس بالقطع الناقص والكرة (المتوسط، الانحراف المعياري، الأدنى، الأعلى، المساحة، الحجم)
 - أدوات الأشعة: التدوير والقلب، الزاوية وزاوية كوب، متابعة الآفات بـ RECIST، أسهم مع ملاحظات، مكبّر، حجم الآفة بنقرة واحدة (نمو منطقة ثلاثي الأبعاد)، مقاطع مائلة
 - قائمة المزيد: اختصارات نافذة CT، صورة الطرح، المعايرة، الصور الرئيسية، المقارنة بدراسة سابقة، الحاسبات (Fleischner وLung-RADS وغسيل الكظر والنسبة القلبية الصدرية)، تصدير DICOM مجهول الهوية، ترقيم العمود الفقري ومخططات توزيع المنطقة
+- **المقطع والمؤشر ثلاثي الأبعاد والمنحنيات:** مقطع جانبي على طول المسطرة، مؤشر ثلاثي الأبعاد في الشبكة (تنتقل خلايا الإطار المرجعي نفسه إلى النقطة نفسها)، منحنى الزمن والشدة للرنين الديناميكي (النوع I/II/III)، نسبة الدهون Dixon، MIP ثلاثي الأبعاد دوّار، حاسبات كثافة PSA وACR TI-RADS وBosniak 2019
 
 **PET**
 
@@ -550,12 +566,14 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 - رسم المحيطات بالقلم، والاستيفاء بين المقاطع، وحساب الحجم
 - DVH (Dmin وDmean وDmax وD98 وD95 وD50 وD2 وV95% وV100%). مقارنة خطتين مع خريطة فرق الجرعة. تقييم قيود الجرعة لـ QUANTEC بالأخضر والأحمر
 - مقياسا الزاوية Varian وElekta
+- **جودة الخطة:** CI RTOG وCI Paddick وHI (ICRU 83) وGI Paddick في نافذة DVH؛ حاسبة EQD2/BED؛ FWHM وشبه الظل 20-80% والتسطّح في المقاطع
 
 **الاستخدام اليومي**
 
 - الحفظ بصيغة PNG، تقرير قابل للطباعة، إخفاء أسماء المرضى، نسخ الوسوم وجداول DVH بصيغة CSV
 - يعمل دون اتصال بعد الزيارة الأولى، ويحدّث نفسه، ويمكن إضافته إلى الشاشة الرئيسية للهاتف
 - واجهة بـ 17 لغة، مع تخطيط من اليمين إلى اليسار للعربية والفارسية
+- **الجلسة والتنظيم:** تُحفظ القياسات والعلامات والبُنى المرسومة بصيغة JSON وتُستعاد؛ تجميع حسب المريض والفحص في لوحة السلاسل
 
 ### لقطات الشاشة
 
@@ -641,6 +659,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 - Règle, repères et mesures par ellipse et sphère (moyenne, écart type, minimum, maximum, surface, volume)
 - Outils de radiologie : rotation et retournement, angle et angle de Cobb, suivi des lésions RECIST, flèches annotées, loupe, volume lésionnel en un clic (croissance de région 3D), coupes obliques
 - Menu Plus : raccourcis de fenêtre TDM, image de soustraction, étalonnage, images clés, comparaison avec un examen antérieur, calculateurs (Fleischner, Lung-RADS, lavage surrénalien, index cardiothoracique), export DICOM anonymisé, numérotation du rachis et histogrammes de région
+- **Profil, curseur 3D, courbes :** profil le long d'une règle, curseur 3D dans la grille (les cases du même référentiel vont au même point), courbe temps-intensité en IRM dynamique (type I/II/III), fraction graisseuse Dixon, MIP 3D rotative, calculateurs de densité du PSA, ACR TI-RADS et Bosniak 2019
 
 **TEP**
 
@@ -652,12 +671,14 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 - Contourage au crayon, interpolation entre les coupes et calcul du volume
 - HDV (Dmin, Dmoy, Dmax, D98, D95, D50, D2, V95%, V100%). Comparaison de deux plans avec carte des différences de dose. Évaluation vert/rouge des contraintes de dose QUANTEC
 - Échelles d'angles Varian et Elekta
+- **Qualité du plan :** CI RTOG, CI Paddick, HI (ICRU 83) et GI Paddick dans la fenêtre HDV ; calculateur EQD2/BED ; FWHM, pénombre 20-80 % et planéité sur les profils
 
 **Usage quotidien**
 
 - Export PNG, rapport imprimable, masquage des noms des patients, copie des balises et des tableaux HDV au format CSV
 - Fonctionne hors ligne après la première visite, se met à jour automatiquement et peut être ajoutée à l'écran d'accueil du téléphone
 - Interface en 17 langues, avec mise en page de droite à gauche pour l'arabe et le persan
+- **Session et organisation :** mesures, repères et structures dessinées sont enregistrés en JSON et restaurés ; regroupement par patient et examen dans le panneau des séries
 
 ### Captures d'écran
 
@@ -737,6 +758,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 - Régua, marcadores e medições com elipse e esfera (média, desvio padrão, mínimo, máximo, área, volume)
 - Ferramentas de radiologia: rotação e espelhamento, ângulo e ângulo de Cobb, acompanhamento de lesões RECIST, setas com notas, lupa, volume da lesão com um clique (crescimento de região 3D), cortes oblíquos
 - Menu Mais: atalhos de janela de TC, imagem de subtração, calibração, imagens-chave, comparação com exame anterior, calculadoras (Fleischner, Lung-RADS, washout adrenal, índice cardiotorácico), exportação de DICOM anonimizado, numeração da coluna e histogramas de região
+- **Perfil, cursor 3D, curvas:** perfil ao longo de uma régua, cursor 3D na grade (as células do mesmo referencial vão ao mesmo ponto), curva tempo-intensidade de RM dinâmica (tipo I/II/III), fração de gordura Dixon, MIP 3D giratória, calculadoras de densidade do PSA, ACR TI-RADS e Bosniak 2019
 
 **PET**
 
@@ -748,12 +770,14 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 - Contorno com caneta, interpolação entre cortes e cálculo de volume
 - HDV (Dmín, Dmédia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparação de dois planos com mapa de diferença de dose. Avaliação em verde/vermelho das restrições de dose do QUANTEC
 - Escalas de ângulo Varian e Elekta
+- **Qualidade do plano:** CI RTOG, CI Paddick, HI (ICRU 83) e GI Paddick na janela do HDV; calculadora EQD2/BED; FWHM, penumbra 20-80% e planura nos perfis
 
 **Uso diário**
 
 - Exportação em PNG, relatório para impressão, ocultação de nomes de pacientes e cópia de tags e tabelas HDV em CSV
 - Funciona offline após o primeiro acesso, atualiza-se sozinho e pode ser adicionado à tela inicial do telefone
 - Interface em 17 idiomas, com layout da direita para a esquerda em árabe e persa
+- **Sessão e organização:** medições, marcadores e estruturas desenhadas são salvos em JSON e restaurados; agrupamento por paciente e exame no painel de séries
 
 ### Capturas de tela
 
@@ -833,6 +857,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 - Линейка, метки, измерения эллипсом и сферой (среднее, стандартное отклонение, минимум, максимум, площадь, объём)
 - Инструменты для радиологии: поворот и отражение, угол и угол Кобба, наблюдение очагов по RECIST, стрелки с заметками, лупа, объём очага одним щелчком (3D-наращивание области), наклонные срезы
 - Меню «Ещё»: клавиши окон КТ, вычитание, калибровка, ключевые изображения, сравнение с предыдущим исследованием, калькуляторы (Fleischner, Lung-RADS, вымывание надпочечника, кардиоторакальный индекс), экспорт анонимного DICOM, нумерация позвоночника и гистограммы областей
+- **Профиль, 3D-курсор, кривые:** профиль вдоль линейки, 3D-курсор в сетке (ячейки одной системы координат переходят в ту же точку), кривая «время-интенсивность» для динамической МРТ (тип I/II/III), доля жира Dixon, вращающаяся 3D MIP, калькуляторы плотности ПСА, ACR TI-RADS и Bosniak 2019
 
 **ПЭТ**
 
@@ -844,12 +869,14 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 - Оконтуривание карандашом, интерполяция между срезами и расчёт объёма
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Сравнение двух планов с картой разности доз. Оценка дозовых ограничений QUANTEC зелёным и красным
 - Шкалы углов Varian и Elekta
+- **Качество плана:** CI RTOG, CI Paddick, HI (ICRU 83) и GI Paddick в окне DVH; калькулятор EQD2/BED; FWHM, полутень 20-80% и плоскостность на профилях
 
 **Повседневное использование**
 
 - Сохранение в PNG, печатный отчёт, скрытие имён пациентов, копирование тегов и таблиц DVH в CSV
 - Работает без интернета после первого открытия, обновляется самостоятельно и добавляется на главный экран телефона
 - Интерфейс на 17 языках, для арабского и персидского — справа налево
+- **Сеанс и порядок:** измерения, метки и нарисованные структуры сохраняются в JSON и восстанавливаются; группировка по пациенту и исследованию в панели серий
 
 ### Снимки экрана
 
@@ -929,6 +956,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 - Lineal, Markierungen sowie Ellipsen- und Kugelmessung (Mittelwert, Standardabweichung, Minimum, Maximum, Fläche, Volumen)
 - Radiologie-Werkzeuge: Drehen und Spiegeln, Winkel und Cobb-Winkel, RECIST-Läsionsverlauf, Pfeile mit Notizen, Lupe, Läsionsvolumen per Klick (3D-Regionenwachstum), Schrägschichten
 - Menü Weitere: CT-Fenstertasten, Subtraktionsbild, Kalibrierung, Schlüsselbilder, Vergleich mit Voruntersuchung, Rechner (Fleischner, Lung-RADS, Nebennieren-Washout, kardiothorakaler Quotient), Export als anonymisiertes DICOM, Wirbelsäulen-Nummerierung und Regionshistogramme
+- **Profil, 3D-Cursor, Kurven:** Profilkurve entlang eines Lineals, 3D-Cursor im Raster (Felder desselben Bezugssystems springen zum selben Punkt), Zeit-Intensitäts-Kurve der dynamischen MRT (Typ I/II/III), Dixon-Fettanteil, rotierende 3D-MIP, Rechner für PSA-Dichte, ACR TI-RADS und Bosniak 2019
 
 **PET**
 
@@ -940,12 +968,14 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 - Konturieren mit dem Stift, Interpolation zwischen Schichten und Volumenberechnung
 - DVH (Dmin, Dmittel, Dmax, D98, D95, D50, D2, V95%, V100%). Vergleich zweier Pläne mit Dosisdifferenzkarte. Grün/rot-Bewertung der QUANTEC-Dosisvorgaben
 - Winkelskalen nach Varian und Elekta
+- **Planqualität:** CI RTOG, CI Paddick, HI (ICRU 83) und GI Paddick im DVH-Fenster; EQD2/BED-Rechner; FWHM, Halbschatten 20-80 % und Homogenität an Profilen
 
 **Alltag**
 
 - PNG-Export, druckbarer Bericht, Ausblenden von Patientennamen, Kopieren von Tags und DVH-Tabellen als CSV
 - Funktioniert nach dem ersten Aufruf offline, aktualisiert sich selbst und lässt sich zum Startbildschirm des Telefons hinzufügen
 - Oberfläche in 17 Sprachen, Rechts-nach-links-Layout für Arabisch und Persisch
+- **Sitzung und Ordnung:** Messungen, Markierungen und gezeichnete Strukturen werden als JSON gespeichert und wiederhergestellt; Gruppierung nach Patient und Untersuchung im Serienbereich
 
 ### Bildschirmfotos
 
@@ -1025,6 +1055,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 - 定規、マーカー、楕円と球による計測（平均、標準偏差、最小、最大、面積、体積）
 - 放射線科ツール：回転と反転、角度と Cobb 角、RECIST による病変の経過観察、矢印メモ、ルーペ、ワンクリックの病変体積（3D 領域拡張）、斜位断面
 - その他メニュー：CT ウィンドウのショートカット、サブトラクション画像、較正、キー画像、前回検査との比較、計算ツール（Fleischner、Lung-RADS、副腎ウォッシュアウト、心胸郭比）、匿名化 DICOM のエクスポート、脊椎の番号付け、領域ヒストグラム
+- **プロファイル、3D カーソル、曲線:** 定規に沿ったプロファイル曲線、グリッドの 3D カーソル(同じ座標系のタイルが同じ点へ移動)、ダイナミック MR の時間-信号強度曲線(タイプ I/II/III)、Dixon 脂肪率、回転 3D MIP、PSA 密度・ACR TI-RADS・Bosniak 2019 計算機
 
 **PET**
 
@@ -1036,12 +1067,14 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 - ペンによる輪郭作成、スライス間補間、体積計算
 - DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。線量差分マップによる 2 プランの比較。QUANTEC 線量制約の緑/赤評価
 - Varian と Elekta の角度スケール
+- **プラン品質:** DVH ウィンドウの CI RTOG、CI Paddick、HI(ICRU 83)、GI Paddick、EQD2/BED 計算機、プロファイルの FWHM・20-80% 半影・平坦度
 
 **日常の使用**
 
 - PNG 保存、印刷用レポート、患者名の非表示、タグと DVH 表の CSV コピー
 - 初回表示後はオフラインで動作し、自動で更新され、スマートフォンのホーム画面に追加できます
 - 17 言語のインターフェース。アラビア語とペルシア語は右から左のレイアウト
+- **セッションと整理:** 計測、マーカー、描いた構造を JSON で保存・復元、シリーズパネルで患者と検査ごとにグループ化
 
 ### スクリーンショット
 
@@ -1123,6 +1156,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 - خط‌کش، نشانه‌گذاری و اندازه‌گیری با بیضی و کره (میانگین، انحراف معیار، کمینه، بیشینه، مساحت، حجم)
 - ابزارهای رادیولوژی: چرخش و قرینه، زاویه و زاویه کاب، پیگیری ضایعه با RECIST، پیکان با یادداشت، ذره‌بین، حجم ضایعه با یک کلیک (رشد ناحیه سه‌بعدی)، برش مایل
 - منوی بیشتر: میان‌برهای پنجره سی‌تی، تصویر تفریقی، کالیبراسیون، تصاویر کلیدی، مقایسه با بررسی قبلی، محاسبه‌گرها (Fleischner، Lung-RADS، شست‌وشوی آدرنال، نسبت قلبی‌قفسه‌ای)، خروجی DICOM بی‌نام، شماره‌گذاری ستون فقرات و هیستوگرام ناحیه
+- **نیم‌رخ، نشانگر سه‌بعدی، منحنی‌ها:** نیم‌رخ در امتداد خط‌کش، نشانگر سه‌بعدی در شبکه (خانه‌های یک چارچوب مرجع به همان نقطه می‌روند)، منحنی زمان-شدت MRI دینامیک (نوع I/II/III)، نسبت چربی Dixon، MIP سه‌بعدی چرخان، محاسبه‌گرهای چگالی PSA، ACR TI-RADS و بوسنیاک ۲۰۱۹
 
 **PET**
 
@@ -1134,12 +1168,14 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 - کانتورگذاری با قلم، درون‌یابی میان برش‌ها و محاسبه حجم
 - DVH (Dmin، Dmean، Dmax، D98، D95، D50، D2، V95%، V100%). مقایسه دو طرح با نقشه تفاوت دوز. ارزیابی سبز/قرمز محدودیت‌های دوز QUANTEC
 - مقیاس‌های زاویه Varian و Elekta
+- **کیفیت طرح:** CI RTOG، CI Paddick، HI (ICRU 83) و GI Paddick در پنجرهٔ DVH؛ محاسبه‌گر EQD2/BED؛ FWHM، نیم‌سایهٔ ۲۰-۸۰٪ و تخت بودن در نیم‌رخ
 
 **کاربرد روزمره**
 
 - ذخیره PNG، گزارش قابل چاپ، پنهان کردن نام بیماران، کپی تگ‌ها و جدول‌های DVH به‌صورت CSV
 - پس از نخستین بازدید بدون اینترنت کار می‌کند، خودکار به‌روز می‌شود و به صفحه اصلی تلفن افزودنی است
 - رابط کاربری به ۱۷ زبان، با چیدمان راست‌به‌چپ برای عربی و فارسی
+- **جلسه و نظم:** اندازه‌گیری‌ها، نشانگرها و ساختارهای رسم‌شده به‌صورت JSON ذخیره و بازیابی می‌شوند؛ گروه‌بندی بر اساس بیمار و بررسی در پنل سری‌ها
 
 ### تصاویر صفحه
 
@@ -1225,6 +1261,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 - 자, 마커, 타원 및 구 측정(평균, 표준편차, 최소, 최대, 면적, 체적)
 - 영상의학 도구: 회전과 반전, 각도와 Cobb 각, RECIST 병변 추적, 화살표 메모, 돋보기, 한 번 클릭으로 병변 체적(3D 영역 확장), 사선 단면
 - 더 보기 메뉴: CT 창 단축키, 감산 영상, 보정, 주요 영상, 이전 검사와 비교, 계산기(Fleischner, Lung-RADS, 부신 세척률, 심흉곽비), 익명화 DICOM 내보내기, 척추 번호 매기기, 영역 히스토그램
+- **프로파일, 3D 커서, 곡선:** 자를 따라 그리는 프로파일 그래프, 격자의 3D 커서(같은 기준 좌표계의 칸이 같은 점으로 이동), 동적 MR 시간-신호강도 곡선(유형 I/II/III), Dixon 지방 분율, 회전 3D MIP, PSA 밀도·ACR TI-RADS·Bosniak 2019 계산기
 
 **PET**
 
@@ -1236,12 +1273,14 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 - 펜을 이용한 윤곽 그리기, 단면 간 보간 및 체적 계산
 - DVH(Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). 선량 차이 지도를 이용한 두 계획 비교. QUANTEC 선량 제한의 녹색/빨간색 평가
 - Varian 및 Elekta 각도 눈금
+- **계획 품질:** DVH 창의 CI RTOG, CI Paddick, HI(ICRU 83), GI Paddick, EQD2/BED 계산기, 프로파일의 FWHM·20-80% 반음영·평탄도
 
 **일상 사용**
 
 - PNG 저장, 인쇄용 보고서, 환자 이름 숨기기, 태그와 DVH 표의 CSV 복사
 - 처음 연 후에는 오프라인으로 작동하고, 자동으로 업데이트되며, 휴대전화 홈 화면에 추가할 수 있습니다
 - 17개 언어 인터페이스, 아랍어와 페르시아어는 오른쪽에서 왼쪽 배치
+- **세션과 정리:** 측정, 표시, 그린 구조를 JSON으로 저장하고 복원, 시리즈 패널에서 환자·검사별 그룹화
 
 ### 스크린샷
 
@@ -1321,6 +1360,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 - Righello, marcatori e misure con ellisse e sfera (media, deviazione standard, minimo, massimo, area, volume)
 - Strumenti di radiologia: rotazione e riflessione, angolo e angolo di Cobb, follow-up delle lesioni RECIST, frecce con note, lente, volume della lesione con un clic (region growing 3D), strati obliqui
 - Menu Altro: scorciatoie finestra TC, immagine di sottrazione, calibrazione, immagini chiave, confronto con esame precedente, calcolatori (Fleischner, Lung-RADS, washout surrenalico, indice cardiotoracico), esportazione DICOM anonimizzato, numerazione della colonna e istogrammi di regione
+- **Profilo, cursore 3D, curve:** profilo lungo un righello, cursore 3D nella griglia (le celle dello stesso sistema di riferimento vanno allo stesso punto), curva tempo-intensità della RM dinamica (tipo I/II/III), frazione grassa Dixon, MIP 3D rotante, calcolatori di densità del PSA, ACR TI-RADS e Bosniak 2019
 
 **PET**
 
@@ -1332,12 +1372,14 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 - Contornamento con la penna, interpolazione tra gli strati e calcolo del volume
 - DVH (Dmin, Dmedia, Dmax, D98, D95, D50, D2, V95%, V100%). Confronto tra due piani con mappa delle differenze di dose. Valutazione verde/rossa dei vincoli di dose QUANTEC
 - Scale angolari Varian ed Elekta
+- **Qualità del piano:** CI RTOG, CI Paddick, HI (ICRU 83) e GI Paddick nella finestra DVH; calcolatore EQD2/BED; FWHM, penombra 20-80% e planarità nei profili
 
 **Uso quotidiano**
 
 - Esportazione PNG, referto stampabile, occultamento dei nomi dei pazienti, copia di tag e tabelle DVH in formato CSV
 - Funziona offline dopo la prima visita, si aggiorna automaticamente e può essere aggiunto alla schermata iniziale del telefono
 - Interfaccia in 17 lingue, con layout da destra a sinistra per arabo e persiano
+- **Sessione e ordine:** misure, marcatori e strutture disegnate si salvano in JSON e si ripristinano; raggruppamento per paziente ed esame nel pannello serie
 
 ### Schermate
 
@@ -1417,6 +1459,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 - Linijka, znaczniki oraz pomiary elipsą i kulą (średnia, odchylenie standardowe, minimum, maksimum, pole, objętość)
 - Narzędzia radiologiczne: obrót i odbicie, kąt i kąt Cobba, obserwacja zmian według RECIST, strzałki z notatkami, lupa, objętość zmiany jednym kliknięciem (rozrost obszaru 3D), warstwy skośne
 - Menu Więcej: skróty okna TK, obraz subtrakcyjny, kalibracja, obrazy kluczowe, porównanie z poprzednim badaniem, kalkulatory (Fleischner, Lung-RADS, wypłukiwanie nadnercza, wskaźnik sercowo-płucny), eksport zanonimizowanego DICOM, numeracja kręgosłupa i histogramy obszaru
+- **Profil, kursor 3D, krzywe:** profil wzdłuż linijki, kursor 3D w siatce (pola tego samego układu odniesienia przechodzą do tego samego punktu), krzywa czas-intensywność dynamicznego MR (typ I/II/III), udział tłuszczu Dixon, obrotowy MIP 3D, kalkulatory gęstości PSA, ACR TI-RADS i Bosniak 2019
 
 **PET**
 
@@ -1428,12 +1471,14 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 - Konturowanie piórem, interpolacja między warstwami i obliczanie objętości
 - DVH (Dmin, Dśr, Dmax, D98, D95, D50, D2, V95%, V100%). Porównanie dwóch planów z mapą różnic dawki. Ocena ograniczeń dawki QUANTEC w kolorach zielonym i czerwonym
 - Skale kątów Varian i Elekta
+- **Jakość planu:** CI RTOG, CI Paddick, HI (ICRU 83) i GI Paddick w oknie DVH; kalkulator EQD2/BED; FWHM, półcień 20-80% i płaskość na profilach
 
 **Codzienne użycie**
 
 - Zapis do PNG, raport do druku, ukrywanie nazwisk pacjentów, kopiowanie tagów i tabel DVH jako CSV
 - Działa offline po pierwszym otwarciu, aktualizuje się samoczynnie i można ją dodać do ekranu głównego telefonu
 - Interfejs w 17 językach, z układem od prawej do lewej dla arabskiego i perskiego
+- **Sesja i porządek:** pomiary, znaczniki i narysowane struktury zapisuje się do JSON i przywraca; grupowanie według pacjenta i badania w panelu serii
 
 ### Zrzuty ekranu
 
@@ -1513,6 +1558,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 - Лінійка, мітки, вимірювання еліпсом і сферою (середнє, стандартне відхилення, мінімум, максимум, площа, об'єм)
 - Інструменти для радіології: поворот і віддзеркалення, кут і кут Кобба, спостереження вогнищ за RECIST, стрілки з нотатками, лупа, об'єм вогнища одним клацанням (3D-нарощування ділянки), похилі зрізи
 - Меню «Ще»: клавіші вікон КТ, віднімання, калібрування, ключові зображення, порівняння з попереднім дослідженням, калькулятори (Fleischner, Lung-RADS, вимивання наднирника, кардіоторакальний індекс), експорт анонімного DICOM, нумерація хребта і гістограми ділянок
+- **Профіль, 3D-курсор, криві:** профіль уздовж лінійки, 3D-курсор у сітці (клітинки однієї системи координат переходять у ту саму точку), крива «час-інтенсивність» динамічної МРТ (тип I/II/III), частка жиру Dixon, обертова 3D MIP, калькулятори щільності ПСА, ACR TI-RADS і Bosniak 2019
 
 **ПЕТ**
 
@@ -1524,12 +1570,14 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 - Оконтурювання олівцем, інтерполяція між зрізами та обчислення об'єму
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Порівняння двох планів із картою різниці доз. Оцінка дозових обмежень QUANTEC зеленим і червоним
 - Шкали кутів Varian та Elekta
+- **Якість плану:** CI RTOG, CI Paddick, HI (ICRU 83) і GI Paddick у вікні DVH; калькулятор EQD2/BED; FWHM, півтінь 20-80% і площинність на профілях
 
 **Щоденне використання**
 
 - Збереження в PNG, звіт для друку, приховування імен пацієнтів, копіювання тегів і таблиць DVH у CSV
 - Працює без інтернету після першого відкриття, оновлюється самостійно й додається на головний екран телефона
 - Інтерфейс 17 мовами, для арабської та перської — справа наліво
+- **Сеанс і порядок:** вимірювання, мітки й намальовані структури зберігаються в JSON і відновлюються; групування за пацієнтом і дослідженням у панелі серій
 
 ### Знімки екрана
 
@@ -1609,6 +1657,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 - Xətkeş, işarələr, ellips və kürə ölçməsi (orta, standart sapma, minimum, maksimum, sahə, həcm)
 - Radiologiya alətləri: döndərmə və əks etdirmə, bucaq və Cobb bucağı, RECIST ilə lezyaların izlənməsi, qeydli oxlar, böyüdücü, bir kliklə lezya həcmi (3D bölgə böyütmə), əyri kəsik
 - Digər menyusu: KT pəncərə qısayolları, çıxma şəkli, kalibrləmə, əsas şəkillər, əvvəlki müayinə ilə müqayisə, hesablayıcılar (Fleischner, Lung-RADS, böyrəküstü vəzi yuyulması, kardiotorakal nisbət), anonim DICOM ixracı, onurğa nömrələnməsi və bölgə histoqramı
+- **Profil, 3D kursor, əyrilər:** xətkeş boyunca profil qrafiki, şəbəkədə 3D kursor (eyni istinad sistemindəki xanalar eyni nöqtəyə keçir), dinamik MR zaman-intensivlik əyrisi (Tip I/II/III), Dixon yağ payı, fırlanan 3D MIP, PSA sıxlığı, ACR TI-RADS və Bosniak 2019 kalkulyatorları
 
 **PET**
 
@@ -1620,12 +1669,14 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 - Qələmlə kontur çəkmə, kəsiklər arası interpolyasiya və həcm hesablanması
 - DVH (Dmin, Dorta, Dmaks, D98, D95, D50, D2, V95%, V100%). Doza fərqi xəritəsi ilə iki planın müqayisəsi. QUANTEC doza məhdudiyyətlərinin yaşıl/qırmızı qiymətləndirilməsi
 - Varian və Elekta bucaq şkalaları
+- **Plan keyfiyyəti:** DVH pəncərəsində CI RTOG, CI Paddick, HI (ICRU 83) və GI Paddick; EQD2/BED kalkulyatoru; profildə FWHM, 20-80% penumbra və yastılıq
 
 **Gündəlik istifadə**
 
 - PNG kimi yadda saxlama, çap üçün hesabat, xəstə adlarını gizlətmə, teqləri və DVH cədvəlini CSV kimi kopyalama
 - İlk açılışdan sonra internetsiz işləyir, özü yenilənir və telefonun əsas ekranına əlavə edilə bilər
 - 17 dildə interfeys, ərəb və fars dilləri üçün sağdan sola düzən
+- **Sessiya və nizam:** ölçmələr, işarələr və çəkilmiş strukturlar JSON kimi saxlanılır və bərpa olunur; seriya panelində xəstə və müayinə üzrə qruplaşdırma
 
 ### Ekran görüntüləri
 
