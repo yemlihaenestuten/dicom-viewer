@@ -265,7 +265,7 @@ function renderTile(c){
     ctx.fillStyle='#ffe066';ctx.textAlign='center';ctx.fillText(txt,mx,my+1*dpr);ctx.textAlign='left';
   });
   ctx.globalAlpha=.85;ctx.fillStyle='#c9d3dc';
-  if(W/dpr>170)ctx.fillText(`W ${Math.round(c.ww)}  L ${Math.round(c.wl)}`,6*dpr,H-6*dpr);
+  if(W/dpr>170)ctx.fillText(`W ${fmt(c.ww)}  L ${fmt(c.wl)}`,6*dpr,H-6*dpr);
   if(c.zoom!==1&&W/dpr>170){ctx.textAlign='right';ctx.fillText(`×${c.zoom.toFixed(2)}`,W-6*dpr,H-6*dpr);ctx.textAlign='left';}
   ctx.globalAlpha=1;
   drawPatInfo(ctx,c.series,W,H,dpr);
@@ -533,10 +533,17 @@ function nudgeView(vid,du,dw){
   S.ovOff=S.ovOff.map((o,i)=>o+ax[0][i]*du+ax[1][i]*dw);applyOff();
 }
 const offStep=()=>+$('#offStep').value||1;
-$('#nL').onclick=()=>nudgeView(S.main,-offStep(),0);
-$('#nR').onclick=()=>nudgeView(S.main,offStep(),0);
-$('#nU').onclick=()=>nudgeView(S.main,0,-offStep());
-$('#nD').onclick=()=>nudgeView(S.main,0,offStep());
+/* ok düğmeleri ekran yönündedir: döndürülmüş/aynalanmış görünümde de ◀ sola, ▲ yukarı kaydırır */
+function nudgeScreen(sx,sy){
+  const v=VIEWS.find(x=>x.id===S.main),st=offStep();
+  if(!v||!v.g||!v.g.T||!S.cur){nudgeView(S.main,sx*st,sy*st);return;}
+  const gg=geo[v.id](S.cur.vol),[du,dw]=v.g.T.idir(sx,sy),mu=du*gg.pw,mw=dw*gg.ph,L=Math.hypot(mu,mw)||1;
+  nudgeView(v.id,mu/L*st,mw/L*st);
+}
+$('#nL').onclick=()=>nudgeScreen(-1,0);
+$('#nR').onclick=()=>nudgeScreen(1,0);
+$('#nU').onclick=()=>nudgeScreen(0,-1);
+$('#nD').onclick=()=>nudgeScreen(0,1);
 const nudgeZ=d=>{if(!S.ov||!S.cur.vol.geom.hasPos)return;const n=S.cur.vol.geom.n;S.ovOff=S.ovOff.map((o,i)=>o+n[i]*d);applyOff();};
 $('#nZu').onclick=()=>nudgeZ(offStep());
 $('#nZd').onclick=()=>nudgeZ(-offStep());
@@ -565,6 +572,7 @@ async function initStudies(msg,opt){
 function loadSample(){
   /* önceki hastanın tüm RT, plan, DVH, anahtar görüntü ve karşılaştırma bilgisi silinir */
   if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.active=null;S.rt.doseSi=-1;}
+  if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(S.keys)S.keys=[];S.cmp=null;

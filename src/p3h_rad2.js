@@ -294,8 +294,9 @@ function calcForm(t){
     B.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{const m=lastEllMean();if(m==null){setStatus('Bu seride elips ölçümü yok.',true);return;}$('#'+x.dataset.f).value=m.toFixed(1);calcRun(t);});
   }else{
     B.innerHTML=L('Kalp genişliği (mm)','cC')+L('Toraks genişliği (mm)','cT')+`<button class="btn" type="button" id="cRul">${esc(TX('Son iki cetvelden al'))}</button>`;
-    $('#cRul').onclick=()=>{const s=S.cur;const rs=(s&&s.rulers||[]).slice(-2);const tr=S.mode==='grid'?((S.grid.cells[S.grid.sel]||{}).series||{}).trul||[]:[];
-      let L2=rs.map(r=>rulerLen(r.id,s.vol,r));if(L2.length<2&&tr.length>=2){const c=S.grid.cells[S.grid.sel];L2=tr.slice(-2).map(r=>Math.hypot((r.b[0]-r.a[0])*c.vol.sx,(r.b[1]-r.a[1])*c.vol.sy));}
+    $('#cRul').onclick=()=>{const s=S.cur,grid=S.mode==='grid';/* ızgarada yalnız seçili kutunun cetvelleri, 3 kesitte açık serinin cetvelleri */
+      const rs=grid?[]:(s&&s.rulers||[]).slice(-2);const tr=grid?((S.grid.cells[S.grid.sel]||{}).series||{}).trul||[]:[];
+      let L2=rs.map(r=>rulerLen(r.id,s.vol,r));if(grid&&tr.length>=2){const c=S.grid.cells[S.grid.sel];L2=tr.slice(-2).map(r=>Math.hypot((r.b[0]-r.a[0])*c.vol.sx,(r.b[1]-r.a[1])*c.vol.sy));}
       if(L2.length<2){setStatus('Önce kalbi ve toraksı iki cetvelle ölçün.',true);return;}L2.sort((a,b)=>a-b);$('#cC').value=L2[0].toFixed(1);$('#cT').value=L2[1].toFixed(1);calcRun(t);};
   }
   B.querySelectorAll('input,select').forEach(x=>x.oninput=x.onchange=()=>calcRun(t));calcRun(t);

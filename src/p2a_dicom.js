@@ -221,10 +221,13 @@ function nativeFrame(buf,off,info,le,planar){
       for(let i=0;i<n;i++)a[i]=pr?dv.getInt32(4*i,le):dv.getUint32(4*i,le);
       return a;
     }
-    const A=pr?Int16Array:Uint16Array;
-    if(le&&off%2===0)return new A(buf.slice(off,off+n*2));
-    const a=new A(n),dv=new DataView(buf,off,n*2);
-    for(let i=0;i<n;i++)a[i]=pr?dv.getInt16(2*i,le):dv.getUint16(2*i,le);
+    const A=pr?Int16Array:Uint16Array;let a;
+    if(le&&off%2===0)a=new A(buf.slice(off,off+n*2));
+    else{a=new A(n);const dv=new DataView(buf,off,n*2);for(let i=0;i<n;i++)a[i]=pr?dv.getInt16(2*i,le):dv.getUint16(2*i,le);}
+    /* BitsStored < 16: kullanılmayan üst bitler (gömülü overlay ya da işaret genişletilmemiş değer) temizlenir */
+    const st=info.stored;
+    if(st>0&&st<16){const M=(1<<st)-1,H=1<<(st-1),F=1<<st;
+      if(pr){for(let i=0;i<n;i++){let v=a[i]&M;if(v>=H)v-=F;a[i]=v;}}else for(let i=0;i<n;i++)a[i]&=M;}
     return a;
   }
   const b=new Uint8Array(buf,off,n*3),o=new Uint8Array(n*3),ybr=photo.startsWith('YBR');

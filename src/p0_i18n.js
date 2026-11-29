@@ -1244,4 +1244,6 @@ function applyLang(l,keepStore){
   if(typeof renderRulers==='function'&&typeof S!=='undefined'&&S.cur)try{renderRulers();}catch(_){}
   /* RT sekmesindeki seçenekler TX ile yazıldığı için dil değişince yeniden kurulur */
   if(typeof renderRT==='function'&&typeof S!=='undefined'&&S.rt)try{renderRT();}catch(_){}
+  /* ST_F p3b_ui.js içinde tanımlı; açılışta henüz yoksa (TDZ) atlanır */
+  try{if(ST_F)setStatus(ST_F[0],ST_F[1]);}catch(_){}
 }

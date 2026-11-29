@@ -196,7 +196,7 @@ function renderRadList(ul){
   (s.notes||[]).forEach(o=>{const v=VIEWS.find(x=>x.id===o.id);
     add(`${TX('Not')} · ${TX(v.name)} · ${TX('kesit '+(o.depth+1))}${o.text?' · '+o.text:''}`,()=>go(o),()=>{rmFrom(s.notes,o);renderRulers();requestRender();});});
   (s.grows||[]).forEach(o=>{
-    add(`${o.name} · ${growText(o)}`,()=>{S.c=[...o.seed];syncUI();requestRender();},()=>{rmFrom(s.grows,o);if(o.roi)delUserRoi(o.roi);renderRulers();requestRender();});});
+    add(`${growName(o)} · ${growText(o)}`,()=>{S.c=[...o.seed];syncUI();requestRender();},()=>{rmFrom(s.grows,o);if(o.roi)delUserRoi(o.roi);renderRulers();requestRender();});});
   spineSorted(s).forEach(o=>{add(`${TX('Omur')} ${o.name} · ${TX('kesit '+(o.c[2]+1))}`,()=>{S.c=[...o.c];syncUI();requestRender();},()=>{if(rmFrom(s.spine,o)&&s.spineAnchor===o)s.spineAnchor=spineSorted(s)[0]||null;renderRulers();requestRender();});});
   renderRecist();renderKeys();
   return n;
@@ -261,14 +261,14 @@ function growAt(c){
       const x=(i-seed[0])*sx,y=(j-seed[1])*sy,z=(k-seed[2])*sz;if(x*x+y*y+z*z>r*r)continue;const q=val(idx(i,j,k));if(q>mx){mx=q;mp=[i,j,k];}}
     const pct=clamp(+$('#growPct').value||40,1,99);lo=mx*pct/100;hi=Infinity;
     if(val(idx(...seed))<lo)seed=mp;
-    thrTxt=`${TX('eşik')} %${pct} × ${fmt(mx)}${unitOf(G)} = ${fmt(lo)}${unitOf(G)}`;
+    thrTxt={pct,mx,lo};
   }else{
     /* aralık merkezi: 3×3×3 komşuluğun ortancası; tıklanan nokta bu aralığa düşmüyorsa (kenar, damar) kendi değeri */
     const nb=[];
     for(let k=Math.max(0,seed[2]-1);k<=Math.min(nz-1,seed[2]+1);k++)for(let j=Math.max(0,seed[1]-1);j<=Math.min(ny-1,seed[1]+1);j++)for(let i=Math.max(0,seed[0]-1);i<=Math.min(nx-1,seed[0]+1);i++)nb.push(val(idx(i,j,k)));
     nb.sort((x,y)=>x-y);const sv=val(idx(...seed)),tv=+$('#growTol').value,tol=tv>0?tv:Math.max(1e-6,S.ww*.1);
     let mu=nb[nb.length>>1];if(Math.abs(sv-mu)>tol)mu=sv;lo=mu-tol;hi=mu+tol;
-    thrTxt=`${TX('aralık')} ${fmt(lo)} – ${fmt(hi)}${unitOf(G)}`;
+    thrTxt={lo,hi};
   }
   const m=new Uint8Array(bw*bh*bd),Q=new Int32Array(bw*bh*bd);let qh=0,qt=0,n=0,sum=0,mx=-Infinity,limit=false;
   const L=(i,j,k)=>(k-k0)*bw*bh+(j-j0)*bw+(i-i0);
@@ -301,7 +301,8 @@ function growAt(c){
   const ccm=nf*sx*sy*sz/1000,mean=nf?sum/nf:0;
   const st={n:nf,cc:ccm,mean,max:mx,pet,unit:unitOf(G),tlg:pet&&G.units==='SUVbw'?mean*ccm:null,thr:thrTxt,limit};
   s.grows=s.grows||[];
-  const name=TX('Hacim')+' '+(s.grows.length+1),o={name,seed:c.slice(),st,roi:null};
+  /* ekrandaki ad ve eşik metni gösterimde dile göre kurulur (growName, growText); RT yapısının adı oluşturulduğu dilde kalır */
+  const no=s.grows.length+1,name=TX('Hacim')+' '+no,o={no,name,seed:c.slice(),st,roi:null};
   /* RT yapısı olarak ekle (konum bilgisi varsa): her aksiyel kesitte sınır çizgileri */
   if(G.geom&&G.geom.hasPos){
     const roi=newUserRoi(name);const W2=bw+2,H2=bh+2;
@@ -315,10 +316,12 @@ function growAt(c){
     o.roi=roi;roiChanged(roi);
   }
   s.grows.push(o);renderRulers();requestRender();
-  setStatus(`${name}: ${growText(o)}`+(limit?' · '+TX('Uyarı: bölge 80 mm sınırına ulaştı, çevre dokuya taşmış olabilir. Eşiği değiştirip tekrar deneyin.'):''),limit);
+  setStatus(()=>`${growName(o)}: ${growText(o)}`+(limit?' · '+TX('Uyarı: bölge 80 mm sınırına ulaştı, çevre dokuya taşmış olabilir. Eşiği değiştirip tekrar deneyin.'):''),limit);
 }
+const growName=o=>o.no?TX('Hacim')+' '+o.no:o.name;
+function growThr(t){const h=t.thr;if(!h||typeof h==='string')return h||'';return h.pct!=null?`${TX('eşik')} %${h.pct} × ${fmt(h.mx)}${t.unit} = ${fmt(h.lo)}${t.unit}`:`${TX('aralık')} ${fmt(h.lo)} – ${fmt(h.hi)}${t.unit}`;}
 function growText(o){
-  const t=o.st;return `${t.cc.toFixed(2)} cm³ · ${TX('Ort.')} ${fmt(t.mean)}${t.unit} · ${TX('Maks.')} ${fmt(t.max)}${t.unit}${t.tlg!=null?' · TLG '+fmt(t.tlg):''} · ${t.thr}`;
+  const t=o.st;return `${t.cc.toFixed(2)} cm³ · ${TX('Ort.')} ${fmt(t.mean)}${t.unit} · ${TX('Maks.')} ${fmt(t.max)}${t.unit}${t.tlg!=null?' · TLG '+fmt(t.tlg):''} · ${growThr(t)}`;
 }
 function newUserRoi(nm){
   const st=userSet(),used=new Set();S.rt.sets.forEach(x=>x.rois.forEach(q=>used.add(q.css)));

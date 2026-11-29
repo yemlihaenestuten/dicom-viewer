@@ -158,7 +158,7 @@ function renderView(v){
   ctx.globalAlpha=.85;ctx.fillStyle='#c9d3dc';
   const narrow=W/dpr<300;
   if(S.slab>0&&!vol.color&&!narrow&&!obl){ctx.textAlign='left';ctx.fillText(TX({avg:'Ortalama',mip:'MIP',minip:'MinIP'}[S.slabMode])+' '+S.slab+' mm',8*dpr,H-22*dpr);}
-  ctx.fillText(narrow?`${Math.round(S.ww)}/${Math.round(S.wl)}`:`W ${Math.round(S.ww)}  L ${Math.round(S.wl)}`,8*dpr,H-8*dpr);
+  ctx.fillText(narrow?`${fmt(S.ww)}/${fmt(S.wl)}`:`W ${fmt(S.ww)}  L ${fmt(S.wl)}`,8*dpr,H-8*dpr);
   ctx.textAlign='right';if(!narrow)ctx.fillText(`×${v.zoom.toFixed(2)}`,W-8*dpr,H-8*dpr);
   if(vol.std){
     const O=orientLabels(T,{ax:['R','L','A','P'],co:['R','L','S','I'],sa:['A','P','S','I']}[v.id]);

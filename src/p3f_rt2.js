@@ -468,12 +468,15 @@ function snapshot(){
   const x=out.getContext('2d');x.fillStyle='#0d1013';x.fillRect(0,0,out.width,out.height);
   cvs.forEach(c=>{const r=c.getBoundingClientRect();if(!r.width||!r.height)return;x.drawImage(c,Math.round((r.left-box.left)*dpr),head+Math.round((r.top-box.top)*dpr),Math.round(r.width*dpr),Math.round(r.height*dpr));});
   x.fillStyle='#e8eef3';x.font=`${13*dpr}px sans-serif`;x.textBaseline='middle';
-  const p=!S.hideNames&&S.cur?patInfo(S.cur):null;
-  x.fillText([S.cur?shortName(S.cur):'',p&&p.name?p.name:'',p&&p.sd?p.sd:''].filter(Boolean).join('  ·  '),10*dpr,head/2);
+  const os=outSeries(),p=!S.hideNames&&os?patInfo(os):null;
+  x.fillText([os?shortName(os):'',p&&p.name?p.name:'',p&&p.sd?p.sd:''].filter(Boolean).join('  ·  '),10*dpr,head/2);
   x.fillStyle='#7f8d98';x.font=`${11*dpr}px sans-serif`;x.fillText(`${signTx()} · ${VER} · ${new Date().toLocaleString()}`,10*dpr,out.height-foot/2);
   return out;
 }
-function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();},100);}
+/* blob adresi indirme başladıktan sonra serbest bırakılır (büyük ZIP bellekte kalmasın) */
+function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();},100);if(/^blob:/.test(url))setTimeout(()=>{try{URL.revokeObjectURL(url);}catch(_){}},60000);}
+/* çıktı başlığındaki seri: ızgarada seçili kutunun serisi (boş kutuda yok), 3 kesitte açık seri */
+const outSeries=()=>S.mode==='grid'?(typeof curSeries==='function'?curSeries():null):S.cur;
 const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()}_${z(d.getHours())}.${z(d.getMinutes())}`;};
 $('#pngBtn').onclick=()=>{
   try{const c=snapshot();download(c.toDataURL('image/png'),`DICOM_${stamp()}.png`);setStatus(TX('Görüntü PNG olarak kaydedildi.'));}
@@ -481,7 +484,7 @@ $('#pngBtn').onclick=()=>{
 };
 $('#repBtn').onclick=()=>{
   try{
-    const img=snapshot().toDataURL('image/png'),s=S.cur,p=!S.hideNames&&s?patInfo(s):null;
+    const img=snapshot().toDataURL('image/png'),s=outSeries(),p=!S.hideNames&&s?patInfo(s):null;
     const T_=t=>esc(TX(t)),tbl=(h,rows)=>rows.length?`<table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`:'';
     let body=`<h1>${T_('DICOM GÖRÜNTÜLEYİCİ')} · ${T_('Rapor')}</h1><p class="m">${esc(new Date().toLocaleString())}${s?' · '+esc(shortName(s)):''}</p>`;
     if(p)body+=`<p>${esc([p.name,p.id,p.bd?TX('Doğum')+' '+p.bd:'',p.sd?TX('Çekim')+' '+p.sd:''].filter(Boolean).join(' · '))}</p>`;
@@ -492,7 +495,7 @@ $('#repBtn').onclick=()=>{
       body+=tbl([TX('Ölçümler'),''],[...(s.rulers||[]).map((r,i)=>[`${i+1}`,rulerText(r.id,vol,r)]),...(s.rois||[]).map((r,i)=>[`${TX('Elips')} ${i+1}`,r.st?r.st.area.toFixed(1)+' mm² · '+statText(r.st,vol):'']),...(s.vois||[]).map((v,i)=>[`${TX('Küre')} ${i+1}`,v.st?v.st.vol.toFixed(2)+' cm³ · '+statText(v.st,vol)+petText(v.st.pet):''])]);
       body+=tbl([TX('Açı'),''],(s.angs||[]).map(o=>{const g=geo[o.id](vol),x=o.type==='ang'?angle3(g,...o.pts):angleCobb(g,...o.pts);return [o.type==='ang'?TX('Açı'):'Cobb',`${x==null?'–':x.toFixed(1)+'°'} · ${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`];}));
       body+=tbl(['RECIST',''],(s.recs||[]).map(o=>{const g=geo[o.id](vol);return [o.name,`${mmFmt(vol,lenMM(g,o.long[0],o.long[1]))}${o.short?' × '+mmFmt(vol,lenMM(g,o.short[0],o.short[1])):''} · ${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`];}));
-      body+=tbl([TX('Hacim'),''],(s.grows||[]).map(o=>[o.name,growText(o)]));
+      body+=tbl([TX('Hacim'),''],(s.grows||[]).map(o=>[growName(o),growText(o)]));
       body+=tbl([TX('Omur'),''],spineSorted(s).map(o=>[o.name,`${TX('kesit '+(o.c[2]+1))} · ${o.c.join(', ')}`]));
       body+=tbl([TX('Not'),''],(s.notes||[]).filter(o=>o.text).map(o=>[`${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`,o.text]));
     }

@@ -38,7 +38,9 @@ function configWLRange(vol){
   $('#wwR').min=stp;$('#wwR').max=range*1.5;$('#wwR').step=stp;$('#wlR').min=vol.hmin-range*.25;$('#wlR').max=vol.hmax+range*.25;$('#wlR').step=stp;
   $('#wwN').step=$('#wlN').step=stp;
 }
-function setStatus(t,err){const e=$('#status');e.textContent=t;e.title=t;e.classList.toggle('err',!!err);}
+/* t bir fonksiyon olabilir: parçaları TX ile kurulan mesaj dil değişince yeniden yazılır (applyLang) */
+let ST_F=null;
+function setStatus(t,err){ST_F=typeof t==='function'?[t,err]:null;if(ST_F)t=t();const e=$('#status');e.textContent=t;e.title=t;e.classList.toggle('err',!!err);}
 
 function setSeries(s){
   const vol=ensureVol(s);
