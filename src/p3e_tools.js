@@ -115,11 +115,15 @@ function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
   drawPenTmp(v,ctx,x0,y0,sxp,syp,dpr);
   if(v.id===S.main)drawPatInfo(ctx,S.cur,v.cv.width,v.cv.height,dpr);
   /* elipsler */
+  /* etiket sağa sığmıyorsa şeklin soluna yazılır (× düğmesi de görünür kalır) */
+  const lx=(t,cx,rx)=>{const w=ctx.measureText(t).width+26*dpr;let x=cx+rx+6*dpr;if(x+w>v.cv.width-4*dpr)x=Math.max(4*dpr,cx-rx-6*dpr-w);return x;};
   const el=(s.rois||[]).filter(r=>r.id===v.id&&r.depth===S.c[v.d]);if(v.tmpE)el.push(v.tmpE);
   el.forEach(r=>{
     const cx=x0+(r.a[0]+r.b[0])/2*sxp,cy=y0+(r.a[1]+r.b[1])/2*syp,rx=Math.abs(r.b[0]-r.a[0])/2*sxp,ry=Math.abs(r.b[1]-r.a[1])/2*syp;
     ctx.strokeStyle='#5fe3ff';ctx.lineWidth=1.6*dpr;ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();
-    if(r.st)labelAt(ctx,statText(r.st,vol,true),cx+rx+6*dpr,cy-ry+12*dpr,'#5fe3ff',dpr);
+    if(r.st){const t=statText(r.st,vol,true),X=lx(t,cx,rx);labelAt(ctx,t,X,cy-ry+12*dpr,'#5fe3ff',dpr);
+      if(r!==v.tmpE){const del=()=>{if(rmFrom(s.rois,r))renderRulers();};xBtn(v,ctx,X+ctx.measureText(t).width+6*dpr,cy-ry+12*dpr,dpr,del);
+        v.shapes.push({test:(X,Y)=>{const a=Math.max(rx,4*dpr),b=Math.max(ry,4*dpr);return ((X-cx)/a)**2+((Y-cy)/b)**2<=1.1;},del});}}
   });
   /* küreler: bu düzlemdeki kesit dairesi */
   const sps=(s.vois||[]).slice();if(v.tmpS&&v.tmpS.id===v.id)sps.push(v.tmpS);
@@ -130,7 +134,9 @@ function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
     const rx=rin/g.pw*sxp,ry=rin/g.ph*syp;
     ctx.strokeStyle='#ff9be0';ctx.lineWidth=1.6*dpr;ctx.setLineDash(d===0?[]:[5*dpr,3*dpr]);
     ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();ctx.setLineDash([]);
-    if(sp.st&&d===0){labelAt(ctx,statText(sp.st,vol,true),cx+rx+6*dpr,cy-ry+12*dpr,'#ff9be0',dpr);if(sp.st.pet)labelAt(ctx,petText(sp.st.pet).replace(/^ · /,''),cx+rx+6*dpr,cy-ry+30*dpr,'#ff9be0',dpr);}
+    if(sp!==v.tmpS){const del=()=>{if(rmFrom(s.vois,sp))renderRulers();};v.shapes.push({test:(X,Y)=>{const a=Math.max(rx,4*dpr),b=Math.max(ry,4*dpr);return ((X-cx)/a)**2+((Y-cy)/b)**2<=1.1;},del});
+      if(sp.st&&d===0){const t=statText(sp.st,vol,true);xBtn(v,ctx,lx(t,cx,rx)+ctx.measureText(t).width+6*dpr,cy-ry+12*dpr,dpr,del);}}
+    if(sp.st&&d===0){const t=statText(sp.st,vol,true),X=lx(t,cx,rx);labelAt(ctx,t,X,cy-ry+12*dpr,'#ff9be0',dpr);if(sp.st.pet)labelAt(ctx,petText(sp.st.pet).replace(/^ · /,''),X,cy-ry+30*dpr,'#ff9be0',dpr);}
     else if(!sp.st)labelAt(ctx,`r ${sp.r.toFixed(1)} mm`,cx+rx+6*dpr,cy,'#ff9be0',dpr);
   });
   ctx.restore();
@@ -185,7 +191,11 @@ function drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
     const cs=roiVox(r,vol);
     if(v.id==='ax'){
       ctx.beginPath();
-      for(const ct of cs){if(ct.k!==S.c[2])continue;ct.pts.forEach((q,i)=>{const X=x0+(q[0]+.5)*sxp,Y=y0+(q[1]+.5)*syp;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();}
+      cs.forEach((ct,ci)=>{if(ct.k!==S.c[2])return;const P=ct.pts.map(q=>[x0+(q[0]+.5)*sxp,y0+(q[1]+.5)*syp]);P.forEach(([X,Y],i)=>{i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();
+        /* kalemle çizilen kontur silgiyle silinebilir (içine ya da çizgisine dokunarak) */
+        if(r.user&&v.shapes){const src=r.contours[ci];v.shapes.push({test:(X,Y)=>{let inn=false,near=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>Y)!==(b[1]>Y)&&X<(b[0]-a[0])*(Y-a[1])/(b[1]-a[1])+a[0])inn=!inn;near=Math.min(near,segDist(X,Y,a[0],a[1],b[0],b[1]));}return inn||near<6*dpr;},
+          del:()=>{const i=r.contours.indexOf(src);if(i<0)return;penUndo.push({r,before:r.contours.slice()});r.contours=r.contours.filter((_,j)=>j!==i);roiChanged(r);}});}
+      });
       ctx.stroke();
     }else{
       /* koronal/sagittal: aksiyel konturların bu düzlemi kestiği noktalar kısa çizgi olarak */

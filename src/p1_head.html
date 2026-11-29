@@ -308,11 +308,34 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   footer .credit{width:auto;margin-left:auto;padding-top:0;border-top:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- araç çubuğu düzeni: gruplar bütün kalır, satır yalnızca gruplar arasında bölünür ---- */
+.seg{display:flex;align-items:center;gap:6px}
+.brk{display:none}
+@media(max-width:720px),(pointer:coarse) and (max-height:520px){.toolrow .end{order:-1;display:flex;gap:6px;flex:none}.toolrow .seg{flex:none}}
+.ttl{display:contents}
+@media(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px){
+  .ttl{display:flex;flex-direction:column;gap:1px;line-height:1.15;min-width:0}
+  .brand .ttl .by{font-size:11px}
+  .toolrow{gap:8px 16px;align-items:center}
+  .toolrow .grp{flex-wrap:nowrap;gap:8px}
+  .toolrow .seg{gap:0;border-radius:7px;overflow:hidden;flex:none}
+  .toolrow .seg>.btn,.toolrow .seg>select{border-radius:0;margin-inline-start:-1px;min-height:32px}
+  .toolrow .seg>:first-child{margin-inline-start:0}
+  .toolrow .seg>.btn:focus-visible{outline-offset:-3px}
+  .toolrow .seg>.btn[aria-pressed=true]{position:relative;z-index:1}
+  .toolrow .seg>select{border-color:var(--line)}
+  .toolrow #viewGrp select{min-height:32px}
+  .toolrow .btn{min-height:32px}
+  .toolrow .end{margin-inline-start:auto}
+  .toolrow .brk{display:block;flex-basis:100%;height:0;margin:-4px 0}
+  #homeBtn{margin-left:0}
+}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <label class="btn" for="fileIn" title="DICOM dosyalarını ya da ZIP seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
   <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
   <button class="btn" id="clearBtn" type="button" title="Yüklenen tüm görüntüleri ve işaretleri kaldırır. Yeni bir hastaya geçerken kullanın" hidden>Görüntüleri kaldır</button>
@@ -328,33 +351,44 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
   </div>
   <div class="grp" id="toolGrp" role="group" aria-label="Fare aracı">
-    <button class="btn tool" data-tool="cross" aria-pressed="true" title="Kısayol: C">Çapraz</button>
-    <button class="btn tool" data-tool="wl" aria-pressed="false" title="Kısayol: W">Kontrast</button>
-    <button class="btn tool" data-tool="scroll" aria-pressed="false" title="Kısayol: S">Kesit</button>
-    <button class="btn tool" data-tool="zoom" aria-pressed="false" title="Kısayol: Z">Yakınlaştır</button>
-    <button class="btn tool" data-tool="pan" aria-pressed="false" title="Kısayol: P">Kaydır</button>
-    <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
-    <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
-    <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
-    <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
-    <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
-    <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
+    <div class="seg">
+      <button class="btn tool" data-tool="cross" aria-pressed="true" title="Kısayol: C">Çapraz</button>
+      <button class="btn tool" data-tool="wl" aria-pressed="false" title="Kısayol: W">Kontrast</button>
+      <button class="btn tool" data-tool="scroll" aria-pressed="false" title="Kısayol: S">Kesit</button>
+      <button class="btn tool" data-tool="zoom" aria-pressed="false" title="Kısayol: Z">Yakınlaştır</button>
+      <button class="btn tool" data-tool="pan" aria-pressed="false" title="Kısayol: P">Kaydır</button>
+    </div>
+    <div class="seg">
+      <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
+      <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
+      <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
+      <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
+      <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
+      <button class="btn tool" data-tool="erase" aria-pressed="false" title="Kısayol: X">Silgi</button>
+      <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
+    </div>
   </div>
-  <div class="grp">
+  <span class="brk" aria-hidden="true"></span>
+  <div class="grp seg" id="zoomGrp">
     <button class="btn" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır (-)">−</button>
     <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
     <button class="btn" id="zReset" title="Yakınlaştırmayı sıfırla (0)">Sıfırla</button>
+  </div>
+  <div class="grp" id="playGrp">
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Açı</button>
-    <button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button>
-    <select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select>
+    <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
+    <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
+  </div>
+  <div class="grp seg" id="outGrp">
     <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
     <button class="btn" id="pngBtn" type="button">PNG</button>
     <button class="btn" id="repBtn" type="button">Rapor</button>
-    <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
-  <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
-  <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
-  <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
+  <div class="grp end" id="endGrp">
+    <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
+    <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
+    <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
+  </div>
 </nav>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
   <div class="grp wl">

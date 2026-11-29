@@ -191,7 +191,10 @@ VIEWS.forEach(v=>{
   const pdist=()=>{const a=[...ptrs.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);};
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('pointerdown',e=>{
-    if(!S.cur)return;S.active=v.id;el.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(!S.cur)return;S.active=v.id;
+    /* çizimlerin yanındaki × düğmesi */
+    if(e.button===0&&v.hits&&v.hits.length){const [X,Y]=cvXY(v,e),h=v.hits.find(o=>X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1);if(h){h.del();requestRender();e.preventDefault();return;}}
+    el.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){v.tmp=null;drag={mode:'pinch',d0:pdist(),z0:v.zoom};return;}
     const tool=e.button===2?'wl':e.button===1?'pan':S.tool;
     drag={mode:tool,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,ww:S.ww,wl:S.wl,px:v.panx,py:v.pany,sl:S.c[v.d]};
@@ -200,10 +203,11 @@ VIEWS.forEach(v=>{
     if(tool==='ell'){const p=pickF(v,e);if(p){v.tmpE={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     if(tool==='pen'){
       if(v.id!=='ax'){setStatus('Kalem yalnızca aksiyel görünümde çizer.',true);}
-      else if(!S.rt.active){setStatus('Önce RT sekmesinde Yeni yapı düğmesine basın.',true);}
-      else{const p=pickF(v,e);if(p){v.tmpP=[[p.u,p.w]];requestRender();}}
+      else{if(!S.rt.active)$('#newStBtn').click();
+        if(S.rt.active){const p=pickF(v,e);if(p){v.tmpP=[[p.u,p.w]];requestRender();}}}
     }
     if(tool==='sph'){const p=pick(v,e),q=pickF(v,e);if(p&&q){v.tmpS={c:p.c,r:0,u:q.u,w:q.w,id:v.id};requestRender();}}
+    if(tool==='erase')eraseAt(v,e);
     e.preventDefault();
   });
   el.addEventListener('pointermove',e=>{
@@ -214,6 +218,7 @@ VIEWS.forEach(v=>{
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y,k=v.cv.width/v.cv.getBoundingClientRect().width,vol=S.cur.vol;
       if(drag.mode==='cross')pointAction(v,e,false);
       else if(drag.mode==='scroll'){const n=dims3()[v.d],per=clamp(v.cv.getBoundingClientRect().height/n,1.5,14);S.c[v.d]=clamp(drag.sl+Math.round(dy/per),0,n-1);syncUI();requestRender();}
+      else if(drag.mode==='erase')eraseAt(v,e);
       else if(drag.mode==='ruler'){const p=pickF(v,e);if(p&&v.tmp){v.tmp.b=[p.u,p.w];requestRender();}}
       else if(drag.mode==='ell'){const p=pickF(v,e);if(p&&v.tmpE){v.tmpE.b=[p.u,p.w];requestRender();}}
       else if(drag.mode==='pen'){const p=pickF(v,e);if(p&&v.tmpP){const l=v.tmpP[v.tmpP.length-1];if(Math.hypot(p.u-l[0],p.w-l[1])>.35)v.tmpP.push([p.u,p.w]);requestRender();}}
@@ -227,6 +232,7 @@ VIEWS.forEach(v=>{
       }
       return;
     }
+    {const [X,Y]=cvXY(v,e);el.style.cursor=(v.hits||[]).some(o=>X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1)?'pointer':S.tool==='erase'?'cell':'';}
     const p=pick(v,e);
     if(!p){$('#probe').textContent='';return;}
     const ov=ovValueAt(p.c);
@@ -249,7 +255,17 @@ VIEWS.forEach(v=>{
   },{passive:false});
   $('#rg-'+v.id).oninput=e=>{S.c[v.d]=+e.target.value;syncUI();requestRender();};
 });
-function setTool(t){S.tool=t;document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));}
+function setTool(t){
+  S.tool=t;document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
+  /* çizim araçları 3 kesit görünümünde çalışır: ızgaradaysa seçili kutunun serisi 3 kesitte açılır */
+  if(['mark','ell','sph','pen','erase'].includes(t)&&S.mode==='grid'&&S.grid){const c=S.grid.cells[S.grid.sel];if(c&&c.vol){openInMPR(S.grid.sel);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');}}
+  if(t==='pen'&&S.mode==='mpr'&&S.main!=='ax'){S.main='ax';layout();}
+}
+function cvXY(v,e){const r=v.cv.getBoundingClientRect(),k=v.cv.width/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k];}
+function eraseAt(v,e){
+  const [X,Y]=cvXY(v,e),sh=(v.shapes||[]).slice().reverse().find(o=>!o.dead&&o.test(X,Y));
+  if(!sh)return false;sh.dead=true;sh.del();requestRender();return true;
+}
 document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
 const touchUI=matchMedia('(pointer:coarse)').matches;
 $('#lite').checked=touchUI;
@@ -263,7 +279,7 @@ $('#wwN').onchange=e=>setWL(+e.target.value||1,S.wl);$('#wlN').onchange=e=>setWL
 $('#inv').onchange=e=>{S.invert=e.target.checked;requestRender();};
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
-  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen'};
+  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen',x:'erase'};
   if(m[k]){if(k==='a'&&$('#alignBtn').hidden)return;setTool(m[k]);}
   else if(k==='i'){S.invert=!S.invert;$('#inv').checked=S.invert;requestRender();}
   else if(k===' '){e.preventDefault();toggleCine();}

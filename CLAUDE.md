@@ -40,6 +40,9 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 - Lisans: MIT (`LICENSE`), üçüncü taraf bildirimi `THIRD_PARTY_NOTICES.md`. `SIG`, HTML yorumu ve meta etiketlerinde lisans yazar.
 - `sw.js` sayfayı ağ öncelikli alır (`skipWaiting`), yoksa önbellekten açar. Web sürümünde yeni sürüm bulunursa ve kullanıcı görüntüsü yüklü değilse sayfa kendiliğinden yenilenir (`p3d_update.js`). Site her açılışta güncel sürümü gösterir.
 - README görselleri `docs/images/` altında (hero, rt, pet, grid, dvh, mobile; _tr ve _en). Görüntüler test sunucusunda yapay veriyle `shot.html?scene=...` ve headless Chrome ile çekilir (betikler masaüstü `yardimci-araclar/V7/`).
+- Çizim silme: görüntüdeki elips, küre ve cetvel etiketinin yanında × düğmesi var (`xBtn`, tıklama alanları `v.hits`). **Silgi** aracı (X) tıklanan ya da üzerinden geçilen işareti, cetveli, elipsi, küreyi ve kalem konturunu siler (`eraseAt`, şekiller her çizimde `v.shapes` içine yazılır). Kalem konturu silinince Ctrl+Z ile geri gelir. Yeni çizim türü eklenirse `v.shapes`'e ve gerekiyorsa `xBtn`'e eklenmeli. Etiket sağa sığmazsa şeklin soluna yazılır.
+- Kalem: yapı yoksa ilk çizimde otomatik "Yapı 1" açılır. Çizim araçları (İşaretle, Elips, Küre, Kalem, Silgi) ızgarada seçilince seçili kutunun serisi 3 kesitte açılır (`setTool`).
+- Araç çubuğu (masaüstü) gruplu: üst satır görünüm (`#viewGrp`) ve fare araçları (`#toolGrp`, iki bitişik blok `.seg`), `.brk` ile satır kırılır, alt satır yakınlaştırma, açı/oynatma, çıktı (Adları gizle, PNG, Rapor) ve sağda `#endGrp` (İşaretler/Etiketler, Ayarlar, İlk görünüm). Başlık ve imza `.ttl` içinde alt alta. Telefonda `.ttl` ve `.seg` düz akar, düzen eskisi gibidir.
 - Canvas'a yazılan metinler DOM dil taramasına girmez: yeni canvas metni eklerken `TX()` tam eşleşme satırını da ekle (örnek: `Maks.`, `Ort.`).
 
 ## Sıradaki işler

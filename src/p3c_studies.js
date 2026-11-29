@@ -291,8 +291,7 @@ function bindTile(c,i){
     cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
-    if(tool==='mark')setStatus('İşaretleme için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
-    if(tool==='ell'||tool==='sph'||tool==='pen')setStatus('Elips, küre ve kalem için bir kutuya çift tıklayın. Seri 3 kesit görünümünde açılır.');
+    if(e.button===0&&['mark','ell','sph','pen','erase'].includes(tool)){openInMPR(i);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');if(tool==='pen'){S.main='ax';layout();}e.preventDefault();return;}
     if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph'||tool==='pen')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
     if(tool==='ruler'){const p=pickT(c,e);if(p){c.tmp={k:c.k,a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
