@@ -8,7 +8,7 @@ Kaynak `src/` altındaki parçalardır. Çıktı depo köküne yazılır (Pages 
     python3 tools/make_site.py V.2 https://yemlihaenestuten.github.io/dicom-viewer/
     python3 tools/make_readme.py https://yemlihaenestuten.github.io/dicom-viewer/ V.n
 
-`make_site.py` parçaları sırayla birleştirir (p1_head.html, p0b_i18n_more.js, p0_i18n.js, p0c_v7.js, p2a_dicom.js, p2c_jpx.js, p2d_codecs.js, p2b_volume.js, p3a_core.js, p3b_ui.js, p3c_studies.js, p3e_tools.js, p3f_rt2.js, p3d_update.js, p4_tail.html), sürümü `VER` sabitine yazar ve `index.html`, `DICOM_Goruntuleyici.html`, `version.json`, `sw.js`, `manifest.webmanifest`, simgeleri üretir. Kök dizindeki bu dosyalara elle dokunma, `src/` değiştirip yeniden derle.
+`make_site.py` parçaları sırayla birleştirir (p1_head.html, p0b_i18n_more.js, p0_i18n.js, p0c_v7.js, p2a_dicom.js, p2c_jpx.js, p2d_codecs.js, p2b_volume.js, p3a_core.js, p3b_ui.js, p3c_studies.js, p3e_tools.js, p3f_rt2.js, p3g_rad.js, p3d_update.js, p4_tail.html), sürümü `VER` sabitine yazar ve `index.html`, `DICOM_Goruntuleyici.html`, `version.json`, `sw.js`, `manifest.webmanifest`, simgeleri üretir. Kök dizindeki bu dosyalara elle dokunma, `src/` değiştirip yeniden derle.
 Sürüm yayınlama: derle, commit, push. İsteğe bağlı olarak `gh release create V.n DICOM_Goruntuleyici.html --latest` ile release açılır. README ve depo açıklamasındaki indirme bağlantısı `indir.html` (kaynağı `src/indir.html`): sitedeki güncel dosyayı `DICOM GÖRÜNTÜLEYİCİ_GG.AA.YYYY_V.n.html` adıyla indirir. GitHub release dosya adındaki Türkçe harfleri ve boşlukları sildiği için release bağlantısı kullanılmaz. `sw.js` içindeki sürüm değiştiği için tarayıcılar yeni sürümü algılar. Programdaki Güncelle düğmesi `version.json` ile `VER` değerini karşılaştırır.
 
 ## Kurallar (kullanıcının kalıcı istekleri)
@@ -44,6 +44,15 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 - Kalem: yapı yoksa ilk çizimde otomatik "Yapı 1" açılır. Çizim araçları (İşaretle, Elips, Küre, Kalem, Silgi) ızgarada seçilince seçili kutunun serisi 3 kesitte açılır (`setTool`).
 - Araç çubuğu (masaüstü) gruplu: üst satır görünüm (`#viewGrp`) ve fare araçları (`#toolGrp`, iki bitişik blok `.seg`), `.brk` ile satır kırılır, alt satır yakınlaştırma, açı/oynatma, çıktı (Adları gizle, PNG, Rapor) ve sağda `#endGrp` (İşaretler/Etiketler, Ayarlar, İlk görünüm). Başlık ve imza `.ttl` içinde alt alta. Telefonda `.ttl` ve `.seg` düz akar, düzen eskisi gibidir.
 - Canvas'a yazılan metinler DOM dil taramasına girmez: yeni canvas metni eklerken `TX()` tam eşleşme satırını da ekle (örnek: `Maks.`, `Ort.`).
+
+## V.7 radyoloji araçları (`p3g_rad.js`)
+- **Görünüm dönüşümü `viewT()`**: görüntü pikseli (u,w) ile tuval pikseli arasında tek doğrusal eşleme. 90° döndürme ve yatay/dikey aynalama (`v.o`, ızgarada `c.o` = {rot,fh,fv}) dahil. Tüm çizimler `T.P(u,w)`, tıklamalar `T.inv(X,Y)`, yön çevirme `T.dir/idir`, elips yarıçapı `T.ext` ile yapılır. `v.g.T` ve `c.g.T` içinde durur. **Yeni çizim eklerken x0+u*sxp gibi doğrudan hesap yazma, T kullan.** Yön harfleri `orientLabels`, gantri skalası T'ye göre döner. Düğmeler `#rotL #rotR #flipH #flipV` etkin görünüme (ızgarada seçili kutuya) uygulanır. Sıfırla (`#zReset`) yakınlaştırma, döndürme, aynalama ve eğik açıyı sıfırlar.
+- Ölçümler seride tutulur: `s.angs` (açı ve Cobb), `s.recs` (RECIST uzun/kısa eksen), `s.notes` (ok ve not), `s.grows` (tek tıkla hacim). Çizim `drawRad`, fare akışı `radDown/radMove/radUp`, liste `renderRadList`, RECIST 1.1 özeti `recistRows/renderRecist` (Ölçümler altında `#recistBox`, raporda da var).
+- Büyüteç (`mag`): `v.lens`/`c.lens`, `drawLens` görüntüyü 3 kat büyütür. Dokunmada mercek parmağın üstünde açılır.
+- Hacim (`grow`): 3B 6 komşuluklu bölge büyütme, 80 mm sınır. PET'te (füzyonda PET kaplaması varsa onda) 15 mm içindeki en yüksek değerin `#growPct` yüzdesi (varsayılan 40). BT/MR'de tohum ± `#growTol` (boşsa pencere genişliğinin %10'u). Sonuç RT yapısı olarak eklenir (`newUserRoi`, `isoLoops`).
+- Eğik kesit (`obl`, `S.obl` derece): koronal ve sagittal düzlem aksiyel düzlemde çapraz noktası etrafında döner. Düzlem eşlemesi `planeMap` (füzyon kaplaması da bunu kullanır), çizim `renderOblique`, voksel `oblVox`. Eğikteyken koronal/sagittalde düzlem ölçümleri (cetvel, elips, açı, RECIST, not, kalem) engellenir, işaret ve küre çalışır.
+- Kısayollar: Q açı, J Cobb, L RECIST, T not, B büyüteç, H hacim, O eğik, X silgi, D kalem. Gantri açı skalası düğmesinin adı "Gantri".
+- Testler (yerel): 8 yön × 3 görünümde piksel eşleme ve ters dönüşüm birebir, açı/Cobb/RECIST sayısal, PET hacmi 67,58 cm³ (eşik sayımıyla aynı), eğik kesit örneklemesi birebir.
 
 ## Sıradaki işler
 - Yüklemeyi daha da hızlandırma: Web Worker ile çözme, ZIP için yerleşik DecompressionStream.

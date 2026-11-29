@@ -85,10 +85,10 @@ $('#delSliceBtn').onclick=()=>{
 };
 
 /* --- kalem: aksiyel kesitte kapalı çizgi --- */
-function drawPenTmp(v,ctx,x0,y0,sxp,syp,dpr){
+function drawPenTmp(v,ctx,T,dpr){
   if(!v.tmpP||v.tmpP.length<2)return;
   const r=S.rt.active;ctx.save();ctx.strokeStyle=r?r.css:'#fff';ctx.lineWidth=1.8*dpr;ctx.beginPath();
-  v.tmpP.forEach((p,i)=>{const X=x0+p[0]*sxp,Y=y0+p[1]*syp;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});
+  v.tmpP.forEach((p,i)=>{const [X,Y]=T.P(p[0],p[1]);i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});
   ctx.stroke();ctx.restore();
 }
 function vox2pat(vol,i,j,k){const G=vol.geom;return [0,1,2].map(a=>G.O[a]+G.r[a]*vol.sx*i+G.c[a]*vol.sy*j+G.n[a]*vol.sz*k);}
@@ -203,7 +203,7 @@ function beamDir(pos,deg){
   const t=deg*Math.PI/180,s=Math.sin(t),c=Math.cos(t);
   switch(pos){case 'FFS':return [-s,-c,0];case 'HFP':return [-s,c,0];case 'FFP':return [s,c,0];case 'HFDL':return [c,s,0];case 'HFDR':return [-c,-s,0];default:return [s,-c,0];}
 }
-function drawPlan(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
+function drawPlan(v,ctx,vol,g,T,dpr){
   if(v.id!=='ax'||!S.showBeams||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
   const G=vol.geom,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   ctx.save();ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
@@ -213,12 +213,12 @@ function drawPlan(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
     p.beams.forEach((b,bi)=>{
       if(!b.iso||b.gantry==null)return;
       const d=[b.iso[0]-G.O[0],b.iso[1]-G.O[1],b.iso[2]-G.O[2]],i=dot(d,G.r)/vol.sx,j=dot(d,G.c)/vol.sy,k=dot(d,G.n)/vol.sz;
-      const X=x0+(i+.5)*sxp,Y=y0+(j+.5)*syp,near=Math.abs(k-S.c[2])<=.5;
+      const [X,Y]=T.P(i+.5,j+.5),near=Math.abs(k-S.c[2])<=.5;
       isos.set(b.iso.join(','),{X,Y,near});
       const col=`hsl(${(bi*67)%360} 90% 65%)`;
       const ang=[b.gantry];if(b.gantryEnd!=null&&b.gantryEnd!==b.gantry)ang.push(b.gantryEnd);
       ang.forEach((a,ai)=>{
-        const s=beamDir(p.pos,a),du=dot(s,G.r)/vol.sx*sxp,dv=dot(s,G.c)/vol.sy*syp,L=Math.hypot(du,dv)||1,len=Math.max(v.cv.width,v.cv.height);
+        const s=beamDir(p.pos,a),[du,dv]=T.dir(dot(s,G.r)/vol.sx,dot(s,G.c)/vol.sy),L=Math.hypot(du,dv)||1,len=Math.max(v.cv.width,v.cv.height);
         const ex=X+du/L*len,ey=Y+dv/L*len;
         ctx.globalAlpha=near?.95:.55;ctx.strokeStyle=col;ctx.lineWidth=1.5*dpr;ctx.setLineDash(ai?[6*dpr,4*dpr]:[]);
         ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);
@@ -488,7 +488,12 @@ $('#repBtn').onclick=()=>{
       const vol=s.vol;
       body+=tbl([TX('İşaretler'),TX('Konum'),TX('Değer')],(s.markers||[]).map(m=>[m.name,`${m.c.join(', ')}`,fmt(volAt(vol,m.c))+unitOf(vol)]));
       body+=tbl([TX('Ölçümler'),''],[...(s.rulers||[]).map((r,i)=>[`${i+1}`,rulerText(r.id,vol,r)]),...(s.rois||[]).map((r,i)=>[`${TX('Elips')} ${i+1}`,r.st?r.st.area.toFixed(1)+' mm² · '+statText(r.st,vol):'']),...(s.vois||[]).map((v,i)=>[`${TX('Küre')} ${i+1}`,v.st?v.st.vol.toFixed(2)+' cm³ · '+statText(v.st,vol)+petText(v.st.pet):''])]);
+      body+=tbl([TX('Açı'),''],(s.angs||[]).map(o=>{const g=geo[o.id](vol),x=o.type==='ang'?angle3(g,...o.pts):angleCobb(g,...o.pts);return [o.type==='ang'?TX('Açı'):'Cobb',`${x==null?'–':x.toFixed(1)+'°'} · ${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`];}));
+      body+=tbl(['RECIST',''],(s.recs||[]).map(o=>{const g=geo[o.id](vol);return [o.name,`${mmFmt(vol,lenMM(g,o.long[0],o.long[1]))}${o.short?' × '+mmFmt(vol,lenMM(g,o.short[0],o.short[1])):''} · ${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`];}));
+      body+=tbl([TX('Hacim'),''],(s.grows||[]).map(o=>[o.name,growText(o)]));
+      body+=tbl([TX('Not'),''],(s.notes||[]).filter(o=>o.text).map(o=>[`${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`,o.text]));
     }
+    {const rr=recistRows();if(rr.length>1||(rr.length===1&&rr[0].n))body+=`<h2>${T_('Lezyon takibi (RECIST 1.1)')}</h2>`+tbl([TX('Tetkik'),TX('Lezyon'),TX('Uzun çap toplamı'),TX('Başlangıca göre'),TX('En düşüğe göre'),TX('Sonuç')],rr.map(r=>[(r.date?r.date+' · ':'')+shortName(r.s),String(r.n),r.sum.toFixed(1)+(r.mm?' mm':' px'),r.chB==null?'–':(r.chB>0?'+':'')+r.chB.toFixed(1)+' %',r.chN==null?'–':(r.chN>0?'+':'')+r.chN.toFixed(1)+' %',r.res]));}
     if(dvhRes){
       body+=`<h2>${T_('Doz-hacim histogramı (DVH)')}</h2><img src="${$('#dvhCv').toDataURL('image/png')}" alt=""><div>${$('#dvhTbl').outerHTML}</div><h2>${T_('Doz kısıtları')}</h2><div>${$('#dcTbl').outerHTML}</div>`;
     }

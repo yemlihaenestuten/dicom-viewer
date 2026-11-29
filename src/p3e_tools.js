@@ -90,6 +90,7 @@ function renderRoiList(ul){
     li.querySelector('.del').onclick=()=>{s.vois.splice(i,1);renderRulers();requestRender();};
     li.setAttribute('data-nt','');ul.appendChild(li);
   });
+  n+=renderRadList(ul);
   $('#rlN').textContent=n;
 }
 
@@ -99,27 +100,29 @@ function labelAt(ctx,txt,x,y,col,dpr){
   ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(x-3*dpr,y-12*dpr,tw+6*dpr,16*dpr);
   ctx.fillStyle=col;ctx.fillText(txt,x,y);
 }
-function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
-  const sxp=dw/g.w,syp=dh/g.h,s=S.cur;
+function drawExtras(v,ctx,vol,g,T,dpr,obl){
+  const s=S.cur,P=T.P;
   ctx.save();ctx.globalAlpha=1;ctx.textAlign='left';
-  /* izodoz çizgileri */
+  /* izodoz çizgileri (görüntü pikseli biriminde yol, görünüm dönüşümüyle) */
   if(v.iso&&S.ov){
-    ctx.save();ctx.translate(x0,y0);ctx.scale(sxp,syp);
-    v.iso.forEach(L=>{ctx.strokeStyle=L.col;ctx.lineWidth=1.6*dpr/Math.max(sxp,syp);ctx.stroke(L.path);});
+    const sc=Math.max(Math.hypot(T.a,T.b),Math.hypot(T.c,T.d))||1;
+    ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);
+    v.iso.forEach(L=>{ctx.strokeStyle=L.col;ctx.lineWidth=1.6*dpr/sc;ctx.stroke(L.path);});
     ctx.restore();
     if(W_ok(v,dpr)){let yy=34*dpr;v.iso.forEach(L=>{labelAt(ctx,`${L.pct}% · ${fmt(L.val)} Gy`,v.cv.width-110*dpr,yy,L.col,dpr);yy+=16*dpr;});}
   }
-  /* RT yapı konturları, plan alanları, kalem çizimi, hasta bilgisi */
-  drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr);
-  drawPlan(v,ctx,vol,g,x0,y0,sxp,syp,dpr);
-  drawPenTmp(v,ctx,x0,y0,sxp,syp,dpr);
   if(v.id===S.main)drawPatInfo(ctx,S.cur,v.cv.width,v.cv.height,dpr);
-  /* elipsler */
+  if(obl){ctx.restore();return;}
+  /* RT yapı konturları, plan alanları, kalem çizimi */
+  drawStructs(v,ctx,vol,g,T,dpr);
+  drawPlan(v,ctx,vol,g,T,dpr);
+  drawPenTmp(v,ctx,T,dpr);
   /* etiket sağa sığmıyorsa şeklin soluna yazılır (× düğmesi de görünür kalır) */
   const lx=(t,cx,rx)=>{const w=ctx.measureText(t).width+26*dpr;let x=cx+rx+6*dpr;if(x+w>v.cv.width-4*dpr)x=Math.max(4*dpr,cx-rx-6*dpr-w);return x;};
+  /* elipsler (görüntü eksenlerine paralel; 90° döndürmede ekranda da eksenlere paralel kalır) */
   const el=(s.rois||[]).filter(r=>r.id===v.id&&r.depth===S.c[v.d]);if(v.tmpE)el.push(v.tmpE);
   el.forEach(r=>{
-    const cx=x0+(r.a[0]+r.b[0])/2*sxp,cy=y0+(r.a[1]+r.b[1])/2*syp,rx=Math.abs(r.b[0]-r.a[0])/2*sxp,ry=Math.abs(r.b[1]-r.a[1])/2*syp;
+    const [cx,cy]=P((r.a[0]+r.b[0])/2,(r.a[1]+r.b[1])/2),[rx,ry]=T.ext(Math.abs(r.b[0]-r.a[0])/2,Math.abs(r.b[1]-r.a[1])/2);
     ctx.strokeStyle='#5fe3ff';ctx.lineWidth=1.6*dpr;ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();
     if(r.st){const t=statText(r.st,vol,true),X=lx(t,cx,rx);labelAt(ctx,t,X,cy-ry+12*dpr,'#5fe3ff',dpr);
       if(r!==v.tmpE){const del=()=>{if(rmFrom(s.rois,r))renderRulers();};xBtn(v,ctx,X+ctx.measureText(t).width+6*dpr,cy-ry+12*dpr,dpr,del);
@@ -130,8 +133,8 @@ function drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr){
   const spc=[vol.sx,vol.sy,vol.sz];
   sps.forEach(sp=>{
     const d=(S.c[v.d]-sp.c[v.d])*spc[v.d];if(Math.abs(d)>=sp.r)return;
-    const rin=Math.sqrt(sp.r*sp.r-d*d),[u,w]=toUV(v.id,sp.c,vol),cx=x0+(u+.5)*sxp,cy=y0+(w+.5)*syp;
-    const rx=rin/g.pw*sxp,ry=rin/g.ph*syp;
+    const rin=Math.sqrt(sp.r*sp.r-d*d),[u,w]=toUV(v.id,sp.c,vol),[cx,cy]=P(u+.5,w+.5);
+    const [rx,ry]=T.ext(rin/g.pw,rin/g.ph);
     ctx.strokeStyle='#ff9be0';ctx.lineWidth=1.6*dpr;ctx.setLineDash(d===0?[]:[5*dpr,3*dpr]);
     ctx.beginPath();ctx.ellipse(cx,cy,Math.max(rx,.1),Math.max(ry,.1),0,0,6.2832);ctx.stroke();ctx.setLineDash([]);
     if(sp!==v.tmpS){const del=()=>{if(rmFrom(s.vois,sp))renderRulers();};v.shapes.push({test:(X,Y)=>{const a=Math.max(rx,4*dpr),b=Math.max(ry,4*dpr);return ((X-cx)/a)**2+((Y-cy)/b)**2<=1.1;},del});
@@ -182,7 +185,8 @@ function roiVox(r,vol){
   const out=r.contours.map(ct=>{const p=ct.pts.map(inv);let k=0;p.forEach(q=>k+=q[2]);return {k:Math.round(k/p.length),pts:p};});
   r.vox[vol.id]=out;return out;
 }
-function drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
+function drawStructs(v,ctx,vol,g,T,dpr){
+  const P=T.P;
   if(!S.rt.sets.length||!vol.geom.hasPos||vol.color)return;
   const sets=structsFor(vol);if(!sets.length)return;
   ctx.lineWidth=1.5*dpr;
@@ -191,9 +195,9 @@ function drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
     const cs=roiVox(r,vol);
     if(v.id==='ax'){
       ctx.beginPath();
-      cs.forEach((ct,ci)=>{if(ct.k!==S.c[2])return;const P=ct.pts.map(q=>[x0+(q[0]+.5)*sxp,y0+(q[1]+.5)*syp]);P.forEach(([X,Y],i)=>{i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();
+      cs.forEach((ct,ci)=>{if(ct.k!==S.c[2])return;const Pp=ct.pts.map(q=>P(q[0]+.5,q[1]+.5));Pp.forEach(([X,Y],i)=>{i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);});ctx.closePath();
         /* kalemle çizilen kontur silgiyle silinebilir (içine ya da çizgisine dokunarak) */
-        if(r.user&&v.shapes){const src=r.contours[ci];v.shapes.push({test:(X,Y)=>{let inn=false,near=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>Y)!==(b[1]>Y)&&X<(b[0]-a[0])*(Y-a[1])/(b[1]-a[1])+a[0])inn=!inn;near=Math.min(near,segDist(X,Y,a[0],a[1],b[0],b[1]));}return inn||near<6*dpr;},
+        if(r.user&&v.shapes){const src=r.contours[ci];v.shapes.push({test:(X,Y)=>{let inn=false,near=1e9;for(let i=0,j=Pp.length-1;i<Pp.length;j=i++){const a=Pp[i],b=Pp[j];if((a[1]>Y)!==(b[1]>Y)&&X<(b[0]-a[0])*(Y-a[1])/(b[1]-a[1])+a[0])inn=!inn;near=Math.min(near,segDist(X,Y,a[0],a[1],b[0],b[1]));}return inn||near<6*dpr;},
           del:()=>{const i=r.contours.indexOf(src);if(i<0)return;penUndo.push({r,before:r.contours.slice()});r.contours=r.contours.filter((_,j)=>j!==i);roiChanged(r);}});}
       });
       ctx.stroke();
@@ -203,12 +207,12 @@ function drawStructs(v,ctx,vol,g,x0,y0,sxp,syp,dpr){
       ctx.beginPath();
       for(const ct of cs){
         if(ct.k<0||ct.k>=vol.nz)continue;
-        const P=ct.pts,n=P.length,wy=vol.nz-1-ct.k;
+        const Q=ct.pts,n=Q.length,wy=vol.nz-1-ct.k;
         for(let i=0;i<n;i++){
-          const a=P[i],b=P[(i+1)%n];
+          const a=Q[i],b=Q[(i+1)%n];
           if((a[ax]<=plane)===(b[ax]<=plane))continue;
-          const t=(plane-a[ax])/(b[ax]-a[ax]),u=a[ot]+t*(b[ot]-a[ot]),X=x0+(u+.5)*sxp;
-          ctx.moveTo(X,y0+wy*syp);ctx.lineTo(X,y0+(wy+1)*syp);
+          const t=(plane-a[ax])/(b[ax]-a[ax]),u=a[ot]+t*(b[ot]-a[ot]),p1=P(u+.5,wy),p2=P(u+.5,wy+1);
+          ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);
         }
       }
       ctx.stroke();

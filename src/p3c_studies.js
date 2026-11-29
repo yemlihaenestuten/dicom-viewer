@@ -171,7 +171,7 @@ function zoomCellAt(c,f,x,y){
 function gridZoom(f){
   S.grid.cells.forEach(c=>{
     if(!c.vol)return;
-    if(!f){c.zoom=1;c.panx=0;c.pany=0;}else zoomCellAt(c,f,c.el.cv.width/2,c.el.cv.height/2);
+    if(!f){c.zoom=1;c.panx=0;c.pany=0;c.o=null;}else zoomCellAt(c,f,c.el.cv.width/2,c.el.cv.height/2);
   });requestRender();
 }
 $('#syncChk').onchange=e=>{
@@ -215,7 +215,7 @@ function refSeg(src,dst){
 }
 function drawRefLine(c,src,ctx,g,dpr){
   const seg=refSeg(src,c);if(!seg)return;
-  const px=p=>g.x0+(p[0]+.5)/g.w*g.dw,py=p=>g.y0+(p[1]+.5)/g.h*g.dh;
+  const px=p=>g.T.P(p[0]+.5,p[1]+.5)[0],py=p=>g.T.P(p[0]+.5,p[1]+.5)[1];
   ctx.save();ctx.globalAlpha=.95;ctx.strokeStyle='#ffd54a';ctx.fillStyle='#ffd54a';ctx.lineWidth=1.5*dpr;ctx.setLineDash([7*dpr,4*dpr]);
   line(ctx,px(seg[0]),py(seg[0]),px(seg[1]),py(seg[1]));ctx.setLineDash([]);
   if(c.el.cv.width/dpr>170){
@@ -249,14 +249,14 @@ function renderTile(c){
     else for(let n=0;n<nxy;n++)px[n]=lut[d[b+n]-mn];
     el.octx.putImageData(el.img,0,0);el.key=key;
   }
-  const pw=vol.sx,ph=vol.sy,fit=Math.min(W/(nx*pw),H/(ny*ph)),s=fit*c.zoom,dw=nx*pw*s,dh=ny*ph*s,x0=(W-dw)/2+c.panx,y0=(H-dh)/2+c.pany;
-  ctx.imageSmoothingEnabled=dw/nx<3;ctx.drawImage(el.off,x0,y0,dw,dh);
-  c.g={x0,y0,dw,dh,w:nx,h:ny};
+  const T=viewT(nx,ny,vol.sx,vol.sy,W,H,c.zoom,c.panx,c.pany,c.o),P=T.P;
+  ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(vol.sx,vol.sy)<3;ctx.drawImage(el.off,0,0);ctx.restore();
+  c.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:nx,h:ny,T};
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   if(S.refLines){const src=S.grid.cells[S.grid.sel];if(src&&src!==c&&src.vol)drawRefLine(c,src,ctx,c.g,dpr);}
   const rl=(c.series.trul||[]).filter(r=>r.k===c.k);if(c.tmp)rl.push(c.tmp);
   rl.forEach(r=>{
-    const ax=x0+r.a[0]/nx*dw,ay=y0+r.a[1]/ny*dh,bx=x0+r.b[0]/nx*dw,by=y0+r.b[1]/ny*dh;
+    const [ax,ay]=P(r.a[0],r.a[1]),[bx,by]=P(r.b[0],r.b[1]);
     ctx.strokeStyle=ctx.fillStyle='#ffe066';ctx.lineWidth=1.6*dpr;line(ctx,ax,ay,bx,by);
     [[ax,ay],[bx,by]].forEach(([px,py])=>{ctx.beginPath();ctx.arc(px,py,3.5*dpr,0,6.2832);ctx.fill();});
     const d=Math.hypot((r.b[0]-r.a[0])*vol.sx,(r.b[1]-r.a[1])*vol.sy),txt=vol.psKnown?`${d.toFixed(1)} mm`:`${d.toFixed(1)} px`;
@@ -269,7 +269,8 @@ function renderTile(c){
   if(c.zoom!==1&&W/dpr>170){ctx.textAlign='right';ctx.fillText(`×${c.zoom.toFixed(2)}`,W-6*dpr,H-6*dpr);ctx.textAlign='left';}
   ctx.globalAlpha=1;
   drawPatInfo(ctx,c.series,W,H,dpr);
-  drawAngles(ctx,W,H,dpr);
+  drawAngles(ctx,W,H,dpr,T);
+  if(c.lens)drawLens(ctx,el.off,T,c.lens,dpr);
   el.sl.textContent=`${c.k+1}/${vol.nz}`;
   const nm=shortName(c.series);if(el.nm.textContent!==nm)el.nm.textContent=nm;
 }
@@ -278,7 +279,8 @@ function renderTile(c){
 function pickT(c,e){
   const g=c.g;if(!g)return null;
   const r=c.el.cv.getBoundingClientRect(),k=c.el.cv.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;
-  return {u:clamp((x-g.x0)/g.dw*g.w,0,g.w),w:clamp((y-g.y0)/g.dh*g.h,0,g.h),x,y,inside:x>=g.x0&&y>=g.y0&&x<g.x0+g.dw&&y<g.y0+g.dh};
+  const [uf,wf]=g.T.inv(x,y);
+  return {u:clamp(uf,0,g.w),w:clamp(wf,0,g.h),x,y,inside:uf>=0&&wf>=0&&uf<g.w&&wf<g.h};
 }
 function bindTile(c,i){
   const cv=c.el.cv,ptrs=new Map();let drag=null;
@@ -291,9 +293,10 @@ function bindTile(c,i){
     cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
-    if(e.button===0&&['mark','ell','sph','pen','erase'].includes(tool)){openInMPR(i);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');if(tool==='pen'){S.main='ax';layout();}e.preventDefault();return;}
+    if(e.button===0&&['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl'].includes(tool)){openInMPR(i);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');if(tool==='pen'){S.main='ax';layout();}e.preventDefault();return;}
     if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph'||tool==='pen')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
+    if(tool==='mag'){const r=cv.getBoundingClientRect(),k=cv.width/r.width;c.lens={at:[(e.clientX-r.left)*k,(e.clientY-r.top)*k],touch:e.pointerType==='touch'};requestRender();}
     if(tool==='ruler'){const p=pickT(c,e);if(p){c.tmp={k:c.k,a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     e.preventDefault();
   });
@@ -308,6 +311,7 @@ function bindTile(c,i){
       else if(drag.mode==='zoom'){zoomCellAt(c,Math.exp(-(e.clientY-drag.y)*.01),cv.width/2,cv.height/2);drag.y=e.clientY;}
       else if(drag.mode==='pan'){c.panx=drag.px+dx*k;c.pany=drag.py+dy*k;requestRender();}
       else if(drag.mode==='ruler'){const p=pickT(c,e);if(p&&c.tmp){c.tmp.b=[p.u,p.w];requestRender();}}
+      else if(drag.mode==='mag'&&c.lens){c.lens.at=[(e.clientX-r.left)*k,(e.clientY-r.top)*k];requestRender();}
       return;
     }
     const p=pickT(c,e);
@@ -320,6 +324,7 @@ function bindTile(c,i){
       const t=c.tmp,d=Math.hypot((t.b[0]-t.a[0])*c.vol.sx,(t.b[1]-t.a[1])*c.vol.sy);
       if(d>.3)c.series.trul.push(t);c.tmp=null;requestRender();
     }
+    if(drag&&drag.mode==='mag'){c.lens=null;requestRender();}
     ptrs.delete(e.pointerId);if(!ptrs.size||(drag&&drag.mode==='pinch'))drag=null;
   };
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
@@ -331,7 +336,9 @@ function bindTile(c,i){
 }
 function openInMPR(i){
   const c=S.grid.cells[i];if(!c||!c.vol)return;
-  S.lastGrid=[S.grid.r,S.grid.c];goMPR(c.series);
+  const o=c.o;S.lastGrid=[S.grid.r,S.grid.c];goMPR(c.series);
+  /* ızgarada döndürülmüş ya da aynalanmış görüntü 3 kesitte de aynı yönde açılır */
+  if(o&&!isIdent(o)){VIEWS[0].o=Object.assign({},o);requestRender();}
 }
 
 

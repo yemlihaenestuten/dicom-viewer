@@ -2,6 +2,7 @@
 const V7NEWS={
 tr:[
 "<b>Kalem</b> (D): aksiyel kesitlerde kontur çizilir. <b>Ara kesitleri doldur</b> boş kesitleri tamamlar. Yeni yapının hacmi (cm³) ve DVH'si hesaplanır. Ctrl+Z ile geri alınır.",
+"Radyoloji araçları: görüntüyü <b>döndürme</b> ve <b>aynalama</b>, <b>Açı</b> ve <b>Cobb</b> ölçümü, <b>RECIST</b> ile lezyon takibi ve yanıt değerlendirmesi, ok ve <b>Not</b>, <b>Büyüteç</b>, tek tıkla <b>Hacim</b> (3B bölge büyütme) ve <b>Eğik</b> kesit. Çizimler yanlarındaki × ya da <b>Silgi</b> ile silinir.",
 "<b>RT plan</b> (RTPLAN): reçete dozu, fraksiyon sayısı ve alanlar (enerji, gantri, kolimatör, masa, MU). Alan yönleri görüntü üzerine çizilir.",
 "<b>Plan karşılaştırma</b>: iki doz arasında <b>Fark haritası (A−B)</b> ve iki DVH aynı grafikte (A düz, B kesikli çizgi).",
 "<b>Doz kısıtları</b>: QUANTEC varsayılanları yapı adına göre otomatik eşleşir. Karşılanan kısıt yeşil, aşılan kısıt kırmızı gösterilir. Kendi kısıtlarınızı ekleyebilirsiniz.",
@@ -13,6 +14,7 @@ tr:[
 "Önceki sürümlerde (V.2-V.6) gelenler: otomatik güncelleme ve çevrimdışı çalışma, masaüstünde tek sayfa düzen ve yan panel, açı skalası (Varian/Elekta), RT yapı ve doz gösterimi, DVH, SUV, elips ve küre ölçümü, sine, kalın kesit (MIP/MinIP) ve 17 dil."],
 en:[
 "<b>Pen</b> (D): draw contours on axial slices. <b>Interpolate slices</b> fills the slices in between. The volume (cm³) and DVH of the new structure are calculated. Undo with Ctrl+Z.",
+"Radiology tools: image <b>rotation</b> and <b>flipping</b>, <b>Angle</b> and <b>Cobb</b> measurement, lesion follow-up and response assessment with <b>RECIST</b>, arrow and <b>Note</b>, <b>Magnifier</b>, one-click <b>Volume</b> (3D region growing) and <b>Oblique</b> slices. Drawings are deleted with the × next to them or with the <b>Eraser</b>.",
 "<b>RT plan</b> (RTPLAN): prescription dose, number of fractions and beams (energy, gantry, collimator, couch, MU). Beam directions are drawn on the image.",
 "<b>Plan comparison</b>: a <b>Difference map (A−B)</b> between two doses and both DVHs in one chart (A solid, B dashed).",
 "<b>Dose constraints</b>: QUANTEC defaults are matched automatically by structure name. Met constraints are shown in green, exceeded ones in red. You can add your own constraints.",
@@ -24,6 +26,7 @@ en:[
 "Added in earlier releases (V.2-V.6): automatic updates and offline use, single-page desktop layout with a side panel, angle scale (Varian/Elekta), RT structure and dose display, DVH, SUV, ellipse and sphere measurements, cine, thick slab (MIP/MinIP) and 17 languages."],
 zh:[
 "<b>画笔</b>（D）：在轴位层面上勾画轮廓。<b>插值中间层</b>可补全中间层面。自动计算新结构的体积（cm³）和 DVH。按 Ctrl+Z 撤销。",
+"放射学工具：图像<b>旋转</b>和<b>翻转</b>、<b>角度</b>和 <b>Cobb</b> 测量、使用 <b>RECIST</b> 进行病灶随访和疗效评估、箭头和<b>注释</b>、<b>放大镜</b>、一键<b>体积</b>（3D 区域生长）以及<b>斜位</b>层面。图形可用旁边的 × 或<b>橡皮擦</b>删除。",
 "<b>RT 计划</b>（RTPLAN）：处方剂量、分次数和射野（能量、机架、准直器、治疗床、MU）。射野方向绘制在图像上。",
 "<b>计划比较</b>：两个剂量之间的<b>差值图 (A−B)</b>，两条 DVH 显示在同一图中（A 为实线，B 为虚线）。",
 "<b>剂量限值</b>：QUANTEC 默认值按结构名称自动匹配。满足的限值显示为绿色，超出的显示为红色。可添加自定义限值。",
@@ -35,6 +38,7 @@ zh:[
 "早期版本（V.2-V.6）新增：自动更新和离线使用、桌面单页布局和侧边栏、角度刻度（Varian/Elekta）、RT 结构和剂量显示、DVH、SUV、椭圆和球体测量、电影播放、厚层（MIP/MinIP）以及 17 种语言。"],
 hi:[
 "<b>पेन</b> (D): अक्षीय स्लाइस पर कंटूर बनाएँ। <b>बीच की स्लाइस भरें</b> बीच की स्लाइस पूरी करता है। नई संरचना का आयतन (cm³) और DVH गणना होता है। Ctrl+Z से पूर्ववत करें।",
+"रेडियोलॉजी उपकरण: छवि <b>घुमाना</b> और <b>पलटना</b>, <b>कोण</b> और <b>कॉब</b> माप, <b>RECIST</b> से घाव अनुवर्तन और प्रतिक्रिया मूल्यांकन, तीर और <b>नोट</b>, <b>आवर्धक</b>, एक क्लिक में <b>आयतन</b> (3D क्षेत्र वृद्धि) और <b>तिरछी</b> स्लाइस। चित्र पास के × या <b>इरेज़र</b> से हटते हैं।",
 "<b>RT प्लान</b> (RTPLAN): निर्धारित डोज़, फ़्रैक्शन की संख्या और बीम (ऊर्जा, गैन्ट्री, कोलिमेटर, काउच, MU)। बीम की दिशाएँ छवि पर दिखाई जाती हैं।",
 "<b>प्लान तुलना</b>: दो डोज़ के बीच <b>अंतर मानचित्र (A−B)</b> और एक ही चार्ट में दोनों DVH (A ठोस, B डैश रेखा)।",
 "<b>डोज़ सीमाएँ</b>: QUANTEC की डिफ़ॉल्ट सीमाएँ संरचना के नाम से अपने आप मिलाई जाती हैं। पूरी हुई सीमा हरे और पार हुई सीमा लाल रंग में दिखती है। आप अपनी सीमाएँ जोड़ सकते हैं।",
@@ -46,6 +50,7 @@ hi:[
 "पिछले संस्करणों (V.2-V.6) में जोड़ा गया: स्वचालित अपडेट और ऑफ़लाइन उपयोग, डेस्कटॉप पर एक पेज का लेआउट और साइड पैनल, कोण स्केल (Varian/Elekta), RT संरचना और डोज़ प्रदर्शन, DVH, SUV, दीर्घवृत्त और गोला माप, सिने, मोटी स्लाइस (MIP/MinIP) और 17 भाषाएँ।"],
 es:[
 "<b>Lápiz</b> (D): dibuja contornos en cortes axiales. <b>Interpolar cortes</b> completa los cortes intermedios. Se calculan el volumen (cm³) y el HDV de la nueva estructura. Se deshace con Ctrl+Z.",
+"Herramientas de radiología: <b>giro</b> y <b>volteo</b> de la imagen, medición de <b>ángulo</b> y de <b>Cobb</b>, seguimiento de lesiones y evaluación de respuesta con <b>RECIST</b>, flecha y <b>nota</b>, <b>lupa</b>, <b>volumen</b> con un clic (crecimiento de región 3D) y cortes <b>oblicuos</b>. Los dibujos se eliminan con la × junto a ellos o con el <b>borrador</b>.",
 "<b>Plan de RT</b> (RTPLAN): dosis de prescripción, número de fracciones y haces (energía, gantry, colimador, mesa, UM). Las direcciones de los haces se dibujan sobre la imagen.",
 "<b>Comparación de planes</b>: <b>Mapa de diferencias (A−B)</b> entre dos dosis y ambos HDV en un mismo gráfico (A línea continua, B discontinua).",
 "<b>Restricciones de dosis</b>: los valores predeterminados de QUANTEC se asignan automáticamente según el nombre de la estructura. Las restricciones cumplidas se muestran en verde y las superadas en rojo. Puede añadir las suyas.",
@@ -57,6 +62,7 @@ es:[
 "Novedades de versiones anteriores (V.2-V.6): actualización automática y uso sin conexión, diseño de una sola página en escritorio con panel lateral, escala de ángulos (Varian/Elekta), visualización de estructuras y dosis de RT, HDV, SUV, mediciones con elipse y esfera, cine, corte grueso (MIP/MinIP) y 17 idiomas."],
 ar:[
 "<b>قلم</b> (D): ارسم المحيطات على المقاطع المحورية. يكمل <b>استيفاء المقاطع</b> المقاطع الواقعة بينها. يُحسب حجم البنية الجديدة (cm³) ومخطط DVH الخاص بها. يمكن التراجع باستخدام Ctrl+Z.",
+"أدوات الأشعة: <b>تدوير</b> الصورة و<b>قلبها</b>، قياس <b>الزاوية</b> و<b>زاوية كوب</b>، متابعة الآفات وتقييم الاستجابة بـ <b>RECIST</b>، سهم و<b>ملاحظة</b>، <b>مكبّر</b>، <b>حجم</b> بنقرة واحدة (نمو منطقة ثلاثي الأبعاد) ومقاطع <b>مائلة</b>. تُحذف الرسوم بعلامة × بجانبها أو بـ<b>الممحاة</b>.",
 "<b>خطة العلاج الإشعاعي</b> (RTPLAN): الجرعة الموصوفة وعدد الجلسات والحزم (الطاقة، الجانتري، الموازِن، الطاولة، MU). تُرسم اتجاهات الحزم على الصورة.",
 "<b>مقارنة الخطط</b>: <b>خريطة الفرق (A−B)</b> بين جرعتين، ومخططا DVH في رسم واحد (A خط متصل، B خط متقطع).",
 "<b>قيود الجرعة</b>: تُطابَق القيم الافتراضية لـ QUANTEC تلقائيًا حسب اسم البنية. يظهر القيد المستوفى بالأخضر والقيد المتجاوَز بالأحمر. يمكنك إضافة قيودك الخاصة.",
@@ -68,6 +74,7 @@ ar:[
 "ما أضيف في الإصدارات السابقة (V.2-V.6): التحديث التلقائي والعمل دون اتصال، تخطيط الصفحة الواحدة على سطح المكتب مع لوحة جانبية، مقياس الزاوية (Varian/Elekta)، عرض بنى وجرعات العلاج الإشعاعي، DVH، SUV، قياس القطع الناقص والكرة، العرض المتتابع، المقطع السميك (MIP/MinIP) و17 لغة."],
 fr:[
 "<b>Crayon</b> (D) : tracez des contours sur les coupes axiales. <b>Interpoler les coupes</b> complète les coupes intermédiaires. Le volume (cm³) et l'HDV de la nouvelle structure sont calculés. Annulation avec Ctrl+Z.",
+"Outils de radiologie : <b>rotation</b> et <b>retournement</b> de l'image, mesure d'<b>angle</b> et de <b>Cobb</b>, suivi des lésions et évaluation de la réponse avec <b>RECIST</b>, flèche et <b>note</b>, <b>loupe</b>, <b>volume</b> en un clic (croissance de région 3D) et coupes <b>obliques</b>. Les dessins se suppriment avec le × à côté ou avec la <b>gomme</b>.",
 "<b>Plan de RT</b> (RTPLAN) : dose de prescription, nombre de fractions et faisceaux (énergie, bras, collimateur, table, UM). Les directions des faisceaux sont tracées sur l'image.",
 "<b>Comparaison de plans</b> : <b>Carte des différences (A−B)</b> entre deux doses et les deux HDV sur un même graphique (A en trait plein, B en pointillés).",
 "<b>Contraintes de dose</b> : les valeurs par défaut QUANTEC sont associées automatiquement selon le nom de la structure. Les contraintes respectées apparaissent en vert, les contraintes dépassées en rouge. Vous pouvez ajouter les vôtres.",
@@ -79,6 +86,7 @@ fr:[
 "Ajouts des versions précédentes (V.2-V.6) : mise à jour automatique et utilisation hors ligne, mise en page sur une seule page sur ordinateur avec panneau latéral, échelle d'angles (Varian/Elekta), affichage des structures et de la dose de RT, HDV, SUV, mesures par ellipse et sphère, ciné, coupe épaisse (MIP/MinIP) et 17 langues."],
 pt:[
 "<b>Caneta</b> (D): desenhe contornos em cortes axiais. <b>Interpolar cortes</b> completa os cortes intermediários. O volume (cm³) e o HDV da nova estrutura são calculados. Desfaça com Ctrl+Z.",
+"Ferramentas de radiologia: <b>rotação</b> e <b>espelhamento</b> da imagem, medição de <b>ângulo</b> e de <b>Cobb</b>, acompanhamento de lesões e avaliação de resposta com <b>RECIST</b>, seta e <b>nota</b>, <b>lupa</b>, <b>volume</b> com um clique (crescimento de região 3D) e cortes <b>oblíquos</b>. Os desenhos são apagados com o × ao lado ou com a <b>borracha</b>.",
 "<b>Plano de RT</b> (RTPLAN): dose de prescrição, número de frações e campos (energia, gantry, colimador, mesa, UM). As direções dos campos são desenhadas na imagem.",
 "<b>Comparação de planos</b>: <b>Mapa de diferença (A−B)</b> entre duas doses e os dois HDV no mesmo gráfico (A linha contínua, B tracejada).",
 "<b>Restrições de dose</b>: os valores padrão do QUANTEC são associados automaticamente pelo nome da estrutura. Restrições atendidas aparecem em verde e as excedidas em vermelho. Você pode adicionar as suas.",
@@ -90,6 +98,7 @@ pt:[
 "Novidades das versões anteriores (V.2-V.6): atualização automática e uso offline, layout de página única no computador com painel lateral, escala de ângulos (Varian/Elekta), exibição de estruturas e dose de RT, HDV, SUV, medições com elipse e esfera, cine, corte espesso (MIP/MinIP) e 17 idiomas."],
 ru:[
 "<b>Карандаш</b> (D): рисование контуров на аксиальных срезах. <b>Интерполировать срезы</b> заполняет промежуточные срезы. Рассчитываются объём (см³) и DVH новой структуры. Отмена — Ctrl+Z.",
+"Инструменты для радиологии: <b>поворот</b> и <b>отражение</b> изображения, измерение <b>угла</b> и угла <b>Кобба</b>, наблюдение очагов и оценка ответа по <b>RECIST</b>, стрелка и <b>заметка</b>, <b>лупа</b>, <b>объём</b> одним щелчком (3D-наращивание области) и <b>наклонные</b> срезы. Рисунки удаляются значком × рядом с ними или <b>ластиком</b>.",
 "<b>RT-план</b> (RTPLAN): предписанная доза, число фракций и пучки (энергия, гантри, коллиматор, стол, MU). Направления пучков отображаются на изображении.",
 "<b>Сравнение планов</b>: <b>Карта разности (A−B)</b> между двумя дозами и обе DVH на одном графике (A — сплошная линия, B — пунктир).",
 "<b>Дозовые ограничения</b>: значения QUANTEC по умолчанию сопоставляются автоматически по имени структуры. Выполненные ограничения отображаются зелёным, превышенные — красным. Можно добавить собственные ограничения.",
@@ -101,6 +110,7 @@ ru:[
 "Добавлено в предыдущих версиях (V.2-V.6): автоматическое обновление и работа без интернета, одностраничная компоновка на компьютере с боковой панелью, шкала углов (Varian/Elekta), отображение RT-структур и дозы, DVH, SUV, измерения эллипсом и сферой, кино-режим, толстый срез (MIP/MinIP) и 17 языков."],
 de:[
 "<b>Stift</b> (D): Konturen auf axialen Schichten zeichnen. <b>Schichten interpolieren</b> ergänzt die Zwischenschichten. Volumen (cm³) und DVH der neuen Struktur werden berechnet. Rückgängig mit Strg+Z.",
+"Radiologie-Werkzeuge: <b>Drehen</b> und <b>Spiegeln</b> des Bildes, <b>Winkel</b>- und <b>Cobb</b>-Messung, Läsionsverlauf und Ansprechbeurteilung mit <b>RECIST</b>, Pfeil und <b>Notiz</b>, <b>Lupe</b>, <b>Volumen</b> per Klick (3D-Regionenwachstum) und <b>Schräg</b>schichten. Zeichnungen werden mit dem × daneben oder dem <b>Radierer</b> gelöscht.",
 "<b>RT-Plan</b> (RTPLAN): Verschreibungsdosis, Anzahl der Fraktionen und Felder (Energie, Gantry, Kollimator, Tisch, MU). Die Feldrichtungen werden auf dem Bild eingezeichnet.",
 "<b>Planvergleich</b>: <b>Differenzkarte (A−B)</b> zwischen zwei Dosen und beide DVH in einem Diagramm (A durchgezogen, B gestrichelt).",
 "<b>Dosisvorgaben</b>: QUANTEC-Standardwerte werden automatisch anhand des Strukturnamens zugeordnet. Eingehaltene Vorgaben erscheinen grün, überschrittene rot. Eigene Vorgaben können hinzugefügt werden.",
@@ -112,6 +122,7 @@ de:[
 "In früheren Versionen (V.2-V.6) hinzugekommen: automatische Updates und Offline-Betrieb, einseitiges Desktop-Layout mit Seitenleiste, Winkelskala (Varian/Elekta), Anzeige von RT-Strukturen und -Dosis, DVH, SUV, Ellipsen- und Kugelmessung, Cine, Schichtdicke (MIP/MinIP) und 17 Sprachen."],
 ja:[
 "<b>ペン</b>（D）：アキシャル断面に輪郭を描きます。<b>スライスを補間</b>で間の断面を補完します。新しい構造の体積（cm³）と DVH が計算されます。Ctrl+Z で元に戻せます。",
+"放射線科ツール：画像の<b>回転</b>と<b>反転</b>、<b>角度</b>と <b>Cobb</b> 角の計測、<b>RECIST</b> による病変の経過観察と効果判定、矢印と<b>メモ</b>、<b>ルーペ</b>、ワンクリックの<b>体積</b>（3D 領域拡張）、<b>斜位</b>断面。図形は横の × または<b>消しゴム</b>で削除できます。",
 "<b>RT プラン</b>（RTPLAN）：処方線量、分割回数、ビーム（エネルギー、ガントリー、コリメータ、寝台、MU）。ビーム方向が画像上に描画されます。",
 "<b>プラン比較</b>：2 つの線量間の<b>差分マップ (A−B)</b>と、同じグラフ上の 2 つの DVH（A は実線、B は破線）。",
 "<b>線量制約</b>：QUANTEC の既定値が構造名で自動的に照合されます。満たした制約は緑、超過した制約は赤で表示されます。独自の制約も追加できます。",
@@ -123,6 +134,7 @@ ja:[
 "以前のバージョン（V.2-V.6）で追加された機能：自動更新とオフライン利用、デスクトップの 1 ページ表示とサイドパネル、角度スケール（Varian/Elekta）、RT 構造と線量の表示、DVH、SUV、楕円と球の計測、シネ、スラブ（MIP/MinIP）、17 言語。"],
 fa:[
 "<b>قلم</b> (D): روی برش‌های محوری کانتور رسم کنید. <b>درون‌یابی برش‌ها</b> برش‌های میانی را تکمیل می‌کند. حجم (cm³) و DVH ساختار جدید محاسبه می‌شود. با Ctrl+Z برگردانید.",
+"ابزارهای رادیولوژی: <b>چرخش</b> و <b>قرینه</b> کردن تصویر، اندازه‌گیری <b>زاویه</b> و <b>زاویه کاب</b>، پیگیری ضایعه و ارزیابی پاسخ با <b>RECIST</b>، پیکان و <b>یادداشت</b>، <b>ذره‌بین</b>، <b>حجم</b> با یک کلیک (رشد ناحیه سه‌بعدی) و برش‌های <b>مایل</b>. رسم‌ها با × کنارشان یا با <b>پاک‌کن</b> حذف می‌شوند.",
 "<b>طرح پرتودرمانی</b> (RTPLAN): دوز تجویزی، تعداد جلسات و میدان‌ها (انرژی، گنتری، کولیماتور، تخت، MU). جهت میدان‌ها روی تصویر رسم می‌شود.",
 "<b>مقایسه طرح‌ها</b>: <b>نقشه تفاوت (A−B)</b> میان دو دوز و هر دو DVH در یک نمودار (A خط پیوسته، B خط‌چین).",
 "<b>محدودیت‌های دوز</b>: مقادیر پیش‌فرض QUANTEC به‌طور خودکار بر اساس نام ساختار تطبیق داده می‌شوند. محدودیت رعایت‌شده سبز و محدودیت فراتر رفته قرمز نمایش داده می‌شود. می‌توانید محدودیت‌های خود را اضافه کنید.",
@@ -134,6 +146,7 @@ fa:[
 "افزوده‌های نسخه‌های پیشین (V.2-V.6): به‌روزرسانی خودکار و کار بدون اینترنت، چیدمان تک‌صفحه‌ای در رایانه با پنل کناری، مقیاس زاویه (Varian/Elekta)، نمایش ساختارها و دوز پرتودرمانی، DVH، SUV، اندازه‌گیری با بیضی و کره، پخش پیاپی، برش ضخیم (MIP/MinIP) و ۱۷ زبان."],
 ko:[
 "<b>펜</b>(D): 축상 단면에 윤곽을 그립니다. <b>슬라이스 보간</b>으로 사이 단면을 채웁니다. 새 구조의 체적(cm³)과 DVH가 계산됩니다. Ctrl+Z로 실행 취소합니다.",
+"영상의학 도구: 영상 <b>회전</b>과 <b>반전</b>, <b>각도</b> 및 <b>Cobb</b> 각 측정, <b>RECIST</b>를 이용한 병변 추적과 반응 평가, 화살표와 <b>메모</b>, <b>돋보기</b>, 한 번 클릭으로 <b>체적</b>(3D 영역 확장), <b>사선</b> 단면. 그림은 옆의 × 또는 <b>지우개</b>로 삭제합니다.",
 "<b>RT 계획</b>(RTPLAN): 처방 선량, 분할 횟수, 빔(에너지, 갠트리, 콜리메이터, 카우치, MU). 빔 방향이 영상 위에 그려집니다.",
 "<b>계획 비교</b>: 두 선량 사이의 <b>차이 지도 (A−B)</b>와 한 그래프에 표시되는 두 DVH(A 실선, B 점선).",
 "<b>선량 제한</b>: QUANTEC 기본값이 구조 이름에 따라 자동으로 연결됩니다. 충족된 제한은 녹색, 초과된 제한은 빨간색으로 표시됩니다. 사용자 제한을 추가할 수 있습니다.",
@@ -145,6 +158,7 @@ ko:[
 "이전 버전(V.2-V.6)에서 추가된 기능: 자동 업데이트와 오프라인 사용, 데스크톱 한 페이지 레이아웃과 사이드 패널, 각도 눈금(Varian/Elekta), RT 구조 및 선량 표시, DVH, SUV, 타원 및 구 측정, 시네, 슬랩(MIP/MinIP), 17개 언어."],
 it:[
 "<b>Penna</b> (D): disegna contorni sugli strati assiali. <b>Interpola strati</b> completa gli strati intermedi. Vengono calcolati il volume (cm³) e il DVH della nuova struttura. Annulla con Ctrl+Z.",
+"Strumenti di radiologia: <b>rotazione</b> e <b>riflessione</b> dell'immagine, misura dell'<b>angolo</b> e di <b>Cobb</b>, follow-up delle lesioni e valutazione della risposta con <b>RECIST</b>, freccia e <b>nota</b>, <b>lente</b>, <b>volume</b> con un clic (region growing 3D) e strati <b>obliqui</b>. I disegni si eliminano con la × accanto o con la <b>gomma</b>.",
 "<b>Piano RT</b> (RTPLAN): dose di prescrizione, numero di frazioni e fasci (energia, gantry, collimatore, lettino, UM). Le direzioni dei fasci sono tracciate sull'immagine.",
 "<b>Confronto tra piani</b>: <b>Mappa delle differenze (A−B)</b> tra due dosi ed entrambi i DVH nello stesso grafico (A linea continua, B tratteggiata).",
 "<b>Vincoli di dose</b>: i valori predefiniti QUANTEC vengono associati automaticamente in base al nome della struttura. I vincoli rispettati sono mostrati in verde, quelli superati in rosso. È possibile aggiungere vincoli propri.",
@@ -156,6 +170,7 @@ it:[
 "Introdotto nelle versioni precedenti (V.2-V.6): aggiornamento automatico e uso offline, layout a pagina singola su desktop con pannello laterale, scala angolare (Varian/Elekta), visualizzazione di strutture e dose RT, DVH, SUV, misure con ellisse e sfera, cine, strato spesso (MIP/MinIP) e 17 lingue."],
 pl:[
 "<b>Pióro</b> (D): rysowanie konturów na warstwach osiowych. <b>Interpoluj warstwy</b> uzupełnia warstwy pośrednie. Obliczane są objętość (cm³) i DVH nowej struktury. Cofnięcie: Ctrl+Z.",
+"Narzędzia radiologiczne: <b>obrót</b> i <b>odbicie</b> obrazu, pomiar <b>kąta</b> i kąta <b>Cobba</b>, obserwacja zmian i ocena odpowiedzi według <b>RECIST</b>, strzałka i <b>notatka</b>, <b>lupa</b>, <b>objętość</b> jednym kliknięciem (rozrost obszaru 3D) oraz warstwy <b>skośne</b>. Rysunki usuwa się znakiem × obok nich lub <b>gumką</b>.",
 "<b>Plan RT</b> (RTPLAN): dawka zadana, liczba frakcji i wiązki (energia, gantry, kolimator, stół, MU). Kierunki wiązek są rysowane na obrazie.",
 "<b>Porównanie planów</b>: <b>Mapa różnic (A−B)</b> między dwiema dawkami oraz oba DVH na jednym wykresie (A linia ciągła, B przerywana).",
 "<b>Ograniczenia dawki</b>: domyślne wartości QUANTEC są przypisywane automatycznie według nazwy struktury. Spełnione ograniczenia są zielone, przekroczone czerwone. Można dodać własne ograniczenia.",
@@ -167,6 +182,7 @@ pl:[
 "Dodane we wcześniejszych wersjach (V.2-V.6): automatyczne aktualizacje i praca offline, jednostronicowy układ na komputerze z panelem bocznym, skala kątów (Varian/Elekta), wyświetlanie struktur i dawki RT, DVH, SUV, pomiary elipsą i kulą, tryb cine, gruba warstwa (MIP/MinIP) oraz 17 języków."],
 uk:[
 "<b>Олівець</b> (D): малювання контурів на аксіальних зрізах. <b>Інтерполювати зрізи</b> заповнює проміжні зрізи. Обчислюються об'єм (см³) і DVH нової структури. Скасування — Ctrl+Z.",
+"Інструменти для радіології: <b>поворот</b> і <b>віддзеркалення</b> зображення, вимірювання <b>кута</b> та кута <b>Кобба</b>, спостереження вогнищ і оцінка відповіді за <b>RECIST</b>, стрілка й <b>нотатка</b>, <b>лупа</b>, <b>об'єм</b> одним клацанням (3D-нарощування ділянки) і <b>похилі</b> зрізи. Малюнки видаляються значком × поруч або <b>гумкою</b>.",
 "<b>RT-план</b> (RTPLAN): призначена доза, кількість фракцій і пучки (енергія, гентрі, коліматор, стіл, MU). Напрямки пучків відображаються на зображенні.",
 "<b>Порівняння планів</b>: <b>Карта різниці (A−B)</b> між двома дозами та обидві DVH на одному графіку (A — суцільна лінія, B — пунктир).",
 "<b>Дозові обмеження</b>: типові значення QUANTEC зіставляються автоматично за назвою структури. Виконані обмеження показано зеленим, перевищені — червоним. Можна додати власні обмеження.",
@@ -178,6 +194,7 @@ uk:[
 "Додано в попередніх версіях (V.2-V.6): автоматичне оновлення та робота без інтернету, односторінкове компонування на комп'ютері з бічною панеллю, шкала кутів (Varian/Elekta), відображення RT-структур і дози, DVH, SUV, вимірювання еліпсом і сферою, кінорежим, товстий зріз (MIP/MinIP) та 17 мов."],
 az:[
 "<b>Qələm</b> (D): aksial kəsiklərdə kontur çəkilir. <b>Ara kəsikləri doldur</b> aradakı kəsikləri tamamlayır. Yeni strukturun həcmi (sm³) və DVH-si hesablanır. Ctrl+Z ilə geri qaytarılır.",
+"Radiologiya alətləri: şəkli <b>döndərmə</b> və <b>əks etdirmə</b>, <b>bucaq</b> və <b>Cobb</b> ölçməsi, <b>RECIST</b> ilə lezyaların izlənməsi və cavabın qiymətləndirilməsi, ox və <b>qeyd</b>, <b>böyüdücü</b>, bir kliklə <b>həcm</b> (3D bölgə böyütmə) və <b>əyri</b> kəsik. Çəkilişlər yanlarındakı × və ya <b>pozan</b> ilə silinir.",
 "<b>RT plan</b> (RTPLAN): təyin olunmuş doza, fraksiya sayı və sahələr (enerji, qantri, kollimator, masa, MU). Sahələrin istiqaməti şəkil üzərində çəkilir.",
 "<b>Planların müqayisəsi</b>: iki doza arasında <b>Fərq xəritəsi (A−B)</b> və eyni qrafikdə iki DVH (A bütöv, B qırıq xətt).",
 "<b>Doza məhdudiyyətləri</b>: QUANTEC standart dəyərləri struktur adına görə avtomatik uyğunlaşdırılır. Ödənilən məhdudiyyət yaşıl, aşılan məhdudiyyət qırmızı göstərilir. Öz məhdudiyyətlərinizi əlavə edə bilərsiniz.",

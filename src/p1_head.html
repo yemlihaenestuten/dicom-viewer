@@ -357,25 +357,43 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
       <button class="btn tool" data-tool="scroll" aria-pressed="false" title="Kısayol: S">Kesit</button>
       <button class="btn tool" data-tool="zoom" aria-pressed="false" title="Kısayol: Z">Yakınlaştır</button>
       <button class="btn tool" data-tool="pan" aria-pressed="false" title="Kısayol: P">Kaydır</button>
+      <button class="btn tool" data-tool="mag" aria-pressed="false" title="Kısayol: B">Büyüteç</button>
+      <button class="btn tool" data-tool="obl" aria-pressed="false" title="Kısayol: O">Eğik</button>
     </div>
+  </div>
+  <div class="grp seg" id="zoomGrp">
+    <button class="btn" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır (-)">−</button>
+    <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
+    <button class="btn" id="zReset" title="Yakınlaştırmayı, döndürmeyi, aynalamayı ve eğik açıyı sıfırlar (0)">Sıfırla</button>
+    <button class="btn" id="rotL" type="button" aria-label="Sola döndür" title="Sola döndür (90°)">↶</button>
+    <button class="btn" id="rotR" type="button" aria-label="Sağa döndür" title="Sağa döndür (90°)">↷</button>
+    <button class="btn" id="flipH" type="button" aria-label="Yatay aynala" title="Yatay aynala">⇆</button>
+    <button class="btn" id="flipV" type="button" aria-label="Dikey aynala" title="Dikey aynala">⇅</button>
+  </div>
+  <div class="grp end" id="endGrp">
+    <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
+    <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
+    <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
+  </div>
+  <span class="brk" aria-hidden="true"></span>
+  <div class="grp" id="measGrp" role="group" aria-label="Ölçüm ve çizim aracı">
     <div class="seg">
       <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
+      <button class="btn tool" data-tool="ang" aria-pressed="false" title="Kısayol: Q">Açı</button>
+      <button class="btn tool" data-tool="cobb" aria-pressed="false" title="Kısayol: J">Cobb</button>
+      <button class="btn tool" data-tool="rec" aria-pressed="false" title="Kısayol: L">RECIST</button>
       <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
+      <button class="btn tool" data-tool="note" aria-pressed="false" title="Kısayol: T">Not</button>
       <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
       <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
+      <button class="btn tool" data-tool="grow" aria-pressed="false" title="Kısayol: H">Hacim</button>
       <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
       <button class="btn tool" data-tool="erase" aria-pressed="false" title="Kısayol: X">Silgi</button>
       <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
     </div>
   </div>
-  <span class="brk" aria-hidden="true"></span>
-  <div class="grp seg" id="zoomGrp">
-    <button class="btn" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır (-)">−</button>
-    <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
-    <button class="btn" id="zReset" title="Yakınlaştırmayı sıfırla (0)">Sıfırla</button>
-  </div>
   <div class="grp" id="playGrp">
-    <button class="btn" id="angBtn" type="button" aria-pressed="false">Açı</button>
+    <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
     <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
@@ -383,11 +401,6 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
     <button class="btn" id="pngBtn" type="button">PNG</button>
     <button class="btn" id="repBtn" type="button">Rapor</button>
-  </div>
-  <div class="grp end" id="endGrp">
-    <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
-    <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
-    <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
   </div>
 </nav>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
@@ -400,6 +413,8 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <label class="chk"><input id="inv" type="checkbox"> Ters çevir</label>
     <label id="kgLbl" hidden>Kilo <input id="kgIn" type="number" min="1" max="400" step="0.1"> kg</label>
     <label title="Kalın kesit kalınlığı (mm). 0 ince kesittir">Kalın kesit <input id="slabT" type="number" min="0" max="300" step="1" value="0"> mm</label>
+    <label title="Hacim aracı PET'te SUVmaks'ın bu yüzdesinin üstündeki bağlantılı bölgeyi alır">PET eşiği <input id="growPct" type="number" min="1" max="99" step="1" value="40"> %</label>
+    <label title="Hacim aracı BT ve MR'de tıklanan noktanın değeri ± bu kadar aralıktaki bağlantılı bölgeyi alır. Boşsa pencere genişliğinin %10'u">Hacim toleransı ± <input id="growTol" type="number" min="0" step="1" placeholder="oto"></label>
     <label>Gösterim <select id="slabMode"><option value="avg">Ortalama</option><option value="mip">MIP</option><option value="minip">MinIP</option></select></label>
     <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
     <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>

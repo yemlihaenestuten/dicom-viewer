@@ -58,11 +58,8 @@ function ensureLUT(vol){
 }
 const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}|${S.doseMode}|${S.refDose}`:'';
 function blendOverlay(v,vol,g,px){
-  const O=S.ov.vol,M=S.ov.M,id=v.id,[i0,j0,k0]=S.c,nz=vol.nz;
-  let bi=0,ui=0,wi=0,bj=0,uj=0,wj=0,bk=0,uk=0,wk=0;
-  if(id==='ax'){ui=1;wj=1;bk=k0;}
-  else if(id==='co'){ui=1;bj=j0;bk=nz-1;wk=-1;}
-  else{bi=i0;uj=1;bk=nz-1;wk=-1;}
+  const O=S.ov.vol,M=S.ov.M;
+  const {bi,ui,wi,bj,uj,wj,bk,uk,wk}=planeMap(v,vol);
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
   const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=CMAPS[S.ovCmap],a0=S.ovA,sl=O.slope,ic=O.icpt;
@@ -97,7 +94,8 @@ function renderSlice(v,vol,g){
       px[o++]=lut[a-mn];
     };
   }
-  if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
+  if(v.id!=='ax'&&oblOn())renderOblique(v,vol,g,px);
+  else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
   if(S.ov)blendOverlay(v,vol,g,px);
@@ -117,61 +115,70 @@ function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;let t=
 function rmFrom(a,o){const i=a.indexOf(o);if(i<0)return false;a.splice(i,1);return true;}
 function renderView(v){
   const vol=S.cur.vol,ctx=v.ctx,W=v.cv.width,H=v.cv.height,dpr=v.dpr,g=geo[v.id](vol);
-  ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   v.hits=[];v.shapes=[];
   if(v.id!=='ax'&&vol.nz<2){v.g=null;return;}
-  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}`;
+  const obl=oblOn()&&v.id!=='ax';
+  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${obl?S.c.join(',')+'|'+S.obl:''}`;
   if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
-  const fit=Math.min(W/(g.w*g.pw),H/(g.h*g.ph)),s=fit*v.zoom,dw=g.w*g.pw*s,dh=g.h*g.ph*s,x0=(W-dw)/2+v.panx,y0=(H-dh)/2+v.pany;
-  ctx.imageSmoothingEnabled=dw/g.w<3;ctx.drawImage(v.off,x0,y0,dw,dh);
-  v.g={x0,y0,dw,dh,w:g.w,h:g.h};
-  const [u,w]=toUV(v.id,S.c,vol),cx=x0+(u+.5)/g.w*dw,cy=y0+(w+.5)/g.h*dh;
+  const T=viewT(g.w,g.h,g.pw,g.ph,W,H,v.zoom,v.panx,v.pany,v.o),P=T.P;
+  ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(g.pw,g.ph)<3;ctx.drawImage(v.off,0,0);ctx.restore();
+  v.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:g.w,h:g.h,T};
+  const [u,w]=toUV(v.id,S.c,vol);
   if(vol.nz>1){
     ctx.lineWidth=Math.max(1,dpr);ctx.globalAlpha=.75;
-    ctx.strokeStyle=CROSS[v.id][0];line(ctx,cx,y0,cx,y0+dh);
-    ctx.strokeStyle=CROSS[v.id][1];line(ctx,x0,cy,x0+dw,cy);
+    if(v.id==='ax'&&oblOn()){ctx.globalAlpha=1;drawOblCross(v,ctx,vol,T,dpr);}
+    else{
+      ctx.strokeStyle=CROSS[v.id][0];{const a=P(u+.5,0),b=P(u+.5,g.h);line(ctx,a[0],a[1],b[0],b[1]);}
+      ctx.strokeStyle=CROSS[v.id][1];{const a=P(0,w+.5),b=P(g.w,w+.5);line(ctx,a[0],a[1],b[0],b[1]);}
+    }
   }
-  S.cur.markers.forEach((m,i)=>{
-    const dist=Math.abs(m.c[v.d]-S.c[v.d]);if(dist!==0)return;
-    const [mu,mv]=toUV(v.id,m.c,vol),mx=x0+(mu+.5)/g.w*dw,my=y0+(mv+.5)/g.h*dh;
-    ctx.globalAlpha=dist?.35:1;ctx.strokeStyle=MARK;ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(mx,my,7*dpr,0,6.2832);ctx.stroke();
-    if(!dist){ctx.fillStyle=MARK;ctx.fillText(String(i+1),mx+9*dpr,my-6*dpr);}
-    v.shapes.push({test:(X,Y)=>Math.hypot(X-mx,Y-my)<11*dpr,del:()=>{if(rmFrom(S.cur.markers,m))renderMarks();}});
-  });
-  const rl=S.cur.rulers.filter(r=>r.id===v.id&&r.depth===S.c[v.d]);if(v.tmp)rl.push(v.tmp);
-  rl.forEach(r=>{
-    const ax=x0+r.a[0]/g.w*dw,ay=y0+r.a[1]/g.h*dh,bx=x0+r.b[0]/g.w*dw,by=y0+r.b[1]/g.h*dh;
-    ctx.globalAlpha=1;ctx.strokeStyle='#ffe066';ctx.fillStyle='#ffe066';ctx.lineWidth=1.6*dpr;line(ctx,ax,ay,bx,by);
-    [[ax,ay],[bx,by]].forEach(([px,py])=>{ctx.beginPath();ctx.arc(px,py,3.5*dpr,0,6.2832);ctx.fill();});
-    const txt=rulerText(v.id,vol,r),tw=ctx.measureText(txt).width,mx=(ax+bx)/2,my=(ay+by)/2-10*dpr;
-    ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(mx-tw/2-4*dpr,my-11*dpr,tw+8*dpr,16*dpr);
-    ctx.fillStyle='#ffe066';ctx.textAlign='center';ctx.fillText(txt,mx,my+1*dpr);ctx.textAlign='left';
-    if(r!==v.tmp){const del=()=>{if(rmFrom(S.cur.rulers,r))renderRulers();};xBtn(v,ctx,mx+tw/2+6*dpr,my+1*dpr,dpr,del);v.shapes.push({test:(X,Y)=>segDist(X,Y,ax,ay,bx,by)<7*dpr,del});}
-  });
-  drawExtras(v,ctx,vol,g,x0,y0,dw,dh,dpr);
+  if(!obl){
+    S.cur.markers.forEach((m,i)=>{
+      const dist=Math.abs(m.c[v.d]-S.c[v.d]);if(dist!==0)return;
+      const [mu,mv]=toUV(v.id,m.c,vol),[mx,my]=P(mu+.5,mv+.5);
+      ctx.globalAlpha=1;ctx.strokeStyle=MARK;ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(mx,my,7*dpr,0,6.2832);ctx.stroke();
+      ctx.fillStyle=MARK;ctx.fillText(String(i+1),mx+9*dpr,my-6*dpr);
+      v.shapes.push({test:(X,Y)=>Math.hypot(X-mx,Y-my)<11*dpr,del:()=>{if(rmFrom(S.cur.markers,m))renderMarks();}});
+    });
+    const rl=S.cur.rulers.filter(r=>r.id===v.id&&r.depth===S.c[v.d]);if(v.tmp)rl.push(v.tmp);
+    rl.forEach(r=>{
+      const [ax,ay]=P(r.a[0],r.a[1]),[bx,by]=P(r.b[0],r.b[1]);
+      ctx.globalAlpha=1;ctx.strokeStyle='#ffe066';ctx.fillStyle='#ffe066';ctx.lineWidth=1.6*dpr;line(ctx,ax,ay,bx,by);
+      [[ax,ay],[bx,by]].forEach(([px,py])=>{ctx.beginPath();ctx.arc(px,py,3.5*dpr,0,6.2832);ctx.fill();});
+      const txt=rulerText(v.id,vol,r),tw=ctx.measureText(txt).width,mx=(ax+bx)/2,my=(ay+by)/2-10*dpr;
+      ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(mx-tw/2-4*dpr,my-11*dpr,tw+8*dpr,16*dpr);
+      ctx.fillStyle='#ffe066';ctx.textAlign='center';ctx.fillText(txt,mx,my+1*dpr);ctx.textAlign='left';
+      if(r!==v.tmp){const del=()=>{if(rmFrom(S.cur.rulers,r))renderRulers();};xBtn(v,ctx,mx+tw/2+6*dpr,my+1*dpr,dpr,del);v.shapes.push({test:(X,Y)=>segDist(X,Y,ax,ay,bx,by)<7*dpr,del});}
+    });
+    drawRad(v,ctx,vol,g,T,dpr);
+  }
+  drawExtras(v,ctx,vol,g,T,dpr,obl);
   ctx.globalAlpha=.85;ctx.fillStyle='#c9d3dc';
   const narrow=W/dpr<300;
-  if(S.slab>0&&!vol.color&&!narrow){ctx.textAlign='left';ctx.fillText(TX({avg:'Ortalama',mip:'MIP',minip:'MinIP'}[S.slabMode])+' '+S.slab+' mm',8*dpr,H-22*dpr);}
+  if(S.slab>0&&!vol.color&&!narrow&&!obl){ctx.textAlign='left';ctx.fillText(TX({avg:'Ortalama',mip:'MIP',minip:'MinIP'}[S.slabMode])+' '+S.slab+' mm',8*dpr,H-22*dpr);}
   ctx.fillText(narrow?`${Math.round(S.ww)}/${Math.round(S.wl)}`:`W ${Math.round(S.ww)}  L ${Math.round(S.wl)}`,8*dpr,H-8*dpr);
   ctx.textAlign='right';if(!narrow)ctx.fillText(`×${v.zoom.toFixed(2)}`,W-8*dpr,H-8*dpr);
   if(vol.std){
-    const L={ax:['R','L','A','P'],co:['R','L','S','I'],sa:['A','P','S','I']}[v.id];
-    ctx.fillStyle=HEX[v.id];ctx.textAlign='left';ctx.fillText(L[0],8*dpr,H/2);ctx.textAlign='right';ctx.fillText(L[1],W-8*dpr,H/2);
-    ctx.textAlign='center';ctx.fillText(L[2],W/2,16*dpr);ctx.fillText(L[3],W/2,H-22*dpr);
+    const O=orientLabels(T,{ax:['R','L','A','P'],co:['R','L','S','I'],sa:['A','P','S','I']}[v.id]);
+    ctx.fillStyle=HEX[v.id];ctx.textAlign='left';ctx.fillText(O.l||'',8*dpr,H/2);ctx.textAlign='right';ctx.fillText(O.r||'',W-8*dpr,H/2);
+    ctx.textAlign='center';ctx.fillText(O.t||'',W/2,16*dpr);ctx.fillText(O.b||'',W/2,H-22*dpr);
   }
   ctx.textAlign='left';ctx.globalAlpha=1;
-  drawAngles(ctx,W,H,dpr);
+  drawAngles(ctx,W,H,dpr,T);
+  if(v.lens)drawLens(ctx,v.off,T,v.lens,dpr);
 }
 /* --- gantri açı skalası: görüntünün kenarında 0-360° (açı düğmesi açıkken) --- */
-function drawAngles(ctx,W,H,dpr){
+function drawAngles(ctx,W,H,dpr,T){
   if(!S.angles)return;
+  let n1=[1,0],n2=[0,1];if(T&&!T.ident){const a=T.dir(1,0),b=T.dir(0,1),la=Math.hypot(...a)||1,lb=Math.hypot(...b)||1;n1=[a[0]/la,a[1]/la];n2=[b[0]/lb,b[1]/lb];}
   const cx=W/2,cy=H/2,elekta=S.angDev==='elekta';
   const small=W/dpr<190||H/dpr<190;
   ctx.save();ctx.globalAlpha=1;ctx.font=`${(small?9:11)*dpr}px sans-serif`;ctx.textBaseline='middle';ctx.textAlign='center';
   for(let a=0;a<360;a+=10){
     const phi=((elekta?a+180:a)%360)*Math.PI/180;
-    const dx=Math.sin(phi),dy=-Math.cos(phi);
+    const ix=Math.sin(phi),iy=-Math.cos(phi),dx=ix*n1[0]+iy*n2[0],dy=ix*n1[1]+iy*n2[1];
     const tx=Math.abs(dx)>1e-9?(W/2)/Math.abs(dx):1e9,ty=Math.abs(dy)>1e-9?(H/2)/Math.abs(dy):1e9;
     const t=Math.min(tx,ty),bx=cx+dx*t,by=cy+dy*t;
     const vert=tx<ty;                       /* dikey kenara mı çarptı */
