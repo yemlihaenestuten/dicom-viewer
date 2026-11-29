@@ -7,7 +7,8 @@ function mkWin(id,title,width){
   w=document.createElement('div');w.className='welcome';w.id=id;w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.hidden=true;
   w.innerHTML=`<div class="wbox" style="width:min(${width||640}px,100%)"><header><h2></h2><p class="sub"></p></header><div class="wbody"></div><div class="wfoot"><span></span><button class="btn go" type="button">Kapat</button></div></div>`;
   w.querySelector('h2').textContent=title;
-  const close=()=>{w.hidden=true;};
+  /* pencere ×, arka plan ya da Esc ile kapanınca bekleyen soru da İptal sayılır (w._onclose) */
+  const close=()=>{w.hidden=true;const f=w._onclose;w._onclose=null;if(f)f();};
   w.querySelector('.wfoot .go').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!w.hidden)close();});
   document.body.appendChild(w);return w;
@@ -16,7 +17,7 @@ function pickDialog(title,items){
   return new Promise(res=>{
     const w=mkWin('pickWin2',title,520);w.querySelector('h2').textContent=TX(title);w.querySelector('.sub').textContent='';
     const b=w.querySelector('.wbody');b.innerHTML='';const ul=document.createElement('div');ul.className='pklist';
-    let done=false;const fin=v=>{if(done)return;done=true;w.hidden=true;res(v);};
+    let done=false;const fin=v=>{if(done)return;done=true;w._onclose=null;w.hidden=true;res(v);};w._onclose=()=>fin(null);
     items.forEach(it=>{const bt=document.createElement('button');bt.className='btn';bt.type='button';bt.textContent=it.label;bt.onclick=()=>fin(it.value);ul.appendChild(bt);});
     b.appendChild(ul);w.querySelector('.wfoot .go').onclick=()=>fin(null);w.hidden=false;
   });
@@ -96,7 +97,16 @@ function renderKeys(){
     d.querySelector('img').onclick=()=>goKey(k);d.querySelector('.del').onclick=()=>{S.keys.splice(i,1);renderRulers();};L.appendChild(d);});
   box.querySelector('#keyDl').onclick=keysPNG;
 }
-function goKey(k){const c=k.ctx;if(!c||!c.s)return;if(c.grid){setStatus(keyName(k));return;}if(S.cur!==c.s)goMPR(c.s);S.c=[...c.c];S.main=c.main;S.full=false;layout();syncUI();requestRender();}
+function goKey(k){
+  const c=k.ctx;if(!c||!c.s)return;
+  if(!S.series.includes(c.s)){setStatus(TX('Bu anahtar görüntünün serisi kapatıldı.'),true);return;}
+  if(c.grid){
+    /* ızgarada alınan görüntü: seri ızgaradaysa o kutuda o kesite, değilse 3 kesitte aksiyel o kesite */
+    if(S.mode==='grid'){const i=S.grid.cells.findIndex(x=>x.series===c.s&&x.vol);if(i>=0){selectCell(i);setCellK(S.grid.cells[i],c.k);setStatus(keyName(k));return;}}
+    goMPR(c.s);const v=S.cur.vol;S.c=[v.nx>>1,v.ny>>1,clamp(c.k,0,v.nz-1)];S.main='ax';
+  }else{if(S.mode!=='mpr'||S.cur!==c.s)goMPR(c.s);S.c=[...c.c];S.main=c.main;}
+  S.full=false;layout();syncUI();requestRender();setStatus(keyName(k));
+}
 function keysPNG(){
   if(!S.keys.length)return;
   const cols=Math.min(2,S.keys.length),cw=Math.max(...S.keys.map(k=>k.w)),ch=Math.max(...S.keys.map(k=>k.h)),lab=24,pad=8,rows=Math.ceil(S.keys.length/cols);
@@ -160,7 +170,7 @@ function spinePick(title,cur){
     const w=mkWin('spineWin',title,560);w.querySelector('h2').textContent=TX(title);
     w.querySelector('.sub').textContent=TX('Tıkladığınız omurun adını seçin. Diğer etiketler yukarı ve aşağı doğru sırayla numaralanır. Bir etiketin üzerine tıklayarak adını değiştirebilirsiniz.');
     const b=w.querySelector('.wbody');b.innerHTML='';const g=document.createElement('div');g.className='spgrid';
-    let done=false;const fin=v=>{if(done)return;done=true;w.hidden=true;res(v);};
+    let done=false;const fin=v=>{if(done)return;done=true;w._onclose=null;w.hidden=true;res(v);};w._onclose=()=>fin(null);
     SPINE.forEach(n=>{const bt=document.createElement('button');bt.type='button';bt.className='btn'+(n===cur?' on':'');bt.textContent=n;bt.onclick=()=>fin(n);g.appendChild(bt);});
     b.appendChild(g);w.querySelector('.wfoot .go').onclick=()=>fin(null);w.hidden=false;
   });
@@ -204,8 +214,8 @@ function drawSpine(v,ctx,vol,T,dpr){
     if(v.id==='ax'&&o.c[2]!==S.c[2])return;
     const [u,w]=toUV(v.id,o.c,vol),[X,Y]=T.P(u+.5,w+.5);
     ctx.save();ctx.globalAlpha=1;ctx.strokeStyle='#9fe870';ctx.fillStyle='#9fe870';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(X,Y,5*dpr,0,6.2832);ctx.stroke();
-    labelAt(ctx,o.name,X+9*dpr,Y+4*dpr,'#9fe870',dpr);ctx.restore();
-    const del=()=>{if(rmFrom(s.spine,o)){if(s.spineAnchor===o)s.spineAnchor=spineSorted(s)[0]||null;renderRulers();}};xBtn(v,ctx,X+9*dpr+ctx.measureText(o.name).width+6*dpr,Y+4*dpr,dpr,del);
+    labelAt(ctx,o.name,X+9*dpr,Y+4*dpr,'#9fe870',dpr);const tw=ctx.measureText(o.name).width;ctx.restore();
+    const del=()=>{if(rmFrom(s.spine,o)){if(s.spineAnchor===o)s.spineAnchor=spineSorted(s)[0]||null;renderRulers();}};xBtn(v,ctx,X+9*dpr+tw+6*dpr,Y+4*dpr,dpr,del);
     v.shapes.push({test:(PX,PY)=>Math.hypot(PX-X,PY-Y)<9*dpr,del});
   });
 }
@@ -216,7 +226,7 @@ function askText(title,label,def,numeric){
     const w=mkWin('askWin',title,460);w.querySelector('h2').textContent=TX(title);w.querySelector('.sub').textContent='';
     const b=w.querySelector('.wbody');b.innerHTML=`<label class="cf askf"><span></span><input type="${numeric?'number':'text'}" ${numeric?'step="any" min="0"':'maxlength="120"'}></label>`;
     b.querySelector('span').textContent=TX(label);const inp=b.querySelector('input');inp.value=def||'';
-    let done=false;const fin=v=>{if(done)return;done=true;w.hidden=true;res(v);};
+    let done=false;const fin=v=>{if(done)return;done=true;w._onclose=null;w.hidden=true;res(v);};w._onclose=()=>fin(null);
     const foot=w.querySelector('.wfoot');foot.innerHTML='<button class="btn" type="button">İptal</button><button class="btn go" type="button">Tamam</button>';
     foot.children[0].onclick=()=>fin(null);foot.children[1].onclick=()=>fin(inp.value);
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(inp.value);}else if(e.key==='Escape'){e.preventDefault();fin(null);}};
@@ -312,7 +322,8 @@ function calcRun(t){
   }else if(t==='adr'){
     const U=num('cU'),E=num('cE'),D=num('cD');
     if(U!=null)out.push(U<=10?`${TX('Kontrastsız')} ${fmt(U)} HU ≤ 10: ${TX('lipitten zengin adenomla uyumlu.')}`:`${TX('Kontrastsız')} ${fmt(U)} HU > 10.`);
-    if(U!=null&&E!=null&&D!=null&&E!==U){const a=(E-D)/(E-U)*100;out.push(`${TX('Mutlak yıkanma')} ${a.toFixed(1)} % (${a>=60?TX('≥ %60: adenomla uyumlu'):TX('< %60')})`);}
+    if(U!=null&&E!=null&&D!=null&&E<=U)out.push(TX('Kontrastlı değer kontrastsızdan yüksek olmalı. Mutlak yıkanma hesaplanamaz.'));
+    if(U!=null&&E!=null&&D!=null&&E>U){const a=(E-D)/(E-U)*100;out.push(`${TX('Mutlak yıkanma')} ${a.toFixed(1)} % (${a>=60?TX('≥ %60: adenomla uyumlu'):TX('< %60')})`);}
     if(E!=null&&D!=null&&E>0){const r=(E-D)/E*100;out.push(`${TX('Göreli yıkanma')} ${r.toFixed(1)} % (${r>=40?TX('≥ %40: adenomla uyumlu'):TX('< %40')})`);}
     if(!out.length){R.textContent='';return;}
   }else{

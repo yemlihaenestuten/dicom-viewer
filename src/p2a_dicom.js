@@ -79,7 +79,7 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     let vr,len,hdr;
     if(explicit){
       vr=String.fromCharCode(u8[p+4],u8[p+5]);
-      if(LONG_VR.has(vr)){len=dv.getUint32(p+8,le);hdr=12;}else{len=dv.getUint16(p+6,le);hdr=8;}
+      if(LONG_VR.has(vr)){if(p+12>end)break;len=dv.getUint32(p+8,le);hdr=12;}else{len=dv.getUint16(p+6,le);hdr=8;}
     }else{vr=US_TAGS.has(tag)?'US':(IMPL_VR[tag]||'UN');len=dv.getUint32(p+4,le);hdr=8;}
     const vs=p+hdr;
     if(tag===T.pix&&!nested){
@@ -275,7 +275,7 @@ async function getFrames(c,info,ts,le){
       }else if(ts===TS.JPL||ts===TS.JPL1){
         const r=jpegLossless(bytes);
         if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
-        if(r.Nf===1)frames.push(r.P<=8?Uint8Array.from(r.data):(info.pr?new Int16Array(r.data.buffer):r.data));
+        if(r.Nf===1)frames.push(packMono(r.data,info,r.P));
         else{const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];frames.push(o);}
       }else if(ts===TS.JLS||ts===TS.JLS2){
         const r=jlsDecode(bytes);

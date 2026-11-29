@@ -12,6 +12,9 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Bu anahtar görüntünün serisi kapatıldı.", "The series of this key image has been closed.", "Die Serie dieses Schlüsselbildes wurde geschlossen.", "이 키 이미지의 시리즈가 닫혔습니다.", "このキー画像のシリーズは閉じられました。", "Серия этого ключевого изображения закрыта."],
+ ["Kontrastlı değer kontrastsızdan yüksek olmalı. Mutlak yıkanma hesaplanamaz.", "The enhanced value must be higher than the unenhanced value. Absolute washout cannot be calculated.", "Der Kontrastwert muss höher als der Nativwert sein. Der absolute Washout kann nicht berechnet werden.", "조영 후 값이 조영 전 값보다 높아야 합니다. 절대 세척률을 계산할 수 없습니다.", "造影後の値は造影前の値より高くなければなりません。絶対ウォッシュアウトは計算できません。", "Значение с контрастом должно быть выше нативного. Абсолютное вымывание рассчитать нельзя."],
+
  ["DICOM GÖRÜNTÜLEYİCİ", "DICOM VIEWER", "DICOM-BETRACHTER", "DICOM 뷰어", "DICOM ビューア", "DICOM-ПРОСМОТРЩИК"],
  ["DICOM Görüntüleyici", "DICOM Viewer", "DICOM-Betrachter", "DICOM 뷰어", "DICOM ビューア", "DICOM-просмотрщик"],
  ["Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir", "Developed by Medical Physicist Yemliha Enes Tüten", "Entwickelt von Medizinphysiker Yemliha Enes Tüten", "의학물리학자 Yemliha Enes Tüten 개발", "医学物理士 Yemliha Enes Tüten 開発", "Разработал медицинский физик Yemliha Enes Tüten"],
@@ -583,7 +586,7 @@ EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=i<5?r[i+1]:((I18N_MOR
 /* ifade kalıpları: [kaynak (düz metin ya da RegExp), EN, DE, KO, JA, RU] */
 const lit=s=>new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
 const PHR_ROWS=[
- [lit("Dosya okunamadı. Sayfa Dosyalar uygulamasının önizlemesinde açıldıysa tarayıcı seçilen dosyaya erişemez. Sayfayı Claude uygulamasındaki bağlantıdan ya da Safari ile açın."),"The file could not be read. If the page was opened in the Files app preview, the browser cannot access the selected file. Open the page with Safari or from the link in the Claude app.","Die Datei konnte nicht gelesen werden. Wurde die Seite in der Vorschau der Dateien-App geöffnet, kann der Browser nicht auf die gewählte Datei zugreifen. Öffnen Sie die Seite mit Safari oder über den Link in der Claude-App.","파일을 읽을 수 없습니다. 페이지가 파일 앱 미리보기에서 열렸다면 브라우저가 선택한 파일에 접근할 수 없습니다. Safari 또는 Claude 앱의 링크로 페이지를 여세요.","ファイルを読み込めませんでした。ページが「ファイル」アプリのプレビューで開かれた場合、ブラウザは選択したファイルにアクセスできません。SafariまたはClaudeアプリのリンクからページを開いてください。","Не удалось прочитать файл. Если страница открыта в предпросмотре приложения «Файлы», браузер не имеет доступа к выбранному файлу. Откройте страницу в Safari или по ссылке из приложения Claude."],
+ [lit("Dosya okunamadı. Sayfa Dosyalar uygulamasının önizlemesinde açıldıysa tarayıcı seçilen dosyaya erişemez. Sayfayı tarayıcıda (Safari, Chrome) web adresinden ya da indirilen dosyadan açın."),"The file could not be read. If the page was opened in the Files app preview, the browser cannot access the selected file. Open the page in a browser (Safari, Chrome) from the web address or from the downloaded file.","Die Datei konnte nicht gelesen werden. Wurde die Seite in der Vorschau der Dateien-App geöffnet, kann der Browser nicht auf die gewählte Datei zugreifen. Öffnen Sie die Seite in einem Browser (Safari, Chrome) über die Webadresse oder aus der heruntergeladenen Datei.","파일을 읽을 수 없습니다. 페이지가 파일 앱 미리보기에서 열렸다면 브라우저가 선택한 파일에 접근할 수 없습니다. 브라우저(Safari, Chrome)에서 웹 주소나 다운로드한 파일로 페이지를 여세요.","ファイルを読み込めませんでした。ページが「ファイル」アプリのプレビューで開かれた場合、ブラウザは選択したファイルにアクセスできません。ブラウザ(Safari、Chrome)でWebアドレスまたはダウンロードしたファイルからページを開いてください。","Не удалось прочитать файл. Если страница открыта в предпросмотре приложения «Файлы», браузер не имеет доступа к выбранному файлу. Откройте страницу в браузере (Safari, Chrome) по веб-адресу или из скачанного файла."],
  [lit("Seri açılamadı: "),"Could not open series: ","Serie konnte nicht geöffnet werden: ","시리즈를 열 수 없습니다: ","シリーズを開けませんでした：","Не удалось открыть серию: "],
  [lit("Görünüm değiştirilemedi: "),"Could not change the view: ","Ansicht konnte nicht geändert werden: ","보기를 변경할 수 없습니다: ","表示を変更できませんでした：","Не удалось изменить вид: "],
  [lit("Bırakılamadı: "),"Could not drop: ","Ablegen fehlgeschlagen: ","놓을 수 없습니다: ","ドロップできませんでした：","Не удалось перетащить: "],
@@ -1239,4 +1242,6 @@ function applyLang(l,keepStore){
   if(typeof renderAll==='function'&&typeof S!=='undefined'&&S.cur)try{renderAll();}catch(_){}
   /* ölçüm listesi ve anahtar görüntüler yeni dille yeniden yazılır */
   if(typeof renderRulers==='function'&&typeof S!=='undefined'&&S.cur)try{renderRulers();}catch(_){}
+  /* RT sekmesindeki seçenekler TX ile yazıldığı için dil değişince yeniden kurulur */
+  if(typeof renderRT==='function'&&typeof S!=='undefined'&&S.rt)try{renderRT();}catch(_){}
 }

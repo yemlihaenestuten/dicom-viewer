@@ -18,7 +18,7 @@ const fmt=x=>Math.abs(x)>=100?String(Math.round(x)):String(+x.toFixed(2));
 function syncUI(){
   const vol=S.cur.vol,dims=dimsOf(vol);
   VIEWS.forEach(v=>{const r=$('#rg-'+v.id);r.max=dims[v.d]-1;r.value=S.c[v.d];r.disabled=dims[v.d]<2;$('#sl-'+v.id).textContent=`${S.c[v.d]+1} / ${dims[v.d]}`;});
-  ['ww','wl'].forEach(k=>{$(`#${k}R`).value=S[k];$(`#${k}N`).value=Math.round(S[k]);});
+  ['ww','wl'].forEach(k=>{$(`#${k}R`).value=S[k];$(`#${k}N`).value=fmt(S[k]);});
   $('#inv').checked=S.invert;renderTags();
 }
 function setWL(ww,wl,custom=true){
@@ -66,17 +66,21 @@ function updateOvUI(){
   $('#ovCmap').value=S.ovCmap;$('#ovA').value=Math.round(S.ovA*100);
   $('#ovLo').value=on?fmt(S.ovLo):'';$('#ovHi').value=on?fmt(S.ovHi):'';
   if(on){const r=S.ov.vol.hmax-S.ov.vol.hmin,st=r>500?1:r/200;$('#ovLo').step=$('#ovHi').step=st;}
+  /* füzyonda kaplama kilosuz PET ise Kilo kutusu görünsün */
+  try{updateKgUI();}catch(_){}
 }
 function ovAuto(){
   const O=S.ov.vol,hi=pct(O,99.7);
   S.ovHi=hi;S.ovLo=isPET(O.mod)?hi*.08:pct(O,5);updateOvUI();requestRender();
 }
+let SID_N=0;
 function setOverlay(s){
   if(!s){S.ov=null;refreshOvSelect();updateOvUI();requestRender();return;}
   if(s===S.cur){setStatus('Taban ve kaplama aynı seri olamaz.',true);return;}
   try{
     const O=ensureVol(s);
-    const key=S.series.indexOf(S.cur)+'-'+S.series.indexOf(s);
+    /* kaydırma seri nesnesine bağlı anahtarla saklanır (seri kapatılınca diğer serilere kaymaz) */
+    const sid=x=>x._sid||(x._sid=++SID_N),key=sid(S.cur)+'-'+sid(s);
     S.ovOff=(S.offs[key]||[0,0,0]).slice();
     S.ov={series:s,vol:O,key,M:makeOverlayMap(S.cur.vol,O,S.ovOff)};
     S.ovCmap=isPET(O.mod)?'fire':'jet';S.ovA=.55;ovAuto();
@@ -211,7 +215,7 @@ VIEWS.forEach(v=>{
     if(tool==='ell'){const p=pickF(v,e);if(p){v.tmpE={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
     if(tool==='pen'){
       if(v.id!=='ax'){setStatus('Kalem yalnızca aksiyel görünümde çizer.',true);}
-      else{if(!S.rt.active)$('#newStBtn').click();
+      else{if(!S.rt.active){S._penAuto=true;try{$('#newStBtn').click();}finally{S._penAuto=false;}}
         if(S.rt.active){const p=pickF(v,e);if(p){v.tmpP=[[p.u,p.w]];requestRender();}}}
     }
     if(tool==='sph'){const p=pick(v,e),q=pickF(v,e);if(p&&q){v.tmpS={c:p.c,r:0,u:q.u,w:q.w,id:v.id};requestRender();}}
@@ -304,7 +308,7 @@ addEventListener('keydown',e=>{
 });
 
 /* --- dosya yükleme + otomatik PET/BT füzyonu --- */
-const READ_HELP='Dosya okunamadı. Sayfa Dosyalar uygulamasının önizlemesinde açıldıysa tarayıcı seçilen dosyaya erişemez. Sayfayı Claude uygulamasındaki bağlantıdan ya da Safari ile açın.';
+const READ_HELP='Dosya okunamadı. Sayfa Dosyalar uygulamasının önizlemesinde açıldıysa tarayıcı seçilen dosyaya erişemez. Sayfayı tarayıcıda (Safari, Chrome) web adresinden ya da indirilen dosyadan açın.';
 async function readFileBuf(f){
   try{return await f.arrayBuffer();}catch(_){}
   try{return await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsArrayBuffer(f);});}catch(_){}

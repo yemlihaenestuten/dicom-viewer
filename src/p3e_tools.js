@@ -256,7 +256,7 @@ function scanROI(r,cb){
   for(const z of zs){
     const polys=planes.get(z);let y0=Infinity,y1=-Infinity;
     polys.forEach(p=>p.forEach(q=>{if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];}));
-    for(let y=Math.ceil(y0/h)*h+h/2;y<y1;y+=h){
+    for(let y=Math.ceil((y0-h/2)/h)*h+h/2;y<y1;y+=h){
       const xs=[];
       polys.forEach(p=>{for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];if((a[1]<=y)!==(b[1]<=y))xs.push(a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]));}});
       xs.sort((a,b)=>a-b);
@@ -285,18 +285,27 @@ $('#fps').onchange=()=>{if(cineT){toggleCine();toggleCine();}};
 
 /* --- PET: dosyada kilo yoksa elle girilen kiloyla SUVbw --- */
 function applySUV(vol,kg){
-  const f=vol.suvPerKg*kg;
+  /* dosyada kilo yoksa: suvBase = kg başına çarpan. Yeni kilo girilince önceki çarpan geri alınıp yenisi uygulanır */
+  if(vol.suvBase==null){if(!vol.suvPerKg)return;vol.suvBase=vol.suvPerKg;}
+  const f=vol.suvBase*kg/(vol.suvKg?vol.suvBase*vol.suvKg:1);
   vol.slope*=f;vol.icpt*=f;vol.hmin*=f;vol.hmax*=f;if(vol.wc!=null)vol.wc*=f;if(vol.ww!=null)vol.ww*=f;
   vol.units='SUVbw';vol.suv=true;vol.suvKg=kg;vol.suvPerKg=null;vol.lutKey='';vol.suvF=(vol.suvF||1)*f;
 }
+/* kilosu girilebilecek PET: ana seri, yoksa füzyon kaplaması, yoksa ızgarada seçili kutu */
+const kgAble=v=>!!(v&&(v.suvPerKg||v.suvBase!=null));
+function kgTarget(){
+  const c=S.mode==='grid'&&S.grid.cells[S.grid.sel];
+  const L=[S.mode!=='grid'&&S.cur&&S.cur.vol,S.mode!=='grid'&&S.ov&&S.ov.vol,c&&c.vol];
+  return L.find(kgAble)||null;
+}
 function updateKgUI(){
-  const v=S.cur&&S.cur.vol,show=!!(v&&v.suvPerKg);$('#kgLbl').hidden=!show;
-  if(show)$('#kgLbl').title=TX('Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin');
+  const v=kgTarget();$('#kgLbl').hidden=!v;
+  if(v){$('#kgLbl').title=TX('Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin');if(v.suvKg&&document.activeElement!==$('#kgIn'))$('#kgIn').value=v.suvKg;}
 }
 $('#kgIn').onchange=e=>{
-  const kg=+e.target.value;if(!(kg>0)||!S.cur||!S.cur.vol.suvPerKg)return;
-  const s=S.cur;applySUV(s.vol,kg);S.series.forEach(o=>{if(o!==s&&o.vol&&o.vol.suvPerKg&&o.vol.forUid===s.vol.forUid)applySUV(o.vol,kg);});
-  if(S.mode==='mpr'){const ov=S.ov&&S.ov.series;setSeries(s);if(ov)setOverlay(ov);}
+  const kg=+e.target.value,v=kgTarget();if(!(kg>0)||!v)return;
+  applySUV(v,kg);S.series.forEach(o=>{if(o.vol&&o.vol!==v&&kgAble(o.vol)&&o.vol.forUid===v.forUid)applySUV(o.vol,kg);});
+  if(S.mode==='mpr'&&S.cur){const ov=S.ov&&S.ov.series;setSeries(S.cur);if(ov)setOverlay(ov);}
   S.grid.cells.forEach(c=>{c.lutKey='';if(c.vol){c.preset=defaultPreset(c.vol);[c.ww,c.wl]=presetWL(c.vol,c.preset);}});
   updateKgUI();requestRender();setStatus(TX('SUVbw hesaplandı. Kilo: ')+kg+' kg');
 };

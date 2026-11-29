@@ -296,10 +296,10 @@ function growAt(c){
     const inM=(x,y)=>x>=1&&y>=1&&x<=bw&&y<=bh&&m[k*bw*bh+(y-1)*bw+(x-1)];
     while(st.length){const q=st.pop(),x=q%W2,y=(q/W2)|0;
       for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W2||Y>=H2)continue;const r=Y*W2+X;if(bg[r]||inM(X,Y))continue;bg[r]=1;st.push(r);}}
-    for(let y=1;y<=bh;y++)for(let x=1;x<=bw;x++){const l=k*bw*bh+(y-1)*bw+(x-1);if(!m[l]&&!bg[y*W2+x])m[l]=1;if(m[l])nf++;}
+    for(let y=1;y<=bh;y++)for(let x=1;x<=bw;x++){const l=k*bw*bh+(y-1)*bw+(x-1);if(!m[l]&&!bg[y*W2+x]){m[l]=1;const q=val(idx(i0+x-1,j0+y-1,k0+k));sum+=q;if(q>mx)mx=q;}if(m[l])nf++;}
   }
-  const ccm=nf*sx*sy*sz/1000,mean=n?sum/n:0;
-  const st={n,cc:ccm,mean,max:mx,pet,unit:unitOf(G),tlg:pet&&G.units==='SUVbw'?mean*ccm:null,thr:thrTxt,limit};
+  const ccm=nf*sx*sy*sz/1000,mean=nf?sum/nf:0;
+  const st={n:nf,cc:ccm,mean,max:mx,pet,unit:unitOf(G),tlg:pet&&G.units==='SUVbw'?mean*ccm:null,thr:thrTxt,limit};
   s.grows=s.grows||[];
   const name=TX('Hacim')+' '+(s.grows.length+1),o={name,seed:c.slice(),st,roi:null};
   /* RT yapısı olarak ekle (konum bilgisi varsa): her aksiyel kesitte sınır çizgileri */

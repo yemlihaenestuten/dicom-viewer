@@ -345,7 +345,7 @@ function openInMPR(i){
 /* --- sürükle bırak (fare ve dokunma) ve seri seçici --- */
 const LIST='<svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2.5" width="12" height="3.2" rx="1"/><rect x="2" y="7.2" width="12" height="3.2" rx="1"/><path d="M2 13h12"/></svg>';
 let dragState=null,suppressClick=false,ghost=null;
-const KEYS=['si','series','vol','k','zoom','panx','pany','ww','wl','gamma','cmap','invert','preset','lutKey','lut','lutG'];
+const KEYS=['si','series','vol','k','zoom','panx','pany','ww','wl','gamma','cmap','invert','preset','lutKey','lut','lutG','o','lens'];
 function swapCells(a,b){
   const A=S.grid.cells[a],B=S.grid.cells[b];
   KEYS.forEach(k=>{const t=A[k];A[k]=B[k];B[k]=t;});A.el.key='';B.el.key='';
@@ -563,10 +563,17 @@ async function initStudies(msg,opt){
 
 /* --- başlangıç: örnek BT + PET fantomu --- */
 function loadSample(){
-  if(S.rt){S.rt.sets=[];renderRT();}
+  /* önceki hastanın tüm RT, plan, DVH, anahtar görüntü ve karşılaştırma bilgisi silinir */
+  if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.active=null;S.rt.doseSi=-1;}
+  if(typeof penUndo!=='undefined')penUndo.length=0;
+  if(typeof dvhRes!=='undefined')dvhRes=null;
+  if(S.keys)S.keys=[];S.cmp=null;
+  if(S.rt&&typeof renderRT==='function')renderRT();
+  if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
   S.series=[ct,pet];S.offs={};S.ov=null;S.cur=null;
   return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.').then(()=>{
+    try{renderRulers();}catch(_){}
     setStatus('Örnek fantom: BT ve PET ayrı gösteriliyor. Füzyon düğmesine basınca PET, BT üzerine biner. Kendi DICOM dosyalarınızı ya da bir ZIP dosyasını ZIP ekle ile, bir klasörü Klasör ekle ile seçin. İstediğiniz kadar dosya ekleyebilirsiniz. Masaüstünde sürükleyip bırakabilirsiniz.');
   });
 }
@@ -624,7 +631,7 @@ async function closeSeries(i){
       await goGrid(S.grid.r,S.grid.c);
     }else if(wasCur){goMPR(S.series[Math.min(i,S.series.length-1)]);}
   }catch(err){setStatus('Görünüm değiştirilemedi: '+err.message,true);return;}
-  refreshSeriesList();
+  refreshSeriesList();refreshOvSelect();updateOvUI();if(typeof renderRT==='function')renderRT();
   setStatus(hadMarks?'Seri kapatıldı. İşaretleri alttaki listede kaldı.':'Seri kapatıldı.');
 }
 function goMarker(s,m){

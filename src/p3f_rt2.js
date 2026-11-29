@@ -63,7 +63,7 @@ $('#newStBtn').onclick=()=>{
   const r={no:'u'+(st.rois.length+1),name:nm,color:col,css:`rgb(${col.join(',')})`,contours:[],show:true,vox:{},user:true,cc:null};
   st.rois.push(r);S.rt.active=r;$('#newStName').value='';
   if(S.mode!=='mpr')goMPR(S.cur);
-  setTool('pen');S.main='ax';layout();renderRT();
+  setTool('pen');if(!S._penAuto){S.main='ax';layout();}renderRT();
   setStatus(TX('Yeni yapı: ')+nm+'. '+TX('Kalem aracıyla aksiyel kesitte kapalı bir çizgi çizin.'));
 };
 $('#delStBtn').onclick=()=>{
@@ -201,7 +201,7 @@ $('#beamChk').onchange=e=>{S.showBeams=e.target.checked;requestRender();};
 /* gantri açısından kaynak yönü (DICOM hasta koordinatı, IEC 61217) */
 function beamDir(pos,deg){
   const t=deg*Math.PI/180,s=Math.sin(t),c=Math.cos(t);
-  switch(pos){case 'FFS':return [-s,-c,0];case 'HFP':return [-s,c,0];case 'FFP':return [s,c,0];case 'HFDL':return [c,s,0];case 'HFDR':return [-c,-s,0];default:return [s,-c,0];}
+  switch(pos){case 'FFS':return [-s,-c,0];case 'HFP':return [-s,c,0];case 'FFP':return [s,c,0];case 'HFDL':return [-c,-s,0];case 'HFDR':return [c,s,0];case 'FFDL':return [-c,s,0];case 'FFDR':return [c,-s,0];default:return [s,-c,0];}
 }
 function drawPlan(v,ctx,vol,g,T,dpr){
   if(v.id!=='ax'||!S.showBeams||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
@@ -380,7 +380,7 @@ function constraintRows(){
     let re;try{re=new RegExp(c.pat,'i');}catch(_){return;}
     res.forEach(x=>{
       if(!re.test(x.r.name))return;
-      if(c.lab!=='PTV'&&/ptv|ctv|gtv/i.test(x.r.name))return;
+      if(c.lab!=='PTV'&&c.pat.charAt(0)!=='^'&&/ptv|ctv|gtv/i.test(x.r.name))return;
       const a=dcEval(c,x,ref),y=res2&&res2.find(z=>z.r===x.r),b=y?dcEval(c,y,ref):null;
       out.push({ci,name:x.r.name,text:dcText(c),a:a.val,okA:a.ok,whyA:a.why,b:b?b.val:null,okB:b?b.ok:null,unit:(c.m==='V'||c.m==='Vrx')?(c.u==='cm³'?'cm³':'%'):'Gy'});
     });
@@ -424,6 +424,7 @@ function petSphere(sp,vol){
   let mx=-Infinity;vals.forEach(v=>{if(v>mx)mx=v;});
   const suv=P.units==='SUVbw',thr=S.mtvMode==='s25'?2.5:mx*(S.mtvMode==='p50'?.5:.4);
   if(S.mtvMode==='s25'&&!suv)return {max:mx,suv,mtv:null,mean:null,tlg:null,thr,mode:S.mtvMode};
+  if(S.mtvMode!=='s25'&&!(mx>0))return {max:mx,suv,mtv:0,mean:0,tlg:suv?0:null,thr,mode:S.mtvMode};
   let n=0,sum=0;vals.forEach(v=>{if(v>=thr){n++;sum+=v;}});
   const vv=P.sx*P.sy*P.sz/1000,mtv=n*vv,mean=n?sum/n:0;
   return {max:mx,suv,mtv,mean,tlg:suv?mtv*mean:null,thr,mode:S.mtvMode};
@@ -453,7 +454,7 @@ function drawPatInfo(ctx,s,W,H,dpr){
 function setHideNames(h){
   S.hideNames=!!h;try{localStorage.setItem('dicomHideNames',h?'1':'0');}catch(_){}
   const b=$('#phiBtn');b.setAttribute('aria-pressed',S.hideNames);b.textContent=TX(S.hideNames?'Adları göster':'Adları gizle');
-  const c=$('#hidePHI');if(c)c.checked=S.hideNames||c.checked;
+  const c=$('#hidePHI');if(c)c.checked=S.hideNames;
   renderTags();requestRender();
 }
 $('#phiBtn').onclick=()=>setHideNames(!S.hideNames);
@@ -511,7 +512,7 @@ $('#repBtn').onclick=()=>{
 /* --- kalem için klavye: Ctrl/Cmd + Z son çizimi geri alır --- */
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&S.tool==='pen'&&penUndo.length){e.preventDefault();$('#undoPenBtn').click();}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&penUndo.length){e.preventDefault();$('#undoPenBtn').click();}
 });
 setHideNames(S.hideNames);
-loadSample();
+/* loadSample() en sonda p3d_update.js içinde çağrılır (tüm parçalar yüklendikten sonra) */

@@ -135,6 +135,8 @@ function jlsScan(b,start,out,X,Y,Nf,ci,P,NEAR,ILV,Pt,pre,ri,J){
     nb=0;cur=0;
     while(pos+1<b.length&&!(b[pos]===0xFF&&b[pos+1]>=0xD0&&b[pos+1]<=0xD7))pos++;
     pos+=2;reset();
+    /* T.87: yeniden başlama aralığının ilk satırı görüntünün ilk satırı gibi çözülür (önceki satır sıfır) */
+    lines.forEach(L=>{L[0].fill(0);L[1].fill(0);});
   };
   for(let y=0;y<Y;y++){
     if(ILV===0||comps===1){

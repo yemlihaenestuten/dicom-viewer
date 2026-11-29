@@ -23,10 +23,11 @@ self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
   if(u.pathname.endsWith('/version.json'))return;           /* sürüm kontrolü her zaman ağdan */
   /* sayfanın kendisi: önce ağ (her açılışta en güncel sürüm), ağ yoksa önbellek */
-  const page=e.request.mode==='navigate'||u.pathname.endsWith('/')||u.pathname.endsWith('/index.html');
+  /* yalnızca görüntüleyicinin kendisi index.html anahtarına yazılır (indir.html gibi diğer sayfalar kendi adıyla) */
+  const main=u.pathname.endsWith('/')||u.pathname.endsWith('/index.html'),page=e.request.mode==='navigate'||main;
   if(page){
-    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r&&r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put('index.html',c));}return r;})
-      .catch(()=>caches.match('index.html').then(r=>r||caches.match('./'))));
+    e.respondWith(fetch(e.request,{cache:'no-store'}).then(r=>{if(r&&r.ok){const c=r.clone();caches.open(CACHE).then(x=>x.put(main?'index.html':e.request,c));}return r;})
+      .catch(()=>caches.match(main?'index.html':e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html')).then(r=>r||caches.match('./'))));
     return;
   }
   e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)));

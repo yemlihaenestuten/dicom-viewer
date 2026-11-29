@@ -49,7 +49,7 @@
   }
   btn.addEventListener('click',async()=>{
     if(busy)return;busy=true;btn.disabled=true;
-    try{if(waiting&&btn.classList.contains('ready'))apply();else await check(false);}
+    try{if(btn.classList.contains('ready'))apply();else await check(false);}
     finally{busy=false;btn.disabled=false;}
   });
   /* yeni service worker etkinleşince haber verir: yanıtla, kendi görüntüsü yoksa yeni sürümle yenile */
@@ -160,3 +160,6 @@ function fileUpdater(btn){
     finally{busy=false;btn.disabled=false;}
   });
 }
+
+/* --- açılış: tüm parçalar yüklendikten sonra örnek fantom --- */
+loadSample();
