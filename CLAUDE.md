@@ -67,6 +67,10 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 - Seri bölme (`splitDupSeries`, `p3b_ui.js`): aynı Series UID içinde aynı konumda birden çok kesit varsa sırayla b değeri, TemporalPosition, AcquisitionNumber, EchoNumber, EchoTime, ImageType, TriggerTime, InversionTime ile alt serilere ayrılır; ad sonuna `· b=800`, `· #3` gibi etiket eklenir. Gerçek MR verisinde (Siemens difüzyon, Dixon dinamik) doğrulandı. Anonim dışa aktarma alt seriye ayrı UID ve etiketli açıklama yazar.
 - Gerçek veri testi (Masaüstü/DICOM, yalnız yerelde, kopyalar silindi): BT 160, PET/BT 1515 (ZIP), MR 2769 ve 150 dosya. Yükleme 0,2-7 sn, arşivlerden voksel farkı 0, anonim dışa aktarma birebir.
 
+## Gerçek test verisi
+- `~/Desktop/DICOM GÖRÜNTÜLEYİCİ/TEST DOSYALARI`: gerçek hasta verisi. `73810795` BT batın 160 kesit (Siemens, 512², 2 mm), `23663962` MR beyin 150 dosya (örtük VR, difüzyon b değerleri tek seride, ADC, FLAIR), `42238307` MR 2769 dosya 15 seri (difüzyon b50/800, dinamik Dixon 820 ve 738 kesit, koronal Dixon 1 mm), `Teletip-MJW316570500/` ve `.zip` PET/BT (GE, kilosuz; Seri1 BT 303, Seri2-4 PET 192², Seri5 OT). Her değişiklik uygun veriyle burada denenir (sentetik yerine).
+- Önizleme sunucusu Masaüstünü okuyamaz (TCC): gereken veri scratchpad `web/` altına kopyalanır, test sonunda silinir. Veri hiçbir yere yüklenmez, commit edilmez, belgelere hasta bilgisi yazılmaz. Ayrıntı ve hangi özellik hangi veriyle: masaüstü rehberi 14a. bölüm. Rehberin 5a. bölümü her `src/` dosyasını fonksiyon fonksiyon anlatır; yeni fonksiyon eklenince orası da güncellenir.
+
 ## Sıradaki işler
 - Yüklemeyi daha da hızlandırma: Web Worker ile çözme, ZIP için yerleşik DecompressionStream.
 - Çizimde kasma varsa WebGL ile GPU çizimi (yedek yol bırakılarak).
