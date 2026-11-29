@@ -93,7 +93,7 @@ function renderKeys(){
   box.innerHTML=`<h3 class="dch"><span>${esc(TX('Anahtar görüntüler'))}</span> (${S.keys.length})</h3><div class="keylist"></div><div class="row"><button class="btn" type="button" id="keyDl">${esc(TX('PNG olarak indir'))}</button></div>`;
   const L=box.querySelector('.keylist');
   S.keys.forEach((k,i)=>{const d=document.createElement('div');d.className='keyitem';d.setAttribute('data-nt','');
-    d.innerHTML=`<img alt=""><span></span><button class="del" type="button" aria-label="Sil">×</button>`;d.querySelector('img').src=k.img;d.querySelector('span').textContent=`${i+1}. ${keyName(k)}`;
+    d.innerHTML=`<img alt=""><span></span><button class="del" type="button">×</button>`;d.querySelector('.del').setAttribute('aria-label',TX('Sil'));/* data-nt içinde: etiket TX ile */d.querySelector('img').src=k.img;d.querySelector('span').textContent=`${i+1}. ${keyName(k)}`;
     d.querySelector('img').onclick=()=>goKey(k);d.querySelector('.del').onclick=()=>{S.keys.splice(i,1);renderRulers();};L.appendChild(d);});
   box.querySelector('#keyDl').onclick=keysPNG;
 }

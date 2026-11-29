@@ -225,7 +225,9 @@ const XCALC={
       else if(hu!=null&&ph==='p'&&hu>=21&&hu<=30){c='II';why='Portal venöz fazda homojen 21-30 HU.';}
       else if(hu!=null&&ph==='u'&&hu>20&&hu<70)return [TX('Kontrastsız BT\'de 21-69 HU tanısal değildir. Kontrastlı BT ya da MR gerekir.'),TX('Bosniak 2019 BT sürümünün özetidir. Kalsifikasyon sınıfı değiştirmez. Ayrıntı için kılavuza bakın.')];
       else if(hu!=null&&ph==='p'&&hu>30&&!e){c='II';why='Homojen, kontrastlanmayan, 20 HU üstü (kontrastlanma gösterildiyse).';}
-      else return [TX('Bilgileri girin.')];
+      else if(hu==null)return [TX('Bilgileri girin.')];
+      /* ör. portal venözde 30 HU üstü, ince duvarlı, septasız: 2019 BT sınıflarında karşılığı yok */
+      else return [TX('Bu bulgu birleşimi Bosniak 2019 BT sınıflarına uymuyor. Kistik kitle için MR ile değerlendirme önerilir.'),TX('Bosniak 2019 BT sürümünün özetidir. Kalsifikasyon sınıfı değiştirmez. Ayrıntı için kılavuza bakın.')];
       return [`Bosniak ${c}`,TX(why),TX({I:'Benign. İzlem gerekmez.',II:'Benign. İzlem gerekmez.',IIF:'İzlem önerilir (6. ay, 12. ay, sonra yıllık 5 yıl).',III:'Cerrahi ya da aktif izlem değerlendirilir.',IV:'Cerrahi değerlendirme.'}[c]),TX('Bosniak 2019 BT sürümünün özetidir. Kalsifikasyon sınıfı değiştirmez. Ayrıntı için kılavuza bakın.')];}},
 };
 

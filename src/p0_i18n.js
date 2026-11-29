@@ -12,6 +12,9 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Sil", "Delete", "Löschen", "삭제", "削除", "Удалить"],
+ ["Bu bulgu birleşimi Bosniak 2019 BT sınıflarına uymuyor. Kistik kitle için MR ile değerlendirme önerilir.", "This combination of findings does not fit the Bosniak 2019 CT classes. MRI is recommended to evaluate the cystic mass.", "Diese Befundkombination passt in keine Bosniak-2019-CT-Klasse. Zur Abklärung der zystischen Raumforderung wird eine MRT empfohlen.", "이 소견 조합은 Bosniak 2019 CT 분류에 해당하지 않습니다. 낭성 종괴는 MRI로 평가할 것을 권고합니다.", "この所見の組み合わせは Bosniak 2019 CT の分類に当てはまりません。嚢胞性腫瘤は MRI での評価が推奨されます。", "Это сочетание признаков не подходит ни под один класс Bosniak 2019 для КТ. Для оценки кистозного образования рекомендуется МРТ."],
+
  ["Turuncu kesikli çizgi: füzyon kaplaması (sağ eksen)", "Orange dashed line: fusion overlay (right axis)", "Orange gestrichelte Linie: Fusionsüberlagerung (rechte Achse)", "주황색 점선: 융합 오버레이 (오른쪽 축)", "オレンジの破線: フュージョンオーバーレイ(右軸)", "Оранжевая пунктирная линия: наложение слияния (правая ось)"],
  ["Kontrastsız BT'de 21-69 HU tanısal değildir. Kontrastlı BT ya da MR gerekir.", "21-69 HU at unenhanced CT is not diagnostic. Contrast-enhanced CT or MRI is needed.", "21-69 HU in der nativen CT sind nicht diagnostisch. Eine kontrastverstärkte CT oder MRT ist nötig.", "비조영 CT의 21-69 HU는 진단적이지 않습니다. 조영 CT 또는 MRI가 필요합니다.", "単純 CT の 21-69 HU は診断的ではありません。造影 CT または MRI が必要です。", "21-69 HU на нативной КТ не являются диагностическими. Нужна КТ с контрастом или МРТ."],
  ["Min.", "Min.", "Min.", "최소", "最小", "Мин."],
