@@ -369,28 +369,141 @@ h_shots='Ekran görüntüləri',caps=['Üç kəsikdə RT strukturları, doza və
 h_lic='Lisenziya',lic='[MIT Lisenziyası](LICENSE) ilə yayımlanır. JPEG 2000 dekoderi Mozilla pdf.js layihəsindən götürülüb (Apache 2.0); ətraflı məlumat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) faylındadır.',
 contact='Əlaqə və rəy: {mail}',by='Tibbi fizik Yemliha Enes Tüten tərəfindən hazırlanıb.')
 
+
+# --- OpenScreens benzeri düzen için ek alanlar: tag (kısa tanıtım), what (Neyi açar tablosu), grp (özellik grupları), priv (gizlilik), lim (bilinen sınırlar), shotsub, cap_rad ---
+N={}
+N['tr']=dict(tag='Tarayıcıda çalışan DICOM görüntüleyici. Ücretsiz ve açık kaynak.',h_what='Neyi açar',th=['Veri','Program ne yapar'],
+rows=[['BT, MR, röntgen','3 kesit (MPR), ızgara, eğik kesit, ölçüm, döndürme ve aynalama, büyüteç'],['PET','SUV, PET/BT füzyonu, SUVmaks, MTV, TLG, tek tıkla lezyon hacmi'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Konturlar, doz dağılımı ve izodozlar, alan yönleri, DVH, plan karşılaştırma, doz kısıtları'],['Arşiv ve sıkıştırma','ZIP, 7z, klasör, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Görüntüleme','Ölçüm ve radyoloji','PET','Radyoterapi','Kullanım'],h_priv='Gizlilik',priv='Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, reklam ya da analiz yoktur. İnternet yalnızca programı açmak ve güncellemek için kullanılır.',
+h_lim='Bilinen sınırlar',lim=['Tanı amaçlı değildir. Klinik karar için onaylı bir iş istasyonu kullanılmalıdır.','RT ve sıkıştırma özellikleri yapay test verisiyle doğrulandı, her cihaz üreticisinin çıktısıyla denenmedi.','HTJ2K sıkıştırması ve RAR arşivleri açılmaz. Eğik kesit yalnızca aksiyel düzlemde döner.','Çok büyük çalışmalarda cihazın belleği sınır olabilir. Hafif mod 512 ve üstü kesitleri yarı çözünürlükte açar.'],
+shotsub='Görüntüler programla birlikte üretilen yapay test verisinden alındı, gerçek hasta verisi gösterilmiyor.',cap_rad='Radyoloji araçları: RECIST, açı, Cobb ve not')
+N['en']=dict(tag='A DICOM viewer that runs in the browser. Free and open source.',h_what='What it opens',th=['Data','What the program does'],
+rows=[['CT, MR, X-ray','3 planes (MPR), grid, oblique slices, measurements, rotation and flipping, magnifier'],['PET','SUV, PET/CT fusion, SUVmax, MTV, TLG, one-click lesion volume'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contours, dose distribution and isodoses, beam directions, DVH, plan comparison, dose constraints'],['Archives and compression','ZIP, 7z, folders, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Viewing','Measurement and radiology','PET','Radiotherapy','Everyday use'],h_priv='Privacy',priv='Files are processed only in the browser and are never sent to a server. There is no account, no advertising and no analytics. The internet is used only to open and update the program.',
+h_lim='Known limits',lim=['Not for diagnostic use. Clinical decisions require an approved workstation.','The RT and compression features were verified with synthetic test data and have not been tried with every vendor\'s output.','HTJ2K compression and RAR archives cannot be opened. Oblique slices rotate in the axial plane only.','With very large studies the device\'s memory can be the limit. Light mode opens slices of 512 and larger at half resolution.'],
+shotsub='The images come from synthetic test data made with the program; no real patient data is shown.',cap_rad='Radiology tools: RECIST, angle, Cobb and note')
+N['zh']=dict(tag='在浏览器中运行的 DICOM 查看器。免费且开源。',h_what='可打开的数据',th=['数据','程序功能'],
+rows=[['CT、MR、X 射线','三平面（MPR）、网格、斜位层面、测量、旋转和翻转、放大镜'],['PET','SUV、PET/CT 融合、SUVmax、MTV、TLG、一键病灶体积'],['RT（RTSTRUCT、RTDOSE、RTPLAN）','轮廓、剂量分布和等剂量线、射野方向、DVH、计划比较、剂量限值'],['压缩包与压缩格式','ZIP、7z、文件夹、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate']],
+grp=['图像显示','测量与放射学','PET','放射治疗','日常使用'],h_priv='隐私',priv='文件仅在浏览器中处理，从不发送到服务器。没有账户、广告或数据分析。仅在打开和更新程序时使用网络。',
+h_lim='已知限制',lim=['不用于诊断。临床决策需使用经批准的工作站。','RT 和压缩功能已用合成测试数据验证，尚未用所有厂商的输出测试。','无法打开 HTJ2K 压缩和 RAR 压缩包。斜位层面仅在轴位平面内旋转。','研究数据非常大时可能受设备内存限制。轻量模式以一半分辨率打开 512 及以上的层面。'],
+shotsub='图像来自程序附带的合成测试数据，不显示真实患者数据。',cap_rad='放射学工具：RECIST、角度、Cobb 和注释')
+N['hi']=dict(tag='ब्राउज़र में चलने वाला DICOM व्यूअर। निःशुल्क और ओपन सोर्स।',h_what='क्या खोलता है',th=['डेटा','प्रोग्राम क्या करता है'],
+rows=[['CT, MR, एक्स-रे','3 तल (MPR), ग्रिड, तिरछी स्लाइस, माप, घुमाना और पलटना, आवर्धक'],['PET','SUV, PET/CT फ़्यूज़न, SUVmax, MTV, TLG, एक क्लिक में घाव आयतन'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','कंटूर, डोज़ वितरण और आइसोडोज़, बीम दिशाएँ, DVH, प्लान तुलना, डोज़ सीमाएँ'],['आर्काइव और संपीड़न','ZIP, 7z, फ़ोल्डर, DICOMDIR। JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['दृश्य','माप और रेडियोलॉजी','PET','रेडियोथेरेपी','रोज़मर्रा उपयोग'],h_priv='गोपनीयता',priv='फ़ाइलें केवल ब्राउज़र में संसाधित होती हैं और किसी सर्वर पर नहीं भेजी जातीं। कोई खाता, विज्ञापन या विश्लेषण नहीं है। इंटरनेट केवल प्रोग्राम खोलने और अपडेट करने के लिए उपयोग होता है।',
+h_lim='ज्ञात सीमाएँ',lim=['यह निदान के लिए नहीं है। नैदानिक निर्णय के लिए स्वीकृत वर्कस्टेशन आवश्यक है।','RT और संपीड़न सुविधाएँ कृत्रिम परीक्षण डेटा से सत्यापित हैं, हर निर्माता के आउटपुट से नहीं जाँची गईं।','HTJ2K संपीड़न और RAR आर्काइव नहीं खुलते। तिरछी स्लाइस केवल अक्षीय तल में घूमती है।','बहुत बड़े अध्ययनों में डिवाइस की मेमोरी सीमा हो सकती है। हल्का मोड 512 और बड़ी स्लाइस आधे रिज़ॉल्यूशन पर खोलता है।'],
+shotsub='छवियाँ प्रोग्राम के साथ बनाए गए कृत्रिम परीक्षण डेटा से हैं; कोई वास्तविक रोगी डेटा नहीं दिखाया गया।',cap_rad='रेडियोलॉजी उपकरण: RECIST, कोण, कॉब और नोट')
+N['es']=dict(tag='Visor DICOM que funciona en el navegador. Gratuito y de código abierto.',h_what='Qué abre',th=['Datos','Qué hace el programa'],
+rows=[['TC, RM, rayos X','3 planos (MPR), cuadrícula, cortes oblicuos, mediciones, giro y volteo, lupa'],['PET','SUV, fusión PET/TC, SUVmáx, MTV, TLG, volumen de lesión con un clic'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contornos, distribución de dosis e isodosis, direcciones de los haces, HDV, comparación de planes, restricciones de dosis'],['Archivos y compresión','ZIP, 7z, carpetas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Visualización','Medición y radiología','PET','Radioterapia','Uso diario'],h_priv='Privacidad',priv='Los archivos se procesan solo en el navegador y nunca se envían a un servidor. No hay cuenta, publicidad ni analítica. Internet solo se usa para abrir y actualizar el programa.',
+h_lim='Limitaciones conocidas',lim=['No está destinado al diagnóstico. Las decisiones clínicas requieren una estación de trabajo aprobada.','Las funciones de RT y compresión se verificaron con datos de prueba sintéticos y no se han probado con la salida de todos los fabricantes.','No se pueden abrir la compresión HTJ2K ni los archivos RAR. Los cortes oblicuos solo giran en el plano axial.','Con estudios muy grandes, la memoria del dispositivo puede ser el límite. El modo ligero abre los cortes de 512 o más a media resolución.'],
+shotsub='Las imágenes proceden de datos de prueba sintéticos generados con el programa; no se muestran datos reales de pacientes.',cap_rad='Herramientas de radiología: RECIST, ángulo, Cobb y nota')
+N['ar']=dict(tag='عارض DICOM يعمل في المتصفح. مجاني ومفتوح المصدر.',h_what='ما الذي يفتحه',th=['البيانات','ما يفعله البرنامج'],
+rows=[['CT وMR والأشعة السينية','3 مستويات (MPR)، شبكة، مقاطع مائلة، قياسات، تدوير وقلب، مكبّر'],['PET','SUV، دمج PET/CT، SUVmax، MTV، TLG، حجم الآفة بنقرة واحدة'],['RT (RTSTRUCT وRTDOSE وRTPLAN)','المحيطات، توزيع الجرعة وخطوط تساوي الجرعة، اتجاهات الحزم، DVH، مقارنة الخطط، قيود الجرعة'],['الأرشيفات والضغط','ZIP و7z والمجلدات وDICOMDIR. JPEG وJPEG-LS وJPEG 2000 وRLE وDeflate']],
+grp=['العرض','القياس والأشعة','PET','العلاج الإشعاعي','الاستخدام اليومي'],h_priv='الخصوصية',priv='تُعالَج الملفات في المتصفح فقط ولا تُرسل إلى أي خادم. لا يوجد حساب ولا إعلانات ولا تحليلات. يُستخدم الإنترنت فقط لفتح البرنامج وتحديثه.',
+h_lim='القيود المعروفة',lim=['غير مخصص للتشخيص. تتطلب القرارات السريرية محطة عمل معتمدة.','تم التحقق من ميزات العلاج الإشعاعي والضغط ببيانات اختبار اصطناعية، ولم تُجرَّب مع مخرجات جميع الشركات المصنعة.','لا يمكن فتح ضغط HTJ2K وأرشيفات RAR. المقاطع المائلة تدور في المستوى المحوري فقط.','في الدراسات الكبيرة جدًا قد تكون ذاكرة الجهاز هي الحد. الوضع الخفيف يفتح المقاطع ذات 512 فأكثر بنصف الدقة.'],
+shotsub='الصور مأخوذة من بيانات اختبار اصطناعية مُعدّة مع البرنامج، ولا تُعرض أي بيانات حقيقية للمرضى.',cap_rad='أدوات الأشعة: RECIST والزاوية وكوب والملاحظة')
+N['fr']=dict(tag='Visionneuse DICOM qui fonctionne dans le navigateur. Gratuite et open source.',h_what='Ce qu\'elle ouvre',th=['Données','Ce que fait le programme'],
+rows=[['TDM, IRM, radiographie','3 plans (MPR), grille, coupes obliques, mesures, rotation et retournement, loupe'],['TEP','SUV, fusion TEP/TDM, SUVmax, MTV, TLG, volume lésionnel en un clic'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contours, distribution de dose et isodoses, directions des faisceaux, HDV, comparaison de plans, contraintes de dose'],['Archives et compression','ZIP, 7z, dossiers, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Affichage','Mesure et radiologie','TEP','Radiothérapie','Usage quotidien'],h_priv='Confidentialité',priv='Les fichiers sont traités uniquement dans le navigateur et ne sont jamais envoyés à un serveur. Il n\'y a ni compte, ni publicité, ni statistiques. Internet sert uniquement à ouvrir et à mettre à jour le programme.',
+h_lim='Limites connues',lim=['Non destinée au diagnostic. Les décisions cliniques exigent une station de travail homologuée.','Les fonctions RT et de compression ont été vérifiées avec des données de test synthétiques et n\'ont pas été essayées avec les sorties de tous les constructeurs.','La compression HTJ2K et les archives RAR ne peuvent pas être ouvertes. Les coupes obliques ne pivotent que dans le plan axial.','Avec de très gros examens, la mémoire de l\'appareil peut être la limite. Le mode léger ouvre les coupes de 512 et plus à demi-résolution.'],
+shotsub='Les images proviennent de données de test synthétiques produites avec le programme ; aucune donnée réelle de patient n\'est affichée.',cap_rad='Outils de radiologie : RECIST, angle, Cobb et note')
+N['pt']=dict(tag='Visualizador DICOM que funciona no navegador. Gratuito e de código aberto.',h_what='O que abre',th=['Dados','O que o programa faz'],
+rows=[['TC, RM, raios X','3 planos (MPR), grade, cortes oblíquos, medições, rotação e espelhamento, lupa'],['PET','SUV, fusão PET/TC, SUVmáx, MTV, TLG, volume da lesão com um clique'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contornos, distribuição de dose e isodoses, direções dos campos, HDV, comparação de planos, restrições de dose'],['Arquivos compactados e compressão','ZIP, 7z, pastas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Visualização','Medição e radiologia','PET','Radioterapia','Uso diário'],h_priv='Privacidade',priv='Os arquivos são processados apenas no navegador e nunca são enviados a um servidor. Não há conta, publicidade nem análise de dados. A internet é usada apenas para abrir e atualizar o programa.',
+h_lim='Limitações conhecidas',lim=['Não se destina a diagnóstico. Decisões clínicas exigem uma estação de trabalho aprovada.','Os recursos de RT e compressão foram verificados com dados de teste sintéticos e não foram testados com a saída de todos os fabricantes.','A compressão HTJ2K e arquivos RAR não podem ser abertos. Os cortes oblíquos giram apenas no plano axial.','Em estudos muito grandes, a memória do dispositivo pode ser o limite. O modo leve abre cortes de 512 ou mais com metade da resolução.'],
+shotsub='As imagens vêm de dados de teste sintéticos gerados com o programa; nenhum dado real de paciente é mostrado.',cap_rad='Ferramentas de radiologia: RECIST, ângulo, Cobb e nota')
+N['ru']=dict(tag='DICOM-просмотрщик, работающий в браузере. Бесплатный и с открытым исходным кодом.',h_what='Что открывает',th=['Данные','Что делает программа'],
+rows=[['КТ, МРТ, рентген','3 плоскости (MPR), сетка, наклонные срезы, измерения, поворот и отражение, лупа'],['ПЭТ','SUV, совмещение ПЭТ/КТ, SUVmax, MTV, TLG, объём очага одним щелчком'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Контуры, распределение дозы и изодозы, направления пучков, DVH, сравнение планов, дозовые ограничения'],['Архивы и сжатие','ZIP, 7z, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Просмотр','Измерения и радиология','ПЭТ','Лучевая терапия','Повседневное использование'],h_priv='Конфиденциальность',priv='Файлы обрабатываются только в браузере и никогда не отправляются на сервер. Нет учётной записи, рекламы и аналитики. Интернет нужен только для открытия и обновления программы.',
+h_lim='Известные ограничения',lim=['Не предназначено для диагностики. Для клинических решений нужна сертифицированная рабочая станция.','Функции RT и сжатия проверены на синтетических тестовых данных и не опробованы с данными всех производителей.','Сжатие HTJ2K и архивы RAR не открываются. Наклонные срезы поворачиваются только в аксиальной плоскости.','Для очень больших исследований ограничением может быть память устройства. Лёгкий режим открывает срезы 512 и более в половинном разрешении.'],
+shotsub='Изображения получены из синтетических тестовых данных, созданных вместе с программой; реальные данные пациентов не показаны.',cap_rad='Инструменты для радиологии: RECIST, угол, Кобб и заметка')
+N['de']=dict(tag='Ein DICOM-Betrachter, der im Browser läuft. Kostenlos und quelloffen.',h_what='Was er öffnet',th=['Daten','Was das Programm leistet'],
+rows=[['CT, MR, Röntgen','3 Ebenen (MPR), Raster, Schrägschichten, Messungen, Drehen und Spiegeln, Lupe'],['PET','SUV, PET/CT-Fusion, SUVmax, MTV, TLG, Läsionsvolumen per Klick'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Konturen, Dosisverteilung und Isodosen, Feldrichtungen, DVH, Planvergleich, Dosisvorgaben'],['Archive und Kompression','ZIP, 7z, Ordner, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Darstellung','Messung und Radiologie','PET','Strahlentherapie','Alltag'],h_priv='Datenschutz',priv='Die Dateien werden ausschließlich im Browser verarbeitet und nie an einen Server gesendet. Es gibt kein Konto, keine Werbung und keine Analyse. Das Internet wird nur zum Öffnen und Aktualisieren des Programms benötigt.',
+h_lim='Bekannte Grenzen',lim=['Nicht für diagnostische Zwecke. Klinische Entscheidungen erfordern eine zugelassene Workstation.','Die RT- und Kompressionsfunktionen wurden mit synthetischen Testdaten geprüft und nicht mit den Ausgaben aller Hersteller erprobt.','HTJ2K-Kompression und RAR-Archive lassen sich nicht öffnen. Schrägschichten drehen sich nur in der axialen Ebene.','Bei sehr großen Untersuchungen kann der Speicher des Geräts die Grenze sein. Der Sparmodus öffnet Schichten ab 512 mit halber Auflösung.'],
+shotsub='Die Bilder stammen aus synthetischen Testdaten, die mit dem Programm erzeugt wurden; es werden keine echten Patientendaten gezeigt.',cap_rad='Radiologie-Werkzeuge: RECIST, Winkel, Cobb und Notiz')
+N['ja']=dict(tag='ブラウザで動く DICOM ビューア。無料のオープンソースです。',h_what='開けるデータ',th=['データ','プログラムの機能'],
+rows=[['CT、MR、X 線','3 断面（MPR）、グリッド、斜位断面、計測、回転と反転、ルーペ'],['PET','SUV、PET/CT フュージョン、SUVmax、MTV、TLG、ワンクリックの病変体積'],['RT（RTSTRUCT、RTDOSE、RTPLAN）','輪郭、線量分布と等線量曲線、ビーム方向、DVH、プラン比較、線量制約'],['アーカイブと圧縮','ZIP、7z、フォルダ、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate']],
+grp=['表示','計測と放射線科','PET','放射線治療','日常の使用'],h_priv='プライバシー',priv='ファイルはブラウザ内でのみ処理され、サーバーには送信されません。アカウント、広告、解析はありません。インターネットはプログラムを開くときと更新するときだけ使います。',
+h_lim='既知の制限',lim=['診断目的には使用できません。臨床判断には承認されたワークステーションが必要です。','RT と圧縮の機能は合成テストデータで検証しており、すべてのメーカーの出力では試していません。','HTJ2K 圧縮と RAR アーカイブは開けません。斜位断面はアキシャル面内でのみ回転します。','非常に大きな検査では端末のメモリが上限になることがあります。軽量モードは 512 以上の断面を半分の解像度で開きます。'],
+shotsub='画像はプログラムとともに作成した合成テストデータによるもので、実際の患者データは含みません。',cap_rad='放射線科ツール：RECIST、角度、Cobb、メモ')
+N['fa']=dict(tag='نمایشگر DICOM که در مرورگر اجرا می‌شود. رایگان و متن‌باز.',h_what='چه چیزی را باز می‌کند',th=['داده','کار برنامه'],
+rows=[['سی‌تی، MR، رادیوگرافی','۳ نما (MPR)، شبکه، برش مایل، اندازه‌گیری، چرخش و قرینه، ذره‌بین'],['PET','SUV، هم‌جوشی PET/CT، SUVmax، MTV، TLG، حجم ضایعه با یک کلیک'],['RT (RTSTRUCT، RTDOSE، RTPLAN)','کانتورها، توزیع دوز و خطوط هم‌دوز، جهت میدان‌ها، DVH، مقایسه طرح‌ها، محدودیت‌های دوز'],['بایگانی و فشرده‌سازی','ZIP، 7z، پوشه، DICOMDIR. JPEG، JPEG-LS، JPEG 2000، RLE، Deflate']],
+grp=['نمایش','اندازه‌گیری و رادیولوژی','PET','پرتودرمانی','کاربرد روزمره'],h_priv='حریم خصوصی',priv='فایل‌ها فقط در مرورگر پردازش می‌شوند و هرگز به سرور فرستاده نمی‌شوند. حساب کاربری، تبلیغ یا تحلیل داده وجود ندارد. اینترنت فقط برای باز کردن و به‌روزرسانی برنامه به کار می‌رود.',
+h_lim='محدودیت‌های شناخته‌شده',lim=['برای تشخیص نیست. تصمیم بالینی به ایستگاه کاری تأییدشده نیاز دارد.','قابلیت‌های پرتودرمانی و فشرده‌سازی با داده آزمایشی مصنوعی بررسی شده و با خروجی همه سازندگان آزموده نشده است.','فشرده‌سازی HTJ2K و بایگانی‌های RAR باز نمی‌شوند. برش مایل فقط در صفحه محوری می‌چرخد.','در بررسی‌های بسیار بزرگ ممکن است حافظه دستگاه محدودیت باشد. حالت سبک برش‌های ۵۱۲ و بزرگ‌تر را با نصف وضوح باز می‌کند.'],
+shotsub='تصاویر از داده آزمایشی مصنوعی ساخته‌شده با برنامه گرفته شده‌اند و هیچ داده واقعی بیمار نمایش داده نمی‌شود.',cap_rad='ابزارهای رادیولوژی: RECIST، زاویه، کاب و یادداشت')
+N['ko']=dict(tag='브라우저에서 실행되는 DICOM 뷰어. 무료 오픈 소스입니다.',h_what='여는 데이터',th=['데이터','프로그램 기능'],
+rows=[['CT, MR, X선','3단면(MPR), 격자, 사선 단면, 측정, 회전과 반전, 돋보기'],['PET','SUV, PET/CT 융합, SUVmax, MTV, TLG, 한 번 클릭으로 병변 체적'],['RT(RTSTRUCT, RTDOSE, RTPLAN)','윤곽, 선량 분포와 등선량선, 빔 방향, DVH, 계획 비교, 선량 제한'],['압축 파일과 압축 형식','ZIP, 7z, 폴더, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['표시','측정과 영상의학','PET','방사선치료','일상 사용'],h_priv='개인정보',priv='파일은 브라우저에서만 처리되며 서버로 전송되지 않습니다. 계정, 광고, 분석이 없습니다. 인터넷은 프로그램을 열고 업데이트할 때만 사용합니다.',
+h_lim='알려진 제한',lim=['진단용이 아닙니다. 임상 판단에는 승인된 워크스테이션이 필요합니다.','RT와 압축 기능은 합성 테스트 데이터로 검증했으며 모든 제조사의 출력으로 시험하지는 않았습니다.','HTJ2K 압축과 RAR 압축 파일은 열 수 없습니다. 사선 단면은 축상 평면에서만 회전합니다.','매우 큰 검사에서는 기기 메모리가 한계가 될 수 있습니다. 경량 모드는 512 이상 단면을 절반 해상도로 엽니다.'],
+shotsub='영상은 프로그램과 함께 만든 합성 테스트 데이터이며 실제 환자 데이터는 표시하지 않습니다.',cap_rad='영상의학 도구: RECIST, 각도, Cobb, 메모')
+N['it']=dict(tag='Un visualizzatore DICOM che funziona nel browser. Gratuito e open source.',h_what='Cosa apre',th=['Dati','Cosa fa il programma'],
+rows=[['TC, RM, radiografia','3 piani (MPR), griglia, strati obliqui, misure, rotazione e riflessione, lente'],['PET','SUV, fusione PET/TC, SUVmax, MTV, TLG, volume della lesione con un clic'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contorni, distribuzione di dose e isodosi, direzioni dei fasci, DVH, confronto tra piani, vincoli di dose'],['Archivi e compressione','ZIP, 7z, cartelle, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Visualizzazione','Misura e radiologia','PET','Radioterapia','Uso quotidiano'],h_priv='Privacy',priv='I file vengono elaborati solo nel browser e non vengono mai inviati a un server. Non ci sono account, pubblicità né analisi. Internet serve solo per aprire e aggiornare il programma.',
+h_lim='Limiti noti',lim=['Non destinato alla diagnosi. Le decisioni cliniche richiedono una workstation approvata.','Le funzioni RT e di compressione sono state verificate con dati di prova sintetici e non sono state provate con l\'output di tutti i produttori.','La compressione HTJ2K e gli archivi RAR non si aprono. Gli strati obliqui ruotano solo nel piano assiale.','Con esami molto grandi la memoria del dispositivo può essere il limite. La modalità leggera apre gli strati da 512 in su a metà risoluzione.'],
+shotsub='Le immagini provengono da dati di prova sintetici creati con il programma; non sono mostrati dati reali di pazienti.',cap_rad='Strumenti di radiologia: RECIST, angolo, Cobb e nota')
+N['pl']=dict(tag='Przeglądarka DICOM działająca w przeglądarce internetowej. Bezpłatna i otwartoźródłowa.',h_what='Co otwiera',th=['Dane','Co robi program'],
+rows=[['TK, MR, RTG','3 płaszczyzny (MPR), siatka, warstwy skośne, pomiary, obrót i odbicie, lupa'],['PET','SUV, fuzja PET/TK, SUVmax, MTV, TLG, objętość zmiany jednym kliknięciem'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Kontury, rozkład dawki i izodozy, kierunki wiązek, DVH, porównanie planów, ograniczenia dawki'],['Archiwa i kompresja','ZIP, 7z, foldery, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Wyświetlanie','Pomiary i radiologia','PET','Radioterapia','Codzienne użycie'],h_priv='Prywatność',priv='Pliki są przetwarzane wyłącznie w przeglądarce i nigdy nie są wysyłane na serwer. Nie ma konta, reklam ani analityki. Internet służy tylko do otwarcia i aktualizacji programu.',
+h_lim='Znane ograniczenia',lim=['Nie jest przeznaczona do diagnostyki. Decyzje kliniczne wymagają zatwierdzonej stacji roboczej.','Funkcje RT i kompresji zweryfikowano na syntetycznych danych testowych; nie sprawdzono ich z danymi wszystkich producentów.','Kompresji HTJ2K i archiwów RAR nie można otworzyć. Warstwy skośne obracają się tylko w płaszczyźnie osiowej.','Przy bardzo dużych badaniach ograniczeniem może być pamięć urządzenia. Tryb lekki otwiera warstwy 512 i większe w połowie rozdzielczości.'],
+shotsub='Obrazy pochodzą z syntetycznych danych testowych utworzonych wraz z programem; nie pokazano prawdziwych danych pacjentów.',cap_rad='Narzędzia radiologiczne: RECIST, kąt, Cobb i notatka')
+N['uk']=dict(tag='Переглядач DICOM, що працює в браузері. Безкоштовний і з відкритим кодом.',h_what='Що відкриває',th=['Дані','Що робить програма'],
+rows=[['КТ, МРТ, рентген','3 площини (MPR), сітка, похилі зрізи, вимірювання, поворот і віддзеркалення, лупа'],['ПЕТ','SUV, суміщення ПЕТ/КТ, SUVmax, MTV, TLG, об\'єм вогнища одним клацанням'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Контури, розподіл дози та ізодози, напрямки пучків, DVH, порівняння планів, дозові обмеження'],['Архіви та стиснення','ZIP, 7z, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Перегляд','Вимірювання та радіологія','ПЕТ','Променева терапія','Щоденне використання'],h_priv='Конфіденційність',priv='Файли обробляються лише в браузері й ніколи не надсилаються на сервер. Немає облікового запису, реклами чи аналітики. Інтернет потрібен лише для відкриття й оновлення програми.',
+h_lim='Відомі обмеження',lim=['Не призначено для діагностики. Для клінічних рішень потрібна сертифікована робоча станція.','Функції RT і стиснення перевірено на синтетичних тестових даних, з даними всіх виробників їх не випробувано.','Стиснення HTJ2K і архіви RAR не відкриваються. Похилі зрізи обертаються лише в аксіальній площині.','Для дуже великих досліджень обмеженням може бути пам\'ять пристрою. Легкий режим відкриває зрізи 512 і більше з половинною роздільністю.'],
+shotsub='Зображення отримано із синтетичних тестових даних, створених разом із програмою; реальні дані пацієнтів не показано.',cap_rad='Інструменти для радіології: RECIST, кут, Кобб і нотатка')
+N['az']=dict(tag='Brauzerdə işləyən DICOM baxıcı. Pulsuz və açıq mənbəli.',h_what='Nəyi açır',th=['Məlumat','Proqram nə edir'],
+rows=[['KT, MR, rentgen','3 kəsik (MPR), şəbəkə, əyri kəsik, ölçmələr, döndərmə və əks etdirmə, böyüdücü'],['PET','SUV, PET/KT füzyonu, SUVmax, MTV, TLG, bir kliklə lezya həcmi'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Konturlar, doza paylanması və izodozalar, sahə istiqamətləri, DVH, planların müqayisəsi, doza məhdudiyyətləri'],['Arxivlər və sıxılma','ZIP, 7z, qovluq, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Görüntüləmə','Ölçmə və radiologiya','PET','Radioterapiya','Gündəlik istifadə'],h_priv='Məxfilik',priv='Fayllar yalnız brauzerdə emal olunur və heç bir serverə göndərilmir. Hesab, reklam və ya analitika yoxdur. İnternet yalnız proqramı açmaq və yeniləmək üçün istifadə olunur.',
+h_lim='Məlum məhdudiyyətlər',lim=['Diaqnostik məqsəd üçün deyil. Klinik qərar üçün təsdiqlənmiş iş stansiyası lazımdır.','RT və sıxılma imkanları süni test məlumatları ilə yoxlanılıb, bütün istehsalçıların çıxışı ilə sınanmayıb.','HTJ2K sıxılması və RAR arxivləri açılmır. Əyri kəsik yalnız aksial müstəvidə fırlanır.','Çox böyük müayinələrdə cihazın yaddaşı məhdudiyyət ola bilər. Yüngül rejim 512 və daha böyük kəsikləri yarım təsvir dəqiqliyi ilə açır.'],
+shotsub='Şəkillər proqramla birlikdə yaradılmış süni test məlumatlarından götürülüb, real xəstə məlumatı göstərilmir.',cap_rad='Radiologiya alətləri: RECIST, bucaq, Cobb və qeyd')
+for k in order:
+    assert k in N,k
+    L[k].update(N[k])
+
 IMG='docs/images/'
+GROUPS=[[0,1,2],[3,4],[5],[6,7,8,9],[10,11,12]]
 def section(k):
-    d=L[k];im='tr' if k=='tr' else 'en';c=d['caps']
-    o=['<a id="%s"></a>'%k,'','## %s · %s (%s)'%(d['name'],d['title'],VER),'',
-       '**[⬇️ %s (HTML)](%s)**  ·  **[🌐 Web](%s)**'%(d['dl'],DL,url),'']
-    if k in RTL:o+=['<div dir="rtl">','']
-    o+=[d['intro'],'',d['works'],'','### '+d['h_open'],'']+['- '+x.format(url=url) for x in d['open']]+['','### '+d['h_feat'],'']+['- '+x for x in d['feats']]
-    o+=['','### '+d['h_shots'],'']
-    if k in RTL:o+=['</div>','']
-    cell=lambda n,i:'<td width="50%%"><img src="%s%s_%s.png" alt="%s"><br><sub>%s</sub></td>'%(IMG,n,im,c[i],c[i])
-    o+=['<table>','<tr>'+cell('rt',0)+cell('pet',1)+'</tr>','<tr>'+cell('grid',2)+cell('dvh',3)+'</tr>','</table>','',
-        '<p align="center"><img src="%smobile_%s.png" width="260" alt="%s"><br><sub>%s</sub></p>'%(IMG,im,c[4],c[4]),'']
-    if k in RTL:o+=['<div dir="rtl">','']
-    o+=['### '+d['h_lic'],'',d['lic'],'',d['contact'].format(mail=MAIL)+'  ','**'+d['by']+'**','']
-    if k in RTL:o+=['</div>','']
+    d=L[k];im='tr' if k=='tr' else 'en';c=d['caps'];rtl=k in RTL
+    o=['<a id="%s"></a>'%k,'']
+    if rtl:o+=['<div dir="rtl">','']
+    o+=['## %s · %s'%(d['name'],d['title']),'','**%s**'%d['tag'],'',d['intro'],'',
+        '**[⬇️ %s (HTML)](%s)**  ·  **[🌐 Web](%s)**'%(d['dl'],DL,url),'',d['works'],'',
+        '### '+d['h_what'],'','| %s | %s |'%tuple(d['th']),'|---|---|']+['| **%s** | %s |'%(a,b) for a,b in d['rows']]
+    o+=['','### '+d['h_feat'],'']
+    f=d['feats']
+    for gi,idx in enumerate(GROUPS):
+        o+=['**%s**'%d['grp'][gi],'']+['- '+f[i] for i in idx if i<len(f)]+['']
+    o+=['### '+d['h_shots'],'']
+    if rtl:o+=['</div>','']
+    img=lambda n,cap,w:'  <img src="%s%s_%s.png" width="%s" alt="%s">'%(IMG,n,im,w,cap.replace('"',"'"))
+    o+=['<p align="center">',img('rt',c[0],'49%'),img('pet',c[1],'49%'),'</p>','<p align="center">',img('rad',d['cap_rad'],'49%'),img('dvh',c[3],'49%'),'</p>',
+        '<p align="center">',img('grid',c[2],'49%'),'  <img src="%smobile_%s.png" width="24%%" alt="%s">'%(IMG,im,c[4]),'</p>','']
+    if rtl:o+=['<div dir="rtl">','']
+    o+=['<sub>%s</sub>'%d['shotsub'],'','### '+d['h_open'],'']+['%d. %s'%(i+1,x.format(url=url)) for i,x in enumerate(d['open'])]
+    o+=['','### '+d['h_priv'],'',d['priv'],'','### '+d['h_lim'],'']+['- '+x for x in d['lim']]
+    o+=['','### '+d['h_lic'],'',d['lic'],'',d['contact'].format(mail=MAIL)+'  ','**'+d['by']+'**','']
+    if rtl:o+=['</div>','']
     o+=['<p align="right"><a href="#top">↑</a></p>','']
     return '\n'.join(o)
-head=['<a id="top"></a>','','<p align="center"><img src="%shero_en.png" alt="DICOM Viewer" width="100%%"></p>'%IMG,'',
- '<h1 align="center">DICOM Görüntüleyici · DICOM Viewer</h1>','',
- '<p align="center">Tarayıcıda çalışan, kurulum gerektirmeyen ücretsiz DICOM görüntüleyici (BT, MR, röntgen, PET, RT).<br>A free, installation-free DICOM viewer that runs in the browser (CT, MR, X-ray, PET, RT).</p>','',
- '<p align="center"><a href="%s"><b>⬇️ İndir / Download (HTML)</b></a> &nbsp;·&nbsp; <a href="%s"><b>🌐 Web</b></a> &nbsp;·&nbsp; <a href="LICENSE">MIT License</a> &nbsp;·&nbsp; %s</p>'%(DL,url,VER),'',
- '<p align="center">'+' · '.join('<a href="#%s">%s</a>'%(k,L[k]['name']) for k in order)+'</p>','','---','']
+B=lambda l,m,c:'https://img.shields.io/badge/%s-%s-%s'%(l.replace(' ','%20').replace('-','--'),m.replace(' ','%20').replace('·','%C2%B7').replace('-','--'),c)
+badges=' '.join([
+ '[![%s](%s)](%s)'%('download',B('download',VER,'2ea043'),DL),
+ '[![%s](%s)](%s)'%('web',B('open','in browser','0a7ea4'),url),
+ '![%s](%s)'%('runs on',B('runs on','Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS','black')),
+ '![%s](%s)'%('languages',B('languages','17','8a63d2')),
+ '![%s](%s)'%('install',B('install','none','555')),
+ '[![%s](%s)](LICENSE)'%('license',B('license','MIT','blue'))])
+head=['<a id="top"></a>','','<div align="center">','',
+ '<img src="icon-512.png" width="128" height="128" alt="DICOM Viewer icon">','',
+ '# DICOM Görüntüleyici · DICOM Viewer','',
+ '**Tarayıcıda çalışan DICOM görüntüleyici. Ücretsiz ve açık kaynak.**<br>**A DICOM viewer that runs in the browser. Free and open source.**','',
+ 'BT, MR, röntgen, PET ve radyoterapi (RT) görüntüleri tek bir HTML dosyasında, kurulum olmadan.<br>',
+ 'CT, MR, X-ray, PET and radiotherapy (RT) images in a single HTML file, with nothing to install.','',
+ badges,'',
+ '<img src="%shero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">'%IMG,'',
+ '**[⬇️ İndir / Download (HTML)](%s)**  ·  **[🌐 Web](%s)**'%(DL,url),'',
+ ' · '.join('[%s](#%s)'%(L[k]['name'],k) for k in order),'','</div>','','---','']
 out='\n'.join(head)+'\n'+'\n---\n\n'.join(section(k) for k in order)
 open(os.path.join(ROOT,'README.md'),'w',encoding='utf-8').write(out.rstrip()+'\n')
 print('README',len(out)//1024,'KB')
