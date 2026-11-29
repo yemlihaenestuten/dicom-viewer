@@ -12,6 +12,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Yağ yoğunluğu (−10 HU ve altı): anjiyomiyolipom düşünülür. Bosniak sınıflaması yağ içeren kitlelere uygulanmaz.", "Fat attenuation (−10 HU or lower): angiomyolipoma is likely. The Bosniak classification does not apply to fat-containing masses.", "Fettdichte (−10 HU oder weniger): an ein Angiomyolipom denken. Die Bosniak-Klassifikation gilt nicht für fetthaltige Raumforderungen.", "지방 감쇠(−10 HU 이하): 혈관근지방종을 고려합니다. Bosniak 분류는 지방을 포함한 종괴에 적용하지 않습니다.", "脂肪濃度(−10 HU 以下): 血管筋脂肪腫が考えられます。Bosniak 分類は脂肪を含む腫瘤には適用しません。", "Жировая плотность (−10 HU и ниже): вероятна ангиомиолипома. Классификация Bosniak не применяется к жиросодержащим образованиям."],
+
  ["Sil", "Delete", "Löschen", "삭제", "削除", "Удалить"],
  ["Bu bulgu birleşimi Bosniak 2019 BT sınıflarına uymuyor. Kistik kitle için MR ile değerlendirme önerilir.", "This combination of findings does not fit the Bosniak 2019 CT classes. MRI is recommended to evaluate the cystic mass.", "Diese Befundkombination passt in keine Bosniak-2019-CT-Klasse. Zur Abklärung der zystischen Raumforderung wird eine MRT empfohlen.", "이 소견 조합은 Bosniak 2019 CT 분류에 해당하지 않습니다. 낭성 종괴는 MRI로 평가할 것을 권고합니다.", "この所見の組み合わせは Bosniak 2019 CT の分類に当てはまりません。嚢胞性腫瘤は MRI での評価が推奨されます。", "Это сочетание признаков не подходит ни под один класс Bosniak 2019 для КТ. Для оценки кистозного образования рекомендуется МРТ."],
 

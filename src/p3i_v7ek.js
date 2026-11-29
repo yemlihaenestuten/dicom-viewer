@@ -216,6 +216,8 @@ const XCALC={
       S2('Düzensiz kalınlaşma (≤ 3 mm geniş açılı çıkıntı)','bI',[['0','Yok'],['1','Var']])+S2('Nodül (≥ 4 mm geniş açılı ya da her boyutta dar açılı çıkıntı)','bN',[['0','Yok'],['1','Var']])+L('Yoğunluk (HU)','bH')+
       S2('Faz','bP',[['u','Kontrastsız'],['p','Portal venöz']]),
     run:()=>{const e=$('#bE').value==='1',t=num('bT'),ns=num('bS')||0,irr=$('#bI').value==='1',nod=$('#bN').value==='1',hu=num('bH'),ph=$('#bP').value;let c,why;
+      /* yağ yoğunluğu: kistik kitle değil, Bosniak uygulanmaz */
+      if(hu!=null&&hu<=-10)return [TX('Yağ yoğunluğu (−10 HU ve altı): anjiyomiyolipom düşünülür. Bosniak sınıflaması yağ içeren kitlelere uygulanmaz.')];
       if(nod&&e){c='IV';why='Kontrastlanan nodül.';}
       else if(e&&((t!=null&&t>=4)||irr)){c='III';why='Kontrastlanan kalın (≥ 4 mm) ya da düzensiz duvar veya septa.';}
       else if(e&&((t!=null&&t>=3)||ns>=4)){c='IIF';why='Düzgün, hafif kalın (3 mm) kontrastlanan duvar ya da septa veya 4 ve üstü ince septa.';}
