@@ -49,9 +49,19 @@ function makeThumb(s){
 /* --- seriler paneli --- */
 function renderStudies(){
   const L=$('#stList');L.innerHTML='';
-  S.series.forEach((s,i)=>{
+  /* hasta → tetkik → seri: birden çok hasta ya da tetkik varsa katlanabilir başlıklar */
+  let order=S.series.map((_,i)=>i),heads=null;
+  try{const P=studyGroups(),np=P.size,nst=[...P.values()].reduce((a,p)=>a+p.studies.size,0);
+    if(np>1||nst>1){order=[];heads=new Map();let pn=0;
+      P.forEach((p,pk)=>{pn++;const pkey='p:'+pk,hp=np>1?groupHead('sgp',pkey,pk==='~'?TX('Örnek'):(S.hideNames?TX('Hasta')+' '+pn:([p.name,p.id].filter(Boolean).join(' · ')||TX('Hasta')+' '+pn)),[...p.studies.values()].reduce((a,x)=>a+x.list.length,0)):null;
+        let first=true;p.studies.forEach((st,sk)=>{const skey='s:'+pk+'/'+sk,hs=groupHead('sgs',skey,[st.date,st.desc].filter(Boolean).join(' · ')||TX('Tetkik'),st.list.length);
+          st.list.forEach((i,j)=>{order.push(i);if(j===0)heads.set(i,[first?hp:null,hs,pkey,skey]);});first=false;});});}}catch(_){order=S.series.map((_,i)=>i);heads=null;}
+  let hideP=false,hideS=false;
+  order.forEach(i=>{const s=S.series[i];
+    if(heads&&heads.has(i)){const [hp,hs,pk,sk]=heads.get(i);if(hp){L.appendChild(hp);hideP=!!S.stFold[pk];}if(!hideP)L.appendChild(hs);hideS=hideP||!!S.stFold[sk];}
+    if(hideS)return;
     if(s.thumb===undefined)makeThumb(s);
-    const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;
+    const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;
     b.innerHTML='<img alt=""><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
     b.querySelector('.sx').onclick=e=>{e.stopPropagation();e.preventDefault();closeSeries(i);};
     const im=b.querySelector('img');im.draggable=false;if(s.thumb)im.src=s.thumb;else im.style.visibility='hidden';
@@ -76,7 +86,7 @@ function markStudies(){
   let cur;
   if(S.mode==='grid'){S.grid.cells.forEach(c=>{if(c.si>=0)used.add(c.si);});const c=S.grid.cells[S.grid.sel];cur=c?c.si:-1;}
   else{cur=S.series.indexOf(S.cur);used.add(cur);}
-  [...$('#stList').children].forEach((b,i)=>{
+  [...$('#stList').querySelectorAll('.scard')].forEach(b=>{const i=+b.dataset.i;
     b.classList.toggle('in',used.has(i));b.classList.toggle('cur',i===cur);b.classList.toggle('ov',i===ovs&&S.mode==='mpr');
   });
 }
@@ -254,6 +264,7 @@ function renderTile(c){
   c.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:nx,h:ny,T};
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   if(S.refLines){const src=S.grid.cells[S.grid.sel];if(src&&src!==c&&src.vol)drawRefLine(c,src,ctx,c.g,dpr);}
+  if(S.xref)try{drawXref(c,ctx,T,dpr);}catch(_){}
   const rl=(c.series.trul||[]).filter(r=>r.k===c.k);if(c.tmp)rl.push(c.tmp);
   rl.forEach(r=>{
     const [ax,ay]=P(r.a[0],r.a[1]),[bx,by]=P(r.b[0],r.b[1]);
@@ -294,7 +305,9 @@ function bindTile(c,i){
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
     if(e.button===0&&['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl','spine'].includes(tool)){openInMPR(i);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');if(tool==='pen'){S.main='ax';layout();}e.preventDefault();return;}
-    if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph'||tool==='pen')tool='scroll';
+    /* Çapraz: ızgarada 3B imleç (aynı referans çerçevesindeki kutular o noktaya gider) */
+    if(tool==='cross'&&e.button===0){const p=pickT(c,e);if(p&&p.inside)setXref(c,p.u,p.w);tool='xref';}
+    if(tool==='mark'||tool==='align'||tool==='ell'||tool==='sph'||tool==='pen')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
     if(tool==='mag'){const r=cv.getBoundingClientRect(),k=cv.width/r.width;c.lens={at:[(e.clientX-r.left)*k,(e.clientY-r.top)*k],touch:e.pointerType==='touch'};requestRender();}
     if(tool==='ruler'){const p=pickT(c,e);if(p){c.tmp={k:c.k,a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
@@ -311,6 +324,7 @@ function bindTile(c,i){
       else if(drag.mode==='zoom'){zoomCellAt(c,Math.exp(-(e.clientY-drag.y)*.01),cv.width/2,cv.height/2);drag.y=e.clientY;}
       else if(drag.mode==='pan'){c.panx=drag.px+dx*k;c.pany=drag.py+dy*k;requestRender();}
       else if(drag.mode==='ruler'){const p=pickT(c,e);if(p&&c.tmp){c.tmp.b=[p.u,p.w];requestRender();}}
+      else if(drag.mode==='xref'){const p=pickT(c,e);if(p&&p.inside)setXref(c,p.u,p.w);}
       else if(drag.mode==='mag'&&c.lens){c.lens.at=[(e.clientX-r.left)*k,(e.clientY-r.top)*k];requestRender();}
       return;
     }
@@ -575,7 +589,7 @@ function loadSample(){
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
-  if(S.keys)S.keys=[];S.cmp=null;
+  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;

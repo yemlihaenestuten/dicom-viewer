@@ -285,6 +285,7 @@ function showDVH(res,ds,ref,res2,ds2){
   $('#dvhTbl').innerHTML='<tr>'+hd.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+rows;
   $('#dvhSub').textContent=`${shortName(ds)}${ds2?' / '+shortName(ds2):''} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
   renderConstraints();
+  try{renderPlanIdx();}catch(_){}
   $('#dvhWin').hidden=false;
 }
 $('#dvhBtn').onclick=()=>computeDVH().catch(err=>setStatus('DVH hesaplanamadı: '+err.message,true));

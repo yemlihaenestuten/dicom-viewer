@@ -242,6 +242,7 @@ footer{display:flex;flex-direction:column;gap:6px}
   .sthead{display:none}
   .stlist{flex-direction:row}
   .scard{flex:0 0 190px}
+  #stList .sgh{flex:0 0 auto;width:auto;align-self:center;white-space:nowrap;border-top:0;margin-top:0}
   .scard img{width:44px;height:44px}
   #offGrp .pad{display:grid;grid-template-columns:repeat(3,1fr)}
 }
@@ -354,7 +355,9 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .spgrid .btn.on{border-color:var(--accent);color:var(--accent)}
 .askf input{flex:1;min-width:160px}
 .pklist .btn{justify-content:flex-start;text-align:start}
-.histcv{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.histcv{position:static;inset:auto;cursor:default;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+#stList .sgh{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:6px 4px 2px;cursor:pointer}#stList .sgp{color:var(--text);font-weight:600;border-top:1px solid var(--line);margin-top:4px}#stList .sgs{padding-left:12px}
+.mipcv{position:static;inset:auto;width:auto;height:auto;display:block;max-width:100%;max-height:62vh;margin:0 auto;background:#fff;border-radius:6px;cursor:ew-resize;touch-action:none}
 #rulerList .hist{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:2px 6px}#rulerList .hist:hover{color:var(--accent)}
 </style>
 </head>
@@ -439,6 +442,9 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
   <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar</button>
   <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
+  <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
+  <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
+  <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
   <p class="menuhint">Pencere kısayolları (BT): 1 akciğer · 2 mediasten · 3 kemik · 4 beyin · 5 batın · 6 karaciğer</p>
 </div>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">

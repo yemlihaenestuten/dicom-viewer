@@ -136,6 +136,7 @@ function renderRulers(){
     li.querySelector('.go').textContent=`${i+1}. ${v.name} · kesit ${r.depth+1} · ${rulerText(r.id,s.vol,r)}`;
     li.querySelector('.go').onclick=()=>{S.main=r.id;S.full=false;S.c[v.d]=r.depth;layout();syncUI();requestRender();};
     li.querySelector('.del').onclick=()=>{s.rulers.splice(i,1);renderRulers();requestRender();};
+    try{rulerExtraBtn(li,s,r,i);}catch(_){}
     ul.appendChild(li);
   });
   renderRoiList(ul);

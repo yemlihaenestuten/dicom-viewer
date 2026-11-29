@@ -138,7 +138,8 @@ function histStats(vals){
   const q=p=>a[Math.min(n-1,Math.max(0,Math.round(p/100*(n-1))))];let s=0,s2=0;for(const v of a){s+=v;s2+=v*v;}
   const mean=s/n;return {n,mean,sd:Math.sqrt(Math.max(0,s2/n-mean*mean)),min:a[0],max:a[n-1],med:q(50),p10:q(10),p90:q(90),sorted:a};
 }
-function showHist(kind,o,title){
+function showHist(kind,o,title0){
+  const title=typeof title0==='function'?title0():title0;
   const s=S.cur;if(!s)return;const vol=s.vol,vals=roiValues(kind,o,vol),st=histStats(vals);if(!st)return;
   const w=mkWin('histWin','Bölge histogramı',720);w.querySelector('h2').textContent=TX('Bölge histogramı');w.querySelector('.sub').textContent=title;
   const u=unitOf(vol),b=w.querySelector('.wbody');
@@ -154,7 +155,7 @@ function showHist(kind,o,title){
   const rows=[[TX('Nokta sayısı'),String(st.n)],[TX('Ortalama'),fmt(st.mean)+u],[TX('Standart sapma'),fmt(st.sd)+u],[TX('Ortanca'),fmt(st.med)+u],['P10 · P90',`${fmt(st.p10)} · ${fmt(st.p90)}${u}`],[TX('En düşük')+' · '+TX('En yüksek'),`${fmt(st.min)} · ${fmt(st.max)}${u}`]];
   if(vol.mod==='CT'){const fat=st.sorted.filter(v=>v<=-10).length/st.n*100;rows.push([TX('−10 HU ve altı'),fat.toFixed(1)+' %']);}
   b.querySelector('table').innerHTML=rows.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('');
-  w.hidden=false;
+  w._redraw=()=>{w.querySelector('h2').textContent=TX('Bölge histogramı');showHist(kind,o,title0);};w.hidden=false;
 }
 
 /* --- 6) omurga numaralama ---
@@ -275,7 +276,7 @@ function alignCompare(){
 function calcWin(){
   const w=mkWin('calcWin','Hesaplayıcılar',680);w.querySelector('h2').textContent=TX('Hesaplayıcılar');w.querySelector('.sub').textContent=TX('Sonuçlar kılavuz özetidir. Karar için ilgili kılavuzu esas alın.');
   const b=w.querySelector('.wbody');
-  b.innerHTML=`<div class="row"><select id="calcSel" aria-label="Hesaplayıcı"><option value="fl">Fleischner 2017</option><option value="lr">Lung-RADS v2022</option><option value="adr">${esc(TX('Sürrenal yıkanma'))}</option><option value="ctr">${esc(TX('Kardiyotorasik oran'))}</option></select></div><div id="calcBody" class="calcbody"></div><div id="calcRes" class="calcres" role="status"></div>`;
+  b.innerHTML=`<div class="row"><select id="calcSel" aria-label="Hesaplayıcı"><option value="fl">Fleischner 2017</option><option value="lr">Lung-RADS v2022</option><option value="adr">${esc(TX('Sürrenal yıkanma'))}</option><option value="ctr">${esc(TX('Kardiyotorasik oran'))}</option>${Object.entries(typeof XCALC!=='undefined'?XCALC:{}).map(([k,o])=>`<option value="${k}">${esc(TX(o.label))}</option>`).join('')}</select></div><div id="calcBody" class="calcbody"></div><div id="calcRes" class="calcres" role="status"></div>`;
   const sel=b.querySelector('#calcSel');sel.onchange=()=>calcForm(sel.value);calcForm(sel.value);w.hidden=false;
 }
 const num=id=>{const v=parseFloat(String(($('#'+id)||{}).value||'').replace(',','.'));return isFinite(v)?v:null;};
@@ -284,6 +285,7 @@ function lastEllMean(){const s=S.cur;if(!s||!s.rois||!s.rois.length)return null;
 function calcForm(t){
   const B=$('#calcBody');const L=(lab,id,extra)=>`<label class="cf">${esc(TX(lab))} <input id="${id}" type="number" step="any">${extra||''}</label>`;
   const S2=(lab,id,opts)=>`<label class="cf">${esc(TX(lab))} <select id="${id}">${opts.map(([v,tx])=>`<option value="${v}">${esc(TX(tx))}</option>`).join('')}</select></label>`;
+  if(typeof XCALC!=='undefined'&&XCALC[t]){const X=XCALC[t];B.innerHTML=X.form(L,S2);if(X.init)X.init();B.querySelectorAll('input,select').forEach(x=>x.oninput=x.onchange=()=>calcRun(t));calcRun(t);return;}
   if(t==='fl'||t==='lr'){
     B.innerHTML=S2('Nodül tipi','cType',[['s','Solid'],['p','Yarı solid'],['g','Buzlu cam']])+L('Ortalama çap (mm)','cSize',` <button class="btn" type="button" id="cRec">${esc(TX('RECIST ölçümünden al'))}</button>`)+
       (t==='lr'?L('Solid bileşen (mm)','cSolid'):S2('Sayı','cNum',[['1','Tek'],['m','Çok sayıda']])+S2('Risk','cRisk',[['l','Düşük risk'],['h','Yüksek risk']]));
@@ -303,6 +305,7 @@ function calcForm(t){
 }
 function calcRun(t){
   const R=$('#calcRes');let out=[];
+  if(typeof XCALC!=='undefined'&&XCALC[t]){out=XCALC[t].run()||[];R.innerHTML=out.map(x=>`<p>${esc(TX(x))}</p>`).join('');return;}
   if(t==='fl'){
     const ty=$('#cType').value,d=num('cSize'),multi=$('#cNum').value==='m',hi=$('#cRisk').value==='h';
     if(d==null){R.textContent='';return;}
@@ -436,6 +439,6 @@ async function exportAnon(onlyBlob){
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close();});
-  const act={key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
+  const act={sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
 })();
