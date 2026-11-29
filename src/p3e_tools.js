@@ -76,6 +76,7 @@ function renderRoiList(ul){
     r.st=ellipseStats(r,vol);n++;
     const li=document.createElement('li'),v=VIEWS.find(x=>x.id===r.id);
     li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
+    li.querySelector('.del').insertAdjacentHTML('beforebegin','<button class="hist" type="button" title="Histogram" aria-label="Histogram">▥</button>');li.querySelector('.hist').onclick=()=>showHist('ell',r,`${TX('Elips')} ${i+1}`);
     li.querySelector('.go').textContent=`${TX('Elips')} ${i+1} · ${TX(v.name)} · ${TX('kesit '+(r.depth+1))} · ${r.st?(r.st.area).toFixed(1)+' mm² · '+statText(r.st,vol):''}`;
     li.querySelector('.go').onclick=()=>{S.main=r.id;S.full=false;S.c[v.d]=r.depth;layout();syncUI();requestRender();};
     li.querySelector('.del').onclick=()=>{s.rois.splice(i,1);renderRulers();requestRender();};
@@ -85,6 +86,7 @@ function renderRoiList(ul){
     sp.st=sphereStats(sp,vol);n++;
     const li=document.createElement('li');
     li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
+    li.querySelector('.del').insertAdjacentHTML('beforebegin','<button class="hist" type="button" title="Histogram" aria-label="Histogram">▥</button>');li.querySelector('.hist').onclick=()=>showHist('sph',sp,`${TX('Küre')} ${i+1}`);
     li.querySelector('.go').textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol)+petText(sp.st.pet):''}`;
     li.querySelector('.go').onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
     li.querySelector('.del').onclick=()=>{s.vois.splice(i,1);renderRulers();requestRender();};
@@ -285,7 +287,7 @@ $('#fps').onchange=()=>{if(cineT){toggleCine();toggleCine();}};
 function applySUV(vol,kg){
   const f=vol.suvPerKg*kg;
   vol.slope*=f;vol.icpt*=f;vol.hmin*=f;vol.hmax*=f;if(vol.wc!=null)vol.wc*=f;if(vol.ww!=null)vol.ww*=f;
-  vol.units='SUVbw';vol.suv=true;vol.suvKg=kg;vol.suvPerKg=null;vol.lutKey='';
+  vol.units='SUVbw';vol.suv=true;vol.suvKg=kg;vol.suvPerKg=null;vol.lutKey='';vol.suvF=(vol.suvF||1)*f;
 }
 function updateKgUI(){
   const v=S.cur&&S.cur.vol,show=!!(v&&v.suvPerKg);$('#kgLbl').hidden=!show;

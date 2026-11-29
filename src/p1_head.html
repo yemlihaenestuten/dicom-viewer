@@ -331,6 +331,27 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .toolrow .brk{display:block;flex-basis:100%;height:0;margin:-4px 0}
   #homeBtn{margin-left:0}
 }
+
+/* ---- Diğer menüsü, anahtar görüntüler, hesaplayıcı, histogram ---- */
+.menu{position:fixed;z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:260px;max-width:min(360px,calc(100vw - 16px));box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.menu[hidden]{display:none!important}
+.menu button{font:inherit;color:var(--text);background:transparent;border:0;border-radius:6px;padding:8px 10px;text-align:start;cursor:pointer;min-height:36px}
+.menu button:hover,.menu button:focus-visible{background:#1a2229}
+.menuhint{margin:4px 10px 4px;font-size:11px;color:var(--mute)}
+.keylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}
+.keyitem{display:flex;flex-direction:column;gap:4px;font-size:12px;position:relative}
+.keyitem img{width:100%;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#000}
+.keyitem .del{position:absolute;top:4px;inset-inline-end:4px;min-height:22px;padding:0 6px}
+.calcbody{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.calcbody .cf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.calcbody input[type=number]{width:110px}
+.calcres{border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:40px}
+.calcres p{margin:4px 0}
+.calcres p:first-child{font-weight:600;color:var(--accent)}
+.pklist{display:flex;flex-direction:column;gap:6px}
+.pklist .btn{justify-content:flex-start;text-align:start}
+.histcv{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+#rulerList .hist{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:2px 6px}#rulerList .hist:hover{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -387,6 +408,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
       <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
       <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
       <button class="btn tool" data-tool="grow" aria-pressed="false" title="Kısayol: H">Hacim</button>
+      <button class="btn tool" data-tool="spine" aria-pressed="false" title="Kısayol: V">Omurga</button>
       <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
       <button class="btn tool" data-tool="erase" aria-pressed="false" title="Kısayol: X">Silgi</button>
       <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
@@ -401,8 +423,20 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
     <button class="btn" id="pngBtn" type="button">PNG</button>
     <button class="btn" id="repBtn" type="button">Rapor</button>
+    <button class="btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">Diğer ▾</button>
   </div>
 </nav>
+<div class="menu" id="moreMenu" role="menu" hidden>
+  <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
+  <button type="button" role="menuitem" data-a="keydl">Anahtar görüntüleri PNG olarak indir</button>
+  <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
+  <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
+  <button type="button" role="menuitem" data-a="sub">Çıkarma görüntüsü (ana − kaplama)</button>
+  <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
+  <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar</button>
+  <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
+  <p class="menuhint">Pencere kısayolları (BT): 1 akciğer · 2 mediasten · 3 kemik · 4 beyin · 5 batın · 6 karaciğer</p>
+</div>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
   <div class="grp wl">
     <label>Ön ayar <select id="preset"></select></label>

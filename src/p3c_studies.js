@@ -160,7 +160,7 @@ function selectCell(i){
 function stepCell(d){const c=S.grid.cells[S.grid.sel];if(c&&c.vol)setCellK(c,c.k+d);}
 function setCellK(c,k){
   c.k=clamp(k,0,c.vol.nz-1);
-  if(S.grid.sync)S.grid.cells.forEach(o=>{if(o!==c&&o.vol&&parallel(c.vol,o.vol))o.k=kFrom(c.vol,c.k,o.vol);});
+  if(S.grid.sync)S.grid.cells.forEach(o=>{if(o!==c&&o.vol&&parallel(c.vol,o.vol))o.k=kSync(c,o);});
   if(c===S.grid.cells[S.grid.sel]){S.c[2]=c.k;renderTags();}
   requestRender();
 }
@@ -293,7 +293,7 @@ function bindTile(c,i){
     cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){c.tmp=null;drag={mode:'pinch',d0:pd(),z0:c.zoom};return;}
     let tool=e.button===2?'wl':e.button===1?'pan':S.tool;
-    if(e.button===0&&['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl'].includes(tool)){openInMPR(i);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');if(tool==='pen'){S.main='ax';layout();}e.preventDefault();return;}
+    if(e.button===0&&['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl','spine'].includes(tool)){openInMPR(i);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');if(tool==='pen'){S.main='ax';layout();}e.preventDefault();return;}
     if(tool==='cross'||tool==='mark'||tool==='align'||tool==='ell'||tool==='sph'||tool==='pen')tool='scroll';
     drag={mode:tool,x:e.clientX,y:e.clientY,ww:S.ww,wl:S.wl,px:c.panx,py:c.pany,k:c.k};
     if(tool==='mag'){const r=cv.getBoundingClientRect(),k=cv.width/r.width;c.lens={at:[(e.clientX-r.left)*k,(e.clientY-r.top)*k],touch:e.pointerType==='touch'};requestRender();}

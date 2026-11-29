@@ -117,6 +117,7 @@ function drawRad(v,ctx,vol,g,T,dpr){
       const bx=txt?(b[0]<a[0]?tx-20*dpr:tx+ctx.measureText(txt).width+6*dpr):b[0]+6*dpr;xBtn(v,ctx,bx,Y,dpr,del);
       const tw=txt?ctx.measureText(txt).width:0;v.shapes.push({test:(PX,PY)=>segsTest(segs,8*dpr)(PX,PY)||(txt&&PX>=tx-3*dpr&&PX<=tx+tw+3*dpr&&PY>=Y-12*dpr&&PY<=Y+4*dpr),del});}
   });
+  drawSpine(v,ctx,vol,T,dpr);
   ctx.restore();
 }
 function renameRecs(s){(s.recs||[]).forEach((o,i)=>{o.name='L'+(i+1);});}
@@ -196,7 +197,8 @@ function renderRadList(ul){
     add(`${TX('Not')} · ${TX(v.name)} · ${TX('kesit '+(o.depth+1))}${o.text?' · '+o.text:''}`,()=>go(o),()=>{rmFrom(s.notes,o);renderRulers();requestRender();});});
   (s.grows||[]).forEach(o=>{
     add(`${o.name} · ${growText(o)}`,()=>{S.c=[...o.seed];syncUI();requestRender();},()=>{rmFrom(s.grows,o);if(o.roi)delUserRoi(o.roi);renderRulers();requestRender();});});
-  renderRecist();
+  (s.spine||[]).forEach(o=>{add(`${TX('Omur')} ${o.name} · ${TX('kesit '+(o.c[2]+1))}`,()=>{S.c=[...o.c];syncUI();requestRender();},()=>{rmFrom(s.spine,o);renderRulers();requestRender();});});
+  renderRecist();renderKeys();
   return n;
 }
 /* RECIST 1.1 özeti: her seride uzun çap toplamı, başlangıca ve en düşüğe (nadir) göre değişim */

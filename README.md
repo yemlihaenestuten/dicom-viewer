@@ -56,6 +56,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 - Cetvel, işaret, elips ve küre ölçümü (ortalama, standart sapma, en düşük, en yüksek, alan, hacim)
 - Radyoloji araçları: döndürme ve aynalama, açı ve Cobb açısı, RECIST ile lezyon takibi, ok ve not, büyüteç, tek tıkla lezyon hacmi (3B bölge büyütme), eğik kesit
+- Diğer menüsü: BT pencere kısayolları, çıkarma görüntüsü, kalibrasyon, anahtar görüntü, önceki tetkikle karşılaştırma, hesaplayıcılar (Fleischner, Lung-RADS, sürrenal yıkanma, kardiyotorasik oran), anonim DICOM dışa aktarma, omurga numaralama ve bölge histogramı
 
 **PET**
 
@@ -151,6 +152,7 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 
 - Ruler, markers, ellipse and sphere measurements (mean, standard deviation, minimum, maximum, area, volume)
 - Radiology tools: rotation and flipping, angle and Cobb angle, RECIST lesion follow-up, arrow notes, magnifier, one-click lesion volume (3D region growing), oblique slices
+- More menu: CT window shortcuts, subtraction image, calibration, key images, comparison with a prior study, calculators (Fleischner, Lung-RADS, adrenal washout, cardiothoracic ratio), anonymised DICOM export, spine labelling and region histograms
 
 **PET**
 
@@ -246,6 +248,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 - 标尺、标记、椭圆和球体测量（平均值、标准差、最小值、最大值、面积、体积）
 - 放射学工具：旋转和翻转、角度与 Cobb 角、RECIST 病灶随访、箭头注释、放大镜、一键病灶体积（3D 区域生长）、斜位层面
+- 更多菜单：CT 窗口快捷键、减影图像、校准、关键图像、与既往检查比较、计算器（Fleischner、Lung-RADS、肾上腺廓清、心胸比）、匿名 DICOM 导出、脊柱编号和区域直方图
 
 **PET**
 
@@ -341,6 +344,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 - रूलर, चिह्न, दीर्घवृत्त और गोला माप (औसत, मानक विचलन, न्यूनतम, अधिकतम, क्षेत्रफल, आयतन)
 - रेडियोलॉजी उपकरण: घुमाना और पलटना, कोण और कॉब कोण, RECIST घाव अनुवर्तन, तीर नोट, आवर्धक, एक क्लिक में घाव आयतन (3D क्षेत्र वृद्धि), तिरछी स्लाइस
+- अधिक मेनू: CT विंडो शॉर्टकट, घटाव छवि, अंशांकन, मुख्य छवियाँ, पिछले अध्ययन से तुलना, कैलकुलेटर (Fleischner, Lung-RADS, अधिवृक्क वॉशआउट, कार्डियोथोरेसिक अनुपात), अनाम DICOM निर्यात, मेरुदंड क्रमांकन और क्षेत्र हिस्टोग्राम
 
 **PET**
 
@@ -436,6 +440,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 - Regla, marcadores y mediciones con elipse y esfera (media, desviación estándar, mínimo, máximo, área, volumen)
 - Herramientas de radiología: giro y volteo, ángulo y ángulo de Cobb, seguimiento de lesiones con RECIST, flechas con notas, lupa, volumen de lesión con un clic (crecimiento de región 3D), cortes oblicuos
+- Menú Más: atajos de ventana de TC, imagen de sustracción, calibración, imágenes clave, comparación con estudio previo, calculadoras (Fleischner, Lung-RADS, lavado suprarrenal, índice cardiotorácico), exportación de DICOM anonimizado, numeración de la columna e histogramas de región
 
 **PET**
 
@@ -533,6 +538,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 - مسطرة وعلامات وقياس بالقطع الناقص والكرة (المتوسط، الانحراف المعياري، الأدنى، الأعلى، المساحة، الحجم)
 - أدوات الأشعة: التدوير والقلب، الزاوية وزاوية كوب، متابعة الآفات بـ RECIST، أسهم مع ملاحظات، مكبّر، حجم الآفة بنقرة واحدة (نمو منطقة ثلاثي الأبعاد)، مقاطع مائلة
+- قائمة المزيد: اختصارات نافذة CT، صورة الطرح، المعايرة، الصور الرئيسية، المقارنة بدراسة سابقة، الحاسبات (Fleischner وLung-RADS وغسيل الكظر والنسبة القلبية الصدرية)، تصدير DICOM مجهول الهوية، ترقيم العمود الفقري ومخططات توزيع المنطقة
 
 **PET**
 
@@ -634,6 +640,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 - Règle, repères et mesures par ellipse et sphère (moyenne, écart type, minimum, maximum, surface, volume)
 - Outils de radiologie : rotation et retournement, angle et angle de Cobb, suivi des lésions RECIST, flèches annotées, loupe, volume lésionnel en un clic (croissance de région 3D), coupes obliques
+- Menu Plus : raccourcis de fenêtre TDM, image de soustraction, étalonnage, images clés, comparaison avec un examen antérieur, calculateurs (Fleischner, Lung-RADS, lavage surrénalien, index cardiothoracique), export DICOM anonymisé, numérotation du rachis et histogrammes de région
 
 **TEP**
 
@@ -729,6 +736,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 - Régua, marcadores e medições com elipse e esfera (média, desvio padrão, mínimo, máximo, área, volume)
 - Ferramentas de radiologia: rotação e espelhamento, ângulo e ângulo de Cobb, acompanhamento de lesões RECIST, setas com notas, lupa, volume da lesão com um clique (crescimento de região 3D), cortes oblíquos
+- Menu Mais: atalhos de janela de TC, imagem de subtração, calibração, imagens-chave, comparação com exame anterior, calculadoras (Fleischner, Lung-RADS, washout adrenal, índice cardiotorácico), exportação de DICOM anonimizado, numeração da coluna e histogramas de região
 
 **PET**
 
@@ -824,6 +832,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 - Линейка, метки, измерения эллипсом и сферой (среднее, стандартное отклонение, минимум, максимум, площадь, объём)
 - Инструменты для радиологии: поворот и отражение, угол и угол Кобба, наблюдение очагов по RECIST, стрелки с заметками, лупа, объём очага одним щелчком (3D-наращивание области), наклонные срезы
+- Меню «Ещё»: клавиши окон КТ, вычитание, калибровка, ключевые изображения, сравнение с предыдущим исследованием, калькуляторы (Fleischner, Lung-RADS, вымывание надпочечника, кардиоторакальный индекс), экспорт анонимного DICOM, нумерация позвоночника и гистограммы областей
 
 **ПЭТ**
 
@@ -919,6 +928,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 - Lineal, Markierungen sowie Ellipsen- und Kugelmessung (Mittelwert, Standardabweichung, Minimum, Maximum, Fläche, Volumen)
 - Radiologie-Werkzeuge: Drehen und Spiegeln, Winkel und Cobb-Winkel, RECIST-Läsionsverlauf, Pfeile mit Notizen, Lupe, Läsionsvolumen per Klick (3D-Regionenwachstum), Schrägschichten
+- Menü Weitere: CT-Fenstertasten, Subtraktionsbild, Kalibrierung, Schlüsselbilder, Vergleich mit Voruntersuchung, Rechner (Fleischner, Lung-RADS, Nebennieren-Washout, kardiothorakaler Quotient), Export als anonymisiertes DICOM, Wirbelsäulen-Nummerierung und Regionshistogramme
 
 **PET**
 
@@ -1014,6 +1024,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 - 定規、マーカー、楕円と球による計測（平均、標準偏差、最小、最大、面積、体積）
 - 放射線科ツール：回転と反転、角度と Cobb 角、RECIST による病変の経過観察、矢印メモ、ルーペ、ワンクリックの病変体積（3D 領域拡張）、斜位断面
+- その他メニュー：CT ウィンドウのショートカット、サブトラクション画像、較正、キー画像、前回検査との比較、計算ツール（Fleischner、Lung-RADS、副腎ウォッシュアウト、心胸郭比）、匿名化 DICOM のエクスポート、脊椎の番号付け、領域ヒストグラム
 
 **PET**
 
@@ -1111,6 +1122,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 - خط‌کش، نشانه‌گذاری و اندازه‌گیری با بیضی و کره (میانگین، انحراف معیار، کمینه، بیشینه، مساحت، حجم)
 - ابزارهای رادیولوژی: چرخش و قرینه، زاویه و زاویه کاب، پیگیری ضایعه با RECIST، پیکان با یادداشت، ذره‌بین، حجم ضایعه با یک کلیک (رشد ناحیه سه‌بعدی)، برش مایل
+- منوی بیشتر: میان‌برهای پنجره سی‌تی، تصویر تفریقی، کالیبراسیون، تصاویر کلیدی، مقایسه با بررسی قبلی، محاسبه‌گرها (Fleischner، Lung-RADS، شست‌وشوی آدرنال، نسبت قلبی‌قفسه‌ای)، خروجی DICOM بی‌نام، شماره‌گذاری ستون فقرات و هیستوگرام ناحیه
 
 **PET**
 
@@ -1212,6 +1224,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 - 자, 마커, 타원 및 구 측정(평균, 표준편차, 최소, 최대, 면적, 체적)
 - 영상의학 도구: 회전과 반전, 각도와 Cobb 각, RECIST 병변 추적, 화살표 메모, 돋보기, 한 번 클릭으로 병변 체적(3D 영역 확장), 사선 단면
+- 더 보기 메뉴: CT 창 단축키, 감산 영상, 보정, 주요 영상, 이전 검사와 비교, 계산기(Fleischner, Lung-RADS, 부신 세척률, 심흉곽비), 익명화 DICOM 내보내기, 척추 번호 매기기, 영역 히스토그램
 
 **PET**
 
@@ -1307,6 +1320,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 - Righello, marcatori e misure con ellisse e sfera (media, deviazione standard, minimo, massimo, area, volume)
 - Strumenti di radiologia: rotazione e riflessione, angolo e angolo di Cobb, follow-up delle lesioni RECIST, frecce con note, lente, volume della lesione con un clic (region growing 3D), strati obliqui
+- Menu Altro: scorciatoie finestra TC, immagine di sottrazione, calibrazione, immagini chiave, confronto con esame precedente, calcolatori (Fleischner, Lung-RADS, washout surrenalico, indice cardiotoracico), esportazione DICOM anonimizzato, numerazione della colonna e istogrammi di regione
 
 **PET**
 
@@ -1402,6 +1416,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 - Linijka, znaczniki oraz pomiary elipsą i kulą (średnia, odchylenie standardowe, minimum, maksimum, pole, objętość)
 - Narzędzia radiologiczne: obrót i odbicie, kąt i kąt Cobba, obserwacja zmian według RECIST, strzałki z notatkami, lupa, objętość zmiany jednym kliknięciem (rozrost obszaru 3D), warstwy skośne
+- Menu Więcej: skróty okna TK, obraz subtrakcyjny, kalibracja, obrazy kluczowe, porównanie z poprzednim badaniem, kalkulatory (Fleischner, Lung-RADS, wypłukiwanie nadnercza, wskaźnik sercowo-płucny), eksport zanonimizowanego DICOM, numeracja kręgosłupa i histogramy obszaru
 
 **PET**
 
@@ -1497,6 +1512,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 - Лінійка, мітки, вимірювання еліпсом і сферою (середнє, стандартне відхилення, мінімум, максимум, площа, об'єм)
 - Інструменти для радіології: поворот і віддзеркалення, кут і кут Кобба, спостереження вогнищ за RECIST, стрілки з нотатками, лупа, об'єм вогнища одним клацанням (3D-нарощування ділянки), похилі зрізи
+- Меню «Ще»: клавіші вікон КТ, віднімання, калібрування, ключові зображення, порівняння з попереднім дослідженням, калькулятори (Fleischner, Lung-RADS, вимивання наднирника, кардіоторакальний індекс), експорт анонімного DICOM, нумерація хребта і гістограми ділянок
 
 **ПЕТ**
 
@@ -1592,6 +1608,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 - Xətkeş, işarələr, ellips və kürə ölçməsi (orta, standart sapma, minimum, maksimum, sahə, həcm)
 - Radiologiya alətləri: döndərmə və əks etdirmə, bucaq və Cobb bucağı, RECIST ilə lezyaların izlənməsi, qeydli oxlar, böyüdücü, bir kliklə lezya həcmi (3D bölgə böyütmə), əyri kəsik
+- Digər menyusu: KT pəncərə qısayolları, çıxma şəkli, kalibrləmə, əsas şəkillər, əvvəlki müayinə ilə müqayisə, hesablayıcılar (Fleischner, Lung-RADS, böyrəküstü vəzi yuyulması, kardiotorakal nisbət), anonim DICOM ixracı, onurğa nömrələnməsi və bölgə histoqramı
 
 **PET**
 

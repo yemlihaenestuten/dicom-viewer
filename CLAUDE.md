@@ -8,7 +8,7 @@ Kaynak `src/` altındaki parçalardır. Çıktı depo köküne yazılır (Pages 
     python3 tools/make_site.py V.2 https://yemlihaenestuten.github.io/dicom-viewer/
     python3 tools/make_readme.py https://yemlihaenestuten.github.io/dicom-viewer/ V.n
 
-`make_site.py` parçaları sırayla birleştirir (p1_head.html, p0b_i18n_more.js, p0_i18n.js, p0c_v7.js, p2a_dicom.js, p2c_jpx.js, p2d_codecs.js, p2b_volume.js, p3a_core.js, p3b_ui.js, p3c_studies.js, p3e_tools.js, p3f_rt2.js, p3g_rad.js, p3d_update.js, p4_tail.html), sürümü `VER` sabitine yazar ve `index.html`, `DICOM_Goruntuleyici.html`, `version.json`, `sw.js`, `manifest.webmanifest`, simgeleri üretir. Kök dizindeki bu dosyalara elle dokunma, `src/` değiştirip yeniden derle.
+`make_site.py` parçaları sırayla birleştirir (p1_head.html, p0b_i18n_more.js, p0_i18n.js, p0c_v7.js, p2a_dicom.js, p2c_jpx.js, p2d_codecs.js, p2b_volume.js, p3a_core.js, p3b_ui.js, p3c_studies.js, p3e_tools.js, p3f_rt2.js, p3g_rad.js, p3h_rad2.js, p3d_update.js, p4_tail.html), sürümü `VER` sabitine yazar ve `index.html`, `DICOM_Goruntuleyici.html`, `version.json`, `sw.js`, `manifest.webmanifest`, simgeleri üretir. Kök dizindeki bu dosyalara elle dokunma, `src/` değiştirip yeniden derle.
 Sürüm yayınlama: derle, commit, push. İsteğe bağlı olarak `gh release create V.n DICOM_Goruntuleyici.html --latest` ile release açılır. README ve depo açıklamasındaki indirme bağlantısı `indir.html` (kaynağı `src/indir.html`): sitedeki güncel dosyayı `DICOM GÖRÜNTÜLEYİCİ_GG.AA.YYYY_V.n.html` adıyla indirir. GitHub release dosya adındaki Türkçe harfleri ve boşlukları sildiği için release bağlantısı kullanılmaz. `sw.js` içindeki sürüm değiştiği için tarayıcılar yeni sürümü algılar. Programdaki Güncelle düğmesi `version.json` ile `VER` değerini karşılaştırır.
 
 ## Kurallar (kullanıcının kalıcı istekleri)
@@ -54,6 +54,13 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 - Eğik kesit (`obl`, `S.obl` derece): koronal ve sagittal düzlem aksiyel düzlemde çapraz noktası etrafında döner. Düzlem eşlemesi `planeMap` (füzyon kaplaması da bunu kullanır), çizim `renderOblique`, voksel `oblVox`. Eğikteyken koronal/sagittalde düzlem ölçümleri (cetvel, elips, açı, RECIST, not, kalem) engellenir, işaret ve küre çalışır.
 - Kısayollar: Q açı, J Cobb, L RECIST, T not, B büyüteç, H hacim, O eğik, X silgi, D kalem. Gantri açı skalası düğmesinin adı "Gantri".
 - Testler (yerel): 8 yön × 3 görünümde piksel eşleme ve ters dönüşüm birebir, açı/Cobb/RECIST sayısal, PET hacmi 67,58 cm³ (eşik sayımıyla aynı), eğik kesit örneklemesi birebir.
+
+## V.7 radyoloji araçları 2 (`p3h_rad2.js`)
+- Araç düğmeleri tekrar basınca kapanır (varsayılan Çapraz araca döner). Diğer açılır/kapanır düğmeler de aynı mantıkta.
+- `#moreBtn` "Diğer ▾" menüsü (`#moreMenu`): anahtar görüntü (`S.keys`, ad gösterimde `keyName()` ile dile göre kurulur), anahtar görüntüleri PNG, önceki tetkikle karşılaştır (`startCompare`, 1×2 ızgara, `S.cmp`, kesit eşleme `kSync` ve elle eşleme `alignCompare`), çıkarma (`makeSubtraction`, ana − füzyon kaplaması, `derived` seri), cetvelle kalibrasyon (`calibrate`, son aksiyel/ızgara cetveli), hesaplayıcılar (`calcWin`: Fleischner 2017, Lung-RADS v2022 yalnız başlangıç, sürrenal mutlak/göreli yıkanma, kardiyotorasik oran), anonim DICOM (ZIP).
+- Anonim DICOM (`exportAnon`): ham baytlar bellekte tutulmadığı için görüntü verisinden ve `COPY_TAGS` listesindeki standart etiketlerden açık VR little endian yeni dosyalar yazılır. Yeni UID'ler (2.25), hasta adı ANONIM, rastgele ANON kimlik, doğum tarihi boş, kurum/hekim yazılmaz. PET'te `vol.suvF` ile ham Bq/ml geri yazılır, elle girilen kilo (0010,1030) olarak eklenir, radyofarmasötik dizisi korunur. RTSTRUCT, RTPLAN, RTDOSE ve türetilmiş seriler aktarılmaz. ZIP sıkıştırmasız (store) yazılır. Geri yükleme testinde voksel farkı 0.
+- Pencere kısayolları 1-6 (BT): akciğer, mediasten, kemik, beyin, batın, karaciğer. Omurga aracı (V): `s.spine`, sıra C1-S1, yön hasta z koordinatına göre. Elips/küre listesinde ▥ histogram (`showHist`).
+- Yeni pencereler `mkWin()` ile JS'ten kurulur; metinleri Türkçe yazılır, gözlemci `EXACT` satırlarıyla çevirir. `applyLang` artık ölçüm listesini de yeniden çizer.
 
 ## Sıradaki işler
 - Yüklemeyi daha da hızlandırma: Web Worker ile çözme, ZIP için yerleşik DecompressionStream.

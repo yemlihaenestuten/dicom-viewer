@@ -134,7 +134,7 @@ function renderRulers(){
   });
   renderRoiList(ul);
 }
-$('#mkClear').onclick=()=>{const s=S.cur;s.markers.length=0;s.rulers.length=0;s.trul=[];s.rois=[];s.vois=[];s.angs=[];s.recs=[];s.notes=[];(s.grows||[]).forEach(o=>{if(o.roi)delUserRoi(o.roi);});s.grows=[];VIEWS.forEach(v=>v.rtmp=null);renderMarks();renderRulers();requestRender();};
+$('#mkClear').onclick=()=>{const s=S.cur;s.markers.length=0;s.rulers.length=0;s.trul=[];s.rois=[];s.vois=[];s.angs=[];s.recs=[];s.notes=[];s.spine=[];(s.grows||[]).forEach(o=>{if(o.roi)delUserRoi(o.roi);});s.grows=[];VIEWS.forEach(v=>v.rtmp=null);renderMarks();renderRulers();requestRender();};
 $('#mkCopy').onclick=async()=>{
   const vol=S.cur.vol,rows=['# '+SIGN.full+' · '+VER,'ad,i,j,k,x_mm,y_mm,z_mm,deger,bindirme_degeri'];
   S.cur.markers.forEach(m=>{const ov=ovValueAt(m.c);rows.push([`"${m.name.replace(/"/g,'""')}"`,...m.c,(m.c[0]*vol.sx).toFixed(2),(m.c[1]*vol.sy).toFixed(2),(m.c[2]*vol.sz).toFixed(2),fmt(volAt(vol,m.c)),ov==null?'':fmt(ov)].join(','));});
@@ -204,6 +204,7 @@ VIEWS.forEach(v=>{
     if(tool==='obl'){if(v.id==='ax')oblFromPointer(v,e);else setStatus('Eğik açıyı aksiyel görünümde sürükleyerek ayarlayın.');}
     if(tool==='mag'){v.lens={at:cvXY(v,e),touch:e.pointerType==='touch'};requestRender();}
     if(tool==='grow'){const p=pick(v,e);if(p)growAt(p.c);}
+    if(tool==='spine'){const p=pick(v,e);if(p)spineAdd(p.c);}
     if(tool==='ang'||tool==='cobb'||tool==='rec'||tool==='note')radDown(v,e,tool);
     if(tool==='cross'||tool==='mark')pointAction(v,e,tool==='mark');
     if(tool==='ruler'){const p=pickF(v,e);if(p){v.tmp={id:v.id,depth:S.c[v.d],a:[p.u,p.w],b:[p.u,p.w]};requestRender();}}
@@ -272,7 +273,7 @@ function setTool(t){
   S.tool=t;document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
   /* çizim araçları 3 kesit görünümünde çalışır: ızgaradaysa seçili kutunun serisi 3 kesitte açılır */
   VIEWS.forEach(v=>{v.rtmp=null;v.lens=null;});
-  if(['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl'].includes(t)&&S.mode==='grid'&&S.grid){const c=S.grid.cells[S.grid.sel];if(c&&c.vol){openInMPR(S.grid.sel);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');}}
+  if(['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl','spine'].includes(t)&&S.mode==='grid'&&S.grid){const c=S.grid.cells[S.grid.sel];if(c&&c.vol){openInMPR(S.grid.sel);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');}}
   if(t==='pen'&&S.mode==='mpr'&&S.main!=='ax'){S.main='ax';layout();}
 }
 function cvXY(v,e){const r=v.cv.getBoundingClientRect(),k=v.cv.width/r.width;return [(e.clientX-r.left)*k,(e.clientY-r.top)*k];}
@@ -280,7 +281,8 @@ function eraseAt(v,e){
   const [X,Y]=cvXY(v,e),sh=(v.shapes||[]).slice().reverse().find(o=>!o.dead&&o.test(X,Y));
   if(!sh)return false;sh.dead=true;sh.del();requestRender();return true;
 }
-document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+/* seçili araca tekrar basınca kapanır, varsayılan Çapraz araca dönülür */
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{const t=b.dataset.tool;setTool(S.tool===t&&t!=='cross'?'cross':t);});
 const touchUI=matchMedia('(pointer:coarse)').matches;
 $('#lite').checked=touchUI;
 $('#advBtn').onclick=()=>{const o=$('#adv').classList.toggle('open');$('#advBtn').setAttribute('aria-expanded',o);$('#advBtn').classList.toggle('on',o);try{localStorage.setItem('dicomAdvOpen',o?'1':'0');}catch(_){}};
@@ -293,7 +295,7 @@ $('#wwN').onchange=e=>setWL(+e.target.value||1,S.wl);$('#wlN').onchange=e=>setWL
 $('#inv').onchange=e=>{S.invert=e.target.checked;requestRender();};
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
-  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen',x:'erase',q:'ang',j:'cobb',l:'rec',t:'note',b:'mag',h:'grow',o:'obl'};
+  const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen',x:'erase',q:'ang',j:'cobb',l:'rec',t:'note',b:'mag',h:'grow',o:'obl',v:'spine'};
   if(m[k]){if(k==='a'&&$('#alignBtn').hidden)return;setTool(m[k]);}
   else if(k==='i'){S.invert=!S.invert;$('#inv').checked=S.invert;requestRender();}
   else if(k===' '){e.preventDefault();toggleCine();}
