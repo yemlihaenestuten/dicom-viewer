@@ -20,7 +20,7 @@
 
 Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.
 
-**Desteklenen platformlar:** Windows, macOS, Android, iPhone ve iPad. Chrome, Safari, Edge ve Firefox.
+**Desteklenen platformlar:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone ve iPad. Chrome, Safari, Edge ve Firefox.
 
 ### Nasıl açılır
 
@@ -71,7 +71,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.
 
-**Supported platforms:** Windows, macOS, Android, iPhone and iPad. Chrome, Safari, Edge and Firefox.
+**Supported platforms:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone and iPad. Chrome, Safari, Edge and Firefox.
 
 ### Getting started
 
@@ -122,7 +122,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
-**支持的平台：** Windows、macOS、Android、iPhone 和 iPad。Chrome、Safari、Edge 和 Firefox。
+**支持的平台：** Windows、macOS、Linux、ChromeOS（Chromebook）、HarmonyOS、Android、iPhone 和 iPad。Chrome、Safari、Edge 和 Firefox。
 
 ### 使用方法
 
@@ -173,7 +173,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
-**समर्थित प्लेटफ़ॉर्म:** Windows, macOS, Android, iPhone और iPad। Chrome, Safari, Edge और Firefox।
+**समर्थित प्लेटफ़ॉर्म:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone और iPad। Chrome, Safari, Edge और Firefox।
 
 ### शुरुआत कैसे करें
 
@@ -224,7 +224,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
-**Plataformas compatibles:** Windows, macOS, Android, iPhone y iPad. Chrome, Safari, Edge y Firefox.
+**Plataformas compatibles:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone y iPad. Chrome, Safari, Edge y Firefox.
 
 ### Cómo empezar
 
@@ -277,7 +277,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
-**المنصات المدعومة:** Windows وmacOS وAndroid وiPhone وiPad. Chrome وSafari وEdge وFirefox.
+**المنصات المدعومة:** Windows وmacOS وLinux وChromeOS (Chromebook) وHarmonyOS وAndroid وiPhone وiPad. Chrome وSafari وEdge وFirefox.
 
 ### طريقة البدء
 
@@ -334,7 +334,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
-**Plateformes prises en charge :** Windows, macOS, Android, iPhone et iPad. Chrome, Safari, Edge et Firefox.
+**Plateformes prises en charge :** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone et iPad. Chrome, Safari, Edge et Firefox.
 
 ### Prise en main
 
@@ -385,7 +385,7 @@ Contact et commentaires : yemlihaenestutenwork@gmail.com
 
 Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
-**Plataformas compatíveis:** Windows, macOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
+**Plataformas compatíveis:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
 
 ### Como começar
 
@@ -436,7 +436,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
-**Поддерживаемые платформы:** Windows, macOS, Android, iPhone и iPad. Chrome, Safari, Edge и Firefox.
+**Поддерживаемые платформы:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone и iPad. Chrome, Safari, Edge и Firefox.
 
 ### Начало работы
 
@@ -487,7 +487,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
-**Unterstützte Plattformen:** Windows, macOS, Android, iPhone und iPad. Chrome, Safari, Edge und Firefox.
+**Unterstützte Plattformen:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone und iPad. Chrome, Safari, Edge und Firefox.
 
 ### Erste Schritte
 
@@ -538,7 +538,7 @@ Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com
 
 CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
-**対応環境：** Windows、macOS、Android、iPhone、iPad。Chrome、Safari、Edge、Firefox。
+**対応環境：** Windows、macOS、Linux、ChromeOS（Chromebook）、HarmonyOS、Android、iPhone、iPad。Chrome、Safari、Edge、Firefox。
 
 ### 使い始め方
 
@@ -591,7 +591,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
-**سکوهای پشتیبانی‌شده:** Windows، macOS، Android، iPhone و iPad. Chrome، Safari، Edge و Firefox.
+**سکوهای پشتیبانی‌شده:** Windows، macOS، Linux، ChromeOS (Chromebook)، HarmonyOS، Android، iPhone و iPad. Chrome، Safari، Edge و Firefox.
 
 ### شروع کار
 
@@ -648,7 +648,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
-**지원 플랫폼:** Windows, macOS, Android, iPhone, iPad. Chrome, Safari, Edge, Firefox.
+**지원 플랫폼:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone, iPad. Chrome, Safari, Edge, Firefox.
 
 ### 시작하기
 
@@ -699,7 +699,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
-**Piattaforme supportate:** Windows, macOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
+**Piattaforme supportate:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
 
 ### Come iniziare
 
@@ -750,7 +750,7 @@ Contatti e segnalazioni: yemlihaenestutenwork@gmail.com
 
 Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
-**Obsługiwane platformy:** Windows, macOS, Android, iPhone i iPad. Chrome, Safari, Edge i Firefox.
+**Obsługiwane platformy:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone i iPad. Chrome, Safari, Edge i Firefox.
 
 ### Pierwsze kroki
 
@@ -801,7 +801,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
-**Підтримувані платформи:** Windows, macOS, Android, iPhone та iPad. Chrome, Safari, Edge і Firefox.
+**Підтримувані платформи:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone та iPad. Chrome, Safari, Edge і Firefox.
 
 ### Початок роботи
 
@@ -852,7 +852,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
-**Dəstəklənən platformalar:** Windows, macOS, Android, iPhone və iPad. Chrome, Safari, Edge və Firefox.
+**Dəstəklənən platformalar:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone və iPad. Chrome, Safari, Edge və Firefox.
 
 ### Necə başlamalı
 
