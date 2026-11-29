@@ -300,7 +300,7 @@ function kgTarget(){
 }
 function updateKgUI(){
   const v=kgTarget();$('#kgLbl').hidden=!v;
-  if(v){$('#kgLbl').title=TX('Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin');if(v.suvKg&&document.activeElement!==$('#kgIn'))$('#kgIn').value=v.suvKg;}
+  if(v){$('#kgLbl').title=TX('Bu PET dosyasında hasta kilosu yok. SUV için kiloyu girin');if(document.activeElement!==$('#kgIn'))$('#kgIn').value=v.suvKg||'';}
 }
 $('#kgIn').onchange=e=>{
   const kg=+e.target.value,v=kgTarget();if(!(kg>0)||!v)return;

@@ -451,10 +451,11 @@ function drawPatInfo(ctx,s,W,H,dpr){
   if(l1)labelAt(ctx,l1,8*dpr,16*dpr,'#e8eef3',dpr);if(l2)labelAt(ctx,l2,8*dpr,32*dpr,'#b8c4ce',dpr);
   ctx.restore();
 }
-function setHideNames(h){
+function setHideNames(h,init){
   S.hideNames=!!h;try{localStorage.setItem('dicomHideNames',h?'1':'0');}catch(_){}
   const b=$('#phiBtn');b.setAttribute('aria-pressed',S.hideNames);b.textContent=TX(S.hideNames?'Adları göster':'Adları gizle');
-  const c=$('#hidePHI');if(c)c.checked=S.hideNames;
+  const c=$('#hidePHI');/* açılışta etiket kutusunun varsayılanı (işaretli) korunur; kullanıcı düğmeye basınca kutu düğmeyle eşlenir */
+  if(c)c.checked=init?(S.hideNames||c.checked):S.hideNames;
   renderTags();requestRender();
 }
 $('#phiBtn').onclick=()=>setHideNames(!S.hideNames);
@@ -514,5 +515,5 @@ addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&penUndo.length){e.preventDefault();$('#undoPenBtn').click();}
 });
-setHideNames(S.hideNames);
+setHideNames(S.hideNames,true);
 /* loadSample() en sonda p3d_update.js içinde çağrılır (tüm parçalar yüklendikten sonra) */
