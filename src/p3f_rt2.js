@@ -491,7 +491,7 @@ $('#repBtn').onclick=()=>{
       body+=tbl([TX('Açı'),''],(s.angs||[]).map(o=>{const g=geo[o.id](vol),x=o.type==='ang'?angle3(g,...o.pts):angleCobb(g,...o.pts);return [o.type==='ang'?TX('Açı'):'Cobb',`${x==null?'–':x.toFixed(1)+'°'} · ${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`];}));
       body+=tbl(['RECIST',''],(s.recs||[]).map(o=>{const g=geo[o.id](vol);return [o.name,`${mmFmt(vol,lenMM(g,o.long[0],o.long[1]))}${o.short?' × '+mmFmt(vol,lenMM(g,o.short[0],o.short[1])):''} · ${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`];}));
       body+=tbl([TX('Hacim'),''],(s.grows||[]).map(o=>[o.name,growText(o)]));
-      body+=tbl([TX('Omur'),''],(s.spine||[]).map(o=>[o.name,`${TX('kesit '+(o.c[2]+1))} · ${o.c.join(', ')}`]));
+      body+=tbl([TX('Omur'),''],spineSorted(s).map(o=>[o.name,`${TX('kesit '+(o.c[2]+1))} · ${o.c.join(', ')}`]));
       body+=tbl([TX('Not'),''],(s.notes||[]).filter(o=>o.text).map(o=>[`${TX(VIEWS.find(q=>q.id===o.id).name)} · ${TX('kesit '+(o.depth+1))}`,o.text]));
     }
     {const rr=recistRows();if(rr.length>1||(rr.length===1&&rr[0].n))body+=`<h2>${T_('Lezyon takibi (RECIST 1.1)')}</h2>`+tbl([TX('Tetkik'),TX('Lezyon'),TX('Uzun çap toplamı'),TX('Başlangıca göre'),TX('En düşüğe göre'),TX('Sonuç')],rr.map(r=>[(r.date?r.date+' · ':'')+shortName(r.s),String(r.n),r.sum.toFixed(1)+(r.mm?' mm':' px'),r.chB==null?'–':(r.chB>0?'+':'')+r.chB.toFixed(1)+' %',r.chN==null?'–':(r.chN>0?'+':'')+r.chN.toFixed(1)+' %',r.res]));}

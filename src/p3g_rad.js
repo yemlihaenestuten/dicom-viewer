@@ -176,9 +176,9 @@ function radUp(v){
     if(t.lesion.short&&lenMM(g,t.lesion.short[0],t.lesion.short[1])<1)t.lesion.short=null;
     v.rtmp=null;renderRulers();
   }else if(t.type==='note'){
-    v.rtmp=null;
-    let txt='';try{txt=window.prompt(TX('Not yazın (boş bırakılabilir):'),'')||'';}catch(_){}
-    t.text=txt.trim().slice(0,120);(s.notes=s.notes||[]).push(t);renderRulers();
+    v.rtmp=null;(s.notes=s.notes||[]).push(t);renderRulers();requestRender();
+    /* yazı sayfa içi pencereyle sorulur; boş bırakılırsa yalnız ok kalır */
+    askText('Not','Not yazın (boş bırakılabilir):','',false).then(txt=>{if(txt==null){rmFrom(s.notes,t);}else t.text=String(txt).trim().slice(0,120);renderRulers();requestRender();});
   }
   requestRender();
 }
@@ -197,7 +197,7 @@ function renderRadList(ul){
     add(`${TX('Not')} · ${TX(v.name)} · ${TX('kesit '+(o.depth+1))}${o.text?' · '+o.text:''}`,()=>go(o),()=>{rmFrom(s.notes,o);renderRulers();requestRender();});});
   (s.grows||[]).forEach(o=>{
     add(`${o.name} · ${growText(o)}`,()=>{S.c=[...o.seed];syncUI();requestRender();},()=>{rmFrom(s.grows,o);if(o.roi)delUserRoi(o.roi);renderRulers();requestRender();});});
-  (s.spine||[]).forEach(o=>{add(`${TX('Omur')} ${o.name} · ${TX('kesit '+(o.c[2]+1))}`,()=>{S.c=[...o.c];syncUI();requestRender();},()=>{rmFrom(s.spine,o);renderRulers();requestRender();});});
+  spineSorted(s).forEach(o=>{add(`${TX('Omur')} ${o.name} · ${TX('kesit '+(o.c[2]+1))}`,()=>{S.c=[...o.c];syncUI();requestRender();},()=>{if(rmFrom(s.spine,o)&&s.spineAnchor===o)s.spineAnchor=spineSorted(s)[0]||null;renderRulers();requestRender();});});
   renderRecist();renderKeys();
   return n;
 }

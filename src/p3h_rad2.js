@@ -58,14 +58,14 @@ async function makeSubtraction(){
 }
 
 /* --- 3) kalibrasyon: son cetvelin gerçek uzunluğuna göre piksel aralığı --- */
-function calibrate(){
+async function calibrate(){
   let vol,len=null;
   if(S.mode==='grid'){const c=S.grid.cells[S.grid.sel];if(!c||!c.vol)return;vol=c.vol;const r=(c.series.trul||[]).slice(-1)[0];if(r)len=Math.hypot((r.b[0]-r.a[0])*vol.sx,(r.b[1]-r.a[1])*vol.sy);}
   else{if(!S.cur)return;vol=S.cur.vol;const r=(S.cur.rulers||[]).filter(x=>x.id==='ax').slice(-1)[0];if(r)len=rulerLen('ax',vol,r);}
   if(!(len>0)){setStatus('Önce uzunluğu bilinen bir nesnenin üzerine aksiyel görünümde (ya da ızgara kutusunda) cetvel çizin.',true);return;}
   const cur=vol.psKnown?`${len.toFixed(2)} mm`:`${len.toFixed(1)} px`;
-  let ans='';try{ans=window.prompt(`${TX('Bu cetvelin gerçek uzunluğu (mm):')} (${cur})`,'')||'';}catch(_){}
-  const real=parseFloat(String(ans).replace(',','.'));if(!(real>0))return;
+  const ans=await askText('Cetvelle kalibre et',`${TX('Bu cetvelin gerçek uzunluğu (mm):')} (${TX('şu an')} ${cur})`,'',true);if(ans==null)return;
+  const real=parseFloat(String(ans).replace(',','.'));if(!(real>0)){setStatus('Geçerli bir uzunluk girin.',true);return;}
   const f=real/len;vol.sx*=f;vol.sy*=f;vol.psKnown=true;vol.cal=true;
   VIEWS.forEach(v=>{v.key='';});(S.grid.cells||[]).forEach(c=>{if(c.el)c.el.key='';});
   renderRulers();requestRender();
@@ -147,20 +147,57 @@ function showHist(kind,o,title){
   w.hidden=false;
 }
 
-/* --- 6) omurga numaralama --- */
+/* --- 6) omurga numaralama ---
+   Adlar tıklama sırasına göre değil, omurların hasta ekseninde (yukarıdan aşağı) sırasına göre verilir.
+   Bir etiketin adı sabittir (çapa); diğerleri ona göre numaralanır. Etikete tekrar tıklanınca adı değiştirilir. */
 const SPINE=['C1','C2','C3','C4','C5','C6','C7','T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5','S1'];
 function zOfVox(vol,c){const G=vol.geom;return G.hasPos?G.O[2]+G.r[2]*vol.sx*c[0]+G.c[2]*vol.sy*c[1]+G.n[2]*vol.sz*c[2]:c[2];}
-function spineAdd(c){
-  const s=S.cur;s.spine=s.spine||[];let idx;
-  if(!s.spine.length){
-    let ans='';try{ans=window.prompt(TX('İlk omurun adı (örneğin L5, T12, C2):'),'L5')||'';}catch(_){}
-    idx=SPINE.indexOf(ans.trim().toUpperCase());if(idx<0){if(ans)setStatus('Geçersiz omur adı. C1-C7, T1-T12, L1-L5 ya da S1 yazın.',true);return;}
-  }else{
-    const last=s.spine[s.spine.length-1],up=zOfVox(s.vol,c)>zOfVox(s.vol,last.c)+1e-6;
-    idx=SPINE.indexOf(last.name)+(up?-1:1);
-    if(idx<0||idx>=SPINE.length){setStatus('Omur sırası bitti. Yeni bir sıraya başlamak için etiketleri silin.',true);return;}
-  }
-  s.spine.push({c:[...c],name:SPINE[idx]});renderRulers();requestRender();
+function mmBetween(vol,a,b){const G=vol.geom,d=[0,1,2].map(i=>a[i]-b[i]);if(!G.hasPos)return Math.hypot(d[0]*vol.sx,d[1]*vol.sy,d[2]*vol.sz);
+  const P=x=>[0,1,2].map(q=>G.r[q]*vol.sx*x[0]+G.c[q]*vol.sy*x[1]+G.n[q]*vol.sz*x[2]),p=P(a),r=P(b);return Math.hypot(p[0]-r[0],p[1]-r[1],p[2]-r[2]);}
+/* sayfa içi seçim penceresi (tarayıcının prompt penceresi bazı ortamlarda engellenir) */
+function spinePick(title,cur){
+  return new Promise(res=>{
+    const w=mkWin('spineWin',title,560);w.querySelector('h2').textContent=TX(title);
+    w.querySelector('.sub').textContent=TX('Tıkladığınız omurun adını seçin. Diğer etiketler yukarı ve aşağı doğru sırayla numaralanır. Bir etiketin üzerine tıklayarak adını değiştirebilirsiniz.');
+    const b=w.querySelector('.wbody');b.innerHTML='';const g=document.createElement('div');g.className='spgrid';
+    let done=false;const fin=v=>{if(done)return;done=true;w.hidden=true;res(v);};
+    SPINE.forEach(n=>{const bt=document.createElement('button');bt.type='button';bt.className='btn'+(n===cur?' on':'');bt.textContent=n;bt.onclick=()=>fin(n);g.appendChild(bt);});
+    b.appendChild(g);w.querySelector('.wfoot .go').onclick=()=>fin(null);w.hidden=false;
+  });
+}
+/* her etiketin sıra numarası (idx) saklanır; ad SPINE[idx]. Silme diğer adları değiştirmez. */
+function spineSorted(s){const vol=s.vol;return (s.spine||[]).slice().sort((a,b)=>zOfVox(vol,b.c)-zOfVox(vol,a.c));}
+function spineApply(s){(s.spine||[]).forEach(o=>{o.name=SPINE[o.idx];});}
+function spineOk(s){return (s.spine||[]).every(o=>o.idx>=0&&o.idx<SPINE.length);}
+function spineInsert(s,o){
+  const vol=s.vol,L=spineSorted(s),z=zOfVox(vol,o.c);let p=0;while(p<L.length&&zOfVox(vol,L[p].c)>z)p++;
+  const up=L[p-1],lo=L[p],save=L.map(x=>x.idx);
+  if(up&&lo){
+    if(lo.idx-up.idx>1)o.idx=up.idx+1;
+    else{
+      /* boşluk yok: çapanın karşı tarafındaki etiketler bir kaydırılır */
+      const ar=s.spineAnchor?L.indexOf(s.spineAnchor):-1;
+      if(ar>=p){L.slice(0,p).forEach(x=>x.idx--);o.idx=lo.idx-1;}else{L.slice(p).forEach(x=>x.idx++);o.idx=up.idx+1;}
+    }
+  }else if(lo)o.idx=lo.idx-1;else o.idx=up.idx+1;
+  s.spine.push(o);
+  if(!spineOk(s)){rmFrom(s.spine,o);L.forEach((x,i)=>{x.idx=save[i];});return false;}
+  spineApply(s);return true;
+}
+async function spineAdd(c){
+  const s=S.cur;if(!s)return;s.spine=s.spine||[];const vol=s.vol;
+  s.spine.forEach(o=>{if(o.idx==null)o.idx=SPINE.indexOf(o.name);});
+  /* var olan bir etiketin yakınına tıklandıysa: adını değiştir, tüm dizi aynı miktarda kayar (boşluklar korunur) */
+  const near=s.spine.find(o=>mmBetween(vol,o.c,c)<8);
+  if(near){const n=await spinePick('Omur adını seçin',near.name);if(!n)return;
+    const d=SPINE.indexOf(n)-near.idx;s.spine.forEach(o=>{o.idx+=d;});
+    if(!spineOk(s)){s.spine.forEach(o=>{o.idx-=d;});setStatus('Bu adla diğer omurlar C1-S1 aralığının dışına çıkıyor.',true);return;}
+    s.spineAnchor=near;spineApply(s);renderRulers();requestRender();return;}
+  const o={c:[...c],name:'',idx:-1};
+  if(!s.spine.length){const n=await spinePick('İlk omuru seçin','L5');if(!n)return;o.idx=SPINE.indexOf(n);o.name=n;s.spine.push(o);s.spineAnchor=o;}
+  else if(!spineInsert(s,o)){setStatus('Omur sırası bitti (C1-S1). Daha fazla omur eklenemez.',true);return;}
+  renderRulers();requestRender();
+  setStatus(`${TX('Omur')} ${o.name}`);
 }
 function drawSpine(v,ctx,vol,T,dpr){
   const s=S.cur;(s.spine||[]).forEach(o=>{
@@ -168,8 +205,22 @@ function drawSpine(v,ctx,vol,T,dpr){
     const [u,w]=toUV(v.id,o.c,vol),[X,Y]=T.P(u+.5,w+.5);
     ctx.save();ctx.globalAlpha=1;ctx.strokeStyle='#9fe870';ctx.fillStyle='#9fe870';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.arc(X,Y,5*dpr,0,6.2832);ctx.stroke();
     labelAt(ctx,o.name,X+9*dpr,Y+4*dpr,'#9fe870',dpr);ctx.restore();
-    const del=()=>{if(rmFrom(s.spine,o)){renderRulers();}};xBtn(v,ctx,X+9*dpr+ctx.measureText(o.name).width+6*dpr,Y+4*dpr,dpr,del);
+    const del=()=>{if(rmFrom(s.spine,o)){if(s.spineAnchor===o)s.spineAnchor=spineSorted(s)[0]||null;renderRulers();}};xBtn(v,ctx,X+9*dpr+ctx.measureText(o.name).width+6*dpr,Y+4*dpr,dpr,del);
     v.shapes.push({test:(PX,PY)=>Math.hypot(PX-X,PY-Y)<9*dpr,del});
+  });
+}
+
+/* --- sayfa içi yazı girişi (not, kalibrasyon) --- */
+function askText(title,label,def,numeric){
+  return new Promise(res=>{
+    const w=mkWin('askWin',title,460);w.querySelector('h2').textContent=TX(title);w.querySelector('.sub').textContent='';
+    const b=w.querySelector('.wbody');b.innerHTML=`<label class="cf askf"><span></span><input type="${numeric?'number':'text'}" ${numeric?'step="any" min="0"':'maxlength="120"'}></label>`;
+    b.querySelector('span').textContent=TX(label);const inp=b.querySelector('input');inp.value=def||'';
+    let done=false;const fin=v=>{if(done)return;done=true;w.hidden=true;res(v);};
+    const foot=w.querySelector('.wfoot');foot.innerHTML='<button class="btn" type="button">İptal</button><button class="btn go" type="button">Tamam</button>';
+    foot.children[0].onclick=()=>fin(null);foot.children[1].onclick=()=>fin(inp.value);
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fin(inp.value);}else if(e.key==='Escape'){e.preventDefault();fin(null);}};
+    w.hidden=false;setTimeout(()=>inp.focus(),30);
   });
 }
 
