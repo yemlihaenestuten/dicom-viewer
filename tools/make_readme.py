@@ -13,7 +13,7 @@ RTL={'ar','fa'}
 L={}
 L['tr']=dict(name='Türkçe',title='DICOM Görüntüleyici',dl='İndir',
 intro='Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.',
-works='**Desteklenen platformlar:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone ve iPad. Chrome, Safari, Edge ve Firefox.',
+works='**Desteklenen platformlar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge ve Firefox.',
 h_open='Nasıl açılır',open=['Web adresinden doğrudan açılabilir: {url}','Ya da yukarıdaki **İndir** bağlantısıyla HTML dosyası indirilip tarayıcıda açılabilir. iPhone ve iPad\'de dosya Safari ile açılmalıdır.'],
 h_feat='Özellikler',feats=[
 'BT, MR, röntgen, PET ve RT DICOM dosyaları. ZIP, 7z ve klasör yükleme. Sıkıştırılmış JPEG, JPEG-LS ve JPEG 2000 görüntüler',
@@ -34,7 +34,7 @@ h_lic='Lisans',lic='[MIT Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 ç
 contact='İletişim ve geri bildirim: {mail}',by='Medikal Fizik Uzmanı Yemliha Enes Tüten tarafından geliştirilmiştir.')
 L['en']=dict(name='English',title='DICOM Viewer',dl='Download',
 intro='A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.',
-works='**Supported platforms:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone and iPad. Chrome, Safari, Edge and Firefox.',
+works='**Supported platforms:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge and Firefox.',
 h_open='Getting started',open=['Open it directly from the web address: {url}','Alternatively, download the HTML file with the **Download** link above and open it in a browser. On iPhone and iPad, open the file with Safari.'],
 h_feat='Features',feats=[
 'CT, MR, X-ray, PET and RT DICOM files. Loading from ZIP, 7z and folders. Compressed JPEG, JPEG-LS and JPEG 2000 images',
@@ -55,7 +55,7 @@ h_lic='License',lic='Released under the [MIT License](LICENSE). The JPEG 2000 de
 contact='Contact and feedback: {mail}',by='Developed by Medical Physicist Yemliha Enes Tüten.')
 L['zh']=dict(name='中文',title='DICOM 查看器',dl='下载',
 intro='一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。',
-works='**支持的平台：** Windows、macOS、Linux、ChromeOS（Chromebook）、HarmonyOS、Android、iPhone 和 iPad。Chrome、Safari、Edge 和 Firefox。',
+works='**支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。',
 h_open='使用方法',open=['可直接通过网址打开：{url}','也可以通过上方的**下载**链接下载 HTML 文件并在浏览器中打开。在 iPhone 和 iPad 上请使用 Safari 打开该文件。'],
 h_feat='功能',feats=[
 'CT、MR、X 射线、PET 和 RT DICOM 文件。支持 ZIP、7z 和文件夹加载。支持 JPEG、JPEG-LS 和 JPEG 2000 压缩图像',
@@ -76,7 +76,7 @@ h_lic='许可证',lic='本程序依据 [MIT 许可证](LICENSE) 发布。JPEG 20
 contact='联系与反馈：{mail}',by='由医学物理师 Yemliha Enes Tüten 开发。')
 L['hi']=dict(name='हिन्दी',title='DICOM व्यूअर',dl='डाउनलोड',
 intro='एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।',
-works='**समर्थित प्लेटफ़ॉर्म:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone और iPad। Chrome, Safari, Edge और Firefox।',
+works='**समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।',
 h_open='शुरुआत कैसे करें',open=['वेब पते से सीधे खोलें: {url}','या ऊपर दिए **डाउनलोड** लिंक से HTML फ़ाइल डाउनलोड करके ब्राउज़र में खोलें। iPhone और iPad पर फ़ाइल को Safari से खोलें।'],
 h_feat='विशेषताएँ',feats=[
 'CT, MR, एक्स-रे, PET और RT DICOM फ़ाइलें। ZIP, 7z और फ़ोल्डर से लोडिंग। संपीड़ित JPEG, JPEG-LS और JPEG 2000 छवियाँ',
@@ -97,7 +97,7 @@ h_lic='लाइसेंस',lic='[MIT लाइसेंस](LICENSE) के �
 contact='संपर्क और सुझाव: {mail}',by='चिकित्सा भौतिकविद् Yemliha Enes Tüten द्वारा विकसित।')
 L['es']=dict(name='Español',title='Visor DICOM',dl='Descargar',
 intro='Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.',
-works='**Plataformas compatibles:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone y iPad. Chrome, Safari, Edge y Firefox.',
+works='**Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.',
 h_open='Cómo empezar',open=['Puede abrirse directamente desde la dirección web: {url}','También puede descargar el archivo HTML con el enlace **Descargar** de arriba y abrirlo en un navegador. En iPhone y iPad, abra el archivo con Safari.'],
 h_feat='Funciones',feats=[
 'Archivos DICOM de TC, RM, rayos X, PET y RT. Carga desde ZIP, 7z y carpetas. Imágenes comprimidas JPEG, JPEG-LS y JPEG 2000',
@@ -118,7 +118,7 @@ h_lic='Licencia',lic='Publicado bajo la [Licencia MIT](LICENSE). El decodificado
 contact='Contacto y comentarios: {mail}',by='Desarrollado por el físico médico Yemliha Enes Tüten.')
 L['ar']=dict(name='العربية',title='عارض DICOM',dl='تنزيل',
 intro='عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.',
-works='**المنصات المدعومة:** Windows وmacOS وLinux وChromeOS (Chromebook) وHarmonyOS وAndroid وiPhone وiPad. Chrome وSafari وEdge وFirefox.',
+works='**المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.',
 h_open='طريقة البدء',open=['يمكن فتحه مباشرة من عنوان الويب: {url}','أو نزّل ملف HTML من رابط **تنزيل** أعلاه وافتحه في المتصفح. على iPhone وiPad افتح الملف باستخدام Safari.'],
 h_feat='الميزات',feats=[
 'ملفات DICOM للتصوير المقطعي والرنين المغناطيسي والأشعة السينية وPET والعلاج الإشعاعي. التحميل من ZIP و7z والمجلدات. صور مضغوطة بصيغ JPEG وJPEG-LS وJPEG 2000',
@@ -139,7 +139,7 @@ h_lic='الترخيص',lic='منشور بموجب [ترخيص MIT](LICENSE). م�
 contact='للتواصل والملاحظات: {mail}',by='من تطوير الفيزيائي الطبي Yemliha Enes Tüten.')
 L['fr']=dict(name='Français',title='Visionneuse DICOM',dl='Télécharger',
 intro='Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d\'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.',
-works='**Plateformes prises en charge :** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone et iPad. Chrome, Safari, Edge et Firefox.',
+works='**Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.',
 h_open='Prise en main',open=['Ouverture directe depuis l\'adresse web : {url}','Vous pouvez aussi télécharger le fichier HTML avec le lien **Télécharger** ci-dessus et l\'ouvrir dans un navigateur. Sur iPhone et iPad, ouvrez le fichier avec Safari.'],
 h_feat='Fonctionnalités',feats=[
 'Fichiers DICOM de TDM, IRM, radiographie, TEP et RT. Chargement depuis ZIP, 7z et dossiers. Images compressées JPEG, JPEG-LS et JPEG 2000',
@@ -160,7 +160,7 @@ h_lic='Licence',lic='Publié sous [licence MIT](LICENSE). Le décodeur JPEG 2000
 contact='Contact et commentaires : {mail}',by='Développé par le physicien médical Yemliha Enes Tüten.')
 L['pt']=dict(name='Português',title='Visualizador DICOM',dl='Baixar',
 intro='Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.',
-works='**Plataformas compatíveis:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.',
+works='**Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.',
 h_open='Como começar',open=['Abra diretamente pelo endereço web: {url}','Ou baixe o arquivo HTML pelo link **Baixar** acima e abra-o em um navegador. No iPhone e no iPad, abra o arquivo com o Safari.'],
 h_feat='Recursos',feats=[
 'Arquivos DICOM de TC, RM, raios X, PET e RT. Carregamento de ZIP, 7z e pastas. Imagens comprimidas JPEG, JPEG-LS e JPEG 2000',
@@ -181,7 +181,7 @@ h_lic='Licença',lic='Distribuído sob a [Licença MIT](LICENSE). O decodificado
 contact='Contato e sugestões: {mail}',by='Desenvolvido pelo físico médico Yemliha Enes Tüten.')
 L['ru']=dict(name='Русский',title='DICOM-просмотрщик',dl='Скачать',
 intro='Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.',
-works='**Поддерживаемые платформы:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone и iPad. Chrome, Safari, Edge и Firefox.',
+works='**Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.',
 h_open='Начало работы',open=['Откройте программу по веб-адресу: {url}','Либо скачайте HTML-файл по ссылке **Скачать** выше и откройте его в браузере. На iPhone и iPad открывайте файл в Safari.'],
 h_feat='Возможности',feats=[
 'DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и RT. Загрузка из ZIP, 7z и папок. Сжатые изображения JPEG, JPEG-LS и JPEG 2000',
@@ -202,7 +202,7 @@ h_lic='Лицензия',lic='Распространяется по [лицен�
 contact='Контакты и отзывы: {mail}',by='Разработал медицинский физик Yemliha Enes Tüten.')
 L['de']=dict(name='Deutsch',title='DICOM-Betrachter',dl='Herunterladen',
 intro='Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.',
-works='**Unterstützte Plattformen:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone und iPad. Chrome, Safari, Edge und Firefox.',
+works='**Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.',
 h_open='Erste Schritte',open=['Direkt über die Webadresse öffnen: {url}','Alternativ die HTML-Datei über den Link **Herunterladen** oben laden und im Browser öffnen. Auf iPhone und iPad die Datei mit Safari öffnen.'],
 h_feat='Funktionen',feats=[
 'DICOM-Dateien aus CT, MR, Röntgen, PET und RT. Laden aus ZIP, 7z und Ordnern. Komprimierte JPEG-, JPEG-LS- und JPEG-2000-Bilder',
@@ -223,7 +223,7 @@ h_lic='Lizenz',lic='Veröffentlicht unter der [MIT-Lizenz](LICENSE). Der JPEG-20
 contact='Kontakt und Rückmeldungen: {mail}',by='Entwickelt von Medizinphysiker Yemliha Enes Tüten.')
 L['ja']=dict(name='日本語',title='DICOM ビューア',dl='ダウンロード',
 intro='CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。',
-works='**対応環境：** Windows、macOS、Linux、ChromeOS（Chromebook）、HarmonyOS、Android、iPhone、iPad。Chrome、Safari、Edge、Firefox。',
+works='**対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。',
 h_open='使い始め方',open=['Web アドレスから直接開けます：{url}','または上の**ダウンロード**リンクから HTML ファイルを保存し、ブラウザで開いてください。iPhone と iPad では Safari で開いてください。'],
 h_feat='機能',feats=[
 'CT、MR、X 線、PET、RT の DICOM ファイル。ZIP、7z、フォルダからの読み込み。JPEG、JPEG-LS、JPEG 2000 の圧縮画像',
@@ -244,7 +244,7 @@ h_lic='ライセンス',lic='[MIT ライセンス](LICENSE)で公開されてい
 contact='お問い合わせ・ご意見：{mail}',by='医学物理士 Yemliha Enes Tüten が開発しました。')
 L['fa']=dict(name='فارسی',title='نمایشگر DICOM',dl='دانلود',
 intro='نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.',
-works='**سکوهای پشتیبانی‌شده:** Windows، macOS، Linux، ChromeOS (Chromebook)، HarmonyOS، Android، iPhone و iPad. Chrome، Safari، Edge و Firefox.',
+works='**سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.',
 h_open='شروع کار',open=['مستقیم از نشانی وب باز کنید: {url}','یا فایل HTML را با پیوند **دانلود** بالا دریافت کنید و در مرورگر باز کنید. در iPhone و iPad فایل را با Safari باز کنید.'],
 h_feat='قابلیت‌ها',feats=[
 'فایل‌های DICOM سی‌تی، MR، رادیوگرافی، PET و پرتودرمانی. بارگذاری از ZIP، 7z و پوشه. تصاویر فشرده JPEG، JPEG-LS و JPEG 2000',
@@ -265,7 +265,7 @@ h_lic='مجوز',lic='تحت [مجوز MIT](LICENSE) منتشر شده است. �
 contact='تماس و بازخورد: {mail}',by='ساخته‌شده توسط فیزیک‌دان پزشکی Yemliha Enes Tüten.')
 L['ko']=dict(name='한국어',title='DICOM 뷰어',dl='다운로드',
 intro='CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.',
-works='**지원 플랫폼:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone, iPad. Chrome, Safari, Edge, Firefox.',
+works='**지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.',
 h_open='시작하기',open=['웹 주소에서 바로 열 수 있습니다: {url}','또는 위의 **다운로드** 링크로 HTML 파일을 받아 브라우저에서 여십시오. iPhone과 iPad에서는 Safari로 여십시오.'],
 h_feat='기능',feats=[
 'CT, MR, X선, PET, RT DICOM 파일. ZIP, 7z, 폴더에서 불러오기. JPEG, JPEG-LS, JPEG 2000 압축 영상',
@@ -286,7 +286,7 @@ h_lic='라이선스',lic='[MIT 라이선스](LICENSE)로 배포됩니다. JPEG 2
 contact='문의 및 의견: {mail}',by='의학물리학자 Yemliha Enes Tüten이 개발했습니다.')
 L['it']=dict(name='Italiano',title='Visualizzatore DICOM',dl='Scarica',
 intro='Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all\'uso diagnostico.',
-works='**Piattaforme supportate:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.',
+works='**Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.',
 h_open='Come iniziare',open=['Apertura diretta dall\'indirizzo web: {url}','In alternativa, scaricare il file HTML con il collegamento **Scarica** qui sopra e aprirlo in un browser. Su iPhone e iPad aprire il file con Safari.'],
 h_feat='Funzionalità',feats=[
 'File DICOM di TC, RM, radiografia, PET e RT. Caricamento da ZIP, 7z e cartelle. Immagini compresse JPEG, JPEG-LS e JPEG 2000',
@@ -307,7 +307,7 @@ h_lic='Licenza',lic='Distribuito con [Licenza MIT](LICENSE). Il decodificatore J
 contact='Contatti e segnalazioni: {mail}',by='Sviluppato dal fisico medico Yemliha Enes Tüten.')
 L['pl']=dict(name='Polski',title='Przeglądarka DICOM',dl='Pobierz',
 intro='Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.',
-works='**Obsługiwane platformy:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone i iPad. Chrome, Safari, Edge i Firefox.',
+works='**Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.',
 h_open='Pierwsze kroki',open=['Można ją otworzyć bezpośrednio pod adresem: {url}','Można też pobrać plik HTML za pomocą łącza **Pobierz** powyżej i otworzyć go w przeglądarce. Na iPhonie i iPadzie plik należy otworzyć w Safari.'],
 h_feat='Funkcje',feats=[
 'Pliki DICOM z TK, MR, radiografii, PET i RT. Wczytywanie z ZIP, 7z i folderów. Obrazy skompresowane JPEG, JPEG-LS i JPEG 2000',
@@ -328,7 +328,7 @@ h_lic='Licencja',lic='Udostępniono na [licencji MIT](LICENSE). Dekoder JPEG 200
 contact='Kontakt i uwagi: {mail}',by='Autor: fizyk medyczny Yemliha Enes Tüten.')
 L['uk']=dict(name='Українська',title='Переглядач DICOM',dl='Завантажити',
 intro='Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.',
-works='**Підтримувані платформи:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone та iPad. Chrome, Safari, Edge і Firefox.',
+works='**Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.',
 h_open='Початок роботи',open=['Відкрийте програму за вебадресою: {url}','Або завантажте HTML-файл за посиланням **Завантажити** вище й відкрийте його в браузері. На iPhone та iPad відкривайте файл у Safari.'],
 h_feat='Можливості',feats=[
 'DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і RT. Завантаження з ZIP, 7z і папок. Стиснені зображення JPEG, JPEG-LS і JPEG 2000',
@@ -349,7 +349,7 @@ h_lic='Ліцензія',lic='Поширюється за [ліцензією MI
 contact='Контакти та відгуки: {mail}',by='Розробник: медичний фізик Yemliha Enes Tüten.')
 L['az']=dict(name='Azərbaycanca',title='DICOM baxıcı',dl='Endir',
 intro='Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.',
-works='**Dəstəklənən platformalar:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone və iPad. Chrome, Safari, Edge və Firefox.',
+works='**Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.',
 h_open='Necə başlamalı',open=['Veb ünvandan birbaşa açmaq olar: {url}','Və ya yuxarıdakı **Endir** keçidi ilə HTML faylını endirib brauzerdə açın. iPhone və iPad-də faylı Safari ilə açın.'],
 h_feat='İmkanlar',feats=[
 'KT, MR, rentgen, PET və RT DICOM faylları. ZIP, 7z və qovluqdan yükləmə. Sıxılmış JPEG, JPEG-LS və JPEG 2000 şəkilləri',

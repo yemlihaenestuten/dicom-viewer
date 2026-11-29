@@ -33,7 +33,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 **[⬇️ İndir (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Desteklenen platformlar:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone ve iPad. Chrome, Safari, Edge ve Firefox.
+**Desteklenen platformlar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge ve Firefox.
 
 ### Neyi açar
 
@@ -128,7 +128,7 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 
 **[⬇️ Download (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Supported platforms:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone and iPad. Chrome, Safari, Edge and Firefox.
+**Supported platforms:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge and Firefox.
 
 ### What it opens
 
@@ -223,7 +223,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 **[⬇️ 下载 (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**支持的平台：** Windows、macOS、Linux、ChromeOS（Chromebook）、HarmonyOS、Android、iPhone 和 iPad。Chrome、Safari、Edge 和 Firefox。
+**支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。
 
 ### 可打开的数据
 
@@ -318,7 +318,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 **[⬇️ डाउनलोड (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**समर्थित प्लेटफ़ॉर्म:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone और iPad। Chrome, Safari, Edge और Firefox।
+**समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।
 
 ### क्या खोलता है
 
@@ -413,7 +413,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 **[⬇️ Descargar (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Plataformas compatibles:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone y iPad. Chrome, Safari, Edge y Firefox.
+**Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.
 
 ### Qué abre
 
@@ -510,7 +510,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 **[⬇️ تنزيل (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**المنصات المدعومة:** Windows وmacOS وLinux وChromeOS (Chromebook) وHarmonyOS وAndroid وiPhone وiPad. Chrome وSafari وEdge وFirefox.
+**المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.
 
 ### ما الذي يفتحه
 
@@ -611,7 +611,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 **[⬇️ Télécharger (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Plateformes prises en charge :** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone et iPad. Chrome, Safari, Edge et Firefox.
+**Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.
 
 ### Ce qu'elle ouvre
 
@@ -706,7 +706,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 **[⬇️ Baixar (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Plataformas compatíveis:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
+**Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
 ### O que abre
 
@@ -801,7 +801,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 **[⬇️ Скачать (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Поддерживаемые платформы:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone и iPad. Chrome, Safari, Edge и Firefox.
+**Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.
 
 ### Что открывает
 
@@ -896,7 +896,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 **[⬇️ Herunterladen (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Unterstützte Plattformen:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone und iPad. Chrome, Safari, Edge und Firefox.
+**Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.
 
 ### Was er öffnet
 
@@ -991,7 +991,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 **[⬇️ ダウンロード (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**対応環境：** Windows、macOS、Linux、ChromeOS（Chromebook）、HarmonyOS、Android、iPhone、iPad。Chrome、Safari、Edge、Firefox。
+**対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。
 
 ### 開けるデータ
 
@@ -1088,7 +1088,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 **[⬇️ دانلود (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**سکوهای پشتیبانی‌شده:** Windows، macOS، Linux، ChromeOS (Chromebook)، HarmonyOS، Android، iPhone و iPad. Chrome، Safari، Edge و Firefox.
+**سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.
 
 ### چه چیزی را باز می‌کند
 
@@ -1189,7 +1189,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 **[⬇️ 다운로드 (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**지원 플랫폼:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone, iPad. Chrome, Safari, Edge, Firefox.
+**지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.
 
 ### 여는 데이터
 
@@ -1284,7 +1284,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 **[⬇️ Scarica (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Piattaforme supportate:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone e iPad. Chrome, Safari, Edge e Firefox.
+**Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
 ### Cosa apre
 
@@ -1379,7 +1379,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 **[⬇️ Pobierz (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Obsługiwane platformy:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone i iPad. Chrome, Safari, Edge i Firefox.
+**Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.
 
 ### Co otwiera
 
@@ -1474,7 +1474,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 **[⬇️ Завантажити (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Підтримувані платформи:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone та iPad. Chrome, Safari, Edge і Firefox.
+**Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.
 
 ### Що відкриває
 
@@ -1569,7 +1569,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 **[⬇️ Endir (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
-**Dəstəklənən platformalar:** Windows, macOS, Linux, ChromeOS (Chromebook), HarmonyOS, Android, iPhone və iPad. Chrome, Safari, Edge və Firefox.
+**Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.
 
 ### Nəyi açır
 
