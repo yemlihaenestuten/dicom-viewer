@@ -42,13 +42,13 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 | **BT, MR, röntgen** | 3 kesit (MPR), ızgara, eğik kesit, ölçüm, döndürme ve aynalama, büyüteç |
 | **PET** | SUV, PET/BT füzyonu, SUVmaks, MTV, TLG, tek tıkla lezyon hacmi |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturlar, doz dağılımı ve izodozlar, alan yönleri, DVH, plan karşılaştırma, doz kısıtları |
-| **Arşiv ve sıkıştırma** | ZIP, 7z, klasör, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Arşiv ve sıkıştırma** | ZIP, 7z, RAR, tar.gz, klasör, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Özellikler
 
 **Görüntüleme**
 
-- BT, MR, röntgen, PET ve RT DICOM dosyaları. ZIP, 7z ve klasör yükleme. Sıkıştırılmış JPEG, JPEG-LS ve JPEG 2000 görüntüler
+- BT, MR, röntgen, PET ve RT DICOM dosyaları. ZIP, 7z, RAR, tar.gz ve klasör yükleme. Sıkıştırılmış JPEG, JPEG-LS ve JPEG 2000 görüntüler
 - Aksiyel, koronal ve sagittal kesitler bir arada (MPR). 1×1'den 6×6'ya ızgara düzeni, küçük resimli seri paneli
 - Hazır pencere ayarları, yakınlaştırma, kaydırma, ters çevirme, lokalizer çizgisi, kesit eşleme, sine ve kalın kesit (Ortalama, MIP, MinIP)
 
@@ -105,7 +105,7 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 - Tanı amaçlı değildir. Klinik karar için onaylı bir iş istasyonu kullanılmalıdır.
 - RT ve sıkıştırma özellikleri yapay test verisiyle doğrulandı, her cihaz üreticisinin çıktısıyla denenmedi.
-- HTJ2K sıkıştırması ve RAR arşivleri açılmaz. Eğik kesit yalnızca aksiyel düzlemde döner.
+- HTJ2K sıkıştırması ve şifreli arşivler açılmaz. Eğik kesit yalnızca aksiyel düzlemde döner.
 - Çok büyük çalışmalarda cihazın belleği sınır olabilir. Hafif mod 512 ve üstü kesitleri yarı çözünürlükte açar.
 
 ### Lisans
@@ -138,13 +138,13 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 | **CT, MR, X-ray** | 3 planes (MPR), grid, oblique slices, measurements, rotation and flipping, magnifier |
 | **PET** | SUV, PET/CT fusion, SUVmax, MTV, TLG, one-click lesion volume |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contours, dose distribution and isodoses, beam directions, DVH, plan comparison, dose constraints |
-| **Archives and compression** | ZIP, 7z, folders, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Archives and compression** | ZIP, 7z, RAR, tar.gz, folders, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Features
 
 **Viewing**
 
-- CT, MR, X-ray, PET and RT DICOM files. Loading from ZIP, 7z and folders. Compressed JPEG, JPEG-LS and JPEG 2000 images
+- CT, MR, X-ray, PET and RT DICOM files. Loading from ZIP, 7z, RAR, tar.gz and folders. Compressed JPEG, JPEG-LS and JPEG 2000 images
 - Axial, coronal and sagittal planes together (MPR). Grid layouts from 1×1 to 6×6 and a series panel with thumbnails
 - Window presets, zoom, pan, invert, localizer lines, slice synchronisation, cine and thick slab (Average, MIP, MinIP)
 
@@ -201,7 +201,7 @@ Files are processed only in the browser and are never sent to a server. There is
 
 - Not for diagnostic use. Clinical decisions require an approved workstation.
 - The RT and compression features were verified with synthetic test data and have not been tried with every vendor's output.
-- HTJ2K compression and RAR archives cannot be opened. Oblique slices rotate in the axial plane only.
+- HTJ2K compression and encrypted archives cannot be opened. Oblique slices rotate in the axial plane only.
 - With very large studies the device's memory can be the limit. Light mode opens slices of 512 and larger at half resolution.
 
 ### License
@@ -234,13 +234,13 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 | **CT、MR、X 射线** | 三平面（MPR）、网格、斜位层面、测量、旋转和翻转、放大镜 |
 | **PET** | SUV、PET/CT 融合、SUVmax、MTV、TLG、一键病灶体积 |
 | **RT（RTSTRUCT、RTDOSE、RTPLAN）** | 轮廓、剂量分布和等剂量线、射野方向、DVH、计划比较、剂量限值 |
-| **压缩包与压缩格式** | ZIP、7z、文件夹、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate |
+| **压缩包与压缩格式** | ZIP、7z、RAR、tar.gz、文件夹、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate |
 
 ### 功能
 
 **图像显示**
 
-- CT、MR、X 射线、PET 和 RT DICOM 文件。支持 ZIP、7z 和文件夹加载。支持 JPEG、JPEG-LS 和 JPEG 2000 压缩图像
+- CT、MR、X 射线、PET 和 RT DICOM 文件。支持 ZIP、7z、RAR、tar.gz 和文件夹加载。支持 JPEG、JPEG-LS 和 JPEG 2000 压缩图像
 - 轴位、冠状位和矢状位同时显示（MPR）。1×1 至 6×6 网格布局及带缩略图的序列面板
 - 预设窗宽窗位、缩放、平移、反色、定位线、层面同步、电影播放和厚层（平均、MIP、MinIP）
 
@@ -297,7 +297,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 - 不用于诊断。临床决策需使用经批准的工作站。
 - RT 和压缩功能已用合成测试数据验证，尚未用所有厂商的输出测试。
-- 无法打开 HTJ2K 压缩和 RAR 压缩包。斜位层面仅在轴位平面内旋转。
+- 无法打开 HTJ2K 压缩和加密压缩包。斜位层面仅在轴位平面内旋转。
 - 研究数据非常大时可能受设备内存限制。轻量模式以一半分辨率打开 512 及以上的层面。
 
 ### 许可证
@@ -330,13 +330,13 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 | **CT, MR, एक्स-रे** | 3 तल (MPR), ग्रिड, तिरछी स्लाइस, माप, घुमाना और पलटना, आवर्धक |
 | **PET** | SUV, PET/CT फ़्यूज़न, SUVmax, MTV, TLG, एक क्लिक में घाव आयतन |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | कंटूर, डोज़ वितरण और आइसोडोज़, बीम दिशाएँ, DVH, प्लान तुलना, डोज़ सीमाएँ |
-| **आर्काइव और संपीड़न** | ZIP, 7z, फ़ोल्डर, DICOMDIR। JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **आर्काइव और संपीड़न** | ZIP, 7z, RAR, tar.gz, फ़ोल्डर, DICOMDIR। JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### विशेषताएँ
 
 **दृश्य**
 
-- CT, MR, एक्स-रे, PET और RT DICOM फ़ाइलें। ZIP, 7z और फ़ोल्डर से लोडिंग। संपीड़ित JPEG, JPEG-LS और JPEG 2000 छवियाँ
+- CT, MR, एक्स-रे, PET और RT DICOM फ़ाइलें। ZIP, 7z, RAR, tar.gz और फ़ोल्डर से लोडिंग। संपीड़ित JPEG, JPEG-LS और JPEG 2000 छवियाँ
 - अक्षीय, कोरोनल और सैजिटल तल एक साथ (MPR)। 1×1 से 6×6 तक ग्रिड लेआउट और थंबनेल सहित सीरीज़ पैनल
 - विंडो प्रीसेट, ज़ूम, पैन, इनवर्ट, लोकलाइज़र रेखाएँ, स्लाइस सिंक, सिने और मोटी स्लाइस (औसत, MIP, MinIP)
 
@@ -393,7 +393,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 - यह निदान के लिए नहीं है। नैदानिक निर्णय के लिए स्वीकृत वर्कस्टेशन आवश्यक है।
 - RT और संपीड़न सुविधाएँ कृत्रिम परीक्षण डेटा से सत्यापित हैं, हर निर्माता के आउटपुट से नहीं जाँची गईं।
-- HTJ2K संपीड़न और RAR आर्काइव नहीं खुलते। तिरछी स्लाइस केवल अक्षीय तल में घूमती है।
+- HTJ2K संपीड़न और एन्क्रिप्टेड आर्काइव नहीं खुलते। तिरछी स्लाइस केवल अक्षीय तल में घूमती है।
 - बहुत बड़े अध्ययनों में डिवाइस की मेमोरी सीमा हो सकती है। हल्का मोड 512 और बड़ी स्लाइस आधे रिज़ॉल्यूशन पर खोलता है।
 
 ### लाइसेंस
@@ -426,13 +426,13 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 | **TC, RM, rayos X** | 3 planos (MPR), cuadrícula, cortes oblicuos, mediciones, giro y volteo, lupa |
 | **PET** | SUV, fusión PET/TC, SUVmáx, MTV, TLG, volumen de lesión con un clic |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contornos, distribución de dosis e isodosis, direcciones de los haces, HDV, comparación de planes, restricciones de dosis |
-| **Archivos y compresión** | ZIP, 7z, carpetas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Archivos y compresión** | ZIP, 7z, RAR, tar.gz, carpetas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Funciones
 
 **Visualización**
 
-- Archivos DICOM de TC, RM, rayos X, PET y RT. Carga desde ZIP, 7z y carpetas. Imágenes comprimidas JPEG, JPEG-LS y JPEG 2000
+- Archivos DICOM de TC, RM, rayos X, PET y RT. Carga desde ZIP, 7z, RAR, tar.gz y carpetas. Imágenes comprimidas JPEG, JPEG-LS y JPEG 2000
 - Planos axial, coronal y sagital a la vez (MPR). Cuadrículas de 1×1 a 6×6 y panel de series con miniaturas
 - Ajustes de ventana predefinidos, zoom, desplazamiento, inversión, líneas localizadoras, sincronización de cortes, cine y corte grueso (Promedio, MIP, MinIP)
 
@@ -489,7 +489,7 @@ Los archivos se procesan solo en el navegador y nunca se envían a un servidor. 
 
 - No está destinado al diagnóstico. Las decisiones clínicas requieren una estación de trabajo aprobada.
 - Las funciones de RT y compresión se verificaron con datos de prueba sintéticos y no se han probado con la salida de todos los fabricantes.
-- No se pueden abrir la compresión HTJ2K ni los archivos RAR. Los cortes oblicuos solo giran en el plano axial.
+- No se pueden abrir la compresión HTJ2K ni los archivos comprimidos cifrados. Los cortes oblicuos solo giran en el plano axial.
 - Con estudios muy grandes, la memoria del dispositivo puede ser el límite. El modo ligero abre los cortes de 512 o más a media resolución.
 
 ### Licencia
@@ -524,13 +524,13 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 | **CT وMR والأشعة السينية** | 3 مستويات (MPR)، شبكة، مقاطع مائلة، قياسات، تدوير وقلب، مكبّر |
 | **PET** | SUV، دمج PET/CT، SUVmax، MTV، TLG، حجم الآفة بنقرة واحدة |
 | **RT (RTSTRUCT وRTDOSE وRTPLAN)** | المحيطات، توزيع الجرعة وخطوط تساوي الجرعة، اتجاهات الحزم، DVH، مقارنة الخطط، قيود الجرعة |
-| **الأرشيفات والضغط** | ZIP و7z والمجلدات وDICOMDIR. JPEG وJPEG-LS وJPEG 2000 وRLE وDeflate |
+| **الأرشيفات والضغط** | ZIP و7z وRAR وtar.gz والمجلدات وDICOMDIR. JPEG وJPEG-LS وJPEG 2000 وRLE وDeflate |
 
 ### الميزات
 
 **العرض**
 
-- ملفات DICOM للتصوير المقطعي والرنين المغناطيسي والأشعة السينية وPET والعلاج الإشعاعي. التحميل من ZIP و7z والمجلدات. صور مضغوطة بصيغ JPEG وJPEG-LS وJPEG 2000
+- ملفات DICOM للتصوير المقطعي والرنين المغناطيسي والأشعة السينية وPET والعلاج الإشعاعي. التحميل من ZIP و7z وRAR وtar.gz والمجلدات. صور مضغوطة بصيغ JPEG وJPEG-LS وJPEG 2000
 - المستويات المحوري والإكليلي والسهمي معًا (MPR). تخطيطات شبكية من 1×1 إلى 6×6 ولوحة سلاسل بصور مصغّرة
 - إعدادات نافذة جاهزة، تكبير، تحريك، عكس، خطوط تحديد الموضع، مزامنة المقاطع، عرض متتابع ومقطع سميك (متوسط، MIP، MinIP)
 
@@ -591,7 +591,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 - غير مخصص للتشخيص. تتطلب القرارات السريرية محطة عمل معتمدة.
 - تم التحقق من ميزات العلاج الإشعاعي والضغط ببيانات اختبار اصطناعية، ولم تُجرَّب مع مخرجات جميع الشركات المصنعة.
-- لا يمكن فتح ضغط HTJ2K وأرشيفات RAR. المقاطع المائلة تدور في المستوى المحوري فقط.
+- لا يمكن فتح ضغط HTJ2K والأرشيفات المشفرة. المقاطع المائلة تدور في المستوى المحوري فقط.
 - في الدراسات الكبيرة جدًا قد تكون ذاكرة الجهاز هي الحد. الوضع الخفيف يفتح المقاطع ذات 512 فأكثر بنصف الدقة.
 
 ### الترخيص
@@ -626,13 +626,13 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 | **TDM, IRM, radiographie** | 3 plans (MPR), grille, coupes obliques, mesures, rotation et retournement, loupe |
 | **TEP** | SUV, fusion TEP/TDM, SUVmax, MTV, TLG, volume lésionnel en un clic |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contours, distribution de dose et isodoses, directions des faisceaux, HDV, comparaison de plans, contraintes de dose |
-| **Archives et compression** | ZIP, 7z, dossiers, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Archives et compression** | ZIP, 7z, RAR, tar.gz, dossiers, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Fonctionnalités
 
 **Affichage**
 
-- Fichiers DICOM de TDM, IRM, radiographie, TEP et RT. Chargement depuis ZIP, 7z et dossiers. Images compressées JPEG, JPEG-LS et JPEG 2000
+- Fichiers DICOM de TDM, IRM, radiographie, TEP et RT. Chargement depuis ZIP, 7z, RAR, tar.gz et dossiers. Images compressées JPEG, JPEG-LS et JPEG 2000
 - Plans axial, coronal et sagittal simultanés (MPR). Grilles de 1×1 à 6×6 et panneau des séries avec miniatures
 - Préréglages de fenêtre, zoom, déplacement, inversion, lignes de repérage, synchronisation des coupes, ciné et coupe épaisse (Moyenne, MIP, MinIP)
 
@@ -689,7 +689,7 @@ Les fichiers sont traités uniquement dans le navigateur et ne sont jamais envoy
 
 - Non destinée au diagnostic. Les décisions cliniques exigent une station de travail homologuée.
 - Les fonctions RT et de compression ont été vérifiées avec des données de test synthétiques et n'ont pas été essayées avec les sorties de tous les constructeurs.
-- La compression HTJ2K et les archives RAR ne peuvent pas être ouvertes. Les coupes obliques ne pivotent que dans le plan axial.
+- La compression HTJ2K et les archives chiffrées ne peuvent pas être ouvertes. Les coupes obliques ne pivotent que dans le plan axial.
 - Avec de très gros examens, la mémoire de l'appareil peut être la limite. Le mode léger ouvre les coupes de 512 et plus à demi-résolution.
 
 ### Licence
@@ -722,13 +722,13 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 | **TC, RM, raios X** | 3 planos (MPR), grade, cortes oblíquos, medições, rotação e espelhamento, lupa |
 | **PET** | SUV, fusão PET/TC, SUVmáx, MTV, TLG, volume da lesão com um clique |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contornos, distribuição de dose e isodoses, direções dos campos, HDV, comparação de planos, restrições de dose |
-| **Arquivos compactados e compressão** | ZIP, 7z, pastas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Arquivos compactados e compressão** | ZIP, 7z, RAR, tar.gz, pastas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Recursos
 
 **Visualização**
 
-- Arquivos DICOM de TC, RM, raios X, PET e RT. Carregamento de ZIP, 7z e pastas. Imagens comprimidas JPEG, JPEG-LS e JPEG 2000
+- Arquivos DICOM de TC, RM, raios X, PET e RT. Carregamento de ZIP, 7z, RAR, tar.gz e pastas. Imagens comprimidas JPEG, JPEG-LS e JPEG 2000
 - Planos axial, coronal e sagital ao mesmo tempo (MPR). Grades de 1×1 a 6×6 e painel de séries com miniaturas
 - Predefinições de janela, zoom, deslocamento, inversão, linhas localizadoras, sincronização de cortes, cine e corte espesso (Média, MIP, MinIP)
 
@@ -785,7 +785,7 @@ Os arquivos são processados apenas no navegador e nunca são enviados a um serv
 
 - Não se destina a diagnóstico. Decisões clínicas exigem uma estação de trabalho aprovada.
 - Os recursos de RT e compressão foram verificados com dados de teste sintéticos e não foram testados com a saída de todos os fabricantes.
-- A compressão HTJ2K e arquivos RAR não podem ser abertos. Os cortes oblíquos giram apenas no plano axial.
+- A compressão HTJ2K e arquivos compactados criptografados não podem ser abertos. Os cortes oblíquos giram apenas no plano axial.
 - Em estudos muito grandes, a memória do dispositivo pode ser o limite. O modo leve abre cortes de 512 ou mais com metade da resolução.
 
 ### Licença
@@ -818,13 +818,13 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 | **КТ, МРТ, рентген** | 3 плоскости (MPR), сетка, наклонные срезы, измерения, поворот и отражение, лупа |
 | **ПЭТ** | SUV, совмещение ПЭТ/КТ, SUVmax, MTV, TLG, объём очага одним щелчком |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Контуры, распределение дозы и изодозы, направления пучков, DVH, сравнение планов, дозовые ограничения |
-| **Архивы и сжатие** | ZIP, 7z, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Архивы и сжатие** | ZIP, 7z, RAR, tar.gz, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Возможности
 
 **Просмотр**
 
-- DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и RT. Загрузка из ZIP, 7z и папок. Сжатые изображения JPEG, JPEG-LS и JPEG 2000
+- DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и RT. Загрузка из ZIP, 7z, RAR, tar.gz и папок. Сжатые изображения JPEG, JPEG-LS и JPEG 2000
 - Аксиальная, корональная и сагиттальная плоскости одновременно (MPR). Сетки от 1×1 до 6×6 и панель серий с миниатюрами
 - Готовые настройки окна, масштаб, сдвиг, инверсия, линии локализации, синхронизация срезов, кино-режим и толстый срез (Среднее, MIP, MinIP)
 
@@ -881,7 +881,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 - Не предназначено для диагностики. Для клинических решений нужна сертифицированная рабочая станция.
 - Функции RT и сжатия проверены на синтетических тестовых данных и не опробованы с данными всех производителей.
-- Сжатие HTJ2K и архивы RAR не открываются. Наклонные срезы поворачиваются только в аксиальной плоскости.
+- Сжатие HTJ2K и зашифрованные архивы не открываются. Наклонные срезы поворачиваются только в аксиальной плоскости.
 - Для очень больших исследований ограничением может быть память устройства. Лёгкий режим открывает срезы 512 и более в половинном разрешении.
 
 ### Лицензия
@@ -914,13 +914,13 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 | **CT, MR, Röntgen** | 3 Ebenen (MPR), Raster, Schrägschichten, Messungen, Drehen und Spiegeln, Lupe |
 | **PET** | SUV, PET/CT-Fusion, SUVmax, MTV, TLG, Läsionsvolumen per Klick |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturen, Dosisverteilung und Isodosen, Feldrichtungen, DVH, Planvergleich, Dosisvorgaben |
-| **Archive und Kompression** | ZIP, 7z, Ordner, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Archive und Kompression** | ZIP, 7z, RAR, tar.gz, Ordner, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Funktionen
 
 **Darstellung**
 
-- DICOM-Dateien aus CT, MR, Röntgen, PET und RT. Laden aus ZIP, 7z und Ordnern. Komprimierte JPEG-, JPEG-LS- und JPEG-2000-Bilder
+- DICOM-Dateien aus CT, MR, Röntgen, PET und RT. Laden aus ZIP, 7z, RAR, tar.gz und Ordnern. Komprimierte JPEG-, JPEG-LS- und JPEG-2000-Bilder
 - Axiale, koronale und sagittale Ebene gleichzeitig (MPR). Rasteransichten von 1×1 bis 6×6 und Serienleiste mit Vorschaubildern
 - Fenstervorgaben, Zoom, Verschieben, Invertieren, Lokalisierungslinien, Schichtsynchronisation, Cine und Schichtdicke (Mittelwert, MIP, MinIP)
 
@@ -977,7 +977,7 @@ Die Dateien werden ausschließlich im Browser verarbeitet und nie an einen Serve
 
 - Nicht für diagnostische Zwecke. Klinische Entscheidungen erfordern eine zugelassene Workstation.
 - Die RT- und Kompressionsfunktionen wurden mit synthetischen Testdaten geprüft und nicht mit den Ausgaben aller Hersteller erprobt.
-- HTJ2K-Kompression und RAR-Archive lassen sich nicht öffnen. Schrägschichten drehen sich nur in der axialen Ebene.
+- HTJ2K-Kompression und verschlüsselte Archive lassen sich nicht öffnen. Schrägschichten drehen sich nur in der axialen Ebene.
 - Bei sehr großen Untersuchungen kann der Speicher des Geräts die Grenze sein. Der Sparmodus öffnet Schichten ab 512 mit halber Auflösung.
 
 ### Lizenz
@@ -1010,13 +1010,13 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 | **CT、MR、X 線** | 3 断面（MPR）、グリッド、斜位断面、計測、回転と反転、ルーペ |
 | **PET** | SUV、PET/CT フュージョン、SUVmax、MTV、TLG、ワンクリックの病変体積 |
 | **RT（RTSTRUCT、RTDOSE、RTPLAN）** | 輪郭、線量分布と等線量曲線、ビーム方向、DVH、プラン比較、線量制約 |
-| **アーカイブと圧縮** | ZIP、7z、フォルダ、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate |
+| **アーカイブと圧縮** | ZIP、7z、RAR、tar.gz、フォルダ、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate |
 
 ### 機能
 
 **表示**
 
-- CT、MR、X 線、PET、RT の DICOM ファイル。ZIP、7z、フォルダからの読み込み。JPEG、JPEG-LS、JPEG 2000 の圧縮画像
+- CT、MR、X 線、PET、RT の DICOM ファイル。ZIP、7z、RAR、tar.gz、フォルダからの読み込み。JPEG、JPEG-LS、JPEG 2000 の圧縮画像
 - アキシャル、コロナル、サジタルの同時表示（MPR）。1×1 から 6×6 のグリッド表示とサムネイル付きシリーズパネル
 - ウィンドウプリセット、拡大、移動、反転、ローカライザー線、スライス同期、シネ、スラブ（平均、MIP、MinIP）
 
@@ -1073,7 +1073,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 - 診断目的には使用できません。臨床判断には承認されたワークステーションが必要です。
 - RT と圧縮の機能は合成テストデータで検証しており、すべてのメーカーの出力では試していません。
-- HTJ2K 圧縮と RAR アーカイブは開けません。斜位断面はアキシャル面内でのみ回転します。
+- HTJ2K 圧縮と暗号化されたアーカイブは開けません。斜位断面はアキシャル面内でのみ回転します。
 - 非常に大きな検査では端末のメモリが上限になることがあります。軽量モードは 512 以上の断面を半分の解像度で開きます。
 
 ### ライセンス
@@ -1108,13 +1108,13 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 | **سی‌تی، MR، رادیوگرافی** | ۳ نما (MPR)، شبکه، برش مایل، اندازه‌گیری، چرخش و قرینه، ذره‌بین |
 | **PET** | SUV، هم‌جوشی PET/CT، SUVmax، MTV، TLG، حجم ضایعه با یک کلیک |
 | **RT (RTSTRUCT، RTDOSE، RTPLAN)** | کانتورها، توزیع دوز و خطوط هم‌دوز، جهت میدان‌ها، DVH، مقایسه طرح‌ها، محدودیت‌های دوز |
-| **بایگانی و فشرده‌سازی** | ZIP، 7z، پوشه، DICOMDIR. JPEG، JPEG-LS، JPEG 2000، RLE، Deflate |
+| **بایگانی و فشرده‌سازی** | ZIP، 7z، RAR، tar.gz، پوشه، DICOMDIR. JPEG، JPEG-LS، JPEG 2000، RLE، Deflate |
 
 ### قابلیت‌ها
 
 **نمایش**
 
-- فایل‌های DICOM سی‌تی، MR، رادیوگرافی، PET و پرتودرمانی. بارگذاری از ZIP، 7z و پوشه. تصاویر فشرده JPEG، JPEG-LS و JPEG 2000
+- فایل‌های DICOM سی‌تی، MR، رادیوگرافی، PET و پرتودرمانی. بارگذاری از ZIP، 7z، RAR، tar.gz و پوشه. تصاویر فشرده JPEG، JPEG-LS و JPEG 2000
 - نماهای محوری، کرونال و ساژیتال به‌طور هم‌زمان (MPR). چیدمان شبکه‌ای از ۱×۱ تا ۶×۶ و پنل سری‌ها با تصاویر کوچک
 - تنظیمات آماده پنجره، بزرگ‌نمایی، جابه‌جایی، وارونه‌سازی، خطوط مکان‌یاب، همگام‌سازی برش‌ها، پخش پیاپی و برش ضخیم (میانگین، MIP، MinIP)
 
@@ -1175,7 +1175,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 - برای تشخیص نیست. تصمیم بالینی به ایستگاه کاری تأییدشده نیاز دارد.
 - قابلیت‌های پرتودرمانی و فشرده‌سازی با داده آزمایشی مصنوعی بررسی شده و با خروجی همه سازندگان آزموده نشده است.
-- فشرده‌سازی HTJ2K و بایگانی‌های RAR باز نمی‌شوند. برش مایل فقط در صفحه محوری می‌چرخد.
+- فشرده‌سازی HTJ2K و بایگانی‌های رمزگذاری‌شده باز نمی‌شوند. برش مایل فقط در صفحه محوری می‌چرخد.
 - در بررسی‌های بسیار بزرگ ممکن است حافظه دستگاه محدودیت باشد. حالت سبک برش‌های ۵۱۲ و بزرگ‌تر را با نصف وضوح باز می‌کند.
 
 ### مجوز
@@ -1210,13 +1210,13 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 | **CT, MR, X선** | 3단면(MPR), 격자, 사선 단면, 측정, 회전과 반전, 돋보기 |
 | **PET** | SUV, PET/CT 융합, SUVmax, MTV, TLG, 한 번 클릭으로 병변 체적 |
 | **RT(RTSTRUCT, RTDOSE, RTPLAN)** | 윤곽, 선량 분포와 등선량선, 빔 방향, DVH, 계획 비교, 선량 제한 |
-| **압축 파일과 압축 형식** | ZIP, 7z, 폴더, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **압축 파일과 압축 형식** | ZIP, 7z, RAR, tar.gz, 폴더, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### 기능
 
 **표시**
 
-- CT, MR, X선, PET, RT DICOM 파일. ZIP, 7z, 폴더에서 불러오기. JPEG, JPEG-LS, JPEG 2000 압축 영상
+- CT, MR, X선, PET, RT DICOM 파일. ZIP, 7z, RAR, tar.gz, 폴더에서 불러오기. JPEG, JPEG-LS, JPEG 2000 압축 영상
 - 축상, 관상, 시상 단면 동시 표시(MPR). 1×1부터 6×6까지의 격자 배치와 썸네일이 있는 시리즈 패널
 - 창 사전 설정, 확대, 이동, 반전, 위치선, 단면 동기화, 시네 및 슬랩(평균, MIP, MinIP)
 
@@ -1273,7 +1273,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 - 진단용이 아닙니다. 임상 판단에는 승인된 워크스테이션이 필요합니다.
 - RT와 압축 기능은 합성 테스트 데이터로 검증했으며 모든 제조사의 출력으로 시험하지는 않았습니다.
-- HTJ2K 압축과 RAR 압축 파일은 열 수 없습니다. 사선 단면은 축상 평면에서만 회전합니다.
+- HTJ2K 압축과 암호화된 압축 파일은 열 수 없습니다. 사선 단면은 축상 평면에서만 회전합니다.
 - 매우 큰 검사에서는 기기 메모리가 한계가 될 수 있습니다. 경량 모드는 512 이상 단면을 절반 해상도로 엽니다.
 
 ### 라이선스
@@ -1306,13 +1306,13 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 | **TC, RM, radiografia** | 3 piani (MPR), griglia, strati obliqui, misure, rotazione e riflessione, lente |
 | **PET** | SUV, fusione PET/TC, SUVmax, MTV, TLG, volume della lesione con un clic |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contorni, distribuzione di dose e isodosi, direzioni dei fasci, DVH, confronto tra piani, vincoli di dose |
-| **Archivi e compressione** | ZIP, 7z, cartelle, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Archivi e compressione** | ZIP, 7z, RAR, tar.gz, cartelle, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Funzionalità
 
 **Visualizzazione**
 
-- File DICOM di TC, RM, radiografia, PET e RT. Caricamento da ZIP, 7z e cartelle. Immagini compresse JPEG, JPEG-LS e JPEG 2000
+- File DICOM di TC, RM, radiografia, PET e RT. Caricamento da ZIP, 7z, RAR, tar.gz e cartelle. Immagini compresse JPEG, JPEG-LS e JPEG 2000
 - Piani assiale, coronale e sagittale contemporaneamente (MPR). Griglie da 1×1 a 6×6 e pannello delle serie con miniature
 - Preimpostazioni di finestra, zoom, spostamento, inversione, linee di riferimento, sincronizzazione degli strati, cine e strato spesso (Media, MIP, MinIP)
 
@@ -1369,7 +1369,7 @@ I file vengono elaborati solo nel browser e non vengono mai inviati a un server.
 
 - Non destinato alla diagnosi. Le decisioni cliniche richiedono una workstation approvata.
 - Le funzioni RT e di compressione sono state verificate con dati di prova sintetici e non sono state provate con l'output di tutti i produttori.
-- La compressione HTJ2K e gli archivi RAR non si aprono. Gli strati obliqui ruotano solo nel piano assiale.
+- La compressione HTJ2K e gli archivi cifrati non si aprono. Gli strati obliqui ruotano solo nel piano assiale.
 - Con esami molto grandi la memoria del dispositivo può essere il limite. La modalità leggera apre gli strati da 512 in su a metà risoluzione.
 
 ### Licenza
@@ -1402,13 +1402,13 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 | **TK, MR, RTG** | 3 płaszczyzny (MPR), siatka, warstwy skośne, pomiary, obrót i odbicie, lupa |
 | **PET** | SUV, fuzja PET/TK, SUVmax, MTV, TLG, objętość zmiany jednym kliknięciem |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Kontury, rozkład dawki i izodozy, kierunki wiązek, DVH, porównanie planów, ograniczenia dawki |
-| **Archiwa i kompresja** | ZIP, 7z, foldery, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Archiwa i kompresja** | ZIP, 7z, RAR, tar.gz, foldery, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Funkcje
 
 **Wyświetlanie**
 
-- Pliki DICOM z TK, MR, radiografii, PET i RT. Wczytywanie z ZIP, 7z i folderów. Obrazy skompresowane JPEG, JPEG-LS i JPEG 2000
+- Pliki DICOM z TK, MR, radiografii, PET i RT. Wczytywanie z ZIP, 7z, RAR, tar.gz i folderów. Obrazy skompresowane JPEG, JPEG-LS i JPEG 2000
 - Płaszczyzny osiowa, czołowa i strzałkowa jednocześnie (MPR). Siatki od 1×1 do 6×6 i panel serii z miniaturami
 - Gotowe ustawienia okna, powiększanie, przesuwanie, odwracanie, linie lokalizacyjne, synchronizacja warstw, tryb cine i gruba warstwa (Średnia, MIP, MinIP)
 
@@ -1465,7 +1465,7 @@ Pliki są przetwarzane wyłącznie w przeglądarce i nigdy nie są wysyłane na 
 
 - Nie jest przeznaczona do diagnostyki. Decyzje kliniczne wymagają zatwierdzonej stacji roboczej.
 - Funkcje RT i kompresji zweryfikowano na syntetycznych danych testowych; nie sprawdzono ich z danymi wszystkich producentów.
-- Kompresji HTJ2K i archiwów RAR nie można otworzyć. Warstwy skośne obracają się tylko w płaszczyźnie osiowej.
+- Kompresji HTJ2K i zaszyfrowanych archiwów nie można otworzyć. Warstwy skośne obracają się tylko w płaszczyźnie osiowej.
 - Przy bardzo dużych badaniach ograniczeniem może być pamięć urządzenia. Tryb lekki otwiera warstwy 512 i większe w połowie rozdzielczości.
 
 ### Licencja
@@ -1498,13 +1498,13 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 | **КТ, МРТ, рентген** | 3 площини (MPR), сітка, похилі зрізи, вимірювання, поворот і віддзеркалення, лупа |
 | **ПЕТ** | SUV, суміщення ПЕТ/КТ, SUVmax, MTV, TLG, об'єм вогнища одним клацанням |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Контури, розподіл дози та ізодози, напрямки пучків, DVH, порівняння планів, дозові обмеження |
-| **Архіви та стиснення** | ZIP, 7z, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Архіви та стиснення** | ZIP, 7z, RAR, tar.gz, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Можливості
 
 **Перегляд**
 
-- DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і RT. Завантаження з ZIP, 7z і папок. Стиснені зображення JPEG, JPEG-LS і JPEG 2000
+- DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і RT. Завантаження з ZIP, 7z, RAR, tar.gz і папок. Стиснені зображення JPEG, JPEG-LS і JPEG 2000
 - Аксіальна, корональна й сагітальна площини одночасно (MPR). Сітки від 1×1 до 6×6 і панель серій з мініатюрами
 - Готові налаштування вікна, масштабування, зсув, інверсія, лінії локалізації, синхронізація зрізів, кінорежим і товстий зріз (Середнє, MIP, MinIP)
 
@@ -1561,7 +1561,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 - Не призначено для діагностики. Для клінічних рішень потрібна сертифікована робоча станція.
 - Функції RT і стиснення перевірено на синтетичних тестових даних, з даними всіх виробників їх не випробувано.
-- Стиснення HTJ2K і архіви RAR не відкриваються. Похилі зрізи обертаються лише в аксіальній площині.
+- Стиснення HTJ2K і зашифровані архіви не відкриваються. Похилі зрізи обертаються лише в аксіальній площині.
 - Для дуже великих досліджень обмеженням може бути пам'ять пристрою. Легкий режим відкриває зрізи 512 і більше з половинною роздільністю.
 
 ### Ліцензія
@@ -1594,13 +1594,13 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 | **KT, MR, rentgen** | 3 kəsik (MPR), şəbəkə, əyri kəsik, ölçmələr, döndərmə və əks etdirmə, böyüdücü |
 | **PET** | SUV, PET/KT füzyonu, SUVmax, MTV, TLG, bir kliklə lezya həcmi |
 | **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturlar, doza paylanması və izodozalar, sahə istiqamətləri, DVH, planların müqayisəsi, doza məhdudiyyətləri |
-| **Arxivlər və sıxılma** | ZIP, 7z, qovluq, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **Arxivlər və sıxılma** | ZIP, 7z, RAR, tar.gz, qovluq, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### İmkanlar
 
 **Görüntüləmə**
 
-- KT, MR, rentgen, PET və RT DICOM faylları. ZIP, 7z və qovluqdan yükləmə. Sıxılmış JPEG, JPEG-LS və JPEG 2000 şəkilləri
+- KT, MR, rentgen, PET və RT DICOM faylları. ZIP, 7z, RAR, tar.gz və qovluqdan yükləmə. Sıxılmış JPEG, JPEG-LS və JPEG 2000 şəkilləri
 - Aksial, koronal və sagittal kəsiklər birlikdə (MPR). 1×1-dən 6×6-ya qədər şəbəkə düzəni və kiçik şəkilli seriya paneli
 - Hazır pəncərə ayarları, böyütmə, sürüşdürmə, tərsinə çevirmə, lokalizator xətləri, kəsiklərin sinxronlaşdırılması, sine və qalın kəsik (Orta, MIP, MinIP)
 
@@ -1657,7 +1657,7 @@ Fayllar yalnız brauzerdə emal olunur və heç bir serverə göndərilmir. Hesa
 
 - Diaqnostik məqsəd üçün deyil. Klinik qərar üçün təsdiqlənmiş iş stansiyası lazımdır.
 - RT və sıxılma imkanları süni test məlumatları ilə yoxlanılıb, bütün istehsalçıların çıxışı ilə sınanmayıb.
-- HTJ2K sıxılması və RAR arxivləri açılmır. Əyri kəsik yalnız aksial müstəvidə fırlanır.
+- HTJ2K sıxılması və şifrəli arxivlər açılmır. Əyri kəsik yalnız aksial müstəvidə fırlanır.
 - Çox böyük müayinələrdə cihazın yaddaşı məhdudiyyət ola bilər. Yüngül rejim 512 və daha böyük kəsikləri yarım təsvir dəqiqliyi ilə açır.
 
 ### Lisenziya

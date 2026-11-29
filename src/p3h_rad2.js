@@ -289,7 +289,8 @@ const DS=x=>{let s=String(+(+x).toPrecision(10));if(s.length>16)s=(+x).toExponen
 const DSa=a=>a.map(DS).join('\\');
 const COPY_TAGS=[[0x00080008,'CS'],[0x00080020,'DA'],[0x00080021,'DA'],[0x00080022,'DA'],[0x00080030,'TM'],[0x00080031,'TM'],[0x00080032,'TM'],[0x00080060,'CS'],[0x00080070,'LO'],[0x00081030,'LO'],[0x0008103E,'LO'],[0x00081090,'LO'],
   [0x00100040,'CS'],[0x00101010,'AS'],[0x00101020,'DS'],[0x00101030,'DS'],[0x00180015,'CS'],[0x00180050,'DS'],[0x00180060,'DS'],[0x00180088,'DS'],[0x00181242,'IS'],[0x00185100,'CS'],[0x00200011,'IS'],[0x00281050,'DS'],[0x00281051,'DS'],
-  [0x00541001,'CS'],[0x00541002,'CS'],[0x00541102,'CS'],[0x00541300,'DS']];
+  [0x00541001,'CS'],[0x00541002,'CS'],[0x00541102,'CS'],[0x00541300,'DS'],
+  [0x00200012,'IS'],[0x00200100,'IS'],[0x00180081,'DS'],[0x00180086,'IS'],[0x00181060,'DS'],[0x00180082,'DS'],[0x00180080,'DS'],[0x00180087,'DS'],[0x00180020,'CS'],[0x00180021,'CS'],[0x00180023,'CS']];
 const RP_TAGS=[[0x00180031,'LO'],[0x00181072,'TM'],[0x00181074,'DS'],[0x00181075,'DS'],[0x00181076,'DS'],[0x00181078,'DT']];
 const SOP_BY_MOD={CT:'1.2.840.10008.5.1.4.1.1.2',MR:'1.2.840.10008.5.1.4.1.1.4',PT:'1.2.840.10008.5.1.4.1.1.128'};
 function tval(t,tag){const e=t&&t.get(tag);return e&&e.v&&e.v.length?e.v:null;}
@@ -298,16 +299,19 @@ function dicomSlice(s,vol,k,ids,uids){
   const sop=uidNew(),sopClass=(tval(t,0x00080016)||[])[0]||SOP_BY_MOD[vol.mod]||'1.2.840.10008.5.1.4.1.1.7';
   const map=(tag,key)=>{const o=(tval(t,tag)||[])[0]||key;if(!uids.has(o))uids.set(o,uidNew());return uids.get(o);};
   el.push(dStr(0x00080005,'CS','ISO_IR 192'));
-  COPY_TAGS.forEach(([tag,vr])=>{const v=tval(t,tag);if(v&&v.join('').trim()!=='')el.push(dStr(tag,vr,v.join('\\')));});
+  COPY_TAGS.forEach(([tag,vr])=>{if(tag===0x0008103E)return;const v=tval(t,tag);if(v&&v.join('').trim()!=='')el.push(dStr(tag,vr,v.join('\\')));});
+  /* seri açıklaması: alt seri etiketiyle (ör. "· b=800", "· #3") */
+  {const d=s.desc||((tval(t,0x0008103E)||[])[0])||'';if(d)el.push(dStr(0x0008103E,'LO',d.slice(0,64)));}
   el.push(dStr(0x00080016,'UI',sopClass),dStr(0x00080018,'UI',sop));
   if(!tval(t,0x00080060))el.push(dStr(0x00080060,'CS',vol.mod||'OT'));
   el.push(dStr(0x00100010,'PN','ANONIM'),dStr(0x00100020,'LO',ids.pid),dStr(0x00100030,'DA',''),dStr(0x00120062,'CS','YES'),dStr(0x00120063,'LO','DICOM GORUNTULEYICI anonimlestirme'));
   /* elle girilen kilo SUV için yazılır */
   if(vol.suvKg&&!tval(t,0x00101030))el.push(dStr(0x00101030,'DS',DS(vol.suvKg)));
-  el.push(dStr(0x0020000D,'UI',map(0x0020000D,'st'+ids.sk)),dStr(0x0020000E,'UI',map(0x0020000E,'se'+s.key)),dStr(0x00200010,'SH',''),dStr(0x00200013,'IS',String(k+1)));
+  el.push(dStr(0x0020000D,'UI',map(0x0020000D,'st'+ids.sk)),dStr(0x0020000E,'UI',(()=>{const o=((tval(t,0x0020000E)||[])[0]||'')+'|'+s.key;if(!uids.has(o))uids.set(o,uidNew());return uids.get(o);})()),dStr(0x00200010,'SH',''),dStr(0x00200013,'IS',String(k+1)));
   const G=vol.geom,distinct=k===0||vol.sliceTags[k]!==vol.sliceTags[k-1];
   const ipp=distinct&&tval(t,0x00200032)?tval(t,0x00200032).map(Number):[0,1,2].map(a=>G.O[a]+G.n[a]*vol.sz*k);
   if(G.hasPos){el.push(dStr(0x00200032,'DS',DSa(ipp)),dStr(0x00200037,'DS',DSa([...G.r,...G.c])),dStr(0x00200052,'UI',map(0x00200052,'for'+ids.sk)));}
+  {const bv=tval(t,0x00189087)||tval(t,0x0019100C);if(bv&&isFinite(parseFloat(bv[0])))el.push(dNum(0x00189087,'FD',[parseFloat(bv[0])]));}
   const rp=t&&t.get(0x00540016);
   if(rp&&rp.items&&rp.items.length){const it=rp.items[0],parts=[];RP_TAGS.forEach(([tag,vr])=>{const e=it.get&&it.get(tag);if(e&&e.v&&e.v.length)parts.push(dStr(tag,vr,e.v.join('\\')));});if(parts.length)el.push(dSeq(0x00540016,[parts]));}
   /* piksel verisi */

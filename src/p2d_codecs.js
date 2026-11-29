@@ -405,3 +405,49 @@ async function sevenZipEntries(buf){
   }
   return out;
 }
+
+/* --- RAR (v4, v5), tar, tar.gz, tar.bz2, tar.xz ve diğer arşivler: libarchive (WebAssembly), yalnızca gerektiğinde yüklenir --- */
+let _laMod=null;
+async function laModule(){
+  if(_laMod)return _laMod;
+  const s=atob(LA_WASM_B64),bin=new Uint8Array(s.length);for(let i=0;i<s.length;i++)bin[i]=s.charCodeAt(i);
+  _laMod=await LIBARCHIVE({wasmBinary:bin,print:()=>{},printErr:()=>{}});
+  return _laMod;
+}
+async function laEntries(buf){
+  const M=await laModule(),c=(n,r,a)=>M.cwrap(n,r,a);
+  const openMem=c('archive_read_new_memory','number',['number','number','string']),next=c('archive_read_next_entry','number',['number']),
+    rdata=c('archive_read_data','number',['number','number','number']),skip=c('archive_read_data_skip','number',['number']),free=c('archive_read_free','number',['number']),
+    err=c('archive_error_string','string',['number']),ftype=c('archive_entry_filetype','number',['number']),path=c('archive_entry_pathname_utf8','string',['number']),
+    size=c('archive_entry_size','number',['number']),enc=c('archive_entry_is_encrypted','number',['number']);
+  const u8=new Uint8Array(buf),ptr=M._malloc(u8.length||1);if(!ptr)throw new Error('Arşiv için yeterli bellek yok.');
+  M.HEAPU8.set(u8,ptr);
+  const a=openMem(ptr,u8.length,null);
+  if(!a){M._free(ptr);throw new Error('Arşiv açılamadı.');}
+  const out=[];let encN=0,fail='';
+  try{
+    for(;;){
+      const e=next(a);if(!e)break;
+      const nm=path(e)||'';
+      if(ftype(e)!==32768){skip(a);continue;}
+      if(enc(e)){encN++;skip(a);continue;}
+      const n=size(e);if(!(n>0)){skip(a);continue;}
+      const dst=M._malloc(n);if(!dst){fail='Arşiv için yeterli bellek yok.';break;}
+      let got=0;
+      while(got<n){const r=rdata(a,dst+got,n-got);if(r<0){fail=err(a)||'Arşiv okunamadı.';break;}if(r===0)break;got+=r;}
+      const data=M.HEAPU8.slice(dst,dst+got);M._free(dst);
+      if(fail)break;
+      out.push({name:nm,data});
+    }
+    if(!fail&&!out.length&&!encN){const m=err(a);if(m)fail=m;}
+  }finally{free(a);M._free(ptr);}
+  if(fail&&!out.length)throw new Error(fail);
+  if(encN&&!out.length)throw new Error('Şifreli arşiv açılamaz. Arşivi şifresiz olarak yeniden sıkıştırın.');
+  return out.map(x=>({name:x.name,read:async()=>x.data.buffer,encSkipped:encN}));
+}
+/* tek dosyalık .gz (tar değil): tarayıcının yerleşik gzip çözücüsü */
+async function gunzipBuf(buf){
+  if(typeof DecompressionStream==='undefined')throw new Error('Bu tarayıcı gzip çözmeyi desteklemiyor.');
+  const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return await new Response(s).arrayBuffer();
+}

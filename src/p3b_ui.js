@@ -315,6 +315,36 @@ async function readFileBuf(f){
   }catch(_){}
   throw new Error(READ_HELP);
 }
+/* aynı seride aynı konumda birden fazla kesit varsa (difüzyon b değerleri, dinamik zaman noktaları, ekolar, Dixon türleri)
+   seri, tekrarı gideren ilk etikete göre alt serilere ayrılır */
+const SPLIT_KEYS=[
+  ['b',e=>{const t=e.m.tags;for(const k of [0x00189087,0x0019100C,0x00431039]){const x=t&&t.get(k);if(x&&x.v&&x.v.length)return String(parseFloat(x.v[0]));}return '';},v=>'b='+v],
+  ['t',e=>{const x=e.m.tags&&e.m.tags.get(0x00200100);return x&&x.v?String(x.v[0]):'';},v=>'t'+v],
+  ['acq',e=>{const x=e.m.tags&&e.m.tags.get(0x00200012);return x&&x.v?String(x.v[0]):'';},v=>'#'+v],
+  ['echo',e=>{const x=e.m.tags&&e.m.tags.get(0x00180086);return x&&x.v?String(x.v[0]):'';},v=>'E'+v],
+  ['te',e=>{const x=e.m.tags&&e.m.tags.get(0x00180081);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TE '+v],
+  ['type',e=>{const x=e.m.tags&&e.m.tags.get(0x00080008);return x&&x.v?x.v.slice(2).join('\\'):'';},v=>v],
+  ['tt',e=>{const x=e.m.tags&&e.m.tags.get(0x00181060);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TT '+v],
+  ['ti',e=>{const x=e.m.tags&&e.m.tags.get(0x00180082);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TI '+v]];
+function splitDupSeries(groups){
+  const posKey=e=>e.m.ipp?e.m.ipp.map(x=>Math.round(x*100)).join(',')+'|'+(e.m.frames&&e.m.frames.length>1?e.fi:0):null;
+  const dups=es=>{const seen=new Set();let d=0;for(const e of es){const k=posKey(e);if(k==null)return 0;if(seen.has(k))d++;else seen.add(k);}return d;};
+  for(const [key,es] of [...groups.entries()]){
+    const d0=dups(es);if(!d0)continue;
+    let best=null;
+    for(const [id,fn,lab] of SPLIT_KEYS){
+      const by=new Map();for(const e of es){const v=fn(e);if(!by.has(v))by.set(v,[]);by.get(v).push(e);}
+      if(by.size<2)continue;
+      const left=[...by.values()].reduce((a,g)=>a+dups(g),0);
+      if(left<d0&&(!best||left<best.left))best={id,by,lab,left};
+      if(left===0)break;
+    }
+    if(!best)continue;
+    groups.delete(key);
+    const vals=[...best.by.keys()].sort((a,b)=>{const x=parseFloat(a),y=parseFloat(b);return isFinite(x)&&isFinite(y)?x-y:String(a).localeCompare(String(b));});
+    vals.forEach((v,i)=>{const g=best.by.get(v);g.subLabel=v===''?'?':best.lab(v);g.subOrder=i+1;groups.set(key+'|'+best.id+'='+v,g);});
+  }
+}
 async function loadFiles(list){
   const picked=[...list];if(!picked.length)return;
   const files=[];let zipErr='';
@@ -329,8 +359,20 @@ async function loadFiles(list){
     }else if(/\.7z$/i.test(f.name)){
       try{(await sevenZipEntries(await readFileBuf(f))).forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/'))files.push({name:en.name,read:en.read});});}
       catch(err){zipErr=`${f.name}: ${err.message}`;}
-    }else if(/\.(rar|tar|gz|tgz|bz2|xz|iso)$/i.test(f.name)){
-      zipErr=`${f.name}: ${TX('Bu arşiv türü desteklenmiyor. Arşivi ZIP ya da 7z olarak sıkıştırın')}`;
+    }else if(/\.(rar|tar|tgz|tbz2?|txz|iso|cab|lha|lzh)$/i.test(f.name)||/\.tar\.(gz|bz2|xz|lzma)$/i.test(f.name)||(/\.(bz2|xz|lzma)$/i.test(f.name))){
+      /* RAR, tar ve sıkıştırılmış tar: libarchive */
+      try{setStatus(TX('Arşiv açılıyor')+': '+f.name);await tick();
+        const es=await laEntries(await readFileBuf(f));let n=0;
+        es.forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/')){files.push({name:en.name.split('/').pop(),read:en.read});n++;}});
+        if(es.length&&es[0].encSkipped)zipErr=`${f.name}: ${TX('Şifreli dosyalar atlandı.')}`;
+        if(!n&&!zipErr)zipErr=`${f.name}: ${TX('Arşivde okunacak dosya bulunamadı.')}`;}
+      catch(err){zipErr=`${f.name}: ${TX(err.message)}`;}
+    }else if(/\.gz$/i.test(f.name)){
+      /* tek dosya .gz (ör. .dcm.gz): önce libarchive (tar.gz olabilir), olmazsa tarayıcının gzip çözücüsü */
+      try{const buf=await readFileBuf(f);let es=[];try{es=await laEntries(buf);}catch(_){}
+        if(es.length)es.forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/'))files.push({name:en.name.split('/').pop(),read:en.read});});
+        else{const d=await gunzipBuf(buf);files.push({name:f.name.replace(/\.gz$/i,''),read:async()=>d});}}
+      catch(err){zipErr=`${f.name}: ${TX(err.message)}`;}
     }else if(skipName(nm)){if(/DICOMDIR$/i.test(nm))dicomdir++;}
     else files.push({name:f.name,read:()=>readFileBuf(f)});
   }
@@ -356,9 +398,10 @@ async function loadFiles(list){
   if(nrt||nplan)renderRT();
   const groups=new Map();
   for(const e of all){const k=`${e.m.suid}|${e.m.info.rows}x${e.m.info.cols}|${e.m.info.color?'c':'g'}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}
-  const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m;
-    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:m.desc||'',snum:m.snum||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color};})
-    .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||b.n-a.n);
+  splitDupSeries(groups);
+  const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m,lab=es.subLabel?' · '+es.subLabel:'';
+    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color};})
+    .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||(a.key.split('|')[0]===b.key.split('|')[0]?a.sub-b.sub:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
   const old=S.series.filter(s=>!s.sample),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
   if(!added.length){if(nrt||nplan){requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}setStatus(`Seçilen seri${dup>1?'ler':''} zaten yüklü. Yeni seri eklenmedi.`,true);return;}

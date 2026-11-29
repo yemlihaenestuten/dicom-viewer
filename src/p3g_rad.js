@@ -263,9 +263,11 @@ function growAt(c){
     if(val(idx(...seed))<lo)seed=mp;
     thrTxt=`${TX('eşik')} %${pct} × ${fmt(mx)}${unitOf(G)} = ${fmt(lo)}${unitOf(G)}`;
   }else{
-    let sum=0,cnt=0;
-    for(let k=Math.max(0,seed[2]-1);k<=Math.min(nz-1,seed[2]+1);k++)for(let j=Math.max(0,seed[1]-1);j<=Math.min(ny-1,seed[1]+1);j++)for(let i=Math.max(0,seed[0]-1);i<=Math.min(nx-1,seed[0]+1);i++){sum+=val(idx(i,j,k));cnt++;}
-    const mu=sum/cnt,tv=+$('#growTol').value,tol=tv>0?tv:Math.max(1e-6,S.ww*.1);lo=mu-tol;hi=mu+tol;
+    /* aralık merkezi: 3×3×3 komşuluğun ortancası; tıklanan nokta bu aralığa düşmüyorsa (kenar, damar) kendi değeri */
+    const nb=[];
+    for(let k=Math.max(0,seed[2]-1);k<=Math.min(nz-1,seed[2]+1);k++)for(let j=Math.max(0,seed[1]-1);j<=Math.min(ny-1,seed[1]+1);j++)for(let i=Math.max(0,seed[0]-1);i<=Math.min(nx-1,seed[0]+1);i++)nb.push(val(idx(i,j,k)));
+    nb.sort((x,y)=>x-y);const sv=val(idx(...seed)),tv=+$('#growTol').value,tol=tv>0?tv:Math.max(1e-6,S.ww*.1);
+    let mu=nb[nb.length>>1];if(Math.abs(sv-mu)>tol)mu=sv;lo=mu-tol;hi=mu+tol;
     thrTxt=`${TX('aralık')} ${fmt(lo)} – ${fmt(hi)}${unitOf(G)}`;
   }
   const m=new Uint8Array(bw*bh*bd),Q=new Int32Array(bw*bh*bd);let qh=0,qt=0,n=0,sum=0,mx=-Infinity,limit=false;
@@ -286,7 +288,17 @@ function growAt(c){
       m[ll]=1;Q[qt++]=ll;
     }
   }
-  const ccm=n*sx*sy*sz/1000,mean=n?sum/n:0;
+  if(n<8){setStatus(`${TX('Bölge çok küçük')} (${n} voksel). ${TX('Lezyonun içine tıklayın ya da Ayarlar\'da toleransı artırın.')}`,true);return;}
+  /* her kesitte iç boşlukları doldur (kenardan ulaşılamayan arka plan = delik) */
+  let nf=0;
+  for(let k=0;k<bd;k++){
+    const W2=bw+2,H2=bh+2,bg=new Uint8Array(W2*H2),st=[0];bg[0]=1;
+    const inM=(x,y)=>x>=1&&y>=1&&x<=bw&&y<=bh&&m[k*bw*bh+(y-1)*bw+(x-1)];
+    while(st.length){const q=st.pop(),x=q%W2,y=(q/W2)|0;
+      for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W2||Y>=H2)continue;const r=Y*W2+X;if(bg[r]||inM(X,Y))continue;bg[r]=1;st.push(r);}}
+    for(let y=1;y<=bh;y++)for(let x=1;x<=bw;x++){const l=k*bw*bh+(y-1)*bw+(x-1);if(!m[l]&&!bg[y*W2+x])m[l]=1;if(m[l])nf++;}
+  }
+  const ccm=nf*sx*sy*sz/1000,mean=n?sum/n:0;
   const st={n,cc:ccm,mean,max:mx,pet,unit:unitOf(G),tlg:pet&&G.units==='SUVbw'?mean*ccm:null,thr:thrTxt,limit};
   s.grows=s.grows||[];
   const name=TX('Hacim')+' '+(s.grows.length+1),o={name,seed:c.slice(),st,roi:null};
@@ -297,7 +309,7 @@ function growAt(c){
       const f=new Float32Array(W2*H2).fill(1);let any=false;
       for(let j=0;j<bh;j++)for(let i=0;i<bw;i++)if(m[(k-k0)*bw*bh+j*bw+i]){f[(j+1)*W2+i+1]=-1;any=true;}
       if(!any)continue;
-      isoLoops(f,W2,H2).forEach(Lp=>{if(Lp.length<3)return;roi.contours.push({type:'CLOSED_PLANAR',pts:Lp.map(p=>vox2pat(G,p[0]+i0-1,p[1]+j0-1,k)),user:true,grow:true,sz:G.sz});});
+      isoLoops(f,W2,H2).forEach(Lp=>{if(Lp.length<3)return;let ar=0;for(let i=0;i<Lp.length;i++){const p=Lp[i],q=Lp[(i+1)%Lp.length];ar+=p[0]*q[1]-q[0]*p[1];}if(Math.abs(ar)/2<2)return;roi.contours.push({type:'CLOSED_PLANAR',pts:Lp.map(p=>vox2pat(G,p[0]+i0-1,p[1]+j0-1,k)),user:true,grow:true,sz:G.sz});});
     }
     const us=S.rt.sets.find(x=>x.user);if(us&&!us.forUid)us.forUid=G.forUid||'';
     o.roi=roi;roiChanged(roi);
