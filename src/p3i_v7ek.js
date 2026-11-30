@@ -293,7 +293,9 @@ async function startMIP(){
   const px=Math.min(vol.sx,vol.sy)*st,cx=(vol.nx-1)/2,cy=(vol.ny-1)/2,Wd=Math.ceil(Math.hypot(vol.nx*vol.sx,vol.ny*vol.sy)/px)+2,Hd=Math.ceil(vol.nz/sk);
   const up=vol.geom.hasPos?vol.geom.n[2]>=0:true,N=36,frames=new Array(N).fill(null),pet=isPET(vol.mod);
   const lo=pet?0:pct(vol,1),top=pct(vol,99.9),d=vol.data,nxy=vol.nx*vol.ny;
-  const cv=b.querySelector('canvas'),ctx=cv.getContext('2d');cv.width=Wd;cv.height=Math.round(Hd*vol.sz*sk/px);
+  const cv=b.querySelector('canvas'),ctx=cv.getContext('2d');
+  /* çizim boyutu: hacim küçük olsa da yaklaşık 560 px yüksekliğe ölçeklenir (en-boy oranı mm'ye göre) */
+  {const h0=Hd*vol.sz*sk/px,sc=Math.max(1,560/h0);cv.width=Math.round(Wd*sc);cv.height=Math.round(h0*sc);}
   MIP={s,ang:0,t:0,play:true,frames};
   const build=a=>{const th=a*2*Math.PI/N,co=Math.cos(th),si=Math.sin(th),out=new Float32Array(Wd*Hd).fill(-Infinity),h0=Wd/2;
     for(let kk=0;kk<Hd;kk++){const k=kk*sk,row=(up?Hd-1-kk:kk)*Wd,bk=k*nxy;

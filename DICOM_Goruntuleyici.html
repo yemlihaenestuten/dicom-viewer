@@ -357,7 +357,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .pklist .btn{justify-content:flex-start;text-align:start}
 .histcv{position:static;inset:auto;cursor:default;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 #stList .sgh{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:6px 4px 2px;cursor:pointer}#stList .sgp{color:var(--text);font-weight:600;border-top:1px solid var(--line);margin-top:4px}#stList .sgs{padding-left:12px}
-.mipcv{position:static;inset:auto;width:auto;height:auto;display:block;max-width:100%;max-height:62vh;margin:0 auto;background:#fff;border-radius:6px;cursor:ew-resize;touch-action:none}
+.mipcv{position:static;inset:auto;width:auto;height:auto;display:block;max-width:100%;max-height:62vh;object-fit:contain;margin:0 auto;background:#fff;border-radius:6px;cursor:ew-resize;touch-action:none}
 #rulerList .hist{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:2px 6px}#rulerList .hist:hover{color:var(--accent)}
 </style>
 </head>
@@ -614,7 +614,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
 const VER='V.7';
-const BUILD_DATE='29.11.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const BUILD_DATE='30.11.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
@@ -11248,7 +11248,9 @@ async function startMIP(){
   const px=Math.min(vol.sx,vol.sy)*st,cx=(vol.nx-1)/2,cy=(vol.ny-1)/2,Wd=Math.ceil(Math.hypot(vol.nx*vol.sx,vol.ny*vol.sy)/px)+2,Hd=Math.ceil(vol.nz/sk);
   const up=vol.geom.hasPos?vol.geom.n[2]>=0:true,N=36,frames=new Array(N).fill(null),pet=isPET(vol.mod);
   const lo=pet?0:pct(vol,1),top=pct(vol,99.9),d=vol.data,nxy=vol.nx*vol.ny;
-  const cv=b.querySelector('canvas'),ctx=cv.getContext('2d');cv.width=Wd;cv.height=Math.round(Hd*vol.sz*sk/px);
+  const cv=b.querySelector('canvas'),ctx=cv.getContext('2d');
+  /* çizim boyutu: hacim küçük olsa da yaklaşık 560 px yüksekliğe ölçeklenir (en-boy oranı mm'ye göre) */
+  {const h0=Hd*vol.sz*sk/px,sc=Math.max(1,560/h0);cv.width=Math.round(Wd*sc);cv.height=Math.round(h0*sc);}
   MIP={s,ang:0,t:0,play:true,frames};
   const build=a=>{const th=a*2*Math.PI/N,co=Math.cos(th),si=Math.sin(th),out=new Float32Array(Wd*Hd).fill(-Infinity),h0=Wd/2;
     for(let kk=0;kk<Hd;kk++){const k=kk*sk,row=(up?Hd-1-kk:kk)*Wd,bk=k*nxy;
