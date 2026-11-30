@@ -84,5 +84,6 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 - Önizleme sunucusu Masaüstünü okuyamaz (TCC): gereken veri scratchpad `web/` altına kopyalanır, test sonunda silinir. Veri hiçbir yere yüklenmez, commit edilmez, belgelere hasta bilgisi yazılmaz. Ayrıntı ve hangi özellik hangi veriyle: masaüstü rehberi 14a. bölüm. Rehberin 5a. bölümü her `src/` dosyasını fonksiyon fonksiyon anlatır; yeni fonksiyon eklenince orası da güncellenir.
 
 ## Sıradaki işler
+- Eklenebilecek özellikler listesi masaüstü rehberinde 18a bölümünde (EgyDose v8.2 karşılaştırması; dosya `~/Desktop/DICOM GÖRÜNTÜLEYİCİ/referans/egydose-v8.2.html`, başkasının telifli kodu: kopyalanmaz, depoya konmaz). Öncelik: füzyonda dama tahtası/bölünmüş görünüm, izodoz düzey düzenleme, gamma, doz toplama (EQD2), NTCP/TCP, marj/Boolean, otomatik rijit füzyon.
 - Yüklemeyi daha da hızlandırma: Web Worker ile çözme, ZIP için yerleşik DecompressionStream.
 - Çizimde kasma varsa WebGL ile GPU çizimi (yedek yol bırakılarak).
