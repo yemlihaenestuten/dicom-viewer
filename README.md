@@ -11,7 +11,7 @@
 BT, MR, röntgen, PET ve radyoterapi (RT) görüntüleri tek bir HTML dosyasında, kurulum olmadan.<br>
 CT, MR, X-ray, PET and radiotherapy (RT) images in a single HTML file, with nothing to install.
 
-[![download](https://img.shields.io/badge/download-V.7-2ea043)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![web](https://img.shields.io/badge/open-in%20browser-0a7ea4)](https://yemlihaenestuten.github.io/dicom-viewer/) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20ChromeOS%20%C2%B7%20HarmonyOS%20%C2%B7%20Android%20%C2%B7%20iOS-black) ![languages](https://img.shields.io/badge/languages-17-8a63d2) ![install](https://img.shields.io/badge/install-none-555) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![download](https://img.shields.io/badge/download-V.8-2ea043)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![web](https://img.shields.io/badge/open-in%20browser-0a7ea4)](https://yemlihaenestuten.github.io/dicom-viewer/) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20ChromeOS%20%C2%B7%20HarmonyOS%20%C2%B7%20Android%20%C2%B7%20iOS-black) ![languages](https://img.shields.io/badge/languages-17-8a63d2) ![install](https://img.shields.io/badge/install-none-555) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <img src="docs/images/hero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">
 
@@ -65,6 +65,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 **Radyoterapi**
 
+- **V.8 radyoterapi:** hasta QA gamma analizi (PTW VeriSoft .mcc ölçümü ↔ RTDOSE, otomatik eşleştirme, ayarlanabilir kriterler, VeriSoft benzeri rapor), doz toplama (aynı ve farklı BT, otomatik rijit füzyon, EQD2), DVH düğmesi ve eğriye tıklayınca yapının doz/hacim değeri, VMAT arkları, yazılan dozu gösterme, bölüm bölüm kullanım kılavuzu
 - RT yapı (RTSTRUCT) konturları, RT doz (RTDOSE) renkli ya da izodoz çizgileriyle, RT plan (RTPLAN) bilgisi ve alan yönleri
 - Kalemle kontur çizimi, kesitler arası ara değerleme ve hacim hesabı
 - DVH (Dmin, Dort, Dmaks, D98, D95, D50, D2, V95%, V100%). İki planın karşılaştırılması ve doz farkı haritası. QUANTEC doz kısıtlarının yeşil/kırmızı denetimi
@@ -164,6 +165,7 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 
 **Radiotherapy**
 
+- **V.8 radiotherapy:** patient QA gamma analysis (PTW VeriSoft .mcc measurement ↔ RTDOSE, automatic alignment, adjustable criteria, VeriSoft-like report), dose summation (same and different CTs, automatic rigid registration, EQD2), DVH button and structure dose/volume on curve click, VMAT arcs, show a typed dose level, section-by-section user guide
 - RT structure (RTSTRUCT) contours, RT dose (RTDOSE) as a colour wash or isodose lines, RT plan (RTPLAN) details and beam directions
 - Contouring with the pen, interpolation between slices and volume calculation
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Comparison of two plans with a dose difference map. Green/red evaluation of QUANTEC dose constraints
@@ -263,6 +265,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 **放射治疗**
 
+- **V.8 放疗：**患者 QA gamma 分析（PTW VeriSoft .mcc 测量 ↔ RTDOSE，自动对齐，标准可调，类似 VeriSoft 的报告）、剂量叠加（同一及不同 CT，自动刚性配准，EQD2）、DVH 按钮及点击曲线显示结构剂量/体积、VMAT 弧、显示输入的剂量水平、分章节使用指南
 - RT 结构（RTSTRUCT）轮廓，RT 剂量（RTDOSE）以彩色或等剂量线显示，RT 计划（RTPLAN）信息及射野方向
 - 画笔勾画轮廓、层间插值和体积计算
 - DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。两个计划的比较及剂量差值图。QUANTEC 剂量限值的绿/红评估
@@ -362,6 +365,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 **रेडियोथेरेपी**
 
+- **V.8 रेडियोथेरेपी:** रोगी QA गामा विश्लेषण (PTW VeriSoft .mcc माप ↔ RTDOSE, स्वचालित संरेखण, समायोज्य मानदंड, VeriSoft जैसी रिपोर्ट), खुराक योग (समान और अलग CT, स्वचालित रिजिड पंजीकरण, EQD2), DVH बटन और वक्र पर क्लिक से संरचना खुराक/आयतन, VMAT आर्क, लिखी गई खुराक दिखाना, अध्याय-वार उपयोग मार्गदर्शिका
 - RT संरचना (RTSTRUCT) कंटूर, RT डोज़ (RTDOSE) रंगीन या आइसोडोज़ रेखाओं के रूप में, RT प्लान (RTPLAN) विवरण और बीम दिशाएँ
 - पेन से कंटूरिंग, स्लाइसों के बीच इंटरपोलेशन और आयतन गणना
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)। दो प्लानों की तुलना और डोज़ अंतर मानचित्र। QUANTEC डोज़ सीमाओं का हरा/लाल मूल्यांकन
@@ -461,6 +465,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 **Radioterapia**
 
+- **V.8 radioterapia:** análisis gamma de QA del paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alineación automática, criterios ajustables, informe tipo VeriSoft), suma de dosis (misma y distinta TC, registro rígido automático, EQD2), botón DVH y dosis/volumen de la estructura al hacer clic en la curva, arcos VMAT, mostrar un nivel de dosis escrito, guía de uso por secciones
 - Contornos de estructuras de RT (RTSTRUCT), dosis de RT (RTDOSE) en color o con isodosis, datos del plan de RT (RTPLAN) y direcciones de los haces
 - Contorneo con lápiz, interpolación entre cortes y cálculo de volumen
 - HDV (Dmín, Dmedia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparación de dos planes con mapa de diferencias de dosis. Evaluación en verde/rojo de las restricciones de dosis de QUANTEC
@@ -562,6 +567,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 **العلاج الإشعاعي**
 
+- **العلاج الإشعاعي V.8:** تحليل غاما لضمان جودة المريض (قياس PTW VeriSoft .mcc ↔ RTDOSE، مطابقة تلقائية، معايير قابلة للضبط، تقرير مشابه لـ VeriSoft)، جمع الجرعات (نفس التصوير ومختلفه، تسجيل صلب تلقائي، EQD2)، زر DVH وجرعة/حجم البنية بالنقر على المنحنى، أقواس VMAT، عرض جرعة مكتوبة، دليل استخدام مقسم إلى أقسام
 - محيطات بنى العلاج الإشعاعي (RTSTRUCT)، جرعة العلاج الإشعاعي (RTDOSE) ملونة أو بخطوط تساوي الجرعة، بيانات خطة العلاج (RTPLAN) واتجاهات الحزم
 - رسم المحيطات بالقلم، والاستيفاء بين المقاطع، وحساب الحجم
 - DVH (Dmin وDmean وDmax وD98 وD95 وD50 وD2 وV95% وV100%). مقارنة خطتين مع خريطة فرق الجرعة. تقييم قيود الجرعة لـ QUANTEC بالأخضر والأحمر
@@ -667,6 +673,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 **Radiothérapie**
 
+- **V.8 radiothérapie :** analyse gamma du CQ patient (mesure PTW VeriSoft .mcc ↔ RTDOSE, alignement automatique, critères réglables, rapport de type VeriSoft), sommation de dose (même scanner et scanners différents, recalage rigide automatique, EQD2), bouton DVH et dose/volume de la structure au clic sur la courbe, arcs VMAT, affichage d'un niveau de dose saisi, guide d'utilisation par sections
 - Contours des structures de RT (RTSTRUCT), dose de RT (RTDOSE) en couleur ou en isodoses, données du plan de RT (RTPLAN) et directions des faisceaux
 - Contourage au crayon, interpolation entre les coupes et calcul du volume
 - HDV (Dmin, Dmoy, Dmax, D98, D95, D50, D2, V95%, V100%). Comparaison de deux plans avec carte des différences de dose. Évaluation vert/rouge des contraintes de dose QUANTEC
@@ -766,6 +773,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 **Radioterapia**
 
+- **V.8 radioterapia:** análise gama de QA do paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alinhamento automático, critérios ajustáveis, relatório tipo VeriSoft), soma de doses (mesma e diferente TC, registo rígido automático, EQD2), botão DVH e dose/volume da estrutura ao clicar na curva, arcos VMAT, mostrar um nível de dose escrito, guia de utilização por secções
 - Contornos de estruturas de RT (RTSTRUCT), dose de RT (RTDOSE) em cores ou isodoses, dados do plano de RT (RTPLAN) e direções dos campos
 - Contorno com caneta, interpolação entre cortes e cálculo de volume
 - HDV (Dmín, Dmédia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparação de dois planos com mapa de diferença de dose. Avaliação em verde/vermelho das restrições de dose do QUANTEC
@@ -865,6 +873,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 **Лучевая терапия**
 
+- **Лучевая терапия V.8:** гамма-анализ QA пациента (измерение PTW VeriSoft .mcc ↔ RTDOSE, автосовмещение, настраиваемые критерии, отчёт как в VeriSoft), суммирование доз (та же и разные КТ, автоматическая жёсткая регистрация, EQD2), кнопка DVH и доза/объём структуры по щелчку на кривой, VMAT-арки, показ введённого уровня дозы, руководство по разделам
 - Контуры RT-структур (RTSTRUCT), доза (RTDOSE) в цвете или изодозами, данные RT-плана (RTPLAN) и направления пучков
 - Оконтуривание карандашом, интерполяция между срезами и расчёт объёма
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Сравнение двух планов с картой разности доз. Оценка дозовых ограничений QUANTEC зелёным и красным
@@ -964,6 +973,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 **Strahlentherapie**
 
+- **V.8 Strahlentherapie:** Gamma-Analyse für Patienten-QA (PTW-VeriSoft-.mcc-Messung ↔ RTDOSE, automatische Ausrichtung, einstellbare Kriterien, VeriSoft-ähnlicher Bericht), Dosissummation (gleiches und verschiedene CTs, automatische rigide Registrierung, EQD2), DVH-Schaltfläche und Dosis/Volumen der Struktur per Klick auf die Kurve, VMAT-Bögen, Anzeige einer eingegebenen Dosisstufe, Benutzerhandbuch nach Abschnitten
 - Konturen von RT-Strukturen (RTSTRUCT), RT-Dosis (RTDOSE) farbig oder als Isodosen, Angaben zum RT-Plan (RTPLAN) und Feldrichtungen
 - Konturieren mit dem Stift, Interpolation zwischen Schichten und Volumenberechnung
 - DVH (Dmin, Dmittel, Dmax, D98, D95, D50, D2, V95%, V100%). Vergleich zweier Pläne mit Dosisdifferenzkarte. Grün/rot-Bewertung der QUANTEC-Dosisvorgaben
@@ -1063,6 +1073,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 **放射線治療**
 
+- **V.8 放射線治療:** 患者 QA ガンマ解析（PTW VeriSoft .mcc 測定 ↔ RTDOSE、自動位置合わせ、調整可能な基準、VeriSoft に似たレポート）、線量合算（同一・異なる CT、自動剛体レジストレーション、EQD2）、DVH ボタンと曲線クリックで構造の線量/体積、VMAT アーク、入力した線量レベルの表示、章ごとの使用説明書
 - RT 構造（RTSTRUCT）の輪郭、RT 線量（RTDOSE）のカラー表示または等線量曲線、RT プラン（RTPLAN）の情報とビーム方向
 - ペンによる輪郭作成、スライス間補間、体積計算
 - DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。線量差分マップによる 2 プランの比較。QUANTEC 線量制約の緑/赤評価
@@ -1164,6 +1175,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 **پرتودرمانی**
 
+- **پرتودرمانی V.8:** تحلیل گامای QA بیمار (اندازه‌گیری PTW VeriSoft .mcc ↔ RTDOSE، تطبیق خودکار، معیارهای قابل تنظیم، گزارش شبیه VeriSoft)، جمع دوز (CT یکسان و متفاوت، ثبت صلب خودکار، EQD2)، دکمهٔ DVH و دوز/حجم ساختار با کلیک روی منحنی، کمان‌های VMAT، نمایش سطح دوز نوشته‌شده، راهنمای استفادهٔ بخش به بخش
 - کانتورهای ساختارهای پرتودرمانی (RTSTRUCT)، دوز پرتودرمانی (RTDOSE) به‌صورت رنگی یا خطوط هم‌دوز، اطلاعات طرح درمان (RTPLAN) و جهت میدان‌ها
 - کانتورگذاری با قلم، درون‌یابی میان برش‌ها و محاسبه حجم
 - DVH (Dmin، Dmean، Dmax، D98، D95، D50، D2، V95%، V100%). مقایسه دو طرح با نقشه تفاوت دوز. ارزیابی سبز/قرمز محدودیت‌های دوز QUANTEC
@@ -1269,6 +1281,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 **방사선치료**
 
+- **V.8 방사선치료:** 환자 QA 감마 분석(PTW VeriSoft .mcc 측정 ↔ RTDOSE, 자동 정렬, 조정 가능한 기준, VeriSoft와 비슷한 보고서), 선량 합산(같은/다른 CT, 자동 강체 정합, EQD2), DVH 버튼과 곡선 클릭 시 구조물 선량/체적, VMAT 아크, 입력한 선량 수준 표시, 장별 사용 설명서
 - RT 구조(RTSTRUCT) 윤곽, 컬러 또는 등선량선으로 표시되는 RT 선량(RTDOSE), RT 계획(RTPLAN) 정보와 빔 방향
 - 펜을 이용한 윤곽 그리기, 단면 간 보간 및 체적 계산
 - DVH(Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). 선량 차이 지도를 이용한 두 계획 비교. QUANTEC 선량 제한의 녹색/빨간색 평가
@@ -1368,6 +1381,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 **Radioterapia**
 
+- **V.8 radioterapia:** analisi gamma della QA paziente (misura PTW VeriSoft .mcc ↔ RTDOSE, allineamento automatico, criteri regolabili, report simile a VeriSoft), somma di dose (stessa TC e TC diverse, registrazione rigida automatica, EQD2), pulsante DVH e dose/volume della struttura con clic sulla curva, archi VMAT, visualizzazione di un livello di dose digitato, guida all'uso per sezioni
 - Contorni delle strutture RT (RTSTRUCT), dose RT (RTDOSE) a colori o con isodosi, dati del piano RT (RTPLAN) e direzioni dei fasci
 - Contornamento con la penna, interpolazione tra gli strati e calcolo del volume
 - DVH (Dmin, Dmedia, Dmax, D98, D95, D50, D2, V95%, V100%). Confronto tra due piani con mappa delle differenze di dose. Valutazione verde/rossa dei vincoli di dose QUANTEC
@@ -1467,6 +1481,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 **Radioterapia**
 
+- **V.8 radioterapia:** analiza gamma QA pacjenta (pomiar PTW VeriSoft .mcc ↔ RTDOSE, automatyczne dopasowanie, ustawiane kryteria, raport podobny do VeriSoft), sumowanie dawek (ta sama i różne TK, automatyczna rejestracja sztywna, EQD2), przycisk DVH i dawka/objętość struktury po kliknięciu krzywej, łuki VMAT, pokazanie wpisanego poziomu dawki, instrukcja obsługi w rozdziałach
 - Kontury struktur RT (RTSTRUCT), dawka RT (RTDOSE) w kolorze lub jako izodozy, dane planu RT (RTPLAN) i kierunki wiązek
 - Konturowanie piórem, interpolacja między warstwami i obliczanie objętości
 - DVH (Dmin, Dśr, Dmax, D98, D95, D50, D2, V95%, V100%). Porównanie dwóch planów z mapą różnic dawki. Ocena ograniczeń dawki QUANTEC w kolorach zielonym i czerwonym
@@ -1566,6 +1581,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 **Променева терапія**
 
+- **Променева терапія V.8:** гамма-аналіз QA пацієнта (вимірювання PTW VeriSoft .mcc ↔ RTDOSE, автосуміщення, налаштовувані критерії, звіт як у VeriSoft), сумування доз (та сама й різні КТ, автоматична жорстка реєстрація, EQD2), кнопка DVH і доза/об'єм структури клацанням на кривій, VMAT-дуги, показ введеного рівня дози, посібник за розділами
 - Контури RT-структур (RTSTRUCT), доза (RTDOSE) кольором або ізодозами, дані RT-плану (RTPLAN) і напрямки пучків
 - Оконтурювання олівцем, інтерполяція між зрізами та обчислення об'єму
 - DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Порівняння двох планів із картою різниці доз. Оцінка дозових обмежень QUANTEC зеленим і червоним
@@ -1665,6 +1681,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 **Radioterapiya**
 
+- **V.8 radioterapiya:** xəstə QA qamma analizi (PTW VeriSoft .mcc ölçməsi ↔ RTDOSE, avtomatik uyğunlaşdırma, tənzimlənən meyarlar, VeriSoft-a bənzər hesabat), doza toplama (eyni və fərqli KT, avtomatik rigid füzyon, EQD2), DVH düyməsi və əyriyə kliklə strukturun doza/həcmi, VMAT qövsləri, yazılan doza səviyyəsini göstərmə, bölmə-bölmə istifadə təlimatı
 - RT struktur (RTSTRUCT) konturları, RT doza (RTDOSE) rəngli və ya izodoza xətləri ilə, RT plan (RTPLAN) məlumatları və sahə istiqamətləri
 - Qələmlə kontur çəkmə, kəsiklər arası interpolyasiya və həcm hesablanması
 - DVH (Dmin, Dorta, Dmaks, D98, D95, D50, D2, V95%, V100%). Doza fərqi xəritəsi ilə iki planın müqayisəsi. QUANTEC doza məhdudiyyətlərinin yaşıl/qırmızı qiymətləndirilməsi

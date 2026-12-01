@@ -280,8 +280,8 @@ async function computeDVH(){
   if(s2!==''&&s2!==si){ds2=S.series[+s2];setStatus(`DVH hesaplanıyor: ${ds2.desc||'RTDOSE'}`);await tick();res2=dvhFor(ensureVol(ds2),rois,2000,ref);}
   showDVH(res,ds,ref,res2,ds2);setStatus(`DVH hazır: ${res.length} yapı.`);
 }
-function showDVH(res,ds,ref,res2,ds2){
-  dvhRes={res,ref,res2,ds,ds2};
+function showDVH(res,ds,ref,res2,ds2,pick){
+  dvhRes={res,ref,res2,ds,ds2,pick:pick||null};
   const cv=$('#dvhCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=56,B=40,R=14,T=14;
   const xmax=Math.max(...res.map(x=>x.max),...(res2||[]).map(x=>x.max),ref||0)*1.05||1;
   ctx.fillStyle='#05080a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#26313a';ctx.fillStyle='#9aa7b2';ctx.font='12px sans-serif';ctx.lineWidth=1;
@@ -295,6 +295,7 @@ function showDVH(res,ds,ref,res2,ds2){
     for(let b=0;b<x.cum.length;b++){const d=(b+.5)*x.bw;if(d>xmax)break;const X=L+(W-L-R)*d/xmax,Y=T+(H-T-B)*(1-x.cum[b]/100);b?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();ctx.setLineDash([]);};
   res.forEach(x=>curve(x,false));(res2||[]).forEach(x=>curve(x,true));
   ctx.fillStyle='#5c6b77';ctx.font='11px sans-serif';ctx.textAlign='right';ctx.fillText(signTx(),W-R-4,T+12);
+  dvhRes.geo={L,B,R,T,W,H,xmax};if(pick)dvhPickDraw(ctx,pick);
   if(res2){ctx.fillStyle='#9aa7b2';ctx.fillText(`— A: ${ds.desc||'RTDOSE'}   - - B: ${ds2.desc||'RTDOSE'}`,W-R-4,T+28);}
   ctx.textAlign='left';
   const hd=['Yapı','Hacim (cm³)','Dmin','Dort','Dmaks','D98','D95','D50','D2'].map(TX);if(ref)hd.push(`V95% (${fmt(ref*.95)} Gy)`,`V100% (${fmt(ref)} Gy)`);
@@ -304,9 +305,37 @@ function showDVH(res,ds,ref,res2,ds2){
   $('#dvhSub').textContent=`${shortName(ds)}${ds2?' / '+shortName(ds2):''} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
   renderConstraints();
   try{renderPlanIdx();}catch(_){}
-  $('#dvhWin')._redraw=()=>showDVH(res,ds,ref,res2,ds2);
+  $('#dvhSub').textContent+=' '+TX('Bir yapının eğrisine tıklayın: o noktadaki doz ve hacim gösterilir.');
+  $('#dvhWin')._redraw=()=>showDVH(res,ds,ref,res2,ds2,dvhRes&&dvhRes.pick);
   $('#dvhWin').hidden=false;
 }
+/* DVH'de tıklanan noktanın karşılıkları: o dozdaki V (% ve cm³), o hacimdeki D */
+function dvhPickDraw(ctx,pk){
+  const {geo:{L,B,R,T,W,H,xmax}}=dvhRes,x=pk.x,d=pk.d,v=pk.v,X=L+(W-L-R)*d/xmax,Y=T+(H-T-B)*(1-v/100);
+  ctx.save();ctx.strokeStyle='#ffd34d';ctx.lineWidth=1;ctx.setLineDash([3,3]);
+  ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X,H-B);ctx.moveTo(L,Y);ctx.lineTo(X,Y);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=x.r.css;ctx.beginPath();ctx.arc(X,Y,5,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.font='bold 13px sans-serif';const l1=`${x.r.name}${pk.tag}`;ctx.font='12px sans-serif';
+  const l2=`${TX('Doz')} ${d.toFixed(2)} Gy`,l3=`${TX('Hacim')} ${v.toFixed(1)}% · ${(x.cc*v/100).toFixed(2)} cm³`;
+  ctx.font='bold 13px sans-serif';const w1=ctx.measureText(l1).width;ctx.font='12px sans-serif';
+  const tw=Math.max(w1,ctx.measureText(l2).width,ctx.measureText(l3).width)+20,th=62;
+  let bx=X+12,by=Y-th-8;if(bx+tw>W-R)bx=X-12-tw;if(bx<L+2)bx=L+2;if(by<T+2)by=Y+10;if(by+th>H-B)by=H-B-th-2;
+  ctx.fillStyle='rgba(5,8,10,.92)';ctx.strokeStyle=x.r.css;ctx.lineWidth=1.5;ctx.fillRect(bx,by,tw,th);ctx.strokeRect(bx,by,tw,th);
+  ctx.textAlign='left';ctx.fillStyle=x.r.css;ctx.fillRect(bx+8,by+9,10,10);ctx.font='bold 13px sans-serif';ctx.fillStyle='#ffffff';ctx.fillText(l1,bx+24,by+18);
+  ctx.font='12px sans-serif';ctx.fillStyle='#ffd34d';ctx.fillText(l2,bx+8,by+37);ctx.fillText(l3,bx+8,by+54);
+  ctx.restore();
+}
+/* tıklanan noktaya en yakın eğri (yapı) seçilir; yalnız o yapının o noktadaki dozu ve hacmi yazılır */
+$('#dvhCv').addEventListener('click',e=>{
+  if(!dvhRes||!dvhRes.geo)return;const cv=$('#dvhCv'),r=cv.getBoundingClientRect(),{L,B,R,T,W,H,xmax}=dvhRes.geo;
+  const X=(e.clientX-r.left)*cv.width/r.width,Y=(e.clientY-r.top)*cv.height/r.height;
+  const all=[...dvhRes.res.map(x=>[x,dvhRes.res2?' (A)':'']),...(dvhRes.res2||[]).map(x=>[x,' (B)'])];
+  let best=null;
+  all.forEach(([x,tag])=>{for(let b=0;b<x.cum.length;b++){const d=(b+.5)*x.bw;if(d>xmax)break;
+    const px=L+(W-L-R)*d/xmax,py=T+(H-T-B)*(1-x.cum[b]/100),q=(px-X)*(px-X)+(py-Y)*(py-Y);if(!best||q<best.q)best={q,x,tag,d,v:x.cum[b]};}});
+  const pk=best&&best.q<=18*18?{x:best.x,tag:best.tag,d:best.d,v:best.v}:null;
+  showDVH(dvhRes.res,dvhRes.ds,dvhRes.ref,dvhRes.res2,dvhRes.ds2,pk);
+});
 $('#dvhBtn').onclick=()=>computeDVH().catch(err=>setStatus('DVH hesaplanamadı: '+err.message,true));
 $('#dvhClose').onclick=()=>{$('#dvhWin').hidden=true;};
 $('#dvhWin').addEventListener('click',e=>{if(e.target===$('#dvhWin'))$('#dvhWin').hidden=true;});

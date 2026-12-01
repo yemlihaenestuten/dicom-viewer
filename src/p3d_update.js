@@ -80,7 +80,8 @@ function fileUpdater(btn){
   const BASE=UPDATE_URL.replace(/\/?$/,'/');
   const WINDOW_MS=60000,RETRY_MS=15000,T0=Date.now();
   let busy=false,autoDone=false,timer=0,file=null,pending=null,asked=false;
-  const num=v=>{const m=/(\d+)/.exec(String(v||''));return m?+m[1]:0;};
+  /* sürüm karşılaştırma: V.8 < V.8.1 < V.8.1.1 < V.9 (parça parça) */
+  const cmpV=(a,b)=>{const x=String(a||'').match(/\d+/g)||[],y=String(b||'').match(/\d+/g)||[];for(let i=0;i<Math.max(x.length,y.length);i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d;}return 0;};
   const pad=n=>String(n).padStart(2,'0');
   function fdate(iso){
     const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');
@@ -131,7 +132,7 @@ function fileUpdater(btn){
     let j;
     try{j=await getJSON();}catch(_){setNetOff(true);if(!silent)setStatus('Sürüm bilgisi alınamadı. İnternet bağlantısını kontrol edin.',true);return false;}
     setNetOff(false);
-    if(!j||!j.version||num(j.version)<=num(VER)){setUpdState('ok');if(!silent)setStatus('Program güncel. Sürüm: '+VER);return true;}
+    if(!j||!j.version||cmpV(j.version,VER)<=0){setUpdState('ok');if(!silent)setStatus('Program güncel. Sürüm: '+VER);return true;}
     setUpdState('new');
     if(silent){if(!asked)ask(j);return true;}   /* otomatik kontrolde yalnızca bir kez sorulur */
     try{await download(j);}catch(_){setStatus('Güncelleme indirilemedi. İnternet bağlantısını kontrol edin.',true);return false;}

@@ -277,7 +277,9 @@ footer{display:flex;flex-direction:column;gap:6px}
 #rtList .set{font-weight:600;margin-top:4px;color:var(--accent)}
 .rtdose{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .rtdose input[type=number]{width:80px}
-#dvhCv{position:static;display:block;cursor:default;touch-action:auto;width:100%;height:auto;background:#05080a;border:1px solid var(--line);border-radius:8px}
+#guideWin .wbox{height:calc(100dvh - 28px)}#guideWin .wbody{flex:1;min-height:0}#guideWin .wbody{display:flex;gap:14px;align-items:flex-start}.gtoc{display:flex;flex-direction:column;gap:4px;min-width:200px;position:sticky;top:0}.gtoc .btn{text-align:left;justify-content:flex-start;font-size:12.5px;min-height:30px}.gsec{flex:1;min-width:0;line-height:1.5}.gsec h3{font-size:15px;margin:14px 0 6px;color:var(--accent)}.gsec section:first-child h3{margin-top:0}.gsec li{margin:3px 0}.gtb{border-collapse:collapse}.gtb td{border:1px solid var(--line);padding:3px 8px;font-size:12.5px}.gtb td:nth-child(odd){font-family:'IBM Plex Mono',monospace;color:var(--accent)}@media (max-width:720px){#guideWin .wbody{flex-direction:column}.gtoc{position:static;min-width:0;flex-direction:row;flex-wrap:wrap}}
+#qaWin canvas{position:static;display:block}.qamaps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.qamaps canvas{width:calc(33.3% - 6px);min-width:220px;height:auto;border:1px solid var(--line);border-radius:6px}.qaprof{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}.qafs{border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:4px 10px}.qafs legend{font-size:12px;color:var(--mute);padding:0 4px}.qares td.qabg b{color:#3ddc84}.qares td.qaby b{color:#f5c542}.qares td.qabr b{color:#ff5a5a}
+#dvhCv{position:static;display:block;cursor:crosshair;touch-action:auto;width:100%;height:auto;background:#05080a;border:1px solid var(--line);border-radius:8px}
 .dvhtbl td,.dvhtbl th{padding:3px 8px;text-align:right;white-space:nowrap}
 .dvhtbl td:first-child,.dvhtbl th:first-child{text-align:left}
 #slabT,#kgIn{width:64px}
@@ -447,6 +449,8 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
   <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
   <button type="button" role="menuitem" data-a="dsum">Doz toplama (plan toplamı, füzyon)</button>
+  <button type="button" role="menuitem" data-a="qa">Hasta QA (gamma analizi)</button>
+  <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
   <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
   <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
   <p class="menuhint">Pencere kısayolları (BT): 1 akciğer · 2 mediasten · 3 kemik · 4 beyin · 5 batın · 6 karaciğer</p>
@@ -539,6 +543,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
         <label>Karşılaştır <select id="rtDose2"></select></label>
         <button class="btn" id="rtDiffBtn" type="button">Fark haritası (A−B)</button>
         <button class="btn" id="rtSumBtn" type="button">Doz toplama</button>
+        <button class="btn" id="rtQaBtn" type="button">Hasta QA (gamma)</button>
         <button class="btn go" id="dvhBtn" type="button">DVH hesapla</button>
       </div>
     </div>
