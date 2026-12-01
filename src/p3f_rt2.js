@@ -283,7 +283,7 @@ async function computeDVH(){
 }
 /* DVH'de gizlenen yapılar (yapı nesnesi); pencere kapanıp açılsa da korunur */
 const dvhHide=new Set();
-function showDVH(res,ds,ref,res2,ds2,pick){
+function showDVH(res,ds,ref,res2,ds2,pick,fast){
   if(pick&&dvhHide.has(pick.x.r))pick=null;
   dvhRes={res,ref,res2,ds,ds2,pick:pick||null};
   const vis=x=>!dvhHide.has(x.r);
@@ -302,6 +302,7 @@ function showDVH(res,ds,ref,res2,ds2,pick){
   ctx.fillStyle='#5c6b77';ctx.font='11px sans-serif';ctx.textAlign='right';ctx.fillText(signTx(),W-R-4,T+12);
   dvhRes.geo={L,B,R,T,W,H,xmax};if(pick)dvhPickDraw(ctx,pick);
   if(res2){ctx.fillStyle='#9aa7b2';ctx.fillText(`— A: ${ds.desc||'RTDOSE'}   - - B: ${ds2.desc||'RTDOSE'}`,W-R-4,T+28);}
+  if(fast)return;   /* sürüklerken yalnız grafik yeniden çizilir */
   ctx.textAlign='left';
   const hd=['Yapı','Hacim (cm³)','Dmin','Dort','Dmaks','D98','D95','D50','D2'].map(TX);if(ref)hd.push(`V95% (${fmt(ref*.95)} Gy)`,`V100% (${fmt(ref)} Gy)`);
   const sets=S.rt.sets.filter(st=>st.rois.some(r=>res.some(x=>x.r===r))),setNo=x=>{const i=sets.findIndex(st=>st.rois.includes(x.r));return sets.length>1&&i>=0?` <span class="menuhint">S${i+1}</span>`:'';};
@@ -322,7 +323,7 @@ function showDVH(res,ds,ref,res2,ds2,pick){
   $('#dvhSub').textContent=`${shortName(ds)}${ds2?' / '+shortName(ds2):''} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
   renderConstraints();
   try{renderPlanIdx();}catch(_){}
-  $('#dvhSub').textContent+=' '+TX('Bir yapının eğrisine tıklayın: o noktadaki doz ve hacim gösterilir.');
+  $('#dvhSub').textContent+=' '+TX('Bir yapının eğrisine tıklayın; basılı tutup sürükleyince o yapının değerleri eğri boyunca gösterilir.');
   $('#dvhSub').textContent+=' '+TX('Tablodaki kutularla yapıları tek tek, üstteki kutularla yapı setlerini açıp kapatabilirsiniz.');
   $('#dvhWin')._redraw=()=>showDVH(res,ds,ref,res2,ds2,dvhRes&&dvhRes.pick);
   $('#dvhWin').hidden=false;
@@ -343,17 +344,30 @@ function dvhPickDraw(ctx,pk){
   ctx.font='12px sans-serif';ctx.fillStyle='#ffd34d';ctx.fillText(l2,bx+8,by+37);ctx.fillText(l3,bx+8,by+54);
   ctx.restore();
 }
-/* tıklanan noktaya en yakın eğri (yapı) seçilir; yalnız o yapının o noktadaki dozu ve hacmi yazılır */
-$('#dvhCv').addEventListener('click',e=>{
-  if(!dvhRes||!dvhRes.geo)return;const cv=$('#dvhCv'),r=cv.getBoundingClientRect(),{L,B,R,T,W,H,xmax}=dvhRes.geo;
-  const X=(e.clientX-r.left)*cv.width/r.width,Y=(e.clientY-r.top)*cv.height/r.height;
+/* tıklanan noktaya en yakın eğri (yapı) seçilir; basılı tutup sürükleyince seçili yapının eğrisi üzerinde fareyle birlikte kayar */
+const dvhXY=e=>{const cv=$('#dvhCv'),r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+function dvhCumAt(x,d){const f=d/x.bw-.5,b=Math.floor(f);if(b<0)return x.cum[0];if(b>=x.cum.length-1)return x.cum[x.cum.length-1]||0;const t=f-b;return x.cum[b]*(1-t)+x.cum[b+1]*t;}
+let dvhDrag=null;
+$('#dvhCv').addEventListener('pointerdown',e=>{
+  if(!dvhRes||!dvhRes.geo||e.button>0)return;const cv=$('#dvhCv'),{L,B,R,T,W,H,xmax}=dvhRes.geo,[X,Y]=dvhXY(e);
   const all=[...dvhRes.res.map(x=>[x,dvhRes.res2?' (A)':'']),...(dvhRes.res2||[]).map(x=>[x,' (B)'])].filter(([x])=>!dvhHide.has(x.r));
   let best=null;
   all.forEach(([x,tag])=>{for(let b=0;b<x.cum.length;b++){const d=(b+.5)*x.bw;if(d>xmax)break;
     const px=L+(W-L-R)*d/xmax,py=T+(H-T-B)*(1-x.cum[b]/100),q=(px-X)*(px-X)+(py-Y)*(py-Y);if(!best||q<best.q)best={q,x,tag,d,v:x.cum[b]};}});
-  const pk=best&&best.q<=18*18?{x:best.x,tag:best.tag,d:best.d,v:best.v}:null;
-  showDVH(dvhRes.res,dvhRes.ds,dvhRes.ref,dvhRes.res2,dvhRes.ds2,pk);
+  /* yakın eğri yoksa ve zaten bir yapı seçiliyse: aynı yapıda o doza git; hiç seçim yoksa kutu kalkar */
+  let pk=null;
+  if(best&&best.q<=18*18)pk={x:best.x,tag:best.tag,d:best.d,v:best.v};
+  else if(dvhRes.pick&&X>=L&&X<=W-R&&Y>=T&&Y<=H-B){const x=dvhRes.pick.x,d=Math.max(0,(X-L)/(W-L-R)*xmax);pk={x,tag:dvhRes.pick.tag,d,v:dvhCumAt(x,d)};}
+  showDVH(dvhRes.res,dvhRes.ds,dvhRes.ref,dvhRes.res2,dvhRes.ds2,pk,true);
+  if(pk){dvhDrag={x:pk.x,tag:pk.tag};try{cv.setPointerCapture(e.pointerId);}catch(_){} e.preventDefault();}
 });
+$('#dvhCv').addEventListener('pointermove',e=>{
+  if(!dvhDrag||!dvhRes||!dvhRes.geo)return;const {L,R,W,xmax}=dvhRes.geo,[X]=dvhXY(e);
+  const d=Math.min(xmax,Math.max(0,(X-L)/(W-L-R)*xmax));
+  showDVH(dvhRes.res,dvhRes.ds,dvhRes.ref,dvhRes.res2,dvhRes.ds2,{x:dvhDrag.x,tag:dvhDrag.tag,d,v:dvhCumAt(dvhDrag.x,d)},true);
+});
+const dvhEnd=()=>{dvhDrag=null;};
+$('#dvhCv').addEventListener('pointerup',dvhEnd);$('#dvhCv').addEventListener('pointercancel',dvhEnd);
 $('#dvhBtn').onclick=()=>computeDVH().catch(err=>setStatus('DVH hesaplanamadı: '+err.message,true));
 $('#dvhClose').onclick=()=>{$('#dvhWin').hidden=true;};
 $('#dvhWin').addEventListener('click',e=>{if(e.target===$('#dvhWin'))$('#dvhWin').hidden=true;});

@@ -384,4 +384,25 @@ const V91_N={
 "hi": "<b>V.9.1</b>: DVH विंडो में संरचनाएँ एक-एक करके और संरचना सेट एक साथ चालू/बंद होते हैं (जैसे केवल Lung_L, Lung_R और Kidney_R देखना), <b>सभी दिखाएँ / सभी छिपाएँ</b> के साथ।"
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V91_N[l]||V91_N.en));
+/* V.9.2 */
+const V92_N={
+"tr": "<b>V.9.2</b>: DVH grafiğinde bir yapının eğrisine tıklayıp basılı tutarak sürükleyince kutu o yapının eğrisi üzerinde fareyle birlikte kayar; her dozdaki hacim (% ve cm³) anlık okunur. Dokunmatik ekranda parmakla da çalışır.",
+"en": "<b>V.9.2</b>: on the DVH graph, click a structure's curve and drag while holding: the box follows the mouse along that structure's curve and shows the volume (% and cm³) at every dose. Works with a finger on touch screens too.",
+"de": "<b>V.9.2</b>: Im DVH auf die Kurve einer Struktur klicken und mit gedrückter Taste ziehen: der Kasten folgt der Maus entlang der Kurve und zeigt das Volumen (% und cm³) bei jeder Dosis. Auch per Finger auf Touchscreens.",
+"ko": "<b>V.9.2</b>: DVH 그래프에서 구조물 곡선을 클릭하고 누른 채 끌면 상자가 그 곡선을 따라 움직이며 각 선량의 체적(%, cm³)을 보여 줍니다. 터치스크린에서도 동작합니다.",
+"ja": "<b>V.9.2</b>: DVH グラフで構造の曲線をクリックし、押したままドラッグすると枠が曲線に沿って動き、各線量での体積（% と cm³）を表示します。タッチ画面でも使えます。",
+"ru": "<b>V.9.2</b>: на графике DVH щёлкните кривую структуры и перетаскивайте, удерживая кнопку: рамка движется вдоль кривой и показывает объём (% и см³) при каждой дозе. Работает и пальцем на сенсорном экране.",
+"es": "<b>V.9.2</b>: en el DVH haga clic en la curva de una estructura y arrastre manteniendo pulsado: el recuadro sigue el ratón a lo largo de la curva y muestra el volumen (% y cm³) a cada dosis. También con el dedo en pantallas táctiles.",
+"fr": "<b>V.9.2</b> : sur le DVH, cliquez sur la courbe d'une structure et faites glisser en maintenant : le cadre suit la souris le long de la courbe et affiche le volume (% et cm³) à chaque dose. Fonctionne aussi au doigt sur écran tactile.",
+"pt": "<b>V.9.2</b>: no DVH clique na curva de uma estrutura e arraste mantendo premido: a caixa acompanha o rato ao longo da curva e mostra o volume (% e cm³) em cada dose. Também com o dedo em ecrãs táteis.",
+"it": "<b>V.9.2</b>: nel DVH fai clic sulla curva di una struttura e trascina tenendo premuto: il riquadro segue il mouse lungo la curva e mostra il volume (% e cm³) a ogni dose. Funziona anche col dito sugli schermi touch.",
+"zh": "<b>V.9.2</b>：在 DVH 图上点击某结构的曲线并按住拖动，信息框会沿该曲线跟随鼠标移动，实时显示每个剂量下的体积（% 和 cm³）。触屏上用手指也可以。",
+"ar": "<b>V.9.2</b>: في رسم DVH انقر منحنى بنية واسحب مع الضغط: يتبع الإطار الفأرة على طول المنحنى ويعرض الحجم (% وسم³) عند كل جرعة. يعمل بالإصبع على الشاشات اللمسية أيضًا.",
+"fa": "<b>V.9.2</b>: در نمودار DVH روی منحنی یک ساختار کلیک کنید و با نگه داشتن بکشید: کادر در امتداد منحنی همراه ماوس حرکت می‌کند و حجم (% و cm³) را در هر دوز نشان می‌دهد. در صفحهٔ لمسی با انگشت هم کار می‌کند.",
+"az": "<b>V.9.2</b>: DVH qrafikində strukturun əyrisinə klikləyib basılı saxlayaraq sürüşdürün: qutu siçanla birlikdə əyri boyunca hərəkət edir və hər dozadakı həcmi (% və sm³) göstərir. Toxunma ekranında barmaqla da işləyir.",
+"uk": "<b>V.9.2</b>: на графіку DVH клацніть криву структури й перетягуйте, утримуючи кнопку: рамка рухається вздовж кривої та показує об'єм (% і см³) при кожній дозі. Працює й пальцем на сенсорному екрані.",
+"pl": "<b>V.9.2</b>: na wykresie DVH kliknij krzywą struktury i przeciągaj, przytrzymując: ramka podąża za myszą wzdłuż krzywej i pokazuje objętość (% i cm³) przy każdej dawce. Działa też palcem na ekranie dotykowym.",
+"hi": "<b>V.9.2</b>: DVH ग्राफ़ पर किसी संरचना के वक्र पर क्लिक करके दबाए हुए खींचें: बॉक्स उस वक्र के साथ माउस के पीछे चलता है और हर खुराक पर आयतन (% और cm³) दिखाता है। टच स्क्रीन पर उँगली से भी काम करता है।"
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V92_N[l]||V92_N.en));
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});

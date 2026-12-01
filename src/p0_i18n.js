@@ -12,6 +12,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Bir yapının eğrisine tıklayın; basılı tutup sürükleyince o yapının değerleri eğri boyunca gösterilir.", "Click a structure's curve; hold and drag to follow that structure's values along the curve.", "Auf die Kurve einer Struktur klicken; mit gedrückter Taste ziehen, um ihre Werte entlang der Kurve zu sehen.", "구조물 곡선을 클릭하고 누른 채 끌면 그 구조물의 값이 곡선을 따라 표시됩니다.", "構造の曲線をクリックし、押したままドラッグすると曲線に沿ってその構造の値が表示されます。", "Щёлкните кривую структуры; удерживая кнопку и перемещая мышь, смотрите её значения вдоль кривой."],
+
  ["Yapı setleri", "Structure sets", "Struktursets", "구조물 세트", "構造セット", "Наборы структур"],
  ["Eğriyi göster ya da gizle", "Show or hide the curve", "Kurve ein- oder ausblenden", "곡선 보이기/숨기기", "曲線の表示/非表示", "Показать или скрыть кривую"],
  ["Tablodaki kutularla yapıları tek tek, üstteki kutularla yapı setlerini açıp kapatabilirsiniz.", "Use the boxes in the table to switch structures one by one and the boxes above to switch whole structure sets.", "Mit den Kästchen in der Tabelle schalten Sie Strukturen einzeln, mit den Kästchen oben ganze Struktursets ein und aus.", "표의 상자로 구조물을 하나씩, 위의 상자로 구조물 세트 전체를 켜고 끌 수 있습니다.", "表のチェックで構造を 1 つずつ、上のチェックで構造セット全体を表示/非表示にできます。", "Флажками в таблице структуры включаются по одной, флажками сверху — целые наборы структур."],
