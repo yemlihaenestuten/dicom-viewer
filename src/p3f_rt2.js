@@ -271,7 +271,8 @@ let dvhRes=null;
 async function computeDVH(){
   const si=$('#rtDoseSel').value;if(si==='')return;
   const ds=S.series[+si],D=ensureVol(ds);
-  let ref=S.refDose>0?S.refDose:null;if(!ref){const p=S.rt.plans.find(x=>x.rx>0);if(p)ref=p.rx;}
+  let ref=S.refDose>0?S.refDose:null;
+  if(!ref){const pl=S.rt.plans,p=(ds.refPlan&&pl.find(x=>x.sop===ds.refPlan&&x.rx>0))||(D.forUid&&pl.find(x=>x.forUid===D.forUid&&x.rx>0))||pl.find(x=>x.rx>0);if(p)ref=p.rx;}
   const rois=[];structsFor(D).forEach(st=>st.rois.forEach(r=>{if(r.show)rois.push(r);}));
   if(!rois.length){setStatus('DVH için gösterilen bir yapı yok. RT sekmesinde yapı seçin.',true);return;}
   setStatus(`DVH hesaplanıyor: ${ds.desc||'RTDOSE'}`);await tick();

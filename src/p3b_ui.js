@@ -405,7 +405,7 @@ async function loadFiles(list){
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
   const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}`;
   if(nqa)setTimeout(()=>{try{qaWin();}catch(_){}},300);
-  if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
+  else if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
   if(!all.length&&nfilm){setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
@@ -436,7 +436,7 @@ async function loadFiles(list){
     const nd=added.find(s=>s.mod==='RTDOSE'),hasPet=S.series.some(s=>isPET(s.mod)&&!s.color);
     if(nd&&!hasPet&&S.series.some(s=>isAnat(s.mod)&&!s.color)){
       $('#rtDoseSel').value=String(S.series.indexOf(nd));renderRT();$('#rtDoseOv').click();
-      const p=S.rt.plans.find(x=>x.rx>0);
+      const p=(nd.refPlan&&S.rt.plans.find(x=>x.sop===nd.refPlan&&x.rx>0))||(nd.forUid&&S.rt.plans.find(x=>x.forUid===nd.forUid&&x.rx>0))||S.rt.plans.find(x=>x.rx>0);
       const hasRS=S.rt.sets.some(st=>!st.user&&st.rois.length);
       setStatus(()=>`${msg} ${TX(hasRS?'Doz BT üzerinde gösteriliyor.':'Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
     }

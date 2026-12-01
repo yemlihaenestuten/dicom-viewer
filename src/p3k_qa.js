@@ -92,7 +92,8 @@ async function qaGamma(m,D,o,progress){
   if(o.norm==='global'){
     if(o.gRef==='calc')gref=cmaxVol;
     else if(o.gRef==='val'&&+o.gVal>0)gref=+o.gVal;
-    else if(o.gRef==='pt'){const [a,b]=String(o.gPt).split(/[,;\s]+/).map(Number),q=m.pts.reduce((x,y)=>Math.hypot(y.a-a,y.b-b)<Math.hypot(x.a-a,x.b-b)?y:x);gref=q.d*k;}
+    else if(o.gRef==='pt'){const [a,b]=String(o.gPt).split(/[,;\s]+/).map(Number);if(isFinite(a)&&isFinite(b)){const q=m.pts.reduce((x,y)=>Math.hypot(y.a-a,y.b-b)<Math.hypot(x.a-a,x.b-b)?y:x);gref=q.d*k;}}
+    if(!(gref>0))gref=mmax||cmaxVol||1;
   }
   /* arama noktaları: DTA/6 adım, 2·DTA yarıçap, yakından uzağa sıralı (erken bitirme) */
   const R=2*o.dta,st=Math.min(.5,o.dta/6),n=Math.ceil(R/st),off=[];
@@ -102,8 +103,8 @@ async function qaGamma(m,D,o,progress){
   for(let i=0;i<m.pts.length;i++){
     const q=m.pts[i],dm=q.d*k,P=qaPos(m,o.p,o.fl,q.a,q.b),dc=f(P[0],P[1],P[2]);
     const r={a:q.a,b:q.b,dm,dc,g:null,diff:dm>0?(dc-dm)/dm*100:null};res.push(r);
-    if(dm<thr)continue;
-    const ref=(o.norm==='local'?dm:gref)*o.dd/100,ref2=ref*ref;let g2=Infinity;
+    if(dm<thr||(o.norm==='local'&&dm<=0))continue;
+    const ref=(o.norm==='local'?dm:gref)*o.dd/100;if(!(ref>0))continue;const ref2=ref*ref;let g2=Infinity;
     for(const w of off){
       if(w[3]/dta2>=g2)break;
       const e=f(P[0]+w[0],P[1]+w[1],P[2]+w[2])-dm,v=e*e/ref2+w[3]/dta2;if(v<g2)g2=v;

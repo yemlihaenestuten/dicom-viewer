@@ -8,6 +8,7 @@ const FILM_TOL={bp:[0.5,0.5],fc:[0.5],mlc:[1.5,0.5],las:[1,0.3]};
 
 /* --- TIFF okuyucu (sıkıştırmasız) --- */
 function readTIFF(buf){
+  if(buf.byteLength<8)throw new Error(TX('TIFF dosyası tanınmadı.'));
   const dv=new DataView(buf),le=dv.getUint16(0)===0x4949;
   const u16=o=>dv.getUint16(o,le),u32=o=>dv.getUint32(o,le);
   if(u16(2)!==42)throw new Error(TX('TIFF dosyası tanınmadı.'));
@@ -15,14 +16,16 @@ function readTIFF(buf){
   const sz={1:1,2:1,3:2,4:4,5:8,16:8};
   for(let i=0;i<n;i++){
     const e=off+2+12*i,tag=u16(e),ty=u16(e+2),c=u32(e+4),bytes=(sz[ty]||1)*c,p=bytes<=4?e+8:u32(e+8),v=[];
-    for(let k=0;k<Math.min(c,4096);k++){
+    const lim=(tag===273||tag===279)?c:Math.min(c,4096);
+    for(let k=0;k<lim;k++){
       if(ty===3)v.push(u16(p+2*k));else if(ty===4)v.push(u32(p+4*k));else if(ty===5)v.push(u32(p+8*k)/(u32(p+8*k+4)||1));else if(ty===1||ty===2)v.push(dv.getUint8(p+k));
     }
     T[tag]=v;
   }
+  if(!T[256]||!T[257]||!T[273]||!T[279])throw new Error(TX('Bu TIFF düzeni desteklenmiyor.'));
   const W=T[256][0],H=T[257][0],bps=(T[258]||[8])[0],spp=(T[277]||[1])[0],comp=(T[259]||[1])[0],planar=(T[284]||[1])[0];
   if(comp!==1)throw new Error(TX('Sıkıştırılmış TIFF desteklenmiyor. Filmi sıkıştırmasız TIFF olarak kaydedin.'));
-  if(planar!==1)throw new Error(TX('Bu TIFF düzeni desteklenmiyor.'));
+  if(planar!==1||(bps!==8&&bps!==16))throw new Error(TX('Bu TIFF düzeni desteklenmiyor.'));
   const offs=T[273],cnts=T[279],ch=Math.min(spp,3)===3?0:0,R=new Float32Array(W*H);
   const bpp=bps/8,row=W*spp*bpp;let k=0;
   for(let s=0;s<offs.length&&k<W*H;s++){
@@ -111,7 +114,7 @@ function filmMLC(f){
   return {test:'mlc',tr,bars,cents,off,
     rows:[['MLC kayması (fiziksel, IEC X)',fmtMM(off),FILM_TOL.mlc[0]+' mm',Math.abs(off)<=FILM_TOL.mlc[0],''],
           ['Sol pozlama – orta pozlama',dl.toFixed(2)+' mm','','',''],['Sağ pozlama – orta pozlama',dr.toFixed(2)+' mm','','',''],
-          ['MLC dönmesi (fiziksel)',fmtDeg(tw),FILM_TOL.mlc[1]+'°',Math.abs(tw)<=FILM_TOL.mlc[1],TX('doğrulanmadı')]]};
+          ['MLC dönmesi (fiziksel)',fmtDeg(tw),FILM_TOL.mlc[1]+'°',Math.abs(tw)<=FILM_TOL.mlc[1],'doğrulanmadı']]};
 }
 
 /* --- 33: alan merkezi ve çene ayarı --- */
@@ -131,7 +134,7 @@ function filmFC(f){
   const lab=x=>x>0.7*wmax?'5,0 cm':x>0.4*wmax?'2,5 cm':'1,0 cm';
   return {test:'fc',tr,R,cs,yc,ws,k,dev,maxd,
     rows:[['İki alan merkezi arası en büyük fark (IEC Y)',maxd.toFixed(2)+' mm',FILM_TOL.fc[0]+' mm',maxd<=FILM_TOL.fc[0],''],
-      ...dev.map((x,i)=>[`${TX('Alan')} ${i+1} (${lab(ws[i])}) ${TX('merkez − ortalama')}`,fmtMM(x),'','',''])]};
+      ...dev.map((x,i)=>[()=>`${TX('Alan')} ${i+1} (${lab(ws[i])}) ${TX('merkez − ortalama')}`,fmtMM(x),'','',''])]};
 }
 
 /* --- 40: tavan lazeri (işaretler kullanıcı tarafından tıklanır, mm) --- */
@@ -153,7 +156,7 @@ function filmLAS(f){
   const rows=[['Pozlama merkezi − enine lazer (IEC Y)',fmtMM(offY),FILM_TOL.las[0]+' mm',Math.abs(offY)<=FILM_TOL.las[0],''],
     ['Enine lazerin pozlamaya göre dönmesi',fmtDeg(rot),FILM_TOL.las[1]+'°',Math.abs(rot)<=FILM_TOL.las[1],'']];
   let offX=null;
-  if(Sg.length>=2){const m=(Sg[1][1]-Sg[0][1])/((Sg[1][0]-Sg[0][0])||1e-9),yS=Sg[0][1]+m*(xc-Sg[0][0]);offX=(yS-yc);rows.push(['Pozlama merkezi − sagital lazer (IEC X)',fmtMM(offX),FILM_TOL.las[0]+' mm',Math.abs(offX)<=FILM_TOL.las[0],TX('işaret yönü doğrulanmadı')]);}
+  if(Sg.length>=2){const m=(Sg[1][1]-Sg[0][1])/((Sg[1][0]-Sg[0][0])||1e-9),yS=Sg[0][1]+m*(xc-Sg[0][0]);offX=(yS-yc);rows.push(['Pozlama merkezi − sagital lazer (IEC X)',fmtMM(offX),FILM_TOL.las[0]+' mm',Math.abs(offX)<=FILM_TOL.las[0],'işaret yönü doğrulanmadı']);}
   return {test:'las',tr,k,yc,xc,e:[e[0]*px,e[1]*px],offY,rot,offX,rows};
 }
 
@@ -169,8 +172,9 @@ function filmSnap(f,p){
 function filmDraw(cv,f,R){
   const x=cv.getContext('2d'),s=Math.min(cv.width/f.W,cv.height/f.H),W=Math.round(f.W*s),H=Math.round(f.H*s);
   x.fillStyle='#111';x.fillRect(0,0,cv.width,cv.height);
-  const id=x.createImageData(f.W,f.H),m=f.max||1;for(let i=0;i<f.d.length;i++){const g=255-Math.min(255,f.d[i]/m*255);id.data[4*i]=id.data[4*i+1]=id.data[4*i+2]=g;id.data[4*i+3]=255;}
-  const tmp=document.createElement('canvas');tmp.width=f.W;tmp.height=f.H;tmp.getContext('2d').putImageData(id,0,0);
+  let tmp=f._cv;
+  if(!tmp){const id=x.createImageData(f.W,f.H),m=f.max||1;for(let i=0;i<f.d.length;i++){const g=255-Math.min(255,f.d[i]/m*255);id.data[4*i]=id.data[4*i+1]=id.data[4*i+2]=g;id.data[4*i+3]=255;}
+    tmp=document.createElement('canvas');tmp.width=f.W;tmp.height=f.H;tmp.getContext('2d').putImageData(id,0,0);f._cv=tmp;}
   const ox=(cv.width-W)/2,oy=(cv.height-H)/2;x.imageSmoothingEnabled=true;x.drawImage(tmp,ox,oy,W,H);
   const P=(xm,ym)=>[ox+xm/f.px*s,oy+ym/f.px*s],Pv=(tr,dik,uzun)=>tr?P(uzun,dik):P(dik,uzun);
   cv._map={ox,oy,s,f};
@@ -234,16 +238,16 @@ function filmWin(){
 }
 function filmShow(){
   const R=FILM.res,w=$('#filmWin');if(!R||!w)return;
-  const allOk=R.rows.filter(r=>r[3]!=='').every(r=>r[3]);
-  w.querySelector('#fmOut').innerHTML=`<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Ölçüm'))}</th><th>${esc(TX('Değer'))}</th><th>${esc(TX('Tolerans'))}</th><th>${esc(TX('Sonuç'))}</th></tr>${R.rows.map(r=>`<tr><td>${esc(TX(r[0]))}</td><td>${esc(r[1])}${r[4]?` <span class="menuhint">(${esc(r[4])})</span>`:''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':r[3]?`<b class="dcok">${esc(TX('GEÇTİ'))}</b>`:`<b class="dcno">${esc(TX('KALDI'))}</b>`}</td></tr>`).join('')}</table></div>
-<p><b class="${allOk?'dcok':'dcno'}">${esc(TX(allOk?'GEÇTİ':'KALDI'))}</b>${FILM.gantry?'':' · <span class="menuhint">'+esc(TX('Gantri tarafı seçilmedi: işaret (+/−) belirsiz.'))+'</span>'}</p>`;
+  const allOk=R.rows.filter(r=>r[3]!=='').every(r=>r[3]),lbl=t=>typeof t==='function'?t():TX(t);
+  w.querySelector('#fmOut').innerHTML=`<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Ölçüm'))}</th><th>${esc(TX('Değer'))}</th><th>${esc(TX('Tolerans'))}</th><th>${esc(TX('Sonuç'))}</th></tr>${R.rows.map(r=>`<tr><td>${esc(lbl(r[0]))}</td><td>${esc(r[1])}${r[4]?` <span class="menuhint">(${esc(TX(r[4]))})</span>`:''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':r[3]?`<b class="dcok">${esc(TX('GEÇTİ'))}</b>`:`<b class="dcno">${esc(TX('KALDI'))}</b>`}</td></tr>`).join('')}</table></div>
+<p><b class="${allOk?'dcok':'dcno'}">${esc(TX(allOk?'GEÇTİ':'KALDI'))}</b>${FILM.gantry||R.test==='mlc'?'':' · <span class="menuhint">'+esc(TX('Gantri tarafı seçilmedi: işaret (+/−) belirsiz.'))+'</span>'}</p>`;
   w.querySelector('#fmRep').disabled=false;
 }
 function filmReport(){
-  const R=FILM.res;if(!R)return;const T_=t=>esc(TX(t)),tn=FILM_TESTS.find(x=>x[0]===R.test)[1];
+  const R=FILM.res;if(!R)return;const T_=t=>esc(TX(t)),lbl=t=>esc(typeof t==='function'?t():TX(t)),tn=FILM_TESTS.find(x=>x[0]===R.test)[1];
   const cv=document.createElement('canvas');cv.width=900;cv.height=700;filmDraw(cv,R.film,R);
   const allOk=R.rows.filter(r=>r[3]!=='').every(r=>r[3]);
-  const tbl=`<table><tr><th>${T_('Ölçüm')}</th><th>${T_('Değer')}</th><th>${T_('Tolerans')}</th><th>${T_('Sonuç')}</th></tr>${R.rows.map(r=>`<tr><td>${T_(r[0])}</td><td>${esc(r[1])}${r[4]?' ('+esc(r[4])+')':''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':T_(r[3]?'GEÇTİ':'KALDI')}</td></tr>`).join('')}</table>`;
+  const tbl=`<table><tr><th>${T_('Ölçüm')}</th><th>${T_('Değer')}</th><th>${T_('Tolerans')}</th><th>${T_('Sonuç')}</th></tr>${R.rows.map(r=>`<tr><td>${lbl(r[0])}</td><td>${esc(r[1])}${r[4]?' ('+T_(r[4])+')':''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':T_(r[3]?'GEÇTİ':'KALDI')}</td></tr>`).join('')}</table>`;
   const set=[[T_('Film'),esc(R.film.name)+` · ${R.film.W}×${R.film.H} · ${R.film.dpi.toFixed(0)} dpi (${R.film.px.toFixed(3)} mm)`],[T_('Gantri tarafı (filmdeki ok)'),T_(({top:'Üst',bottom:'Alt',left:'Sol',right:'Sağ'})[R.o.gantry]||'Seçilmedi')],[T_('Film yüzü cama bakarak tarandı (aynalı)'),T_(R.o.mirror?'Evet':'Hayır')]];
   if(R.test==='bp')set.push([T_('Film-izomerkez mesafesi'),R.o.dist+' cm · SAD '+R.o.sad+' cm']);
   if(R.test==='las'){const mk=a=>a.map(p=>`(${p[0].toFixed(2)}, ${p[1].toFixed(2)})`).join(' · ')||'–';set.push([T_('Enine lazer işaretleri (2)'),mk(R.film.marks.t)+' mm'],[T_('Sagital lazer işaretleri (2)'),mk(R.film.marks.s)+' mm']);}

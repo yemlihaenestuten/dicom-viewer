@@ -118,7 +118,7 @@ async function autoRegister(F,Mv,opt){
   const smp0=regSamples(F,roi,6,6000);
   if(smp0.v.length<500&&roi){roi=null;}
   const smpC=regSamples(F,roi,6,8000),smpF=regSamples(F,roi,3,25000);
-  const c=[0,0,0];{const P=smpF.P,n=P.length/3;for(let q=0;q<n;q++){c[0]+=P[3*q];c[1]+=P[3*q+1];c[2]+=P[3*q+2];}c.forEach((x,i)=>c[i]=x/n);}
+  const c=[0,0,0];{const P=smpF.P,n=P.length/3;if(!n)return {p:[...t0,0,0,0],c:[0,0,0],M:regMatrix([...t0,0,0,0],[0,0,0]),ncc:0,roi:false,n:0};for(let q=0;q<n;q++){c[0]+=P[3*q];c[1]+=P[3*q+1];c[2]+=P[3*q+2];}c.forEach((x,i)=>c[i]=x/n);}
   /* t0 dünya kayması; döndürme merkezi c etrafında aynı kaydırma */
   let p=[...t0,0,0,0];
   const f=(q,smp)=>regCost(smp,Mv,regMatrix(q,c));
@@ -196,7 +196,7 @@ function sumWin(){
   w.querySelector('.sub').textContent=TX('Aynı BT\'deki planlar doğrudan toplanır. Farklı BT\'deki planlar için önce iki BT otomatik rijit füzyonla eşlenir; sonucu kontrol edip gerekirse düzeltin.');
   const b=w.querySelector('.wbody'),targets=anatSeries();
   const doses=S.series.filter(s=>s.mod==='RTDOSE'&&!s.sum);
-  if(!targets.length||!doses.length){b.innerHTML=`<p class="hint">${esc(TX('Doz toplama için en az bir BT ve bir RTDOSE yükleyin.'))}</p>`;w.hidden=false;return;}
+  if(!targets.length||!doses.length){b.innerHTML=`<p class="hint">${esc(TX('Doz toplama için en az bir BT ve bir RTDOSE yükleyin.'))}</p>`;w._redraw=()=>sumWin();w.hidden=false;return;}
   let tgt=SUMST.target&&targets.includes(SUMST.target)?SUMST.target:(S.cur&&targets.includes(S.cur)?S.cur:targets.find(s=>doses.some(d=>forOf(d)===forOf(s)))||targets[0]);SUMST.target=tgt;
   const fT=forOf(tgt);
   const rows=doses.map((d,i)=>{
@@ -256,10 +256,10 @@ function showReg(tgt,dose){
   const box=$('#sumAdj');if(!box)return;
   box.innerHTML=`<h3 class="dch"><span>${esc(TX('Füzyonu elle düzelt'))}</span> · ${esc(shortName(ct))}</h3><div class="row">${['x','y','z'].map((a,i)=>`<label>${a} (mm) <input type="number" step="0.5" data-p="${i}" value="${R.p[i].toFixed(1)}" style="width:72px"></label>`).join('')}${['x','y','z'].map((a,i)=>`<label>${esc(TX('dönme'))} ${a} (°) <input type="number" step="0.2" data-p="${i+3}" value="${R.p[i+3].toFixed(1)}" style="width:66px"></label>`).join('')}<button class="btn" type="button" id="sumFold">${esc(TX('Kaydırma düğmelerini füzyona ekle'))}</button></div>
 <p class="menuhint">${esc(TX('Kaplama olarak hareketli BT gösteriliyor (kemik sıcak renkte). Kemikler örtüşmeli. Değerleri değiştirince görüntü hemen güncellenir. Ayarlar\'daki kaydırma okları da kullanılabilir; sonra Kaydırma düğmelerini füzyona ekle\'ye basın.'))}</p>`;
-  box.querySelectorAll('[data-p]').forEach(x=>x.oninput=()=>{R.p[+x.dataset.p]=+x.value||0;R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;setOverlay(S.ov.series);});
+  box.querySelectorAll('[data-p]').forEach(x=>x.oninput=()=>{R.p[+x.dataset.p]=+x.value||0;R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;if(S.ov&&S.ov.series===ct)setOverlay(ct);});
   box.querySelector('#sumFold').onclick=()=>{
     /* kaplama kaydırması (hareketli koordinatta −off) çevrilip öteleme parametresine katılır */
-    const off=S.ovOff||[0,0,0];R.p[0]-=off[0];R.p[1]-=off[1];R.p[2]-=off[2];R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;S.ovOff=[0,0,0];S.offs={};setOverlay(S.ov.series);showReg(tgt,dose);
+    const off=S.ovOff||[0,0,0];R.p[0]-=off[0];R.p[1]-=off[1];R.p[2]-=off[2];R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;S.ovOff=[0,0,0];if(S.ov&&S.ov.key)delete S.offs[S.ov.key];if(S.ov)setOverlay(S.ov.series);showReg(tgt,dose);
   };
 }
 

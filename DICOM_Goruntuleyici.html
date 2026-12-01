@@ -626,7 +626,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.9';
+const VER='V.9.0.1';
 const BUILD_DATE='01.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -9117,7 +9117,7 @@ async function loadFiles(list){
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
   const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}`;
   if(nqa)setTimeout(()=>{try{qaWin();}catch(_){}},300);
-  if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
+  else if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
   if(!all.length&&nfilm){setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
@@ -9148,7 +9148,7 @@ async function loadFiles(list){
     const nd=added.find(s=>s.mod==='RTDOSE'),hasPet=S.series.some(s=>isPET(s.mod)&&!s.color);
     if(nd&&!hasPet&&S.series.some(s=>isAnat(s.mod)&&!s.color)){
       $('#rtDoseSel').value=String(S.series.indexOf(nd));renderRT();$('#rtDoseOv').click();
-      const p=S.rt.plans.find(x=>x.rx>0);
+      const p=(nd.refPlan&&S.rt.plans.find(x=>x.sop===nd.refPlan&&x.rx>0))||(nd.forUid&&S.rt.plans.find(x=>x.forUid===nd.forUid&&x.rx>0))||S.rt.plans.find(x=>x.rx>0);
       const hasRS=S.rt.sets.some(st=>!st.user&&st.rois.length);
       setStatus(()=>`${msg} ${TX(hasRS?'Doz BT üzerinde gösteriliyor.':'Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
     }
@@ -9792,9 +9792,14 @@ function loadSample(){
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};
+  if(S.qa){S.qa.meas=[];S.qa.res=null;}
+  if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;}
+  if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}
+  if(typeof FILM!=='undefined'){FILM.list=[];FILM.cur=-1;FILM.res=null;FILM.mode='';}
+  S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
@@ -10071,8 +10076,10 @@ const W_ok=(v,dpr)=>v.cv.width/dpr>320;
 /* --- izodoz: kare yürüme (marching squares), görüntü pikseli biriminde Path2D --- */
 const ISO_LV=[[107,'#ff2bd6'],[100,'#ff3030'],[95,'#ff8c1a'],[90,'#ffe11a'],[80,'#7dff3a'],[70,'#1ad9ff'],[50,'#3a6bff'],[30,'#a07bff']];
 function isoPaths(vals,W,H,O){
-  /* %100: girilen referans doz, yoksa plandaki reçete, o da yoksa en yüksek doz */
-  const rx=(S.rt&&S.rt.plans||[]).find(x=>x.rx>0),ref=S.refDose>0?S.refDose:rx?rx.rx:O.hmax;if(!(ref>0))return null;
+  /* %100: girilen referans doz, yoksa açık dozun kendi plan reçetesi (yoksa aynı FoR / ilk plan), o da yoksa en yüksek doz */
+  const pl=S.rt&&S.rt.plans||[],os=S.ov&&S.ov.series;
+  const rx=(os&&os.refPlan&&pl.find(x=>x.sop===os.refPlan&&x.rx>0))||(O.forUid&&pl.find(x=>x.forUid===O.forUid&&x.rx>0))||pl.find(x=>x.rx>0);
+  const ref=S.refDose>0?S.refDose:rx?rx.rx:O.hmax;if(!(ref>0))return null;
   const out=[],dq=O.mod==='RTDOSE'&&S.doseQ>0?S.doseQ:0;
   /* yazılan doz varsa yalnız o düzey çizilir */
   for(const [pct,col] of (dq?[[dq/ref*100,'#ffe11a']]:ISO_LV)){
@@ -10551,7 +10558,8 @@ let dvhRes=null;
 async function computeDVH(){
   const si=$('#rtDoseSel').value;if(si==='')return;
   const ds=S.series[+si],D=ensureVol(ds);
-  let ref=S.refDose>0?S.refDose:null;if(!ref){const p=S.rt.plans.find(x=>x.rx>0);if(p)ref=p.rx;}
+  let ref=S.refDose>0?S.refDose:null;
+  if(!ref){const pl=S.rt.plans,p=(ds.refPlan&&pl.find(x=>x.sop===ds.refPlan&&x.rx>0))||(D.forUid&&pl.find(x=>x.forUid===D.forUid&&x.rx>0))||pl.find(x=>x.rx>0);if(p)ref=p.rx;}
   const rois=[];structsFor(D).forEach(st=>st.rois.forEach(r=>{if(r.show)rois.push(r);}));
   if(!rois.length){setStatus('DVH için gösterilen bir yapı yok. RT sekmesinde yapı seçin.',true);return;}
   setStatus(`DVH hesaplanıyor: ${ds.desc||'RTDOSE'}`);await tick();
@@ -12174,7 +12182,7 @@ async function autoRegister(F,Mv,opt){
   const smp0=regSamples(F,roi,6,6000);
   if(smp0.v.length<500&&roi){roi=null;}
   const smpC=regSamples(F,roi,6,8000),smpF=regSamples(F,roi,3,25000);
-  const c=[0,0,0];{const P=smpF.P,n=P.length/3;for(let q=0;q<n;q++){c[0]+=P[3*q];c[1]+=P[3*q+1];c[2]+=P[3*q+2];}c.forEach((x,i)=>c[i]=x/n);}
+  const c=[0,0,0];{const P=smpF.P,n=P.length/3;if(!n)return {p:[...t0,0,0,0],c:[0,0,0],M:regMatrix([...t0,0,0,0],[0,0,0]),ncc:0,roi:false,n:0};for(let q=0;q<n;q++){c[0]+=P[3*q];c[1]+=P[3*q+1];c[2]+=P[3*q+2];}c.forEach((x,i)=>c[i]=x/n);}
   /* t0 dünya kayması; döndürme merkezi c etrafında aynı kaydırma */
   let p=[...t0,0,0,0];
   const f=(q,smp)=>regCost(smp,Mv,regMatrix(q,c));
@@ -12252,7 +12260,7 @@ function sumWin(){
   w.querySelector('.sub').textContent=TX('Aynı BT\'deki planlar doğrudan toplanır. Farklı BT\'deki planlar için önce iki BT otomatik rijit füzyonla eşlenir; sonucu kontrol edip gerekirse düzeltin.');
   const b=w.querySelector('.wbody'),targets=anatSeries();
   const doses=S.series.filter(s=>s.mod==='RTDOSE'&&!s.sum);
-  if(!targets.length||!doses.length){b.innerHTML=`<p class="hint">${esc(TX('Doz toplama için en az bir BT ve bir RTDOSE yükleyin.'))}</p>`;w.hidden=false;return;}
+  if(!targets.length||!doses.length){b.innerHTML=`<p class="hint">${esc(TX('Doz toplama için en az bir BT ve bir RTDOSE yükleyin.'))}</p>`;w._redraw=()=>sumWin();w.hidden=false;return;}
   let tgt=SUMST.target&&targets.includes(SUMST.target)?SUMST.target:(S.cur&&targets.includes(S.cur)?S.cur:targets.find(s=>doses.some(d=>forOf(d)===forOf(s)))||targets[0]);SUMST.target=tgt;
   const fT=forOf(tgt);
   const rows=doses.map((d,i)=>{
@@ -12312,10 +12320,10 @@ function showReg(tgt,dose){
   const box=$('#sumAdj');if(!box)return;
   box.innerHTML=`<h3 class="dch"><span>${esc(TX('Füzyonu elle düzelt'))}</span> · ${esc(shortName(ct))}</h3><div class="row">${['x','y','z'].map((a,i)=>`<label>${a} (mm) <input type="number" step="0.5" data-p="${i}" value="${R.p[i].toFixed(1)}" style="width:72px"></label>`).join('')}${['x','y','z'].map((a,i)=>`<label>${esc(TX('dönme'))} ${a} (°) <input type="number" step="0.2" data-p="${i+3}" value="${R.p[i+3].toFixed(1)}" style="width:66px"></label>`).join('')}<button class="btn" type="button" id="sumFold">${esc(TX('Kaydırma düğmelerini füzyona ekle'))}</button></div>
 <p class="menuhint">${esc(TX('Kaplama olarak hareketli BT gösteriliyor (kemik sıcak renkte). Kemikler örtüşmeli. Değerleri değiştirince görüntü hemen güncellenir. Ayarlar\'daki kaydırma okları da kullanılabilir; sonra Kaydırma düğmelerini füzyona ekle\'ye basın.'))}</p>`;
-  box.querySelectorAll('[data-p]').forEach(x=>x.oninput=()=>{R.p[+x.dataset.p]=+x.value||0;R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;setOverlay(S.ov.series);});
+  box.querySelectorAll('[data-p]').forEach(x=>x.oninput=()=>{R.p[+x.dataset.p]=+x.value||0;R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;if(S.ov&&S.ov.series===ct)setOverlay(ct);});
   box.querySelector('#sumFold').onclick=()=>{
     /* kaplama kaydırması (hareketli koordinatta −off) çevrilip öteleme parametresine katılır */
-    const off=S.ovOff||[0,0,0];R.p[0]-=off[0];R.p[1]-=off[1];R.p[2]-=off[2];R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;S.ovOff=[0,0,0];S.offs={};setOverlay(S.ov.series);showReg(tgt,dose);
+    const off=S.ovOff||[0,0,0];R.p[0]-=off[0];R.p[1]-=off[1];R.p[2]-=off[2];R.M=regMatrix(R.p,R.c);R.manual=true;R.ncc=null;S.ovOff=[0,0,0];if(S.ov&&S.ov.key)delete S.offs[S.ov.key];if(S.ov)setOverlay(S.ov.series);showReg(tgt,dose);
   };
 }
 
@@ -12436,7 +12444,8 @@ async function qaGamma(m,D,o,progress){
   if(o.norm==='global'){
     if(o.gRef==='calc')gref=cmaxVol;
     else if(o.gRef==='val'&&+o.gVal>0)gref=+o.gVal;
-    else if(o.gRef==='pt'){const [a,b]=String(o.gPt).split(/[,;\s]+/).map(Number),q=m.pts.reduce((x,y)=>Math.hypot(y.a-a,y.b-b)<Math.hypot(x.a-a,x.b-b)?y:x);gref=q.d*k;}
+    else if(o.gRef==='pt'){const [a,b]=String(o.gPt).split(/[,;\s]+/).map(Number);if(isFinite(a)&&isFinite(b)){const q=m.pts.reduce((x,y)=>Math.hypot(y.a-a,y.b-b)<Math.hypot(x.a-a,x.b-b)?y:x);gref=q.d*k;}}
+    if(!(gref>0))gref=mmax||cmaxVol||1;
   }
   /* arama noktaları: DTA/6 adım, 2·DTA yarıçap, yakından uzağa sıralı (erken bitirme) */
   const R=2*o.dta,st=Math.min(.5,o.dta/6),n=Math.ceil(R/st),off=[];
@@ -12446,8 +12455,8 @@ async function qaGamma(m,D,o,progress){
   for(let i=0;i<m.pts.length;i++){
     const q=m.pts[i],dm=q.d*k,P=qaPos(m,o.p,o.fl,q.a,q.b),dc=f(P[0],P[1],P[2]);
     const r={a:q.a,b:q.b,dm,dc,g:null,diff:dm>0?(dc-dm)/dm*100:null};res.push(r);
-    if(dm<thr)continue;
-    const ref=(o.norm==='local'?dm:gref)*o.dd/100,ref2=ref*ref;let g2=Infinity;
+    if(dm<thr||(o.norm==='local'&&dm<=0))continue;
+    const ref=(o.norm==='local'?dm:gref)*o.dd/100;if(!(ref>0))continue;const ref2=ref*ref;let g2=Infinity;
     for(const w of off){
       if(w[3]/dta2>=g2)break;
       const e=f(P[0]+w[0],P[1]+w[1],P[2]+w[2])-dm,v=e*e/ref2+w[3]/dta2;if(v<g2)g2=v;
@@ -12618,6 +12627,7 @@ const FILM_TOL={bp:[0.5,0.5],fc:[0.5],mlc:[1.5,0.5],las:[1,0.3]};
 
 /* --- TIFF okuyucu (sıkıştırmasız) --- */
 function readTIFF(buf){
+  if(buf.byteLength<8)throw new Error(TX('TIFF dosyası tanınmadı.'));
   const dv=new DataView(buf),le=dv.getUint16(0)===0x4949;
   const u16=o=>dv.getUint16(o,le),u32=o=>dv.getUint32(o,le);
   if(u16(2)!==42)throw new Error(TX('TIFF dosyası tanınmadı.'));
@@ -12625,14 +12635,16 @@ function readTIFF(buf){
   const sz={1:1,2:1,3:2,4:4,5:8,16:8};
   for(let i=0;i<n;i++){
     const e=off+2+12*i,tag=u16(e),ty=u16(e+2),c=u32(e+4),bytes=(sz[ty]||1)*c,p=bytes<=4?e+8:u32(e+8),v=[];
-    for(let k=0;k<Math.min(c,4096);k++){
+    const lim=(tag===273||tag===279)?c:Math.min(c,4096);
+    for(let k=0;k<lim;k++){
       if(ty===3)v.push(u16(p+2*k));else if(ty===4)v.push(u32(p+4*k));else if(ty===5)v.push(u32(p+8*k)/(u32(p+8*k+4)||1));else if(ty===1||ty===2)v.push(dv.getUint8(p+k));
     }
     T[tag]=v;
   }
+  if(!T[256]||!T[257]||!T[273]||!T[279])throw new Error(TX('Bu TIFF düzeni desteklenmiyor.'));
   const W=T[256][0],H=T[257][0],bps=(T[258]||[8])[0],spp=(T[277]||[1])[0],comp=(T[259]||[1])[0],planar=(T[284]||[1])[0];
   if(comp!==1)throw new Error(TX('Sıkıştırılmış TIFF desteklenmiyor. Filmi sıkıştırmasız TIFF olarak kaydedin.'));
-  if(planar!==1)throw new Error(TX('Bu TIFF düzeni desteklenmiyor.'));
+  if(planar!==1||(bps!==8&&bps!==16))throw new Error(TX('Bu TIFF düzeni desteklenmiyor.'));
   const offs=T[273],cnts=T[279],ch=Math.min(spp,3)===3?0:0,R=new Float32Array(W*H);
   const bpp=bps/8,row=W*spp*bpp;let k=0;
   for(let s=0;s<offs.length&&k<W*H;s++){
@@ -12721,7 +12733,7 @@ function filmMLC(f){
   return {test:'mlc',tr,bars,cents,off,
     rows:[['MLC kayması (fiziksel, IEC X)',fmtMM(off),FILM_TOL.mlc[0]+' mm',Math.abs(off)<=FILM_TOL.mlc[0],''],
           ['Sol pozlama – orta pozlama',dl.toFixed(2)+' mm','','',''],['Sağ pozlama – orta pozlama',dr.toFixed(2)+' mm','','',''],
-          ['MLC dönmesi (fiziksel)',fmtDeg(tw),FILM_TOL.mlc[1]+'°',Math.abs(tw)<=FILM_TOL.mlc[1],TX('doğrulanmadı')]]};
+          ['MLC dönmesi (fiziksel)',fmtDeg(tw),FILM_TOL.mlc[1]+'°',Math.abs(tw)<=FILM_TOL.mlc[1],'doğrulanmadı']]};
 }
 
 /* --- 33: alan merkezi ve çene ayarı --- */
@@ -12741,7 +12753,7 @@ function filmFC(f){
   const lab=x=>x>0.7*wmax?'5,0 cm':x>0.4*wmax?'2,5 cm':'1,0 cm';
   return {test:'fc',tr,R,cs,yc,ws,k,dev,maxd,
     rows:[['İki alan merkezi arası en büyük fark (IEC Y)',maxd.toFixed(2)+' mm',FILM_TOL.fc[0]+' mm',maxd<=FILM_TOL.fc[0],''],
-      ...dev.map((x,i)=>[`${TX('Alan')} ${i+1} (${lab(ws[i])}) ${TX('merkez − ortalama')}`,fmtMM(x),'','',''])]};
+      ...dev.map((x,i)=>[()=>`${TX('Alan')} ${i+1} (${lab(ws[i])}) ${TX('merkez − ortalama')}`,fmtMM(x),'','',''])]};
 }
 
 /* --- 40: tavan lazeri (işaretler kullanıcı tarafından tıklanır, mm) --- */
@@ -12763,7 +12775,7 @@ function filmLAS(f){
   const rows=[['Pozlama merkezi − enine lazer (IEC Y)',fmtMM(offY),FILM_TOL.las[0]+' mm',Math.abs(offY)<=FILM_TOL.las[0],''],
     ['Enine lazerin pozlamaya göre dönmesi',fmtDeg(rot),FILM_TOL.las[1]+'°',Math.abs(rot)<=FILM_TOL.las[1],'']];
   let offX=null;
-  if(Sg.length>=2){const m=(Sg[1][1]-Sg[0][1])/((Sg[1][0]-Sg[0][0])||1e-9),yS=Sg[0][1]+m*(xc-Sg[0][0]);offX=(yS-yc);rows.push(['Pozlama merkezi − sagital lazer (IEC X)',fmtMM(offX),FILM_TOL.las[0]+' mm',Math.abs(offX)<=FILM_TOL.las[0],TX('işaret yönü doğrulanmadı')]);}
+  if(Sg.length>=2){const m=(Sg[1][1]-Sg[0][1])/((Sg[1][0]-Sg[0][0])||1e-9),yS=Sg[0][1]+m*(xc-Sg[0][0]);offX=(yS-yc);rows.push(['Pozlama merkezi − sagital lazer (IEC X)',fmtMM(offX),FILM_TOL.las[0]+' mm',Math.abs(offX)<=FILM_TOL.las[0],'işaret yönü doğrulanmadı']);}
   return {test:'las',tr,k,yc,xc,e:[e[0]*px,e[1]*px],offY,rot,offX,rows};
 }
 
@@ -12779,8 +12791,9 @@ function filmSnap(f,p){
 function filmDraw(cv,f,R){
   const x=cv.getContext('2d'),s=Math.min(cv.width/f.W,cv.height/f.H),W=Math.round(f.W*s),H=Math.round(f.H*s);
   x.fillStyle='#111';x.fillRect(0,0,cv.width,cv.height);
-  const id=x.createImageData(f.W,f.H),m=f.max||1;for(let i=0;i<f.d.length;i++){const g=255-Math.min(255,f.d[i]/m*255);id.data[4*i]=id.data[4*i+1]=id.data[4*i+2]=g;id.data[4*i+3]=255;}
-  const tmp=document.createElement('canvas');tmp.width=f.W;tmp.height=f.H;tmp.getContext('2d').putImageData(id,0,0);
+  let tmp=f._cv;
+  if(!tmp){const id=x.createImageData(f.W,f.H),m=f.max||1;for(let i=0;i<f.d.length;i++){const g=255-Math.min(255,f.d[i]/m*255);id.data[4*i]=id.data[4*i+1]=id.data[4*i+2]=g;id.data[4*i+3]=255;}
+    tmp=document.createElement('canvas');tmp.width=f.W;tmp.height=f.H;tmp.getContext('2d').putImageData(id,0,0);f._cv=tmp;}
   const ox=(cv.width-W)/2,oy=(cv.height-H)/2;x.imageSmoothingEnabled=true;x.drawImage(tmp,ox,oy,W,H);
   const P=(xm,ym)=>[ox+xm/f.px*s,oy+ym/f.px*s],Pv=(tr,dik,uzun)=>tr?P(uzun,dik):P(dik,uzun);
   cv._map={ox,oy,s,f};
@@ -12844,16 +12857,16 @@ function filmWin(){
 }
 function filmShow(){
   const R=FILM.res,w=$('#filmWin');if(!R||!w)return;
-  const allOk=R.rows.filter(r=>r[3]!=='').every(r=>r[3]);
-  w.querySelector('#fmOut').innerHTML=`<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Ölçüm'))}</th><th>${esc(TX('Değer'))}</th><th>${esc(TX('Tolerans'))}</th><th>${esc(TX('Sonuç'))}</th></tr>${R.rows.map(r=>`<tr><td>${esc(TX(r[0]))}</td><td>${esc(r[1])}${r[4]?` <span class="menuhint">(${esc(r[4])})</span>`:''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':r[3]?`<b class="dcok">${esc(TX('GEÇTİ'))}</b>`:`<b class="dcno">${esc(TX('KALDI'))}</b>`}</td></tr>`).join('')}</table></div>
-<p><b class="${allOk?'dcok':'dcno'}">${esc(TX(allOk?'GEÇTİ':'KALDI'))}</b>${FILM.gantry?'':' · <span class="menuhint">'+esc(TX('Gantri tarafı seçilmedi: işaret (+/−) belirsiz.'))+'</span>'}</p>`;
+  const allOk=R.rows.filter(r=>r[3]!=='').every(r=>r[3]),lbl=t=>typeof t==='function'?t():TX(t);
+  w.querySelector('#fmOut').innerHTML=`<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Ölçüm'))}</th><th>${esc(TX('Değer'))}</th><th>${esc(TX('Tolerans'))}</th><th>${esc(TX('Sonuç'))}</th></tr>${R.rows.map(r=>`<tr><td>${esc(lbl(r[0]))}</td><td>${esc(r[1])}${r[4]?` <span class="menuhint">(${esc(TX(r[4]))})</span>`:''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':r[3]?`<b class="dcok">${esc(TX('GEÇTİ'))}</b>`:`<b class="dcno">${esc(TX('KALDI'))}</b>`}</td></tr>`).join('')}</table></div>
+<p><b class="${allOk?'dcok':'dcno'}">${esc(TX(allOk?'GEÇTİ':'KALDI'))}</b>${FILM.gantry||R.test==='mlc'?'':' · <span class="menuhint">'+esc(TX('Gantri tarafı seçilmedi: işaret (+/−) belirsiz.'))+'</span>'}</p>`;
   w.querySelector('#fmRep').disabled=false;
 }
 function filmReport(){
-  const R=FILM.res;if(!R)return;const T_=t=>esc(TX(t)),tn=FILM_TESTS.find(x=>x[0]===R.test)[1];
+  const R=FILM.res;if(!R)return;const T_=t=>esc(TX(t)),lbl=t=>esc(typeof t==='function'?t():TX(t)),tn=FILM_TESTS.find(x=>x[0]===R.test)[1];
   const cv=document.createElement('canvas');cv.width=900;cv.height=700;filmDraw(cv,R.film,R);
   const allOk=R.rows.filter(r=>r[3]!=='').every(r=>r[3]);
-  const tbl=`<table><tr><th>${T_('Ölçüm')}</th><th>${T_('Değer')}</th><th>${T_('Tolerans')}</th><th>${T_('Sonuç')}</th></tr>${R.rows.map(r=>`<tr><td>${T_(r[0])}</td><td>${esc(r[1])}${r[4]?' ('+esc(r[4])+')':''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':T_(r[3]?'GEÇTİ':'KALDI')}</td></tr>`).join('')}</table>`;
+  const tbl=`<table><tr><th>${T_('Ölçüm')}</th><th>${T_('Değer')}</th><th>${T_('Tolerans')}</th><th>${T_('Sonuç')}</th></tr>${R.rows.map(r=>`<tr><td>${lbl(r[0])}</td><td>${esc(r[1])}${r[4]?' ('+T_(r[4])+')':''}</td><td>${r[2]?'± '+esc(String(r[2])):''}</td><td>${r[3]===''?'':T_(r[3]?'GEÇTİ':'KALDI')}</td></tr>`).join('')}</table>`;
   const set=[[T_('Film'),esc(R.film.name)+` · ${R.film.W}×${R.film.H} · ${R.film.dpi.toFixed(0)} dpi (${R.film.px.toFixed(3)} mm)`],[T_('Gantri tarafı (filmdeki ok)'),T_(({top:'Üst',bottom:'Alt',left:'Sol',right:'Sağ'})[R.o.gantry]||'Seçilmedi')],[T_('Film yüzü cama bakarak tarandı (aynalı)'),T_(R.o.mirror?'Evet':'Hayır')]];
   if(R.test==='bp')set.push([T_('Film-izomerkez mesafesi'),R.o.dist+' cm · SAD '+R.o.sad+' cm']);
   if(R.test==='las'){const mk=a=>a.map(p=>`(${p[0].toFixed(2)}, ${p[1].toFixed(2)})`).join(' · ')||'–';set.push([T_('Enine lazer işaretleri (2)'),mk(R.film.marks.t)+' mm'],[T_('Sagital lazer işaretleri (2)'),mk(R.film.marks.s)+' mm']);}
