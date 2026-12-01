@@ -432,6 +432,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
     <button class="btn" id="pngBtn" type="button">PNG</button>
     <button class="btn" id="repBtn" type="button">Rapor</button>
+    <button class="btn" id="dvhTopBtn" type="button">DVH</button>
     <button class="btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">Diğer ▾</button>
   </div>
 </nav>
@@ -445,6 +446,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar</button>
   <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
   <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
+  <button type="button" role="menuitem" data-a="dsum">Doz toplama (plan toplamı, füzyon)</button>
   <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
   <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
   <p class="menuhint">Pencere kısayolları (BT): 1 akciğer · 2 mediasten · 3 kemik · 4 beyin · 5 batın · 6 karaciğer</p>
@@ -536,6 +538,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
         <label>Referans doz <input id="refDose" type="number" min="0" step="0.1"> Gy</label>
         <label>Karşılaştır <select id="rtDose2"></select></label>
         <button class="btn" id="rtDiffBtn" type="button">Fark haritası (A−B)</button>
+        <button class="btn" id="rtSumBtn" type="button">Doz toplama</button>
         <button class="btn go" id="dvhBtn" type="button">DVH hesapla</button>
       </div>
     </div>

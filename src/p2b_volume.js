@@ -63,8 +63,12 @@ function makeOverlayMap(B,O,off){
   off=off||[0,0,0];
   const gb=B.geom,go=O.geom;
   if(gb.hasPos&&go.hasPos){
-    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],d0=[gb.O[0]-go.O[0]-off[0],gb.O[1]-go.O[1]-off[1],gb.O[2]-go.O[2]-off[2]];
-    const vi=gb.r.map(x=>x*B.sx),vj=gb.c.map(x=>x*B.sy),vk=gb.n.map(x=>x*B.sz);
+    /* iki BT arasında rijit füzyon yapıldıysa (S.regT): taban hasta koordinatı → kaplama hasta koordinatı */
+    const RM=typeof regGet==='function'?regGet(B.forUid,O.forUid):null;
+    const L=v=>RM?[RM[0]*v[0]+RM[1]*v[1]+RM[2]*v[2],RM[4]*v[0]+RM[5]*v[1]+RM[6]*v[2],RM[8]*v[0]+RM[9]*v[1]+RM[10]*v[2]]:v;
+    const OB=RM?m4ap(RM,gb.O):gb.O;
+    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],d0=[OB[0]-go.O[0]-off[0],OB[1]-go.O[1]-off[1],OB[2]-go.O[2]-off[2]];
+    const vi=L(gb.r.map(x=>x*B.sx)),vj=L(gb.c.map(x=>x*B.sy)),vk=L(gb.n.map(x=>x*B.sz));
     return [[go.r,O.sx],[go.c,O.sy],[go.n,O.sz]].map(([a,sp])=>[dot(vi,a)/sp,dot(vj,a)/sp,dot(vk,a)/sp,dot(d0,a)/sp]);
   }
   const f=(no,nb)=>nb>1?(no-1)/(nb-1):0;

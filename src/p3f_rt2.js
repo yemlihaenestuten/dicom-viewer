@@ -12,7 +12,7 @@ function roiVolume(r){
 function renderRT(){
   const ul=$('#rtList');if(!ul)return;ul.innerHTML='';let n=0;
   S.rt.sets.forEach(st=>{
-    const h=document.createElement('li');h.className='set';h.textContent=(st.user?TX('Çizilen yapılar'):st.label)+(st.forUid&&S.cur&&S.cur.vol&&S.cur.vol.forUid&&st.forUid!==S.cur.vol.forUid?' · '+TX('başka referans çerçevesi'):'');ul.appendChild(h);
+    const h=document.createElement('li');h.className='set';h.textContent=(st.user?TX('Çizilen yapılar'):stLabel(st))+(st.forUid&&S.cur&&S.cur.vol&&S.cur.vol.forUid&&st.forUid!==S.cur.vol.forUid?' · '+TX('başka referans çerçevesi'):'');ul.appendChild(h);
     st.rois.forEach(r=>{
       n++;const li=document.createElement('li');
       li.innerHTML=(r.user?'<input type="radio" name="actRoi" class="act">':'')+'<input type="checkbox" class="vis"><span class="sw"></span><span class="nm"></span><span class="cc"></span>';
@@ -207,8 +207,11 @@ function drawPlan(v,ctx,vol,g,T,dpr){
   if(v.id!=='ax'||!S.showBeams||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
   const G=vol.geom,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   ctx.save();ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
+  /* ekranda bir planın dozu gösteriliyorsa yalnız o planın alanları çizilir */
+  const shown=S.ov&&S.ov.series&&S.ov.series.refPlan?S.rt.plans.find(x=>x.sop===S.ov.series.refPlan):null;let arcN=0;
   S.rt.plans.forEach(p=>{
     if(p.forUid&&vol.forUid&&p.forUid!==vol.forUid)return;
+    if(shown&&p!==shown)return;
     const isos=new Map();
     p.beams.forEach((b,bi)=>{
       if(!b.iso||b.gantry==null)return;
@@ -216,6 +219,21 @@ function drawPlan(v,ctx,vol,g,T,dpr){
       const [X,Y]=T.P(i+.5,j+.5),near=Math.abs(k-S.c[2])<=.5;
       isos.set(b.iso.join(','),{X,Y,near});
       const col=`hsl(${(bi*67)%360} 90% 65%)`;
+      /* ark (VMAT): izomerkez çevresinde başlangıçtan bitişe yön oklu yay */
+      const isArc=b.gantryEnd!=null&&Math.abs(b.gantryEnd-b.gantry)>.5&&/^(CW|CC)$/.test(b.dir||'');
+      if(isArc){
+        const sweep=b.dir==='CW'?((b.gantryEnd-b.gantry)%360+360)%360:-(((b.gantry-b.gantryEnd)%360+360)%360);
+        const R=Math.min(v.cv.width,v.cv.height)*.3+bi*9*dpr,n=Math.max(8,Math.ceil(Math.abs(sweep)/4)),pt=a=>{const s=beamDir(p.pos,a),[du,dv]=T.dir(dot(s,G.r)/vol.sx,dot(s,G.c)/vol.sy),L=Math.hypot(du,dv)||1;return [X+du/L*R,Y+dv/L*R];};
+        ctx.globalAlpha=near?.95:.6;ctx.strokeStyle=col;ctx.lineWidth=3*dpr;ctx.beginPath();
+        for(let q=0;q<=n;q++){const [x,y]=pt(b.gantry+sweep*q/n);q?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
+        /* bitişte ok ucu */
+        const [ex,ey]=pt(b.gantry+sweep),[px,py]=pt(b.gantry+sweep*(1-4/Math.abs(sweep||1))),ang0=Math.atan2(ey-py,ex-px),hd=9*dpr;
+        ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-hd*Math.cos(ang0-.45),ey-hd*Math.sin(ang0-.45));ctx.lineTo(ex-hd*Math.cos(ang0+.45),ey-hd*Math.sin(ang0+.45));ctx.closePath();ctx.fill();
+        ctx.globalAlpha=1;
+        /* ark etiketleri sol üstte alt alta (yay üzerinde üst üste binmesin) */
+        labelAt(ctx,`${p.label} · ${b.name} ${fmt(b.gantry)}°→${fmt(b.gantryEnd)}° ${b.dir}${b.coll!=null?' K'+fmt(b.coll)+'°':''}`,8*dpr,(62+arcN*16)*dpr,col,dpr);arcN++;
+        return;
+      }
       const ang=[b.gantry];if(b.gantryEnd!=null&&b.gantryEnd!==b.gantry)ang.push(b.gantryEnd);
       ang.forEach((a,ai)=>{
         const s=beamDir(p.pos,a),[du,dv]=T.dir(dot(s,G.r)/vol.sx,dot(s,G.c)/vol.sy),L=Math.hypot(du,dv)||1,len=Math.max(v.cv.width,v.cv.height);

@@ -11,7 +11,7 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
 /* örtük VR'de dizi olduğu bilinen etiketler (RT ve PET için gerekenler) */
 const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -337,7 +337,8 @@ async function parseDicom(buf){
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
   return {frames,info,tags,ts,slope:dgs||num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
     thick:gthick||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
-    wc:num(T.wc,0,null),ww:num(T.ww,0,null),mod:str(T.mod),desc:str(T.desc),units:str(T.units)};
+    wc:num(T.wc,0,null),ww:num(T.ww,0,null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
+    refPlan:mod0==='RTDOSE'?(()=>{const e=tags.get(0x300C0002),it=e&&e.items&&e.items[0],u=it&&it.get(0x00081155);return u&&u.v?String(u.v[0]):'';})():''};
 }
 
 /* ---------- PET SUVbw çarpanı (Bq/ml -> g/ml) ---------- */
@@ -369,7 +370,8 @@ function parseRTStruct(tags){
   const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
   const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const names=new Map(),rois=[];let forUid='';
-  sq(tags,0x30060020).forEach(it=>{names.set(sv(it,0x30060022),sv(it,0x30060026,'?'));if(!forUid)forUid=sv(it,0x30060024);});
+  const gens=new Set();
+  sq(tags,0x30060020).forEach(it=>{names.set(sv(it,0x30060022),sv(it,0x30060026,'?'));if(!forUid)forUid=sv(it,0x30060024);const g=sv(it,0x30060036,'');if(g)gens.add(g.toUpperCase());});
   if(!forUid){const r=sq(tags,0x30060010)[0];if(r)forUid=sv(r,0x00200052);}
   sq(tags,0x30060039).forEach(it=>{
     const no=sv(it,0x30060084),ce=it.get(0x3006002A),col=ce&&ce.v&&ce.v.length>=3?ce.v.slice(0,3).map(Number):null;
@@ -381,7 +383,10 @@ function parseRTStruct(tags){
     });
     if(contours.length)rois.push({no,name:names.get(no)||('ROI '+no),color:col,contours});
   });
-  return {label:sv(tags,0x30060002,'RTSTRUCT'),forUid,rois};
+  /* yapay zekâ/otomatik kontur: ART-Plan gibi açıklama ya da AUTOMATIC/SEMIAUTOMATIC üretim algoritması */
+  const desc=sv(tags,0x0008103E,''),appr=sv(tags,0x300E0002,'').toUpperCase();
+  const auto=/ART[- ]?Plan|auto|deep|AI\b/i.test(desc)||[...gens].some(g=>/AUTOMATIC/.test(g));
+  return {label:sv(tags,0x30060002,'RTSTRUCT'),desc,appr,auto,forUid,rois};
 }
 
 /* ---------- RT plan (RTPLAN): alanlar, açılar, MU, reçete ---------- */
@@ -389,7 +394,7 @@ function parseRTPlan(tags){
   const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
   const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const nv=(m,t)=>{const v=parseFloat(sv(m,t,''));return Number.isFinite(v)?v:null;};
-  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),pos:'HFS',rx:null,fx:null,beams:[]};
+  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),sop:sv(tags,0x00080018),appr:sv(tags,0x300E0002,'').toUpperCase(),pos:'HFS',rx:null,fx:null,beams:[]};
   const ps=sq(tags,0x300A0180)[0];if(ps)plan.pos=(sv(ps,0x00185100,'HFS')||'HFS').toUpperCase();
   for(const d of sq(tags,0x300A0010)){const v=nv(d,0x300A0026);if(v!=null){plan.rx=v;break;}}
   const fg=sq(tags,0x300A0070)[0],mu=new Map();

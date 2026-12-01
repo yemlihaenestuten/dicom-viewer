@@ -89,7 +89,7 @@ function setOverlay(s){
     S.ov={series:s,vol:O,key,M:makeOverlayMap(S.cur.vol,O,S.ovOff)};
     S.ovCmap=isPET(O.mod)?'fire':'jet';S.ovA=.55;ovAuto();
     const b=S.cur.vol;
-    if(b.forUid&&O.forUid&&b.forUid!==O.forUid)setStatus('Uyarı: iki seri farklı referans çerçevesinde (Frame of Reference). Hizalama doğru olmayabilir.',true);
+    if(b.forUid&&O.forUid&&b.forUid!==O.forUid&&!(typeof regGet==='function'&&regGet(b.forUid,O.forUid)))setStatus('Uyarı: iki seri farklı referans çerçevesinde (Frame of Reference). Hizalama doğru olmayabilir.',true);
   }catch(err){S.ov=null;setStatus('Füzyon kurulamadı: '+err.message,true);}
   refreshOvSelect();updateOvUI();requestRender();
 }
@@ -408,8 +408,10 @@ async function loadFiles(list){
   const groups=new Map();
   for(const e of all){const k=`${e.m.suid}|${e.m.info.rows}x${e.m.info.cols}|${e.m.info.color?'c':'g'}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}
   splitDupSeries(groups);
-  const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m,lab=es.subLabel?' · '+es.subLabel:'';
-    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color};})
+  /* RTDOSE: bağlı olduğu planın adı seri adına eklenir (hepsi 'Eclipse Doses' olabilir) */
+  const planOf=m=>m.refPlan?S.rt.plans.find(p=>p.sop===m.refPlan):null;
+  const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m,pl=m.mod==='RTDOSE'?planOf(m):null,lab=(es.subLabel?' · '+es.subLabel:'')+(pl?' · '+pl.label:'');
+    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||''};})
     .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||(a.key.split('|')[0]===b.key.split('|')[0]?a.sub-b.sub:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
   const old=S.series.filter(s=>!s.sample),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
@@ -420,7 +422,8 @@ async function loadFiles(list){
   const msg=`${rtMsg}${ok} dosya okundu${bad?`, ${bad} dosya atlandı${reason?` (${reason[0]})`:''}`:''}. ${added.length} yeni seri eklendi${dup?`, ${dup} seri zaten yüklüydü`:''}. Toplam ${S.series.length} seri.${lite?' Hafif mod: görüntüler yarı çözünürlükte, ölçümler yine mm cinsinden.':''}`;
   try{await initStudies(msg,{add:!first});}
   catch(err){setStatus('Seri açılamadı: '+err.message,true);return;}
-  /* RT sekmesi yeni serilerle yeniden kurulur (doz listesi) */
+  /* RT sekmesi yeni serilerle yeniden kurulur (doz listesi); yapay zekâ setleri klinik set varsa gizli başlar */
+  try{applyRsDefaults();}catch(_){}
   try{renderRT();}catch(_){}
   /* BT/MR ile RTDOSE birlikte geldiyse ve PET yoksa doz kendiliğinden BT üzerinde gösterilir */
   try{
@@ -428,7 +431,8 @@ async function loadFiles(list){
     if(nd&&!hasPet&&S.series.some(s=>isAnat(s.mod)&&!s.color)){
       $('#rtDoseSel').value=String(S.series.indexOf(nd));renderRT();$('#rtDoseOv').click();
       const p=S.rt.plans.find(x=>x.rx>0);
-      setStatus(()=>`${msg} ${TX('Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
+      const hasRS=S.rt.sets.some(st=>!st.user&&st.rois.length);
+      setStatus(()=>`${msg} ${TX(hasRS?'Doz BT üzerinde gösteriliyor.':'Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
     }
   }catch(_){}
 }
