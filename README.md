@@ -11,7 +11,7 @@
 BT, MR, röntgen, PET ve radyoterapi (RT) görüntüleri tek bir HTML dosyasında, kurulum olmadan.<br>
 CT, MR, X-ray, PET and radiotherapy (RT) images in a single HTML file, with nothing to install.
 
-[![download](https://img.shields.io/badge/download-V.8.1-2ea043)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![web](https://img.shields.io/badge/open-in%20browser-0a7ea4)](https://yemlihaenestuten.github.io/dicom-viewer/) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20ChromeOS%20%C2%B7%20HarmonyOS%20%C2%B7%20Android%20%C2%B7%20iOS-black) ![languages](https://img.shields.io/badge/languages-17-8a63d2) ![install](https://img.shields.io/badge/install-none-555) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![download](https://img.shields.io/badge/download-V.8.2-2ea043)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![web](https://img.shields.io/badge/open-in%20browser-0a7ea4)](https://yemlihaenestuten.github.io/dicom-viewer/) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20ChromeOS%20%C2%B7%20HarmonyOS%20%C2%B7%20Android%20%C2%B7%20iOS-black) ![languages](https://img.shields.io/badge/languages-17-8a63d2) ![install](https://img.shields.io/badge/install-none-555) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <img src="docs/images/hero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">
 

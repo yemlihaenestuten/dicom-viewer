@@ -321,4 +321,25 @@ const V81_N={
 "hi": "<b>V.8.1</b>: <b>उपयोग मार्गदर्शिका</b> अब 17 भाषाओं में है। मार्गदर्शिका बटन ऊपर अपडेट के बगल में है (फ़ोन पर फ़ुटर में)।"
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V81_N[l]||V81_N.en));
+/* V.8.2 */
+const V82_N={
+"tr": "<b>V.8.2</b>: <b>Kullanım kılavuzu</b> Türkçe ve İngilizcede adım adım ve ayrıntılı (15 bölüm: yükleme, gezinme, ölçüm, füzyon, RT, DVH, doz toplama, hasta QA, kaydetme, sorun giderme). QA doğrulama bilgisi 16 vakanın tamamına göre düzeltildi.",
+"en": "<b>V.8.2</b>: the <b>User guide</b> is now step by step and detailed in Turkish and English (15 sections: loading, navigation, measurement, fusion, RT, DVH, dose summation, patient QA, saving, troubleshooting). The QA validation note was corrected using all 16 cases.",
+"de": "<b>V.8.2</b>: Das <b>Benutzerhandbuch</b> ist auf Türkisch und Englisch jetzt Schritt für Schritt und ausführlich (15 Abschnitte). Die QA-Validierungsangabe wurde anhand aller 16 Fälle korrigiert.",
+"ko": "<b>V.8.2</b>: <b>사용 설명서</b>가 터키어와 영어로 단계별·상세하게 바뀌었습니다(15개 장). QA 검증 내용을 16건 전체 기준으로 바로잡았습니다.",
+"ja": "<b>V.8.2</b>: <b>使用説明書</b>がトルコ語と英語で手順ごとの詳しい内容になりました（15 章）。QA の検証記述を 16 件すべてに基づいて修正しました。",
+"ru": "<b>V.8.2</b>: <b>руководство</b> на турецком и английском стало пошаговым и подробным (15 разделов). Сведения о проверке QA исправлены по всем 16 случаям.",
+"es": "<b>V.8.2</b>: la <b>guía de uso</b> en turco e inglés ahora es paso a paso y detallada (15 secciones). La nota de validación del QA se corrigió con los 16 casos.",
+"fr": "<b>V.8.2</b> : le <b>guide d'utilisation</b> en turc et en anglais est désormais détaillé, étape par étape (15 sections). La note de validation du CQ a été corrigée sur les 16 cas.",
+"pt": "<b>V.8.2</b>: o <b>guia de utilização</b> em turco e inglês passou a ser detalhado, passo a passo (15 secções). A nota de validação do QA foi corrigida com os 16 casos.",
+"it": "<b>V.8.2</b>: la <b>guida all'uso</b> in turco e inglese è ora dettagliata, passo per passo (15 sezioni). La nota di validazione della QA è stata corretta su tutti i 16 casi.",
+"zh": "<b>V.8.2</b>：土耳其语和英语的<b>使用指南</b>改为逐步详细说明（15 章）。QA 验证说明已按全部 16 例更正。",
+"ar": "<b>V.8.2</b>: أصبح <b>دليل الاستخدام</b> بالتركية والإنجليزية مفصّلًا خطوة بخطوة (15 قسمًا). صُحّحت معلومة التحقق من ضمان الجودة وفق الحالات الـ16 كلها.",
+"fa": "<b>V.8.2</b>: <b>راهنمای استفاده</b> به ترکی و انگلیسی اکنون گام‌به‌گام و مفصل است (۱۵ بخش). توضیح اعتبارسنجی QA بر اساس هر ۱۶ مورد اصلاح شد.",
+"az": "<b>V.8.2</b>: <b>İstifadə təlimatı</b> türk və ingilis dillərində addım-addım və ətraflıdır (15 bölmə). QA yoxlama məlumatı bütün 16 hala görə düzəldildi.",
+"uk": "<b>V.8.2</b>: <b>посібник</b> турецькою та англійською тепер покроковий і докладний (15 розділів). Відомості про перевірку QA виправлено за всіма 16 випадками.",
+"pl": "<b>V.8.2</b>: <b>instrukcja obsługi</b> po turecku i angielsku jest teraz szczegółowa, krok po kroku (15 rozdziałów). Informację o walidacji QA poprawiono na podstawie wszystkich 16 przypadków.",
+"hi": "<b>V.8.2</b>: तुर्की और अंग्रेज़ी में <b>उपयोग मार्गदर्शिका</b> अब चरण-दर-चरण और विस्तृत है (15 अध्याय)। QA सत्यापन जानकारी सभी 16 मामलों के आधार पर सुधारी गई।"
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V82_N[l]||V82_N.en));
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});
