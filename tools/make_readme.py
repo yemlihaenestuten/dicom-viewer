@@ -389,15 +389,17 @@ contact='Əlaqə və rəy: {mail}',by='Tibbi fizik Yemliha Enes Tüten tərəfin
 
 # --- OpenScreens benzeri düzen için ek alanlar: tag (kısa tanıtım), what (Neyi açar tablosu), grp (özellik grupları), priv (gizlilik), lim (bilinen sınırlar), shotsub, cap_rad ---
 N={}
-N['tr']=dict(tag='Tarayıcıda çalışan DICOM görüntüleyici. Ücretsiz ve açık kaynak.',h_what='Neyi açar',th=['Veri','Program ne yapar'],
-rows=[['BT, MR, röntgen','3 kesit (MPR), ızgara, eğik kesit, ölçüm, döndürme ve aynalama, büyüteç'],['PET','SUV, PET/BT füzyonu, SUVmaks, MTV, TLG, tek tıkla lezyon hacmi'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Konturlar, doz dağılımı ve izodozlar, alan yönleri, DVH, plan karşılaştırma, doz kısıtları'],['Arşiv ve sıkıştırma','ZIP, 7z, RAR, tar.gz, klasör, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
-grp=['Görüntüleme','Ölçüm ve radyoloji','PET','Radyoterapi','Kullanım'],h_priv='Gizlilik',priv='Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, reklam ya da analiz yoktur. İnternet yalnızca programı açmak ve güncellemek için kullanılır.',
-h_lim='Bilinen sınırlar',lim=['Tanı amaçlı değildir. Klinik karar için onaylı bir iş istasyonu kullanılmalıdır.','RT ve sıkıştırma özellikleri yapay test verisiyle doğrulandı, her cihaz üreticisinin çıktısıyla denenmedi.','HTJ2K sıkıştırması ve şifreli arşivler açılmaz. Eğik kesit yalnızca aksiyel düzlemde döner.','Çok büyük çalışmalarda cihazın belleği sınır olabilir. Hafif mod 512 ve üstü kesitleri yarı çözünürlükte açar.'],
+N['tr']=dict(tag='Tarayıcıda çalışan DICOM görüntüleyici ve medikal fizik QA aracı. Ücretsiz ve açık kaynak.',h_what='Neyi açar',th=['Veri','Program ne yapar'],
+rows=[['BT, MR, röntgen','3 kesit (MPR), ızgara (1×1–6×6), eğik kesit, ölçüm, döndürme ve aynalama, büyüteç, profil, histogram, dinamik MR TIC, Dixon yağ oranı'],['PET / BT','SUV (SUVbw), PET/BT füzyonu, SUVmaks, MTV, TLG, tek tıkla 3B lezyon hacmi, dönen 3B MIP'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Konturlar, doz dağılımı ve izodozlar, yazılan doz filtresi, VMAT arkları, tıklanabilir DVH, A/B karşılaştırma, QUANTEC kısıtları, CI/HI/GI, doz toplama (EQD2 + otomatik rijit füzyon)'],['Hasta QA (.mcc ↔ RTDOSE)','PTW VeriSoft .mcc ölçümü ile 3B/2B gamma analizi, otomatik düzlem eşleştirme, yerel/global normalizasyon, VeriSoft benzeri PDF rapor ve CSV'],['Film QA (Tomoterapi TIFF)','TG-148 film testleri: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser; işarete yapıştırma, 4× büyüteç, RIT benzeri rapor'],['Arşiv ve sıkıştırma','ZIP, 7z, RAR, tar.gz, klasör, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Görüntüleme','Ölçüm ve radyoloji','PET','Radyoterapi ve Medikal Fizik QA','Kullanım'],h_priv='Gizlilik',priv='Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, reklam ya da analiz yoktur. İnternet yalnızca programı açmak ve güncellemek için kullanılır.',
+h_val='Gerçek veriyle doğrulama',val=['**Hasta QA (Gamma 3B):** 16 gerçek Tomoterapi Octavius 729 ölçümünde değerlendirilen nokta sayısı VeriSoft 6.1 ile birebir eşleşti; geçme oranı 8 vakada aynı, 7 vakada en çok 1,2 puan farklı.','**Doz toplama ve füzyon:** Gerçek Eclipse RT planlarında aynı BT toplamı 0,00025 Gy içinde; farklı BT otomatik rijit füzyonu yüksek doz bölgesinde Eclipse REG ile ortanca 2,7 mm farkta.','**Film QA (TG-148):** Gerçek Tomoterapi filmlerinde RIT raporlarıyla fark ışın düzleminde ±0,1 mm, MLC ve alan merkezinde 0,03-0,06 mm.','**Radyoloji ve PET/BT:** Gerçek Siemens/GE BT, MR (difüzyon, dinamik Dixon, koronal Dixon) ve PET/BT serileriyle tarayıcıda doğrulandı.'],
+h_lim='Bilinen sınırlar',lim=['Tanı amaçlı değildir. Klinik karar, doz toplama ve QA değerlendirmesi onaylı sistemlerle teyit edilmelidir.','Farklı cihaz üreticilerinin tüm özel etiket ve sıkıştırma varyantlarıyla denenmedi.','HTJ2K sıkıştırması ve şifreli arşivler açılmaz. Eğik kesit yalnızca aksiyel düzlemde döner.','Çok büyük çalışmalarda cihazın belleği sınır olabilir. Hafif mod 512 ve üstü kesitleri yarı çözünürlükte açar.'],
 shotsub='Görüntüler programla birlikte üretilen yapay test verisinden alındı, gerçek hasta verisi gösterilmiyor.',cap_rad='Radyoloji araçları: RECIST, açı, Cobb ve not')
-N['en']=dict(tag='A DICOM viewer that runs in the browser. Free and open source.',h_what='What it opens',th=['Data','What the program does'],
-rows=[['CT, MR, X-ray','3 planes (MPR), grid, oblique slices, measurements, rotation and flipping, magnifier'],['PET','SUV, PET/CT fusion, SUVmax, MTV, TLG, one-click lesion volume'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contours, dose distribution and isodoses, beam directions, DVH, plan comparison, dose constraints'],['Archives and compression','ZIP, 7z, RAR, tar.gz, folders, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
-grp=['Viewing','Measurement and radiology','PET','Radiotherapy','Everyday use'],h_priv='Privacy',priv='Files are processed only in the browser and are never sent to a server. There is no account, no advertising and no analytics. The internet is used only to open and update the program.',
-h_lim='Known limits',lim=['Not for diagnostic use. Clinical decisions require an approved workstation.','The RT and compression features were verified with synthetic test data and have not been tried with every vendor\'s output.','HTJ2K compression and encrypted archives cannot be opened. Oblique slices rotate in the axial plane only.','With very large studies the device\'s memory can be the limit. Light mode opens slices of 512 and larger at half resolution.'],
+N['en']=dict(tag='A DICOM viewer and medical physics QA suite in the browser. Free and open source.',h_what='What it opens',th=['Data','What the program does'],
+rows=[['CT, MR, X-ray','3 planes (MPR), grid (1×1–6×6), oblique slices, measurements, rotation and flipping, magnifier, profiles, histograms, dynamic MR TIC, Dixon fat fraction'],['PET / CT','SUV (SUVbw), PET/CT fusion, SUVmax, MTV, TLG, one-click 3D lesion volume, rotating 3D MIP'],['RT (RTSTRUCT, RTDOSE, RTPLAN)','Contours, dose wash and isodoses, typed dose filter, VMAT arcs, clickable DVH, A/B comparison, QUANTEC constraints, CI/HI/GI, dose summation (EQD2 + automatic rigid registration)'],['Patient QA (.mcc ↔ RTDOSE)','3D/2D gamma analysis against PTW VeriSoft .mcc measurements, automatic plane alignment, local/global normalisation, VeriSoft-like PDF report and CSV'],['Film QA (TomoTherapy TIFF)','TG-148 film tests: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser; mark snapping, 4× magnifier, RIT-like report'],['Archives and compression','ZIP, 7z, RAR, tar.gz, folders, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate']],
+grp=['Viewing','Measurement and radiology','PET','Radiotherapy & Medical Physics QA','Everyday use'],h_priv='Privacy',priv='Files are processed only in the browser and are never sent to a server. There is no account, no advertising and no analytics. The internet is used only to open and update the program.',
+h_val='Real-data validation',val=['**Patient QA (Gamma 3D):** across 16 real TomoTherapy Octavius 729 measurements, evaluated point counts matched VeriSoft 6.1 exactly; pass rates were identical in 8 cases and within 1.2 points in 7.','**Dose summation & registration:** on real Eclipse RT plans, same-CT sums matched within 0.00025 Gy; cross-CT automatic rigid registration had a 2.7 mm median difference to Eclipse REG in the high-dose region.','**Film QA (TG-148):** on real TomoTherapy film scans, differences against RIT reports were ±0.1 mm for beam planarity and 0.03-0.06 mm for MLC and field centre.','**Radiology & PET/CT:** verified in the browser on real Siemens/GE CT, MR (diffusion, dynamic Dixon, coronal Dixon) and PET/CT studies.'],
+h_lim='Known limits',lim=['Not for diagnostic use. Clinical decisions, dose summation and QA evaluations must be confirmed on approved workstations.','Not tested against every vendor\'s proprietary tags or transfer syntax variants.','HTJ2K compression and encrypted archives cannot be opened. Oblique slices rotate in the axial plane only.','With very large studies the device\'s memory can be the limit. Light mode opens slices of 512 and larger at half resolution.'],
 shotsub='The images come from synthetic test data made with the program; no real patient data is shown.',cap_rad='Radiology tools: RECIST, angle, Cobb and note')
 N['zh']=dict(tag='在浏览器中运行的 DICOM 查看器。免费且开源。',h_what='可打开的数据',th=['数据','程序功能'],
 rows=[['CT、MR、X 射线','三平面（MPR）、网格、斜位层面、测量、旋转和翻转、放大镜'],['PET','SUV、PET/CT 融合、SUVmax、MTV、TLG、一键病灶体积'],['RT（RTSTRUCT、RTDOSE、RTPLAN）','轮廓、剂量分布和等剂量线、射野方向、DVH、计划比较、剂量限值'],['压缩包与压缩格式','ZIP、7z、RAR、tar.gz、文件夹、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate']],
@@ -509,47 +511,80 @@ FEATS_V9={'tr': '**V.9 · Film QA (Tomoterapi)**: TG-148 film testleri TIFF tara
 for _k,_v in FEATS_V9.items():
     if _k in L:L[_k]['feats']=L[_k]['feats'][:18]+[_v]
 GROUPS=[[0,1,2],[3,4,5,14],[6],[18,17,7,8,9,10,15],[11,12,13,16]]
-def section(k):
+RELS='https://github.com/yemlihaenestuten/dicom-viewer/releases'
+def shot_table(im,c,cap_rad):
+    cell=lambda n,cap,w='100%':'<img src="%s%s_%s.png" width="%s" alt="%s"><br><sub>%s</sub>'%(IMG,n,im,w,cap.replace('"',"'"),cap)
+    return [
+        '| | |',
+        '|:---:|:---:|',
+        '| %s | %s |'%(cell('rt',c[0]),cell('pet',c[1])),
+        '| %s | %s |'%(cell('rad',cap_rad),cell('dvh',c[3])),
+        '| %s | %s |'%(cell('grid',c[2]),cell('mobile',c[4],'48%')),
+        ''
+    ]
+def section(k,collapsible=False):
     d=L[k];im='tr' if k=='tr' else 'en';c=d['caps'];rtl=k in RTL
     o=['<a id="%s"></a>'%k,'']
+    if collapsible:
+        o+=['<details>','<summary><b>%s · %s</b> — %s</summary>'%(d['name'],d['title'],d['tag']),'']
     if rtl:o+=['<div dir="rtl">','']
-    o+=['## %s · %s'%(d['name'],d['title']),'','**%s**'%d['tag'],'',d['intro'],'',
-        '**[⬇️ %s (HTML)](%s)**  ·  **[🌐 Web](%s)**'%(d['dl'],DL,url),'',d['works'],'',
-        '### '+d['h_what'],'','| %s | %s |'%tuple(d['th']),'|---|---|']+['| **%s** | %s |'%(a,b) for a,b in d['rows']]
+    if not collapsible:
+        o+=['## %s · %s'%(d['name'],d['title']),'','**%s**'%d['tag'],'']
+    o+=[d['intro'],'',
+        '**[⬇️ %s (%s HTML)](%s)**  ·  **[🌐 Web](%s)**  ·  **[📦 Releases](%s)**'%(d['dl'],VER,DL,url,RELS),'',
+        d['works'],'']
+    if not collapsible:
+        o+=['> [!IMPORTANT]','> %s'%d['priv'],'']
+    o+=['### '+d['h_what'],'','| %s | %s |'%tuple(d['th']),'|---|---|']+['| **%s** | %s |'%(a,b) for a,b in d['rows']]
     o+=['','### '+d['h_feat'],'']
     f=d['feats']
     for gi,idx in enumerate(GROUPS):
-        o+=['**%s**'%d['grp'][gi],'']+['- '+f[i] for i in idx if i<len(f)]+['']
+        o+=['#### %s'%d['grp'][gi],'']+['- '+f[i] for i in idx if i<len(f)]+['']
+    if d.get('val'):
+        o+=['### '+d['h_val'],'']+['- '+x for x in d['val']]+['']
     o+=['### '+d['h_shots'],'']
     if rtl:o+=['</div>','']
-    img=lambda n,cap,w:'  <img src="%s%s_%s.png" width="%s" alt="%s">'%(IMG,n,im,w,cap.replace('"',"'"))
-    o+=['<p align="center">',img('rt',c[0],'49%'),img('pet',c[1],'49%'),'</p>','<p align="center">',img('rad',d['cap_rad'],'49%'),img('dvh',c[3],'49%'),'</p>',
-        '<p align="center">',img('grid',c[2],'49%'),'  <img src="%smobile_%s.png" width="24%%" alt="%s">'%(IMG,im,c[4]),'</p>','']
+    o+=shot_table(im,c,d['cap_rad'])
     if rtl:o+=['<div dir="rtl">','']
     o+=['<sub>%s</sub>'%d['shotsub'],'','### '+d['h_open'],'']+['%d. %s'%(i+1,x.format(url=url)) for i,x in enumerate(d['open'])]
     o+=['','### '+d['h_priv'],'',d['priv'],'','### '+d['h_lim'],'']+['- '+x for x in d['lim']]
     o+=['','### '+d['h_lic'],'',d['lic'],'',d['contact'].format(mail=MAIL)+'  ','**'+d['by']+'**','']
     if rtl:o+=['</div>','']
-    o+=['<p align="right"><a href="#top">↑</a></p>','']
+    if collapsible:
+        o+=['</details>','']
+    else:
+        o+=['<p align="right"><a href="#top">↑ Top</a></p>','']
     return '\n'.join(o)
-B=lambda l,m,c:'https://img.shields.io/badge/%s-%s-%s'%(l.replace(' ','%20').replace('-','--'),m.replace(' ','%20').replace('·','%C2%B7').replace('-','--'),c)
+B=lambda l,m,c,st='flat-square':'https://img.shields.io/badge/%s-%s-%s?style=%s'%(l.replace('%','%25').replace(' ','%20').replace('-','--'),m.replace('%','%25').replace(' ','%20').replace('·','%C2%B7').replace('-','--'),c,st)
+cta=' '.join([
+ '[![Download](%s)](%s)'%(B('Download',VER+' HTML','2ea043','for-the-badge'),DL),
+ '[![Open in Browser](%s)](%s)'%(B('Open','in Browser','0a7ea4','for-the-badge'),url),
+ '[![Releases](%s)](%s)'%(B('Releases',VER,'3b434b','for-the-badge'),RELS)])
 badges=' '.join([
- '[![%s](%s)](%s)'%('download',B('download',VER,'2ea043'),DL),
- '[![%s](%s)](%s)'%('web',B('open','in browser','0a7ea4'),url),
- '![%s](%s)'%('runs on',B('runs on','Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS','black')),
- '![%s](%s)'%('languages',B('languages','17','8a63d2')),
- '![%s](%s)'%('install',B('install','none','555')),
- '[![%s](%s)](LICENSE)'%('license',B('license','MIT','blue'))])
+ '![languages](%s)'%B('languages','17','8a63d2'),
+ '![install](%s)'%B('install','none · offline','2b6cb0'),
+ '![privacy](%s)'%B('privacy','100% local · zero upload','0d9488'),
+ '![runs on](%s)'%B('runs on','Windows · macOS · Linux · iOS · Android','222'),
+ '[![license](%s)](LICENSE)'%B('license','MIT','blue')])
+cards=[
+ '| 🖥️ Görüntüleme · Imaging | 🔬 Radyoloji & PET | 🎯 Radyoterapi · RT | ✅ Medikal Fizik QA |',
+ '|---|---|---|---|',
+ '| **3 kesit (MPR)**, **1×1–6×6 ızgara**, eğik & kalın kesit (MIP/MinIP), JPEG / JPEG-LS / J2K, ZIP / 7z / RAR | **RECIST 1.1**, Cobb, omurga, profil & histogram, dinamik **MR TIC**, **Dixon** yağ oranı, **PET/BT SUVbw**, MTV/TLG, 3B MIP, 8 hesaplayıcı | **RTSTRUCT / RTDOSE / RTPLAN**, **VMAT** arkları, tıklanabilir **DVH**, A/B farkı, **QUANTEC**, CI/HI/GI, **Doz toplama** (EQD2 + rijit füzyon) | **Hasta QA Gamma 3B/2B** (VeriSoft `.mcc` ↔ RTDOSE, otomatik eşleştirme, rapor), **Tomoterapi Film QA** (TG-148 TIFF, RIT benzeri rapor) |',
+]
 head=['<a id="top"></a>','','<div align="center">','',
- '<img src="icon-512.png" width="128" height="128" alt="DICOM Viewer icon">','',
+ '<img src="icon-512.png" width="112" height="112" alt="DICOM Viewer icon">','',
  '# DICOM Görüntüleyici · DICOM Viewer','',
- '**Tarayıcıda çalışan DICOM görüntüleyici. Ücretsiz ve açık kaynak.**<br>**A DICOM viewer that runs in the browser. Free and open source.**','',
- 'BT, MR, röntgen, PET ve radyoterapi (RT) görüntüleri tek bir HTML dosyasında, kurulum olmadan.<br>',
- 'CT, MR, X-ray, PET and radiotherapy (RT) images in a single HTML file, with nothing to install.','',
+ '**Tek dosyalık, kurulumsuz, ücretsiz DICOM görüntüleyici ve medikal fizik QA aracı.**<br>**A single-file, zero-install, free DICOM viewer and medical physics QA suite in your browser.**','',
+ '<sub>BT · MR · Röntgen · PET/BT · RT (RTSTRUCT / RTDOSE / RTPLAN) · Doz Toplama · Hasta QA (Gamma 3B) · Tomoterapi Film QA (TG-148)</sub>','',
+ cta,'',
  badges,'',
  '<img src="%shero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">'%IMG,'',
- '**[⬇️ İndir / Download (HTML)](%s)**  ·  **[🌐 Web](%s)**'%(DL,url),'',
- ' · '.join('[%s](#%s)'%(L[k]['name'],k) for k in order),'','</div>','','---','']
-out='\n'.join(head)+'\n'+'\n---\n\n'.join(section(k) for k in order)
+ ' · '.join('[%s](#%s)'%(L[k]['name'],k) for k in order),'','</div>','',
+ *cards,'','---','']
+primary=['tr','en']
+others=[k for k in order if k not in primary]
+other_head=['<a id="other-languages"></a>','','## 🌐 Diğer Diller · Other Languages (15)','',
+ ' · '.join('[%s](#%s)'%(L[k]['name'],k) for k in others),'']
+out='\n'.join(head)+'\n'+'\n---\n\n'.join(section(k,False) for k in primary)+'\n---\n\n'+'\n'.join(other_head)+'\n'+'\n'.join(section(k,True) for k in others)
 open(os.path.join(ROOT,'README.md'),'w',encoding='utf-8').write(out.rstrip()+'\n')
 print('README',len(out)//1024,'KB')

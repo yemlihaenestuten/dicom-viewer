@@ -2,24 +2,27 @@
 
 <div align="center">
 
-<img src="icon-512.png" width="128" height="128" alt="DICOM Viewer icon">
+<img src="icon-512.png" width="112" height="112" alt="DICOM Viewer icon">
 
 # DICOM Görüntüleyici · DICOM Viewer
 
-**Tarayıcıda çalışan DICOM görüntüleyici. Ücretsiz ve açık kaynak.**<br>**A DICOM viewer that runs in the browser. Free and open source.**
+**Tek dosyalık, kurulumsuz, ücretsiz DICOM görüntüleyici ve medikal fizik QA aracı.**<br>**A single-file, zero-install, free DICOM viewer and medical physics QA suite in your browser.**
 
-BT, MR, röntgen, PET ve radyoterapi (RT) görüntüleri tek bir HTML dosyasında, kurulum olmadan.<br>
-CT, MR, X-ray, PET and radiotherapy (RT) images in a single HTML file, with nothing to install.
+<sub>BT · MR · Röntgen · PET/BT · RT (RTSTRUCT / RTDOSE / RTPLAN) · Doz Toplama · Hasta QA (Gamma 3B) · Tomoterapi Film QA (TG-148)</sub>
 
-[![download](https://img.shields.io/badge/download-V.9.0.2-2ea043)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![web](https://img.shields.io/badge/open-in%20browser-0a7ea4)](https://yemlihaenestuten.github.io/dicom-viewer/) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20ChromeOS%20%C2%B7%20HarmonyOS%20%C2%B7%20Android%20%C2%B7%20iOS-black) ![languages](https://img.shields.io/badge/languages-17-8a63d2) ![install](https://img.shields.io/badge/install-none-555) [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Download](https://img.shields.io/badge/Download-V.9.0.2%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.9.0.2-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
+
+![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 <img src="docs/images/hero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">
-
-**[⬇️ İndir / Download (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
 
 [Türkçe](#tr) · [English](#en) · [中文](#zh) · [हिन्दी](#hi) · [Español](#es) · [العربية](#ar) · [Français](#fr) · [Português](#pt) · [Русский](#ru) · [Deutsch](#de) · [日本語](#ja) · [فارسی](#fa) · [한국어](#ko) · [Italiano](#it) · [Polski](#pl) · [Українська](#uk) · [Azərbaycanca](#az)
 
 </div>
+
+| 🖥️ Görüntüleme · Imaging | 🔬 Radyoloji & PET | 🎯 Radyoterapi · RT | ✅ Medikal Fizik QA |
+|---|---|---|---|
+| **3 kesit (MPR)**, **1×1–6×6 ızgara**, eğik & kalın kesit (MIP/MinIP), JPEG / JPEG-LS / J2K, ZIP / 7z / RAR | **RECIST 1.1**, Cobb, omurga, profil & histogram, dinamik **MR TIC**, **Dixon** yağ oranı, **PET/BT SUVbw**, MTV/TLG, 3B MIP, 8 hesaplayıcı | **RTSTRUCT / RTDOSE / RTPLAN**, **VMAT** arkları, tıklanabilir **DVH**, A/B farkı, **QUANTEC**, CI/HI/GI, **Doz toplama** (EQD2 + rijit füzyon) | **Hasta QA Gamma 3B/2B** (VeriSoft `.mcc` ↔ RTDOSE, otomatik eşleştirme, rapor), **Tomoterapi Film QA** (TG-148 TIFF, RIT benzeri rapor) |
 
 ---
 
@@ -27,43 +30,48 @@ CT, MR, X-ray, PET and radiotherapy (RT) images in a single HTML file, with noth
 
 ## Türkçe · DICOM Görüntüleyici
 
-**Tarayıcıda çalışan DICOM görüntüleyici. Ücretsiz ve açık kaynak.**
+**Tarayıcıda çalışan DICOM görüntüleyici ve medikal fizik QA aracı. Ücretsiz ve açık kaynak.**
 
 Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.
 
-**[⬇️ İndir (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ İndir (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Desteklenen platformlar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge ve Firefox.
+
+> [!IMPORTANT]
+> Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, reklam ya da analiz yoktur. İnternet yalnızca programı açmak ve güncellemek için kullanılır.
 
 ### Neyi açar
 
 | Veri | Program ne yapar |
 |---|---|
-| **BT, MR, röntgen** | 3 kesit (MPR), ızgara, eğik kesit, ölçüm, döndürme ve aynalama, büyüteç |
-| **PET** | SUV, PET/BT füzyonu, SUVmaks, MTV, TLG, tek tıkla lezyon hacmi |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturlar, doz dağılımı ve izodozlar, alan yönleri, DVH, plan karşılaştırma, doz kısıtları |
+| **BT, MR, röntgen** | 3 kesit (MPR), ızgara (1×1–6×6), eğik kesit, ölçüm, döndürme ve aynalama, büyüteç, profil, histogram, dinamik MR TIC, Dixon yağ oranı |
+| **PET / BT** | SUV (SUVbw), PET/BT füzyonu, SUVmaks, MTV, TLG, tek tıkla 3B lezyon hacmi, dönen 3B MIP |
+| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturlar, doz dağılımı ve izodozlar, yazılan doz filtresi, VMAT arkları, tıklanabilir DVH, A/B karşılaştırma, QUANTEC kısıtları, CI/HI/GI, doz toplama (EQD2 + otomatik rijit füzyon) |
+| **Hasta QA (.mcc ↔ RTDOSE)** | PTW VeriSoft .mcc ölçümü ile 3B/2B gamma analizi, otomatik düzlem eşleştirme, yerel/global normalizasyon, VeriSoft benzeri PDF rapor ve CSV |
+| **Film QA (Tomoterapi TIFF)** | TG-148 film testleri: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser; işarete yapıştırma, 4× büyüteç, RIT benzeri rapor |
 | **Arşiv ve sıkıştırma** | ZIP, 7z, RAR, tar.gz, klasör, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Özellikler
 
-**Görüntüleme**
+#### Görüntüleme
 
 - BT, MR, röntgen, PET ve RT DICOM dosyaları. ZIP, 7z, RAR, tar.gz ve klasör yükleme. Sıkıştırılmış JPEG, JPEG-LS ve JPEG 2000 görüntüler
 - Aksiyel, koronal ve sagittal kesitler bir arada (MPR). 1×1'den 6×6'ya ızgara düzeni, küçük resimli seri paneli
 - Hazır pencere ayarları, yakınlaştırma, kaydırma, ters çevirme, lokalizer çizgisi, kesit eşleme, sine ve kalın kesit (Ortalama, MIP, MinIP)
 
-**Ölçüm ve radyoloji**
+#### Ölçüm ve radyoloji
 
 - Cetvel, işaret, elips ve küre ölçümü (ortalama, standart sapma, en düşük, en yüksek, alan, hacim)
 - Radyoloji araçları: döndürme ve aynalama, açı ve Cobb açısı, RECIST ile lezyon takibi, ok ve not, büyüteç, tek tıkla lezyon hacmi (3B bölge büyütme), eğik kesit
 - Diğer menüsü: BT pencere kısayolları, çıkarma görüntüsü, kalibrasyon, anahtar görüntü, önceki tetkikle karşılaştırma, hesaplayıcılar (Fleischner, Lung-RADS, sürrenal yıkanma, kardiyotorasik oran), anonim DICOM dışa aktarma, omurga numaralama ve bölge histogramı
 - **Profil, 3B imleç, eğriler:** cetvel boyunca profil grafiği, ızgarada 3B imleç (aynı referans çerçevesindeki kutular aynı noktaya gider), dinamik MR zaman-yoğunluk eğrisi (Tip I/II/III), Dixon yağ oranı, dönen 3B MIP, PSA dansitesi, ACR TI-RADS ve Bosniak 2019 hesaplayıcıları
 
-**PET**
+#### PET
 
 - PET/BT füzyonu ve elle hizalama. SUV (SUVbw), SUVmaks, MTV ve TLG
 
-**Radyoterapi**
+#### Radyoterapi ve Medikal Fizik QA
 
 - **V.9 · Film QA (Tomoterapi)**: TG-148 film testleri TIFF taramasından analiz edilir: ışın düzlemi ve çene dönmesi (Beam Planarity / Jaw Twist), alan merkezi ve çene ayarı (Field Center vs Jaw Setting), MLC dönmesi ve dönme merkezi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser). TG-148 toleranslarıyla geçti/kaldı, film üzerinde işaret tıklama (işarete yapıştırma ve büyüteçle), RIT benzeri rapor. RIT ile karşılaştırmada fark ışın düzleminde ±0,1 mm, MLC ve alan merkezinde 0,03-0,06 mm.
 - **V.8 radyoterapi:** hasta QA gamma analizi (PTW VeriSoft .mcc ölçümü ↔ RTDOSE, otomatik eşleştirme, ayarlanabilir kriterler, VeriSoft benzeri rapor), doz toplama (aynı ve farklı BT, otomatik rijit füzyon, EQD2), DVH düğmesi ve eğriye tıklayınca yapının doz/hacim değeri, VMAT arkları, yazılan dozu gösterme, bölüm bölüm kullanım kılavuzu
@@ -73,27 +81,27 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 - Varian ve Elekta açı skalası
 - **Plan kalitesi:** DVH penceresinde CI RTOG, CI Paddick, HI (ICRU 83), GI Paddick; EQD2/BED hesaplayıcı; profilde FWHM, %20-%80 penumbra ve düzlük
 
-**Kullanım**
+#### Kullanım
 
 - PNG olarak kaydetme, yazdırılabilir rapor, hasta adını gizleme, etiket ve DVH tablosunu CSV olarak kopyalama
 - İlk açılıştan sonra internetsiz çalışma, kendiliğinden güncelleme, telefonda ana ekrana ekleme
 - 17 dilde arayüz. Arapça ve Farsçada sağdan sola yerleşim
 - **Oturum ve düzen:** ölçümler, işaretler ve çizilen yapılar JSON olarak kaydedilip geri yüklenir; seri panelinde hasta ve tetkik gruplaması
 
+### Gerçek veriyle doğrulama
+
+- **Hasta QA (Gamma 3B):** 16 gerçek Tomoterapi Octavius 729 ölçümünde değerlendirilen nokta sayısı VeriSoft 6.1 ile birebir eşleşti; geçme oranı 8 vakada aynı, 7 vakada en çok 1,2 puan farklı.
+- **Doz toplama ve füzyon:** Gerçek Eclipse RT planlarında aynı BT toplamı 0,00025 Gy içinde; farklı BT otomatik rijit füzyonu yüksek doz bölgesinde Eclipse REG ile ortanca 2,7 mm farkta.
+- **Film QA (TG-148):** Gerçek Tomoterapi filmlerinde RIT raporlarıyla fark ışın düzleminde ±0,1 mm, MLC ve alan merkezinde 0,03-0,06 mm.
+- **Radyoloji ve PET/BT:** Gerçek Siemens/GE BT, MR (difüzyon, dinamik Dixon, koronal Dixon) ve PET/BT serileriyle tarayıcıda doğrulandı.
+
 ### Ekran görüntüleri
 
-<p align="center">
-  <img src="docs/images/rt_tr.png" width="49%" alt="RT yapılar, doz ve alan yönleri üç kesitte">
-  <img src="docs/images/pet_tr.png" width="49%" alt="PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_tr.png" width="49%" alt="Radyoloji araçları: RECIST, açı, Cobb ve not">
-  <img src="docs/images/dvh_tr.png" width="49%" alt="İki planın DVH karşılaştırması ve doz kısıtları">
-</p>
-<p align="center">
-  <img src="docs/images/grid_tr.png" width="49%" alt="Birden çok serinin ızgara düzeni">
-  <img src="docs/images/mobile_tr.png" width="24%" alt="Telefon görünümü">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_tr.png" width="100%" alt="RT yapılar, doz ve alan yönleri üç kesitte"><br><sub>RT yapılar, doz ve alan yönleri üç kesitte</sub> | <img src="docs/images/pet_tr.png" width="100%" alt="PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG"><br><sub>PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG</sub> |
+| <img src="docs/images/rad_tr.png" width="100%" alt="Radyoloji araçları: RECIST, açı, Cobb ve not"><br><sub>Radyoloji araçları: RECIST, açı, Cobb ve not</sub> | <img src="docs/images/dvh_tr.png" width="100%" alt="İki planın DVH karşılaştırması ve doz kısıtları"><br><sub>İki planın DVH karşılaştırması ve doz kısıtları</sub> |
+| <img src="docs/images/grid_tr.png" width="100%" alt="Birden çok serinin ızgara düzeni"><br><sub>Birden çok serinin ızgara düzeni</sub> | <img src="docs/images/mobile_tr.png" width="48%" alt="Telefon görünümü"><br><sub>Telefon görünümü</sub> |
 
 <sub>Görüntüler programla birlikte üretilen yapay test verisinden alındı, gerçek hasta verisi gösterilmiyor.</sub>
 
@@ -108,8 +116,8 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 ### Bilinen sınırlar
 
-- Tanı amaçlı değildir. Klinik karar için onaylı bir iş istasyonu kullanılmalıdır.
-- RT ve sıkıştırma özellikleri yapay test verisiyle doğrulandı, her cihaz üreticisinin çıktısıyla denenmedi.
+- Tanı amaçlı değildir. Klinik karar, doz toplama ve QA değerlendirmesi onaylı sistemlerle teyit edilmelidir.
+- Farklı cihaz üreticilerinin tüm özel etiket ve sıkıştırma varyantlarıyla denenmedi.
 - HTJ2K sıkıştırması ve şifreli arşivler açılmaz. Eğik kesit yalnızca aksiyel düzlemde döner.
 - Çok büyük çalışmalarda cihazın belleği sınır olabilir. Hafif mod 512 ve üstü kesitleri yarı çözünürlükte açar.
 
@@ -120,7 +128,7 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 İletişim ve geri bildirim: yemlihaenestutenwork@gmail.com  
 **Medikal Fizik Uzmanı Yemliha Enes Tüten tarafından geliştirilmiştir.**
 
-<p align="right"><a href="#top">↑</a></p>
+<p align="right"><a href="#top">↑ Top</a></p>
 
 ---
 
@@ -128,43 +136,48 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 ## English · DICOM Viewer
 
-**A DICOM viewer that runs in the browser. Free and open source.**
+**A DICOM viewer and medical physics QA suite in the browser. Free and open source.**
 
 A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.
 
-**[⬇️ Download (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Download (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Supported platforms:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge and Firefox.
+
+> [!IMPORTANT]
+> Files are processed only in the browser and are never sent to a server. There is no account, no advertising and no analytics. The internet is used only to open and update the program.
 
 ### What it opens
 
 | Data | What the program does |
 |---|---|
-| **CT, MR, X-ray** | 3 planes (MPR), grid, oblique slices, measurements, rotation and flipping, magnifier |
-| **PET** | SUV, PET/CT fusion, SUVmax, MTV, TLG, one-click lesion volume |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contours, dose distribution and isodoses, beam directions, DVH, plan comparison, dose constraints |
+| **CT, MR, X-ray** | 3 planes (MPR), grid (1×1–6×6), oblique slices, measurements, rotation and flipping, magnifier, profiles, histograms, dynamic MR TIC, Dixon fat fraction |
+| **PET / CT** | SUV (SUVbw), PET/CT fusion, SUVmax, MTV, TLG, one-click 3D lesion volume, rotating 3D MIP |
+| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contours, dose wash and isodoses, typed dose filter, VMAT arcs, clickable DVH, A/B comparison, QUANTEC constraints, CI/HI/GI, dose summation (EQD2 + automatic rigid registration) |
+| **Patient QA (.mcc ↔ RTDOSE)** | 3D/2D gamma analysis against PTW VeriSoft .mcc measurements, automatic plane alignment, local/global normalisation, VeriSoft-like PDF report and CSV |
+| **Film QA (TomoTherapy TIFF)** | TG-148 film tests: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser; mark snapping, 4× magnifier, RIT-like report |
 | **Archives and compression** | ZIP, 7z, RAR, tar.gz, folders, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
 
 ### Features
 
-**Viewing**
+#### Viewing
 
 - CT, MR, X-ray, PET and RT DICOM files. Loading from ZIP, 7z, RAR, tar.gz and folders. Compressed JPEG, JPEG-LS and JPEG 2000 images
 - Axial, coronal and sagittal planes together (MPR). Grid layouts from 1×1 to 6×6 and a series panel with thumbnails
 - Window presets, zoom, pan, invert, localizer lines, slice synchronisation, cine and thick slab (Average, MIP, MinIP)
 
-**Measurement and radiology**
+#### Measurement and radiology
 
 - Ruler, markers, ellipse and sphere measurements (mean, standard deviation, minimum, maximum, area, volume)
 - Radiology tools: rotation and flipping, angle and Cobb angle, RECIST lesion follow-up, arrow notes, magnifier, one-click lesion volume (3D region growing), oblique slices
 - More menu: CT window shortcuts, subtraction image, calibration, key images, comparison with a prior study, calculators (Fleischner, Lung-RADS, adrenal washout, cardiothoracic ratio), anonymised DICOM export, spine labelling and region histograms
 - **Profile, 3D cursor, curves:** profile plot along a ruler, 3D cursor in the grid (tiles in the same frame of reference jump to the same point), dynamic MR time-intensity curve (type I/II/III), Dixon fat fraction, rotating 3D MIP, PSA density, ACR TI-RADS and Bosniak 2019 calculators
 
-**PET**
+#### PET
 
 - PET/CT fusion with manual alignment. SUV (SUVbw), SUVmax, MTV and TLG
 
-**Radiotherapy**
+#### Radiotherapy & Medical Physics QA
 
 - **V.9 · Film QA (TomoTherapy)**: TG-148 film tests are analysed from a TIFF scan: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser. Pass/fail against TG-148 tolerances, clicking marks on the film (with snapping and a magnifier), RIT-like report. Compared with RIT the difference is ±0.1 mm for beam planarity and 0.03-0.06 mm for MLC and field centre.
 - **V.8 radiotherapy:** patient QA gamma analysis (PTW VeriSoft .mcc measurement ↔ RTDOSE, automatic alignment, adjustable criteria, VeriSoft-like report), dose summation (same and different CTs, automatic rigid registration, EQD2), DVH button and structure dose/volume on curve click, VMAT arcs, show a typed dose level, section-by-section user guide
@@ -174,27 +187,27 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 - Varian and Elekta angle scales
 - **Plan quality:** CI RTOG, CI Paddick, HI (ICRU 83) and GI Paddick in the DVH window; EQD2/BED calculator; FWHM, 20-80% penumbra and flatness on profiles
 
-**Everyday use**
+#### Everyday use
 
 - PNG export, printable report, hiding of patient names, copying tags and DVH tables as CSV
 - Works offline after the first visit, updates itself and can be added to the phone home screen
 - Interface in 17 languages, with right-to-left layout for Arabic and Persian
 - **Session and layout:** measurements, markers and drawn structures are saved to and restored from JSON; patient and study grouping in the series panel
 
+### Real-data validation
+
+- **Patient QA (Gamma 3D):** across 16 real TomoTherapy Octavius 729 measurements, evaluated point counts matched VeriSoft 6.1 exactly; pass rates were identical in 8 cases and within 1.2 points in 7.
+- **Dose summation & registration:** on real Eclipse RT plans, same-CT sums matched within 0.00025 Gy; cross-CT automatic rigid registration had a 2.7 mm median difference to Eclipse REG in the high-dose region.
+- **Film QA (TG-148):** on real TomoTherapy film scans, differences against RIT reports were ±0.1 mm for beam planarity and 0.03-0.06 mm for MLC and field centre.
+- **Radiology & PET/CT:** verified in the browser on real Siemens/GE CT, MR (diffusion, dynamic Dixon, coronal Dixon) and PET/CT studies.
+
 ### Screenshots
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="RT structures, dose and beam directions in three planes">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/CT fusion with sphere measurement: SUVmax, MTV and TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Radiology tools: RECIST, angle, Cobb and note">
-  <img src="docs/images/dvh_en.png" width="49%" alt="DVH comparison of two plans and dose constraints">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Grid layout with several series">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Phone layout">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="RT structures, dose and beam directions in three planes"><br><sub>RT structures, dose and beam directions in three planes</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/CT fusion with sphere measurement: SUVmax, MTV and TLG"><br><sub>PET/CT fusion with sphere measurement: SUVmax, MTV and TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Radiology tools: RECIST, angle, Cobb and note"><br><sub>Radiology tools: RECIST, angle, Cobb and note</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="DVH comparison of two plans and dose constraints"><br><sub>DVH comparison of two plans and dose constraints</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Grid layout with several series"><br><sub>Grid layout with several series</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Phone layout"><br><sub>Phone layout</sub> |
 
 <sub>The images come from synthetic test data made with the program; no real patient data is shown.</sub>
 
@@ -209,8 +222,8 @@ Files are processed only in the browser and are never sent to a server. There is
 
 ### Known limits
 
-- Not for diagnostic use. Clinical decisions require an approved workstation.
-- The RT and compression features were verified with synthetic test data and have not been tried with every vendor's output.
+- Not for diagnostic use. Clinical decisions, dose summation and QA evaluations must be confirmed on approved workstations.
+- Not tested against every vendor's proprietary tags or transfer syntax variants.
 - HTJ2K compression and encrypted archives cannot be opened. Oblique slices rotate in the axial plane only.
 - With very large studies the device's memory can be the limit. Light mode opens slices of 512 and larger at half resolution.
 
@@ -221,19 +234,24 @@ Released under the [MIT License](LICENSE). The JPEG 2000 decoder is taken from M
 Contact and feedback: yemlihaenestutenwork@gmail.com  
 **Developed by Medical Physicist Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
+<p align="right"><a href="#top">↑ Top</a></p>
 
 ---
 
+<a id="other-languages"></a>
+
+## 🌐 Diğer Diller · Other Languages (15)
+
+[中文](#zh) · [हिन्दी](#hi) · [Español](#es) · [العربية](#ar) · [Français](#fr) · [Português](#pt) · [Русский](#ru) · [Deutsch](#de) · [日本語](#ja) · [فارسی](#fa) · [한국어](#ko) · [Italiano](#it) · [Polski](#pl) · [Українська](#uk) · [Azərbaycanca](#az)
+
 <a id="zh"></a>
 
-## 中文 · DICOM 查看器
-
-**在浏览器中运行的 DICOM 查看器。免费且开源。**
+<details>
+<summary><b>中文 · DICOM 查看器</b> — 在浏览器中运行的 DICOM 查看器。免费且开源。</summary>
 
 一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
-**[⬇️ 下载 (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ 下载 (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。
 
@@ -248,24 +266,24 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### 功能
 
-**图像显示**
+#### 图像显示
 
 - CT、MR、X 射线、PET 和 RT DICOM 文件。支持 ZIP、7z、RAR、tar.gz 和文件夹加载。支持 JPEG、JPEG-LS 和 JPEG 2000 压缩图像
 - 轴位、冠状位和矢状位同时显示（MPR）。1×1 至 6×6 网格布局及带缩略图的序列面板
 - 预设窗宽窗位、缩放、平移、反色、定位线、层面同步、电影播放和厚层（平均、MIP、MinIP）
 
-**测量与放射学**
+#### 测量与放射学
 
 - 标尺、标记、椭圆和球体测量（平均值、标准差、最小值、最大值、面积、体积）
 - 放射学工具：旋转和翻转、角度与 Cobb 角、RECIST 病灶随访、箭头注释、放大镜、一键病灶体积（3D 区域生长）、斜位层面
 - 更多菜单：CT 窗口快捷键、减影图像、校准、关键图像、与既往检查比较、计算器（Fleischner、Lung-RADS、肾上腺廓清、心胸比）、匿名 DICOM 导出、脊柱编号和区域直方图
 - **剖面、3D 光标、曲线:**沿标尺的剖面曲线、网格中的 3D 光标(同一参考坐标系的格子跳到同一点)、动态 MR 时间-信号强度曲线(I/II/III 型)、Dixon 脂肪分数、旋转 3D MIP、PSA 密度、ACR TI-RADS 和 Bosniak 2019 计算器
 
-**PET**
+#### PET
 
 - PET/CT 融合及手动配准。SUV（SUVbw）、SUVmax、MTV 和 TLG
 
-**放射治疗**
+#### 放射治疗
 
 - **V.9 · 胶片 QA（螺旋断层）**：从 TIFF 扫描分析 TG-148 胶片测试：射束平面度与准直器扭转（Beam Planarity / Jaw Twist）、射野中心与准直器设置（Field Center vs Jaw Setting）、MLC 扭转与旋转中心（MLC Twist / Center of Rotation）、顶部激光（Overhead Laser）。按 TG-148 容差判定通过/未通过，在胶片上点击标记（自动吸附和放大镜），类似 RIT 的报告。与 RIT 相比，射束平面度差 ±0.1 mm，MLC 与射野中心差 0.03-0.06 mm。
 - **V.8 放疗：**患者 QA gamma 分析（PTW VeriSoft .mcc 测量 ↔ RTDOSE，自动对齐，标准可调，类似 VeriSoft 的报告）、剂量叠加（同一及不同 CT，自动刚性配准，EQD2）、DVH 按钮及点击曲线显示结构剂量/体积、VMAT 弧、显示输入的剂量水平、分章节使用指南
@@ -275,7 +293,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 - Varian 和 Elekta 角度刻度
 - **计划质量:**DVH 窗口中的 CI RTOG、CI Paddick、HI(ICRU 83)、GI Paddick;EQD2/BED 计算器;剖面上的 FWHM、20-80% 半影和平坦度
 
-**日常使用**
+#### 日常使用
 
 - 导出 PNG、可打印报告、隐藏患者姓名、以 CSV 复制标签和 DVH 表
 - 首次访问后可离线使用，自动更新，可添加到手机主屏幕
@@ -284,18 +302,11 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### 屏幕截图
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="三个平面中的 RT 结构、剂量和射野方向">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/CT 融合与球体测量：SUVmax、MTV 和 TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="放射学工具：RECIST、角度、Cobb 和注释">
-  <img src="docs/images/dvh_en.png" width="49%" alt="两个计划的 DVH 比较与剂量限值">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="多个序列的网格布局">
-  <img src="docs/images/mobile_en.png" width="24%" alt="手机界面">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="三个平面中的 RT 结构、剂量和射野方向"><br><sub>三个平面中的 RT 结构、剂量和射野方向</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/CT 融合与球体测量：SUVmax、MTV 和 TLG"><br><sub>PET/CT 融合与球体测量：SUVmax、MTV 和 TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="放射学工具：RECIST、角度、Cobb 和注释"><br><sub>放射学工具：RECIST、角度、Cobb 和注释</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="两个计划的 DVH 比较与剂量限值"><br><sub>两个计划的 DVH 比较与剂量限值</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="多个序列的网格布局"><br><sub>多个序列的网格布局</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="手机界面"><br><sub>手机界面</sub> |
 
 <sub>图像来自程序附带的合成测试数据，不显示真实患者数据。</sub>
 
@@ -322,19 +333,16 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 联系与反馈：yemlihaenestutenwork@gmail.com  
 **由医学物理师 Yemliha Enes Tüten 开发。**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="hi"></a>
 
-## हिन्दी · DICOM व्यूअर
-
-**ब्राउज़र में चलने वाला DICOM व्यूअर। निःशुल्क और ओपन सोर्स।**
+<details>
+<summary><b>हिन्दी · DICOM व्यूअर</b> — ब्राउज़र में चलने वाला DICOM व्यूअर। निःशुल्क और ओपन सोर्स।</summary>
 
 एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
-**[⬇️ डाउनलोड (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ डाउनलोड (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।
 
@@ -349,24 +357,24 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### विशेषताएँ
 
-**दृश्य**
+#### दृश्य
 
 - CT, MR, एक्स-रे, PET और RT DICOM फ़ाइलें। ZIP, 7z, RAR, tar.gz और फ़ोल्डर से लोडिंग। संपीड़ित JPEG, JPEG-LS और JPEG 2000 छवियाँ
 - अक्षीय, कोरोनल और सैजिटल तल एक साथ (MPR)। 1×1 से 6×6 तक ग्रिड लेआउट और थंबनेल सहित सीरीज़ पैनल
 - विंडो प्रीसेट, ज़ूम, पैन, इनवर्ट, लोकलाइज़र रेखाएँ, स्लाइस सिंक, सिने और मोटी स्लाइस (औसत, MIP, MinIP)
 
-**माप और रेडियोलॉजी**
+#### माप और रेडियोलॉजी
 
 - रूलर, चिह्न, दीर्घवृत्त और गोला माप (औसत, मानक विचलन, न्यूनतम, अधिकतम, क्षेत्रफल, आयतन)
 - रेडियोलॉजी उपकरण: घुमाना और पलटना, कोण और कॉब कोण, RECIST घाव अनुवर्तन, तीर नोट, आवर्धक, एक क्लिक में घाव आयतन (3D क्षेत्र वृद्धि), तिरछी स्लाइस
 - अधिक मेनू: CT विंडो शॉर्टकट, घटाव छवि, अंशांकन, मुख्य छवियाँ, पिछले अध्ययन से तुलना, कैलकुलेटर (Fleischner, Lung-RADS, अधिवृक्क वॉशआउट, कार्डियोथोरेसिक अनुपात), अनाम DICOM निर्यात, मेरुदंड क्रमांकन और क्षेत्र हिस्टोग्राम
 - **प्रोफ़ाइल, 3D कर्सर, वक्र:** रूलर के साथ प्रोफ़ाइल ग्राफ़, ग्रिड में 3D कर्सर (एक ही संदर्भ फ़्रेम की टाइलें उसी बिंदु पर जाती हैं), डायनामिक MR समय-तीव्रता वक्र (टाइप I/II/III), Dixon वसा अंश, घूमता 3D MIP, PSA घनत्व, ACR TI-RADS और Bosniak 2019 कैलकुलेटर
 
-**PET**
+#### PET
 
 - मैनुअल संरेखण के साथ PET/CT फ़्यूज़न। SUV (SUVbw), SUVmax, MTV और TLG
 
-**रेडियोथेरेपी**
+#### रेडियोथेरेपी
 
 - **V.9 · फ़िल्म QA (टोमोथेरेपी)**: TIFF स्कैन से TG-148 फ़िल्म परीक्षणों का विश्लेषण: बीम समतलता और जॉ ट्विस्ट (Beam Planarity / Jaw Twist), फ़ील्ड केंद्र बनाम जॉ सेटिंग (Field Center vs Jaw Setting), MLC ट्विस्ट और घूर्णन केंद्र (MLC Twist / Center of Rotation), ओवरहेड लेज़र (Overhead Laser)। TG-148 सहनशीलता से उत्तीर्ण/अनुत्तीर्ण, फ़िल्म पर क्लिक से चिह्न (स्नैप और आवर्धक के साथ), RIT जैसी रिपोर्ट। RIT से अंतर: बीम समतलता में ±0.1 mm, MLC और फ़ील्ड केंद्र में 0.03-0.06 mm।
 - **V.8 रेडियोथेरेपी:** रोगी QA गामा विश्लेषण (PTW VeriSoft .mcc माप ↔ RTDOSE, स्वचालित संरेखण, समायोज्य मानदंड, VeriSoft जैसी रिपोर्ट), खुराक योग (समान और अलग CT, स्वचालित रिजिड पंजीकरण, EQD2), DVH बटन और वक्र पर क्लिक से संरचना खुराक/आयतन, VMAT आर्क, लिखी गई खुराक दिखाना, अध्याय-वार उपयोग मार्गदर्शिका
@@ -376,7 +384,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 - Varian और Elekta कोण स्केल
 - **प्लान गुणवत्ता:** DVH विंडो में CI RTOG, CI Paddick, HI (ICRU 83), GI Paddick; EQD2/BED कैलकुलेटर; प्रोफ़ाइल पर FWHM, 20-80% पेनम्ब्रा और समतलता
 
-**रोज़मर्रा उपयोग**
+#### रोज़मर्रा उपयोग
 
 - PNG निर्यात, प्रिंट योग्य रिपोर्ट, रोगी के नाम छिपाना, टैग और DVH तालिका को CSV के रूप में कॉपी करना
 - पहली बार खोलने के बाद ऑफ़लाइन काम करता है, स्वयं अपडेट होता है और फ़ोन की होम स्क्रीन पर जोड़ा जा सकता है
@@ -385,18 +393,11 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### स्क्रीनशॉट
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="तीन तलों में RT संरचनाएँ, डोज़ और बीम दिशाएँ">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/CT फ़्यूज़न और गोला माप: SUVmax, MTV और TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="रेडियोलॉजी उपकरण: RECIST, कोण, कॉब और नोट">
-  <img src="docs/images/dvh_en.png" width="49%" alt="दो प्लानों की DVH तुलना और डोज़ सीमाएँ">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="कई सीरीज़ का ग्रिड लेआउट">
-  <img src="docs/images/mobile_en.png" width="24%" alt="फ़ोन लेआउट">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="तीन तलों में RT संरचनाएँ, डोज़ और बीम दिशाएँ"><br><sub>तीन तलों में RT संरचनाएँ, डोज़ और बीम दिशाएँ</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/CT फ़्यूज़न और गोला माप: SUVmax, MTV और TLG"><br><sub>PET/CT फ़्यूज़न और गोला माप: SUVmax, MTV और TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="रेडियोलॉजी उपकरण: RECIST, कोण, कॉब और नोट"><br><sub>रेडियोलॉजी उपकरण: RECIST, कोण, कॉब और नोट</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="दो प्लानों की DVH तुलना और डोज़ सीमाएँ"><br><sub>दो प्लानों की DVH तुलना और डोज़ सीमाएँ</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="कई सीरीज़ का ग्रिड लेआउट"><br><sub>कई सीरीज़ का ग्रिड लेआउट</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="फ़ोन लेआउट"><br><sub>फ़ोन लेआउट</sub> |
 
 <sub>छवियाँ प्रोग्राम के साथ बनाए गए कृत्रिम परीक्षण डेटा से हैं; कोई वास्तविक रोगी डेटा नहीं दिखाया गया।</sub>
 
@@ -423,19 +424,16 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 संपर्क और सुझाव: yemlihaenestutenwork@gmail.com  
 **चिकित्सा भौतिकविद् Yemliha Enes Tüten द्वारा विकसित।**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="es"></a>
 
-## Español · Visor DICOM
-
-**Visor DICOM que funciona en el navegador. Gratuito y de código abierto.**
+<details>
+<summary><b>Español · Visor DICOM</b> — Visor DICOM que funciona en el navegador. Gratuito y de código abierto.</summary>
 
 Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
-**[⬇️ Descargar (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Descargar (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.
 
@@ -450,24 +448,24 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 ### Funciones
 
-**Visualización**
+#### Visualización
 
 - Archivos DICOM de TC, RM, rayos X, PET y RT. Carga desde ZIP, 7z, RAR, tar.gz y carpetas. Imágenes comprimidas JPEG, JPEG-LS y JPEG 2000
 - Planos axial, coronal y sagital a la vez (MPR). Cuadrículas de 1×1 a 6×6 y panel de series con miniaturas
 - Ajustes de ventana predefinidos, zoom, desplazamiento, inversión, líneas localizadoras, sincronización de cortes, cine y corte grueso (Promedio, MIP, MinIP)
 
-**Medición y radiología**
+#### Medición y radiología
 
 - Regla, marcadores y mediciones con elipse y esfera (media, desviación estándar, mínimo, máximo, área, volumen)
 - Herramientas de radiología: giro y volteo, ángulo y ángulo de Cobb, seguimiento de lesiones con RECIST, flechas con notas, lupa, volumen de lesión con un clic (crecimiento de región 3D), cortes oblicuos
 - Menú Más: atajos de ventana de TC, imagen de sustracción, calibración, imágenes clave, comparación con estudio previo, calculadoras (Fleischner, Lung-RADS, lavado suprarrenal, índice cardiotorácico), exportación de DICOM anonimizado, numeración de la columna e histogramas de región
 - **Perfil, cursor 3D, curvas:** perfil a lo largo de una regla, cursor 3D en la cuadrícula (las celdas del mismo marco de referencia saltan al mismo punto), curva tiempo-intensidad de RM dinámica (tipo I/II/III), fracción grasa Dixon, MIP 3D giratoria, calculadoras de densidad de PSA, ACR TI-RADS y Bosniak 2019
 
-**PET**
+#### PET
 
 - Fusión PET/TC con alineación manual. SUV (SUVbw), SUVmáx, MTV y TLG
 
-**Radioterapia**
+#### Radioterapia
 
 - **V.9 · QA con película (TomoTherapy)**: se analizan las pruebas TG-148 a partir de un escaneo TIFF: planaridad del haz y giro de mandíbulas (Beam Planarity / Jaw Twist), centro de campo frente a ajuste de mandíbulas (Field Center vs Jaw Setting), giro del MLC y centro de rotación (MLC Twist / Center of Rotation), láser cenital (Overhead Laser). Apto/no apto según TG-148, marcas con clic en la película (con ajuste y lupa), informe tipo RIT. Diferencia con RIT: ±0,1 mm en planaridad, 0,03-0,06 mm en MLC y centro de campo.
 - **V.8 radioterapia:** análisis gamma de QA del paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alineación automática, criterios ajustables, informe tipo VeriSoft), suma de dosis (misma y distinta TC, registro rígido automático, EQD2), botón DVH y dosis/volumen de la estructura al hacer clic en la curva, arcos VMAT, mostrar un nivel de dosis escrito, guía de uso por secciones
@@ -477,7 +475,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 - Escalas de ángulos Varian y Elekta
 - **Calidad del plan:** CI RTOG, CI Paddick, HI (ICRU 83) y GI Paddick en la ventana DVH; calculadora EQD2/BED; FWHM, penumbra 20-80% y planitud en los perfiles
 
-**Uso diario**
+#### Uso diario
 
 - Exportación a PNG, informe imprimible, ocultación de nombres de pacientes y copia de etiquetas y tablas HDV en CSV
 - Funciona sin conexión tras la primera visita, se actualiza solo y puede añadirse a la pantalla de inicio del teléfono
@@ -486,18 +484,11 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 ### Capturas de pantalla
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="Estructuras de RT, dosis y direcciones de los haces en tres planos">
-  <img src="docs/images/pet_en.png" width="49%" alt="Fusión PET/TC con medición en esfera: SUVmáx, MTV y TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Herramientas de radiología: RECIST, ángulo, Cobb y nota">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Comparación de HDV de dos planes y restricciones de dosis">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Cuadrícula con varias series">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Vista en el teléfono">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="Estructuras de RT, dosis y direcciones de los haces en tres planos"><br><sub>Estructuras de RT, dosis y direcciones de los haces en tres planos</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Fusión PET/TC con medición en esfera: SUVmáx, MTV y TLG"><br><sub>Fusión PET/TC con medición en esfera: SUVmáx, MTV y TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Herramientas de radiología: RECIST, ángulo, Cobb y nota"><br><sub>Herramientas de radiología: RECIST, ángulo, Cobb y nota</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Comparación de HDV de dos planes y restricciones de dosis"><br><sub>Comparación de HDV de dos planes y restricciones de dosis</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Cuadrícula con varias series"><br><sub>Cuadrícula con varias series</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Vista en el teléfono"><br><sub>Vista en el teléfono</sub> |
 
 <sub>Las imágenes proceden de datos de prueba sintéticos generados con el programa; no se muestran datos reales de pacientes.</sub>
 
@@ -524,21 +515,18 @@ Publicado bajo la [Licencia MIT](LICENSE). El decodificador JPEG 2000 procede de
 Contacto y comentarios: yemlihaenestutenwork@gmail.com  
 **Desarrollado por el físico médico Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="ar"></a>
 
+<details>
+<summary><b>العربية · عارض DICOM</b> — عارض DICOM يعمل في المتصفح. مجاني ومفتوح المصدر.</summary>
+
 <div dir="rtl">
-
-## العربية · عارض DICOM
-
-**عارض DICOM يعمل في المتصفح. مجاني ومفتوح المصدر.**
 
 عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
-**[⬇️ تنزيل (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ تنزيل (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.
 
@@ -553,24 +541,24 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 ### الميزات
 
-**العرض**
+#### العرض
 
 - ملفات DICOM للتصوير المقطعي والرنين المغناطيسي والأشعة السينية وPET والعلاج الإشعاعي. التحميل من ZIP و7z وRAR وtar.gz والمجلدات. صور مضغوطة بصيغ JPEG وJPEG-LS وJPEG 2000
 - المستويات المحوري والإكليلي والسهمي معًا (MPR). تخطيطات شبكية من 1×1 إلى 6×6 ولوحة سلاسل بصور مصغّرة
 - إعدادات نافذة جاهزة، تكبير، تحريك، عكس، خطوط تحديد الموضع، مزامنة المقاطع، عرض متتابع ومقطع سميك (متوسط، MIP، MinIP)
 
-**القياس والأشعة**
+#### القياس والأشعة
 
 - مسطرة وعلامات وقياس بالقطع الناقص والكرة (المتوسط، الانحراف المعياري، الأدنى، الأعلى، المساحة، الحجم)
 - أدوات الأشعة: التدوير والقلب، الزاوية وزاوية كوب، متابعة الآفات بـ RECIST، أسهم مع ملاحظات، مكبّر، حجم الآفة بنقرة واحدة (نمو منطقة ثلاثي الأبعاد)، مقاطع مائلة
 - قائمة المزيد: اختصارات نافذة CT، صورة الطرح، المعايرة، الصور الرئيسية، المقارنة بدراسة سابقة، الحاسبات (Fleischner وLung-RADS وغسيل الكظر والنسبة القلبية الصدرية)، تصدير DICOM مجهول الهوية، ترقيم العمود الفقري ومخططات توزيع المنطقة
 - **المقطع والمؤشر ثلاثي الأبعاد والمنحنيات:** مقطع جانبي على طول المسطرة، مؤشر ثلاثي الأبعاد في الشبكة (تنتقل خلايا الإطار المرجعي نفسه إلى النقطة نفسها)، منحنى الزمن والشدة للرنين الديناميكي (النوع I/II/III)، نسبة الدهون Dixon، MIP ثلاثي الأبعاد دوّار، حاسبات كثافة PSA وACR TI-RADS وBosniak 2019
 
-**PET**
+#### PET
 
 - دمج PET/CT مع محاذاة يدوية. SUV (SUVbw) وSUVmax وMTV وTLG
 
-**العلاج الإشعاعي**
+#### العلاج الإشعاعي
 
 - **V.9 · ضمان الجودة بالفيلم (TomoTherapy)**: تُحلل اختبارات TG-148 من مسح TIFF: استواء الحزمة والتواء الفكين (Beam Planarity / Jaw Twist)، مركز الحقل مقابل ضبط الفكين (Field Center vs Jaw Setting)، التواء MLC ومركز الدوران (MLC Twist / Center of Rotation)، الليزر العلوي (Overhead Laser). نجاح/رسوب وفق تفاوت TG-148، والعلامات بالنقر على الفيلم (مع الالتصاق والعدسة)، وتقرير مشابه لـ RIT. الفرق عن RIT: ±0.1 مم في الاستواء و0.03-0.06 مم في MLC ومركز الحقل.
 - **العلاج الإشعاعي V.8:** تحليل غاما لضمان جودة المريض (قياس PTW VeriSoft .mcc ↔ RTDOSE، مطابقة تلقائية، معايير قابلة للضبط، تقرير مشابه لـ VeriSoft)، جمع الجرعات (نفس التصوير ومختلفه، تسجيل صلب تلقائي، EQD2)، زر DVH وجرعة/حجم البنية بالنقر على المنحنى، أقواس VMAT، عرض جرعة مكتوبة، دليل استخدام مقسم إلى أقسام
@@ -580,7 +568,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 - مقياسا الزاوية Varian وElekta
 - **جودة الخطة:** CI RTOG وCI Paddick وHI (ICRU 83) وGI Paddick في نافذة DVH؛ حاسبة EQD2/BED؛ FWHM وشبه الظل 20-80% والتسطّح في المقاطع
 
-**الاستخدام اليومي**
+#### الاستخدام اليومي
 
 - الحفظ بصيغة PNG، تقرير قابل للطباعة، إخفاء أسماء المرضى، نسخ الوسوم وجداول DVH بصيغة CSV
 - يعمل دون اتصال بعد الزيارة الأولى، ويحدّث نفسه، ويمكن إضافته إلى الشاشة الرئيسية للهاتف
@@ -591,18 +579,11 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 </div>
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="بنى العلاج الإشعاعي والجرعة واتجاهات الحزم في ثلاثة مستويات">
-  <img src="docs/images/pet_en.png" width="49%" alt="دمج PET/CT مع قياس الكرة: SUVmax وMTV وTLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="أدوات الأشعة: RECIST والزاوية وكوب والملاحظة">
-  <img src="docs/images/dvh_en.png" width="49%" alt="مقارنة DVH لخطتين وقيود الجرعة">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="تخطيط شبكي لعدة سلاسل">
-  <img src="docs/images/mobile_en.png" width="24%" alt="واجهة الهاتف">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="بنى العلاج الإشعاعي والجرعة واتجاهات الحزم في ثلاثة مستويات"><br><sub>بنى العلاج الإشعاعي والجرعة واتجاهات الحزم في ثلاثة مستويات</sub> | <img src="docs/images/pet_en.png" width="100%" alt="دمج PET/CT مع قياس الكرة: SUVmax وMTV وTLG"><br><sub>دمج PET/CT مع قياس الكرة: SUVmax وMTV وTLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="أدوات الأشعة: RECIST والزاوية وكوب والملاحظة"><br><sub>أدوات الأشعة: RECIST والزاوية وكوب والملاحظة</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="مقارنة DVH لخطتين وقيود الجرعة"><br><sub>مقارنة DVH لخطتين وقيود الجرعة</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="تخطيط شبكي لعدة سلاسل"><br><sub>تخطيط شبكي لعدة سلاسل</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="واجهة الهاتف"><br><sub>واجهة الهاتف</sub> |
 
 <div dir="rtl">
 
@@ -633,19 +614,16 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 </div>
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="fr"></a>
 
-## Français · Visionneuse DICOM
-
-**Visionneuse DICOM qui fonctionne dans le navigateur. Gratuite et open source.**
+<details>
+<summary><b>Français · Visionneuse DICOM</b> — Visionneuse DICOM qui fonctionne dans le navigateur. Gratuite et open source.</summary>
 
 Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
-**[⬇️ Télécharger (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Télécharger (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.
 
@@ -660,24 +638,24 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 ### Fonctionnalités
 
-**Affichage**
+#### Affichage
 
 - Fichiers DICOM de TDM, IRM, radiographie, TEP et RT. Chargement depuis ZIP, 7z, RAR, tar.gz et dossiers. Images compressées JPEG, JPEG-LS et JPEG 2000
 - Plans axial, coronal et sagittal simultanés (MPR). Grilles de 1×1 à 6×6 et panneau des séries avec miniatures
 - Préréglages de fenêtre, zoom, déplacement, inversion, lignes de repérage, synchronisation des coupes, ciné et coupe épaisse (Moyenne, MIP, MinIP)
 
-**Mesure et radiologie**
+#### Mesure et radiologie
 
 - Règle, repères et mesures par ellipse et sphère (moyenne, écart type, minimum, maximum, surface, volume)
 - Outils de radiologie : rotation et retournement, angle et angle de Cobb, suivi des lésions RECIST, flèches annotées, loupe, volume lésionnel en un clic (croissance de région 3D), coupes obliques
 - Menu Plus : raccourcis de fenêtre TDM, image de soustraction, étalonnage, images clés, comparaison avec un examen antérieur, calculateurs (Fleischner, Lung-RADS, lavage surrénalien, index cardiothoracique), export DICOM anonymisé, numérotation du rachis et histogrammes de région
 - **Profil, curseur 3D, courbes :** profil le long d'une règle, curseur 3D dans la grille (les cases du même référentiel vont au même point), courbe temps-intensité en IRM dynamique (type I/II/III), fraction graisseuse Dixon, MIP 3D rotative, calculateurs de densité du PSA, ACR TI-RADS et Bosniak 2019
 
-**TEP**
+#### TEP
 
 - Fusion TEP/TDM avec recalage manuel. SUV (SUVbw), SUVmax, MTV et TLG
 
-**Radiothérapie**
+#### Radiothérapie
 
 - **V.9 · CQ film (TomoTherapy)** : les tests TG-148 sont analysés à partir d'une numérisation TIFF : planéité du faisceau et torsion des mâchoires (Beam Planarity / Jaw Twist), centre de champ vs réglage des mâchoires (Field Center vs Jaw Setting), torsion du MLC et centre de rotation (MLC Twist / Center of Rotation), laser du plafond (Overhead Laser). Conforme/non conforme selon TG-148, repères par clic sur le film (avec aimantation et loupe), rapport de type RIT. Écart avec RIT : ±0,1 mm pour la planéité, 0,03-0,06 mm pour le MLC et le centre de champ.
 - **V.8 radiothérapie :** analyse gamma du CQ patient (mesure PTW VeriSoft .mcc ↔ RTDOSE, alignement automatique, critères réglables, rapport de type VeriSoft), sommation de dose (même scanner et scanners différents, recalage rigide automatique, EQD2), bouton DVH et dose/volume de la structure au clic sur la courbe, arcs VMAT, affichage d'un niveau de dose saisi, guide d'utilisation par sections
@@ -687,7 +665,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 - Échelles d'angles Varian et Elekta
 - **Qualité du plan :** CI RTOG, CI Paddick, HI (ICRU 83) et GI Paddick dans la fenêtre HDV ; calculateur EQD2/BED ; FWHM, pénombre 20-80 % et planéité sur les profils
 
-**Usage quotidien**
+#### Usage quotidien
 
 - Export PNG, rapport imprimable, masquage des noms des patients, copie des balises et des tableaux HDV au format CSV
 - Fonctionne hors ligne après la première visite, se met à jour automatiquement et peut être ajoutée à l'écran d'accueil du téléphone
@@ -696,18 +674,11 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 ### Captures d'écran
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="Structures de RT, dose et directions des faisceaux dans les trois plans">
-  <img src="docs/images/pet_en.png" width="49%" alt="Fusion TEP/TDM et mesure dans une sphère : SUVmax, MTV et TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Outils de radiologie : RECIST, angle, Cobb et note">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Comparaison des HDV de deux plans et contraintes de dose">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Grille avec plusieurs séries">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Affichage sur téléphone">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="Structures de RT, dose et directions des faisceaux dans les trois plans"><br><sub>Structures de RT, dose et directions des faisceaux dans les trois plans</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Fusion TEP/TDM et mesure dans une sphère : SUVmax, MTV et TLG"><br><sub>Fusion TEP/TDM et mesure dans une sphère : SUVmax, MTV et TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Outils de radiologie : RECIST, angle, Cobb et note"><br><sub>Outils de radiologie : RECIST, angle, Cobb et note</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Comparaison des HDV de deux plans et contraintes de dose"><br><sub>Comparaison des HDV de deux plans et contraintes de dose</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Grille avec plusieurs séries"><br><sub>Grille avec plusieurs séries</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Affichage sur téléphone"><br><sub>Affichage sur téléphone</sub> |
 
 <sub>Les images proviennent de données de test synthétiques produites avec le programme ; aucune donnée réelle de patient n'est affichée.</sub>
 
@@ -734,19 +705,16 @@ Publié sous [licence MIT](LICENSE). Le décodeur JPEG 2000 provient de Mozilla 
 Contact et commentaires : yemlihaenestutenwork@gmail.com  
 **Développé par le physicien médical Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="pt"></a>
 
-## Português · Visualizador DICOM
-
-**Visualizador DICOM que funciona no navegador. Gratuito e de código aberto.**
+<details>
+<summary><b>Português · Visualizador DICOM</b> — Visualizador DICOM que funciona no navegador. Gratuito e de código aberto.</summary>
 
 Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
-**[⬇️ Baixar (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Baixar (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -761,24 +729,24 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 ### Recursos
 
-**Visualização**
+#### Visualização
 
 - Arquivos DICOM de TC, RM, raios X, PET e RT. Carregamento de ZIP, 7z, RAR, tar.gz e pastas. Imagens comprimidas JPEG, JPEG-LS e JPEG 2000
 - Planos axial, coronal e sagital ao mesmo tempo (MPR). Grades de 1×1 a 6×6 e painel de séries com miniaturas
 - Predefinições de janela, zoom, deslocamento, inversão, linhas localizadoras, sincronização de cortes, cine e corte espesso (Média, MIP, MinIP)
 
-**Medição e radiologia**
+#### Medição e radiologia
 
 - Régua, marcadores e medições com elipse e esfera (média, desvio padrão, mínimo, máximo, área, volume)
 - Ferramentas de radiologia: rotação e espelhamento, ângulo e ângulo de Cobb, acompanhamento de lesões RECIST, setas com notas, lupa, volume da lesão com um clique (crescimento de região 3D), cortes oblíquos
 - Menu Mais: atalhos de janela de TC, imagem de subtração, calibração, imagens-chave, comparação com exame anterior, calculadoras (Fleischner, Lung-RADS, washout adrenal, índice cardiotorácico), exportação de DICOM anonimizado, numeração da coluna e histogramas de região
 - **Perfil, cursor 3D, curvas:** perfil ao longo de uma régua, cursor 3D na grade (as células do mesmo referencial vão ao mesmo ponto), curva tempo-intensidade de RM dinâmica (tipo I/II/III), fração de gordura Dixon, MIP 3D giratória, calculadoras de densidade do PSA, ACR TI-RADS e Bosniak 2019
 
-**PET**
+#### PET
 
 - Fusão PET/TC com alinhamento manual. SUV (SUVbw), SUVmáx, MTV e TLG
 
-**Radioterapia**
+#### Radioterapia
 
 - **V.9 · QA com filme (TomoTherapy)**: os testes TG-148 são analisados a partir de uma digitalização TIFF: planaridade do feixe e torção das mandíbulas (Beam Planarity / Jaw Twist), centro do campo vs ajuste das mandíbulas (Field Center vs Jaw Setting), torção do MLC e centro de rotação (MLC Twist / Center of Rotation), laser do teto (Overhead Laser). Aprovado/reprovado segundo TG-148, marcas por clique no filme (com ajuste e lupa), relatório tipo RIT. Diferença do RIT: ±0,1 mm na planaridade, 0,03-0,06 mm no MLC e centro do campo.
 - **V.8 radioterapia:** análise gama de QA do paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alinhamento automático, critérios ajustáveis, relatório tipo VeriSoft), soma de doses (mesma e diferente TC, registo rígido automático, EQD2), botão DVH e dose/volume da estrutura ao clicar na curva, arcos VMAT, mostrar um nível de dose escrito, guia de utilização por secções
@@ -788,7 +756,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 - Escalas de ângulo Varian e Elekta
 - **Qualidade do plano:** CI RTOG, CI Paddick, HI (ICRU 83) e GI Paddick na janela do HDV; calculadora EQD2/BED; FWHM, penumbra 20-80% e planura nos perfis
 
-**Uso diário**
+#### Uso diário
 
 - Exportação em PNG, relatório para impressão, ocultação de nomes de pacientes e cópia de tags e tabelas HDV em CSV
 - Funciona offline após o primeiro acesso, atualiza-se sozinho e pode ser adicionado à tela inicial do telefone
@@ -797,18 +765,11 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 ### Capturas de tela
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="Estruturas de RT, dose e direções dos campos em três planos">
-  <img src="docs/images/pet_en.png" width="49%" alt="Fusão PET/TC com medição em esfera: SUVmáx, MTV e TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Ferramentas de radiologia: RECIST, ângulo, Cobb e nota">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Comparação de HDV de dois planos e restrições de dose">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Grade com várias séries">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Layout no telefone">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="Estruturas de RT, dose e direções dos campos em três planos"><br><sub>Estruturas de RT, dose e direções dos campos em três planos</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Fusão PET/TC com medição em esfera: SUVmáx, MTV e TLG"><br><sub>Fusão PET/TC com medição em esfera: SUVmáx, MTV e TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Ferramentas de radiologia: RECIST, ângulo, Cobb e nota"><br><sub>Ferramentas de radiologia: RECIST, ângulo, Cobb e nota</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Comparação de HDV de dois planos e restrições de dose"><br><sub>Comparação de HDV de dois planos e restrições de dose</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Grade com várias séries"><br><sub>Grade com várias séries</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Layout no telefone"><br><sub>Layout no telefone</sub> |
 
 <sub>As imagens vêm de dados de teste sintéticos gerados com o programa; nenhum dado real de paciente é mostrado.</sub>
 
@@ -835,19 +796,16 @@ Distribuído sob a [Licença MIT](LICENSE). O decodificador JPEG 2000 vem do Moz
 Contato e sugestões: yemlihaenestutenwork@gmail.com  
 **Desenvolvido pelo físico médico Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="ru"></a>
 
-## Русский · DICOM-просмотрщик
-
-**DICOM-просмотрщик, работающий в браузере. Бесплатный и с открытым исходным кодом.**
+<details>
+<summary><b>Русский · DICOM-просмотрщик</b> — DICOM-просмотрщик, работающий в браузере. Бесплатный и с открытым исходным кодом.</summary>
 
 Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
-**[⬇️ Скачать (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Скачать (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.
 
@@ -862,24 +820,24 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 ### Возможности
 
-**Просмотр**
+#### Просмотр
 
 - DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и RT. Загрузка из ZIP, 7z, RAR, tar.gz и папок. Сжатые изображения JPEG, JPEG-LS и JPEG 2000
 - Аксиальная, корональная и сагиттальная плоскости одновременно (MPR). Сетки от 1×1 до 6×6 и панель серий с миниатюрами
 - Готовые настройки окна, масштаб, сдвиг, инверсия, линии локализации, синхронизация срезов, кино-режим и толстый срез (Среднее, MIP, MinIP)
 
-**Измерения и радиология**
+#### Измерения и радиология
 
 - Линейка, метки, измерения эллипсом и сферой (среднее, стандартное отклонение, минимум, максимум, площадь, объём)
 - Инструменты для радиологии: поворот и отражение, угол и угол Кобба, наблюдение очагов по RECIST, стрелки с заметками, лупа, объём очага одним щелчком (3D-наращивание области), наклонные срезы
 - Меню «Ещё»: клавиши окон КТ, вычитание, калибровка, ключевые изображения, сравнение с предыдущим исследованием, калькуляторы (Fleischner, Lung-RADS, вымывание надпочечника, кардиоторакальный индекс), экспорт анонимного DICOM, нумерация позвоночника и гистограммы областей
 - **Профиль, 3D-курсор, кривые:** профиль вдоль линейки, 3D-курсор в сетке (ячейки одной системы координат переходят в ту же точку), кривая «время-интенсивность» для динамической МРТ (тип I/II/III), доля жира Dixon, вращающаяся 3D MIP, калькуляторы плотности ПСА, ACR TI-RADS и Bosniak 2019
 
-**ПЭТ**
+#### ПЭТ
 
 - Совмещение ПЭТ/КТ с ручным выравниванием. SUV (SUVbw), SUVmax, MTV и TLG
 
-**Лучевая терапия**
+#### Лучевая терапия
 
 - **V.9 · QA плёнки (томотерапия)**: тесты TG-148 анализируются по скану TIFF: планарность пучка и поворот шторок (Beam Planarity / Jaw Twist), центр поля и установка шторок (Field Center vs Jaw Setting), поворот MLC и центр вращения (MLC Twist / Center of Rotation), потолочный лазер (Overhead Laser). Прошло/не прошло по допускам TG-148, метки щелчком по плёнке (с привязкой и лупой), отчёт как в RIT. Отличие от RIT: ±0,1 мм для планарности, 0,03-0,06 мм для MLC и центра поля.
 - **Лучевая терапия V.8:** гамма-анализ QA пациента (измерение PTW VeriSoft .mcc ↔ RTDOSE, автосовмещение, настраиваемые критерии, отчёт как в VeriSoft), суммирование доз (та же и разные КТ, автоматическая жёсткая регистрация, EQD2), кнопка DVH и доза/объём структуры по щелчку на кривой, VMAT-арки, показ введённого уровня дозы, руководство по разделам
@@ -889,7 +847,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 - Шкалы углов Varian и Elekta
 - **Качество плана:** CI RTOG, CI Paddick, HI (ICRU 83) и GI Paddick в окне DVH; калькулятор EQD2/BED; FWHM, полутень 20-80% и плоскостность на профилях
 
-**Повседневное использование**
+#### Повседневное использование
 
 - Сохранение в PNG, печатный отчёт, скрытие имён пациентов, копирование тегов и таблиц DVH в CSV
 - Работает без интернета после первого открытия, обновляется самостоятельно и добавляется на главный экран телефона
@@ -898,18 +856,11 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 ### Снимки экрана
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="RT-структуры, доза и направления пучков в трёх плоскостях">
-  <img src="docs/images/pet_en.png" width="49%" alt="Совмещение ПЭТ/КТ и измерение сферой: SUVmax, MTV и TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Инструменты для радиологии: RECIST, угол, Кобб и заметка">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Сравнение DVH двух планов и дозовые ограничения">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Сетка с несколькими сериями">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Вид на телефоне">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="RT-структуры, доза и направления пучков в трёх плоскостях"><br><sub>RT-структуры, доза и направления пучков в трёх плоскостях</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Совмещение ПЭТ/КТ и измерение сферой: SUVmax, MTV и TLG"><br><sub>Совмещение ПЭТ/КТ и измерение сферой: SUVmax, MTV и TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Инструменты для радиологии: RECIST, угол, Кобб и заметка"><br><sub>Инструменты для радиологии: RECIST, угол, Кобб и заметка</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Сравнение DVH двух планов и дозовые ограничения"><br><sub>Сравнение DVH двух планов и дозовые ограничения</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Сетка с несколькими сериями"><br><sub>Сетка с несколькими сериями</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Вид на телефоне"><br><sub>Вид на телефоне</sub> |
 
 <sub>Изображения получены из синтетических тестовых данных, созданных вместе с программой; реальные данные пациентов не показаны.</sub>
 
@@ -936,19 +887,16 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 Контакты и отзывы: yemlihaenestutenwork@gmail.com  
 **Разработал медицинский физик Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="de"></a>
 
-## Deutsch · DICOM-Betrachter
-
-**Ein DICOM-Betrachter, der im Browser läuft. Kostenlos und quelloffen.**
+<details>
+<summary><b>Deutsch · DICOM-Betrachter</b> — Ein DICOM-Betrachter, der im Browser läuft. Kostenlos und quelloffen.</summary>
 
 Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
-**[⬇️ Herunterladen (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Herunterladen (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.
 
@@ -963,24 +911,24 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 ### Funktionen
 
-**Darstellung**
+#### Darstellung
 
 - DICOM-Dateien aus CT, MR, Röntgen, PET und RT. Laden aus ZIP, 7z, RAR, tar.gz und Ordnern. Komprimierte JPEG-, JPEG-LS- und JPEG-2000-Bilder
 - Axiale, koronale und sagittale Ebene gleichzeitig (MPR). Rasteransichten von 1×1 bis 6×6 und Serienleiste mit Vorschaubildern
 - Fenstervorgaben, Zoom, Verschieben, Invertieren, Lokalisierungslinien, Schichtsynchronisation, Cine und Schichtdicke (Mittelwert, MIP, MinIP)
 
-**Messung und Radiologie**
+#### Messung und Radiologie
 
 - Lineal, Markierungen sowie Ellipsen- und Kugelmessung (Mittelwert, Standardabweichung, Minimum, Maximum, Fläche, Volumen)
 - Radiologie-Werkzeuge: Drehen und Spiegeln, Winkel und Cobb-Winkel, RECIST-Läsionsverlauf, Pfeile mit Notizen, Lupe, Läsionsvolumen per Klick (3D-Regionenwachstum), Schrägschichten
 - Menü Weitere: CT-Fenstertasten, Subtraktionsbild, Kalibrierung, Schlüsselbilder, Vergleich mit Voruntersuchung, Rechner (Fleischner, Lung-RADS, Nebennieren-Washout, kardiothorakaler Quotient), Export als anonymisiertes DICOM, Wirbelsäulen-Nummerierung und Regionshistogramme
 - **Profil, 3D-Cursor, Kurven:** Profilkurve entlang eines Lineals, 3D-Cursor im Raster (Felder desselben Bezugssystems springen zum selben Punkt), Zeit-Intensitäts-Kurve der dynamischen MRT (Typ I/II/III), Dixon-Fettanteil, rotierende 3D-MIP, Rechner für PSA-Dichte, ACR TI-RADS und Bosniak 2019
 
-**PET**
+#### PET
 
 - PET/CT-Fusion mit manueller Ausrichtung. SUV (SUVbw), SUVmax, MTV und TLG
 
-**Strahlentherapie**
+#### Strahlentherapie
 
 - **V.9 · Film-QA (TomoTherapy)**: TG-148-Filmtests werden aus einem TIFF-Scan ausgewertet: Strahlebenheit und Blendenverdrehung (Beam Planarity / Jaw Twist), Feldmitte vs. Blendeneinstellung (Field Center vs Jaw Setting), MLC-Verdrehung und Rotationszentrum (MLC Twist / Center of Rotation), Deckenlaser (Overhead Laser). Bestanden/nicht bestanden nach TG-148, Markierungen per Klick auf den Film (mit Einrasten und Lupe), RIT-ähnlicher Bericht. Abweichung zu RIT: ±0,1 mm bei der Strahlebenheit, 0,03-0,06 mm bei MLC und Feldmitte.
 - **V.8 Strahlentherapie:** Gamma-Analyse für Patienten-QA (PTW-VeriSoft-.mcc-Messung ↔ RTDOSE, automatische Ausrichtung, einstellbare Kriterien, VeriSoft-ähnlicher Bericht), Dosissummation (gleiches und verschiedene CTs, automatische rigide Registrierung, EQD2), DVH-Schaltfläche und Dosis/Volumen der Struktur per Klick auf die Kurve, VMAT-Bögen, Anzeige einer eingegebenen Dosisstufe, Benutzerhandbuch nach Abschnitten
@@ -990,7 +938,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 - Winkelskalen nach Varian und Elekta
 - **Planqualität:** CI RTOG, CI Paddick, HI (ICRU 83) und GI Paddick im DVH-Fenster; EQD2/BED-Rechner; FWHM, Halbschatten 20-80 % und Homogenität an Profilen
 
-**Alltag**
+#### Alltag
 
 - PNG-Export, druckbarer Bericht, Ausblenden von Patientennamen, Kopieren von Tags und DVH-Tabellen als CSV
 - Funktioniert nach dem ersten Aufruf offline, aktualisiert sich selbst und lässt sich zum Startbildschirm des Telefons hinzufügen
@@ -999,18 +947,11 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 ### Bildschirmfotos
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="RT-Strukturen, Dosis und Feldrichtungen in drei Ebenen">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/CT-Fusion mit Kugelmessung: SUVmax, MTV und TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Radiologie-Werkzeuge: RECIST, Winkel, Cobb und Notiz">
-  <img src="docs/images/dvh_en.png" width="49%" alt="DVH-Vergleich zweier Pläne und Dosisvorgaben">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Rasteransicht mit mehreren Serien">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Ansicht auf dem Telefon">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="RT-Strukturen, Dosis und Feldrichtungen in drei Ebenen"><br><sub>RT-Strukturen, Dosis und Feldrichtungen in drei Ebenen</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/CT-Fusion mit Kugelmessung: SUVmax, MTV und TLG"><br><sub>PET/CT-Fusion mit Kugelmessung: SUVmax, MTV und TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Radiologie-Werkzeuge: RECIST, Winkel, Cobb und Notiz"><br><sub>Radiologie-Werkzeuge: RECIST, Winkel, Cobb und Notiz</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="DVH-Vergleich zweier Pläne und Dosisvorgaben"><br><sub>DVH-Vergleich zweier Pläne und Dosisvorgaben</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Rasteransicht mit mehreren Serien"><br><sub>Rasteransicht mit mehreren Serien</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Ansicht auf dem Telefon"><br><sub>Ansicht auf dem Telefon</sub> |
 
 <sub>Die Bilder stammen aus synthetischen Testdaten, die mit dem Programm erzeugt wurden; es werden keine echten Patientendaten gezeigt.</sub>
 
@@ -1037,19 +978,16 @@ Veröffentlicht unter der [MIT-Lizenz](LICENSE). Der JPEG-2000-Decoder stammt au
 Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com  
 **Entwickelt von Medizinphysiker Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="ja"></a>
 
-## 日本語 · DICOM ビューア
-
-**ブラウザで動く DICOM ビューア。無料のオープンソースです。**
+<details>
+<summary><b>日本語 · DICOM ビューア</b> — ブラウザで動く DICOM ビューア。無料のオープンソースです。</summary>
 
 CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
-**[⬇️ ダウンロード (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ ダウンロード (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。
 
@@ -1064,24 +1002,24 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### 機能
 
-**表示**
+#### 表示
 
 - CT、MR、X 線、PET、RT の DICOM ファイル。ZIP、7z、RAR、tar.gz、フォルダからの読み込み。JPEG、JPEG-LS、JPEG 2000 の圧縮画像
 - アキシャル、コロナル、サジタルの同時表示（MPR）。1×1 から 6×6 のグリッド表示とサムネイル付きシリーズパネル
 - ウィンドウプリセット、拡大、移動、反転、ローカライザー線、スライス同期、シネ、スラブ（平均、MIP、MinIP）
 
-**計測と放射線科**
+#### 計測と放射線科
 
 - 定規、マーカー、楕円と球による計測（平均、標準偏差、最小、最大、面積、体積）
 - 放射線科ツール：回転と反転、角度と Cobb 角、RECIST による病変の経過観察、矢印メモ、ルーペ、ワンクリックの病変体積（3D 領域拡張）、斜位断面
 - その他メニュー：CT ウィンドウのショートカット、サブトラクション画像、較正、キー画像、前回検査との比較、計算ツール（Fleischner、Lung-RADS、副腎ウォッシュアウト、心胸郭比）、匿名化 DICOM のエクスポート、脊椎の番号付け、領域ヒストグラム
 - **プロファイル、3D カーソル、曲線:** 定規に沿ったプロファイル曲線、グリッドの 3D カーソル(同じ座標系のタイルが同じ点へ移動)、ダイナミック MR の時間-信号強度曲線(タイプ I/II/III)、Dixon 脂肪率、回転 3D MIP、PSA 密度・ACR TI-RADS・Bosniak 2019 計算機
 
-**PET**
+#### PET
 
 - 手動位置合わせ付き PET/CT フュージョン。SUV（SUVbw）、SUVmax、MTV、TLG
 
-**放射線治療**
+#### 放射線治療
 
 - **V.9 · フィルム QA（トモセラピー）**: TIFF スキャンから TG-148 フィルムテストを解析します: ビーム平面性とジョーのねじれ（Beam Planarity / Jaw Twist）、ジョー設定と照射野中心（Field Center vs Jaw Setting）、MLC のねじれと回転中心（MLC Twist / Center of Rotation）、天井レーザー（Overhead Laser）。TG-148 許容値で合否判定、フィルム上のマーククリック（吸着とルーペ付き）、RIT に似たレポート。RIT との差はビーム平面性 ±0.1 mm、MLC と照射野中心 0.03-0.06 mm。
 - **V.8 放射線治療:** 患者 QA ガンマ解析（PTW VeriSoft .mcc 測定 ↔ RTDOSE、自動位置合わせ、調整可能な基準、VeriSoft に似たレポート）、線量合算（同一・異なる CT、自動剛体レジストレーション、EQD2）、DVH ボタンと曲線クリックで構造の線量/体積、VMAT アーク、入力した線量レベルの表示、章ごとの使用説明書
@@ -1091,7 +1029,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 - Varian と Elekta の角度スケール
 - **プラン品質:** DVH ウィンドウの CI RTOG、CI Paddick、HI(ICRU 83)、GI Paddick、EQD2/BED 計算機、プロファイルの FWHM・20-80% 半影・平坦度
 
-**日常の使用**
+#### 日常の使用
 
 - PNG 保存、印刷用レポート、患者名の非表示、タグと DVH 表の CSV コピー
 - 初回表示後はオフラインで動作し、自動で更新され、スマートフォンのホーム画面に追加できます
@@ -1100,18 +1038,11 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### スクリーンショット
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="3 断面での RT 構造、線量、ビーム方向">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/CT フュージョンと球計測：SUVmax、MTV、TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="放射線科ツール：RECIST、角度、Cobb、メモ">
-  <img src="docs/images/dvh_en.png" width="49%" alt="2 プランの DVH 比較と線量制約">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="複数シリーズのグリッド表示">
-  <img src="docs/images/mobile_en.png" width="24%" alt="スマートフォン表示">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="3 断面での RT 構造、線量、ビーム方向"><br><sub>3 断面での RT 構造、線量、ビーム方向</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/CT フュージョンと球計測：SUVmax、MTV、TLG"><br><sub>PET/CT フュージョンと球計測：SUVmax、MTV、TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="放射線科ツール：RECIST、角度、Cobb、メモ"><br><sub>放射線科ツール：RECIST、角度、Cobb、メモ</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="2 プランの DVH 比較と線量制約"><br><sub>2 プランの DVH 比較と線量制約</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="複数シリーズのグリッド表示"><br><sub>複数シリーズのグリッド表示</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="スマートフォン表示"><br><sub>スマートフォン表示</sub> |
 
 <sub>画像はプログラムとともに作成した合成テストデータによるもので、実際の患者データは含みません。</sub>
 
@@ -1138,21 +1069,18 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 お問い合わせ・ご意見：yemlihaenestutenwork@gmail.com  
 **医学物理士 Yemliha Enes Tüten が開発しました。**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="fa"></a>
 
+<details>
+<summary><b>فارسی · نمایشگر DICOM</b> — نمایشگر DICOM که در مرورگر اجرا می‌شود. رایگان و متن‌باز.</summary>
+
 <div dir="rtl">
-
-## فارسی · نمایشگر DICOM
-
-**نمایشگر DICOM که در مرورگر اجرا می‌شود. رایگان و متن‌باز.**
 
 نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
-**[⬇️ دانلود (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ دانلود (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.
 
@@ -1167,24 +1095,24 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### قابلیت‌ها
 
-**نمایش**
+#### نمایش
 
 - فایل‌های DICOM سی‌تی، MR، رادیوگرافی، PET و پرتودرمانی. بارگذاری از ZIP، 7z، RAR، tar.gz و پوشه. تصاویر فشرده JPEG، JPEG-LS و JPEG 2000
 - نماهای محوری، کرونال و ساژیتال به‌طور هم‌زمان (MPR). چیدمان شبکه‌ای از ۱×۱ تا ۶×۶ و پنل سری‌ها با تصاویر کوچک
 - تنظیمات آماده پنجره، بزرگ‌نمایی، جابه‌جایی، وارونه‌سازی، خطوط مکان‌یاب، همگام‌سازی برش‌ها، پخش پیاپی و برش ضخیم (میانگین، MIP، MinIP)
 
-**اندازه‌گیری و رادیولوژی**
+#### اندازه‌گیری و رادیولوژی
 
 - خط‌کش، نشانه‌گذاری و اندازه‌گیری با بیضی و کره (میانگین، انحراف معیار، کمینه، بیشینه، مساحت، حجم)
 - ابزارهای رادیولوژی: چرخش و قرینه، زاویه و زاویه کاب، پیگیری ضایعه با RECIST، پیکان با یادداشت، ذره‌بین، حجم ضایعه با یک کلیک (رشد ناحیه سه‌بعدی)، برش مایل
 - منوی بیشتر: میان‌برهای پنجره سی‌تی، تصویر تفریقی، کالیبراسیون، تصاویر کلیدی، مقایسه با بررسی قبلی، محاسبه‌گرها (Fleischner، Lung-RADS، شست‌وشوی آدرنال، نسبت قلبی‌قفسه‌ای)، خروجی DICOM بی‌نام، شماره‌گذاری ستون فقرات و هیستوگرام ناحیه
 - **نیم‌رخ، نشانگر سه‌بعدی، منحنی‌ها:** نیم‌رخ در امتداد خط‌کش، نشانگر سه‌بعدی در شبکه (خانه‌های یک چارچوب مرجع به همان نقطه می‌روند)، منحنی زمان-شدت MRI دینامیک (نوع I/II/III)، نسبت چربی Dixon، MIP سه‌بعدی چرخان، محاسبه‌گرهای چگالی PSA، ACR TI-RADS و بوسنیاک ۲۰۱۹
 
-**PET**
+#### PET
 
 - هم‌جوشی PET/CT با هم‌ترازی دستی. SUV (SUVbw)، SUVmax، MTV و TLG
 
-**پرتودرمانی**
+#### پرتودرمانی
 
 - **V.9 · QA فیلم (توموتراپی)**: آزمون‌های فیلم TG-148 از اسکن TIFF تحلیل می‌شوند: مسطح بودن پرتو و چرخش فک (Beam Planarity / Jaw Twist)، مرکز میدان در برابر تنظیم فک (Field Center vs Jaw Setting)، چرخش MLC و مرکز دوران (MLC Twist / Center of Rotation)، لیزر سقفی (Overhead Laser). قبول/رد با رواداری TG-148، کلیک نشانه روی فیلم (با چسبیدن خودکار و ذره‌بین)، گزارش شبیه RIT. اختلاف با RIT: ±0٫1 میلی‌متر در مسطح بودن پرتو و 0٫03-0٫06 میلی‌متر در MLC و مرکز میدان.
 - **پرتودرمانی V.8:** تحلیل گامای QA بیمار (اندازه‌گیری PTW VeriSoft .mcc ↔ RTDOSE، تطبیق خودکار، معیارهای قابل تنظیم، گزارش شبیه VeriSoft)، جمع دوز (CT یکسان و متفاوت، ثبت صلب خودکار، EQD2)، دکمهٔ DVH و دوز/حجم ساختار با کلیک روی منحنی، کمان‌های VMAT، نمایش سطح دوز نوشته‌شده، راهنمای استفادهٔ بخش به بخش
@@ -1194,7 +1122,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 - مقیاس‌های زاویه Varian و Elekta
 - **کیفیت طرح:** CI RTOG، CI Paddick، HI (ICRU 83) و GI Paddick در پنجرهٔ DVH؛ محاسبه‌گر EQD2/BED؛ FWHM، نیم‌سایهٔ ۲۰-۸۰٪ و تخت بودن در نیم‌رخ
 
-**کاربرد روزمره**
+#### کاربرد روزمره
 
 - ذخیره PNG، گزارش قابل چاپ، پنهان کردن نام بیماران، کپی تگ‌ها و جدول‌های DVH به‌صورت CSV
 - پس از نخستین بازدید بدون اینترنت کار می‌کند، خودکار به‌روز می‌شود و به صفحه اصلی تلفن افزودنی است
@@ -1205,18 +1133,11 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 </div>
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="ساختارهای پرتودرمانی، دوز و جهت میدان‌ها در سه نما">
-  <img src="docs/images/pet_en.png" width="49%" alt="هم‌جوشی PET/CT و اندازه‌گیری کره: SUVmax، MTV و TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="ابزارهای رادیولوژی: RECIST، زاویه، کاب و یادداشت">
-  <img src="docs/images/dvh_en.png" width="49%" alt="مقایسه DVH دو طرح و محدودیت‌های دوز">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="چیدمان شبکه‌ای چند سری">
-  <img src="docs/images/mobile_en.png" width="24%" alt="نمای تلفن">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="ساختارهای پرتودرمانی، دوز و جهت میدان‌ها در سه نما"><br><sub>ساختارهای پرتودرمانی، دوز و جهت میدان‌ها در سه نما</sub> | <img src="docs/images/pet_en.png" width="100%" alt="هم‌جوشی PET/CT و اندازه‌گیری کره: SUVmax، MTV و TLG"><br><sub>هم‌جوشی PET/CT و اندازه‌گیری کره: SUVmax، MTV و TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="ابزارهای رادیولوژی: RECIST، زاویه، کاب و یادداشت"><br><sub>ابزارهای رادیولوژی: RECIST، زاویه، کاب و یادداشت</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="مقایسه DVH دو طرح و محدودیت‌های دوز"><br><sub>مقایسه DVH دو طرح و محدودیت‌های دوز</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="چیدمان شبکه‌ای چند سری"><br><sub>چیدمان شبکه‌ای چند سری</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="نمای تلفن"><br><sub>نمای تلفن</sub> |
 
 <div dir="rtl">
 
@@ -1247,19 +1168,16 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 </div>
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="ko"></a>
 
-## 한국어 · DICOM 뷰어
-
-**브라우저에서 실행되는 DICOM 뷰어. 무료 오픈 소스입니다.**
+<details>
+<summary><b>한국어 · DICOM 뷰어</b> — 브라우저에서 실행되는 DICOM 뷰어. 무료 오픈 소스입니다.</summary>
 
 CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
-**[⬇️ 다운로드 (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ 다운로드 (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.
 
@@ -1274,24 +1192,24 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 ### 기능
 
-**표시**
+#### 표시
 
 - CT, MR, X선, PET, RT DICOM 파일. ZIP, 7z, RAR, tar.gz, 폴더에서 불러오기. JPEG, JPEG-LS, JPEG 2000 압축 영상
 - 축상, 관상, 시상 단면 동시 표시(MPR). 1×1부터 6×6까지의 격자 배치와 썸네일이 있는 시리즈 패널
 - 창 사전 설정, 확대, 이동, 반전, 위치선, 단면 동기화, 시네 및 슬랩(평균, MIP, MinIP)
 
-**측정과 영상의학**
+#### 측정과 영상의학
 
 - 자, 마커, 타원 및 구 측정(평균, 표준편차, 최소, 최대, 면적, 체적)
 - 영상의학 도구: 회전과 반전, 각도와 Cobb 각, RECIST 병변 추적, 화살표 메모, 돋보기, 한 번 클릭으로 병변 체적(3D 영역 확장), 사선 단면
 - 더 보기 메뉴: CT 창 단축키, 감산 영상, 보정, 주요 영상, 이전 검사와 비교, 계산기(Fleischner, Lung-RADS, 부신 세척률, 심흉곽비), 익명화 DICOM 내보내기, 척추 번호 매기기, 영역 히스토그램
 - **프로파일, 3D 커서, 곡선:** 자를 따라 그리는 프로파일 그래프, 격자의 3D 커서(같은 기준 좌표계의 칸이 같은 점으로 이동), 동적 MR 시간-신호강도 곡선(유형 I/II/III), Dixon 지방 분율, 회전 3D MIP, PSA 밀도·ACR TI-RADS·Bosniak 2019 계산기
 
-**PET**
+#### PET
 
 - 수동 정렬이 가능한 PET/CT 융합. SUV(SUVbw), SUVmax, MTV, TLG
 
-**방사선치료**
+#### 방사선치료
 
 - **V.9 · 필름 QA (토모테라피)**: TIFF 스캔으로 TG-148 필름 테스트를 분석합니다: 빔 평면성과 조 비틀림(Beam Planarity / Jaw Twist), 조 설정별 조사야 중심(Field Center vs Jaw Setting), MLC 비틀림과 회전 중심(MLC Twist / Center of Rotation), 천장 레이저(Overhead Laser). TG-148 허용 오차로 통과/불합격, 필름 위 표시 클릭(자동 맞춤과 돋보기), RIT와 비슷한 보고서. RIT 대비 차이는 빔 평면성 ±0.1 mm, MLC와 조사야 중심 0.03-0.06 mm.
 - **V.8 방사선치료:** 환자 QA 감마 분석(PTW VeriSoft .mcc 측정 ↔ RTDOSE, 자동 정렬, 조정 가능한 기준, VeriSoft와 비슷한 보고서), 선량 합산(같은/다른 CT, 자동 강체 정합, EQD2), DVH 버튼과 곡선 클릭 시 구조물 선량/체적, VMAT 아크, 입력한 선량 수준 표시, 장별 사용 설명서
@@ -1301,7 +1219,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 - Varian 및 Elekta 각도 눈금
 - **계획 품질:** DVH 창의 CI RTOG, CI Paddick, HI(ICRU 83), GI Paddick, EQD2/BED 계산기, 프로파일의 FWHM·20-80% 반음영·평탄도
 
-**일상 사용**
+#### 일상 사용
 
 - PNG 저장, 인쇄용 보고서, 환자 이름 숨기기, 태그와 DVH 표의 CSV 복사
 - 처음 연 후에는 오프라인으로 작동하고, 자동으로 업데이트되며, 휴대전화 홈 화면에 추가할 수 있습니다
@@ -1310,18 +1228,11 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 ### 스크린샷
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="세 단면의 RT 구조, 선량 및 빔 방향">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/CT 융합과 구 측정: SUVmax, MTV, TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="영상의학 도구: RECIST, 각도, Cobb, 메모">
-  <img src="docs/images/dvh_en.png" width="49%" alt="두 계획의 DVH 비교와 선량 제한">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="여러 시리즈의 격자 배치">
-  <img src="docs/images/mobile_en.png" width="24%" alt="휴대전화 화면">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="세 단면의 RT 구조, 선량 및 빔 방향"><br><sub>세 단면의 RT 구조, 선량 및 빔 방향</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/CT 융합과 구 측정: SUVmax, MTV, TLG"><br><sub>PET/CT 융합과 구 측정: SUVmax, MTV, TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="영상의학 도구: RECIST, 각도, Cobb, 메모"><br><sub>영상의학 도구: RECIST, 각도, Cobb, 메모</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="두 계획의 DVH 비교와 선량 제한"><br><sub>두 계획의 DVH 비교와 선량 제한</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="여러 시리즈의 격자 배치"><br><sub>여러 시리즈의 격자 배치</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="휴대전화 화면"><br><sub>휴대전화 화면</sub> |
 
 <sub>영상은 프로그램과 함께 만든 합성 테스트 데이터이며 실제 환자 데이터는 표시하지 않습니다.</sub>
 
@@ -1348,19 +1259,16 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 문의 및 의견: yemlihaenestutenwork@gmail.com  
 **의학물리학자 Yemliha Enes Tüten이 개발했습니다.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="it"></a>
 
-## Italiano · Visualizzatore DICOM
-
-**Un visualizzatore DICOM che funziona nel browser. Gratuito e open source.**
+<details>
+<summary><b>Italiano · Visualizzatore DICOM</b> — Un visualizzatore DICOM che funziona nel browser. Gratuito e open source.</summary>
 
 Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
-**[⬇️ Scarica (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Scarica (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -1375,24 +1283,24 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 ### Funzionalità
 
-**Visualizzazione**
+#### Visualizzazione
 
 - File DICOM di TC, RM, radiografia, PET e RT. Caricamento da ZIP, 7z, RAR, tar.gz e cartelle. Immagini compresse JPEG, JPEG-LS e JPEG 2000
 - Piani assiale, coronale e sagittale contemporaneamente (MPR). Griglie da 1×1 a 6×6 e pannello delle serie con miniature
 - Preimpostazioni di finestra, zoom, spostamento, inversione, linee di riferimento, sincronizzazione degli strati, cine e strato spesso (Media, MIP, MinIP)
 
-**Misura e radiologia**
+#### Misura e radiologia
 
 - Righello, marcatori e misure con ellisse e sfera (media, deviazione standard, minimo, massimo, area, volume)
 - Strumenti di radiologia: rotazione e riflessione, angolo e angolo di Cobb, follow-up delle lesioni RECIST, frecce con note, lente, volume della lesione con un clic (region growing 3D), strati obliqui
 - Menu Altro: scorciatoie finestra TC, immagine di sottrazione, calibrazione, immagini chiave, confronto con esame precedente, calcolatori (Fleischner, Lung-RADS, washout surrenalico, indice cardiotoracico), esportazione DICOM anonimizzato, numerazione della colonna e istogrammi di regione
 - **Profilo, cursore 3D, curve:** profilo lungo un righello, cursore 3D nella griglia (le celle dello stesso sistema di riferimento vanno allo stesso punto), curva tempo-intensità della RM dinamica (tipo I/II/III), frazione grassa Dixon, MIP 3D rotante, calcolatori di densità del PSA, ACR TI-RADS e Bosniak 2019
 
-**PET**
+#### PET
 
 - Fusione PET/TC con allineamento manuale. SUV (SUVbw), SUVmax, MTV e TLG
 
-**Radioterapia**
+#### Radioterapia
 
 - **V.9 · QA con pellicola (TomoTherapy)**: i test TG-148 vengono analizzati da una scansione TIFF: planarità del fascio e torsione delle ganasce (Beam Planarity / Jaw Twist), centro del campo vs impostazione ganasce (Field Center vs Jaw Setting), torsione MLC e centro di rotazione (MLC Twist / Center of Rotation), laser a soffitto (Overhead Laser). Superato/non superato secondo TG-148, segni con clic sulla pellicola (con aggancio e lente), report simile a RIT. Differenza da RIT: ±0,1 mm per la planarità, 0,03-0,06 mm per MLC e centro del campo.
 - **V.8 radioterapia:** analisi gamma della QA paziente (misura PTW VeriSoft .mcc ↔ RTDOSE, allineamento automatico, criteri regolabili, report simile a VeriSoft), somma di dose (stessa TC e TC diverse, registrazione rigida automatica, EQD2), pulsante DVH e dose/volume della struttura con clic sulla curva, archi VMAT, visualizzazione di un livello di dose digitato, guida all'uso per sezioni
@@ -1402,7 +1310,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 - Scale angolari Varian ed Elekta
 - **Qualità del piano:** CI RTOG, CI Paddick, HI (ICRU 83) e GI Paddick nella finestra DVH; calcolatore EQD2/BED; FWHM, penombra 20-80% e planarità nei profili
 
-**Uso quotidiano**
+#### Uso quotidiano
 
 - Esportazione PNG, referto stampabile, occultamento dei nomi dei pazienti, copia di tag e tabelle DVH in formato CSV
 - Funziona offline dopo la prima visita, si aggiorna automaticamente e può essere aggiunto alla schermata iniziale del telefono
@@ -1411,18 +1319,11 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 ### Schermate
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="Strutture RT, dose e direzioni dei fasci nei tre piani">
-  <img src="docs/images/pet_en.png" width="49%" alt="Fusione PET/TC con misura nella sfera: SUVmax, MTV e TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Strumenti di radiologia: RECIST, angolo, Cobb e nota">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Confronto DVH di due piani e vincoli di dose">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Griglia con più serie">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Visualizzazione su telefono">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="Strutture RT, dose e direzioni dei fasci nei tre piani"><br><sub>Strutture RT, dose e direzioni dei fasci nei tre piani</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Fusione PET/TC con misura nella sfera: SUVmax, MTV e TLG"><br><sub>Fusione PET/TC con misura nella sfera: SUVmax, MTV e TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Strumenti di radiologia: RECIST, angolo, Cobb e nota"><br><sub>Strumenti di radiologia: RECIST, angolo, Cobb e nota</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Confronto DVH di due piani e vincoli di dose"><br><sub>Confronto DVH di due piani e vincoli di dose</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Griglia con più serie"><br><sub>Griglia con più serie</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Visualizzazione su telefono"><br><sub>Visualizzazione su telefono</sub> |
 
 <sub>Le immagini provengono da dati di prova sintetici creati con il programma; non sono mostrati dati reali di pazienti.</sub>
 
@@ -1449,19 +1350,16 @@ Distribuito con [Licenza MIT](LICENSE). Il decodificatore JPEG 2000 proviene da 
 Contatti e segnalazioni: yemlihaenestutenwork@gmail.com  
 **Sviluppato dal fisico medico Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="pl"></a>
 
-## Polski · Przeglądarka DICOM
-
-**Przeglądarka DICOM działająca w przeglądarce internetowej. Bezpłatna i otwartoźródłowa.**
+<details>
+<summary><b>Polski · Przeglądarka DICOM</b> — Przeglądarka DICOM działająca w przeglądarce internetowej. Bezpłatna i otwartoźródłowa.</summary>
 
 Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
-**[⬇️ Pobierz (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Pobierz (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.
 
@@ -1476,24 +1374,24 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 ### Funkcje
 
-**Wyświetlanie**
+#### Wyświetlanie
 
 - Pliki DICOM z TK, MR, radiografii, PET i RT. Wczytywanie z ZIP, 7z, RAR, tar.gz i folderów. Obrazy skompresowane JPEG, JPEG-LS i JPEG 2000
 - Płaszczyzny osiowa, czołowa i strzałkowa jednocześnie (MPR). Siatki od 1×1 do 6×6 i panel serii z miniaturami
 - Gotowe ustawienia okna, powiększanie, przesuwanie, odwracanie, linie lokalizacyjne, synchronizacja warstw, tryb cine i gruba warstwa (Średnia, MIP, MinIP)
 
-**Pomiary i radiologia**
+#### Pomiary i radiologia
 
 - Linijka, znaczniki oraz pomiary elipsą i kulą (średnia, odchylenie standardowe, minimum, maksimum, pole, objętość)
 - Narzędzia radiologiczne: obrót i odbicie, kąt i kąt Cobba, obserwacja zmian według RECIST, strzałki z notatkami, lupa, objętość zmiany jednym kliknięciem (rozrost obszaru 3D), warstwy skośne
 - Menu Więcej: skróty okna TK, obraz subtrakcyjny, kalibracja, obrazy kluczowe, porównanie z poprzednim badaniem, kalkulatory (Fleischner, Lung-RADS, wypłukiwanie nadnercza, wskaźnik sercowo-płucny), eksport zanonimizowanego DICOM, numeracja kręgosłupa i histogramy obszaru
 - **Profil, kursor 3D, krzywe:** profil wzdłuż linijki, kursor 3D w siatce (pola tego samego układu odniesienia przechodzą do tego samego punktu), krzywa czas-intensywność dynamicznego MR (typ I/II/III), udział tłuszczu Dixon, obrotowy MIP 3D, kalkulatory gęstości PSA, ACR TI-RADS i Bosniak 2019
 
-**PET**
+#### PET
 
 - Fuzja PET/TK z ręcznym dopasowaniem. SUV (SUVbw), SUVmax, MTV i TLG
 
-**Radioterapia**
+#### Radioterapia
 
 - **V.9 · QA filmowe (TomoTherapy)**: testy filmowe TG-148 są analizowane ze skanu TIFF: płaskość wiązki i skręt szczęk (Beam Planarity / Jaw Twist), środek pola a ustawienie szczęk (Field Center vs Jaw Setting), skręt MLC i środek obrotu (MLC Twist / Center of Rotation), laser sufitowy (Overhead Laser). Zaliczone/niezaliczone wg tolerancji TG-148, znaczniki klikane na filmie (z przyciąganiem i lupą), raport podobny do RIT. Różnica względem RIT: ±0,1 mm dla płaskości, 0,03-0,06 mm dla MLC i środka pola.
 - **V.8 radioterapia:** analiza gamma QA pacjenta (pomiar PTW VeriSoft .mcc ↔ RTDOSE, automatyczne dopasowanie, ustawiane kryteria, raport podobny do VeriSoft), sumowanie dawek (ta sama i różne TK, automatyczna rejestracja sztywna, EQD2), przycisk DVH i dawka/objętość struktury po kliknięciu krzywej, łuki VMAT, pokazanie wpisanego poziomu dawki, instrukcja obsługi w rozdziałach
@@ -1503,7 +1401,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 - Skale kątów Varian i Elekta
 - **Jakość planu:** CI RTOG, CI Paddick, HI (ICRU 83) i GI Paddick w oknie DVH; kalkulator EQD2/BED; FWHM, półcień 20-80% i płaskość na profilach
 
-**Codzienne użycie**
+#### Codzienne użycie
 
 - Zapis do PNG, raport do druku, ukrywanie nazwisk pacjentów, kopiowanie tagów i tabel DVH jako CSV
 - Działa offline po pierwszym otwarciu, aktualizuje się samoczynnie i można ją dodać do ekranu głównego telefonu
@@ -1512,18 +1410,11 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 ### Zrzuty ekranu
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="Struktury RT, dawka i kierunki wiązek w trzech płaszczyznach">
-  <img src="docs/images/pet_en.png" width="49%" alt="Fuzja PET/TK z pomiarem kulą: SUVmax, MTV i TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Narzędzia radiologiczne: RECIST, kąt, Cobb i notatka">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Porównanie DVH dwóch planów i ograniczenia dawki">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Siatka z kilkoma seriami">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Widok na telefonie">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="Struktury RT, dawka i kierunki wiązek w trzech płaszczyznach"><br><sub>Struktury RT, dawka i kierunki wiązek w trzech płaszczyznach</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Fuzja PET/TK z pomiarem kulą: SUVmax, MTV i TLG"><br><sub>Fuzja PET/TK z pomiarem kulą: SUVmax, MTV i TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Narzędzia radiologiczne: RECIST, kąt, Cobb i notatka"><br><sub>Narzędzia radiologiczne: RECIST, kąt, Cobb i notatka</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Porównanie DVH dwóch planów i ograniczenia dawki"><br><sub>Porównanie DVH dwóch planów i ograniczenia dawki</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Siatka z kilkoma seriami"><br><sub>Siatka z kilkoma seriami</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Widok na telefonie"><br><sub>Widok na telefonie</sub> |
 
 <sub>Obrazy pochodzą z syntetycznych danych testowych utworzonych wraz z programem; nie pokazano prawdziwych danych pacjentów.</sub>
 
@@ -1550,19 +1441,16 @@ Udostępniono na [licencji MIT](LICENSE). Dekoder JPEG 2000 pochodzi z Mozilla p
 Kontakt i uwagi: yemlihaenestutenwork@gmail.com  
 **Autor: fizyk medyczny Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="uk"></a>
 
-## Українська · Переглядач DICOM
-
-**Переглядач DICOM, що працює в браузері. Безкоштовний і з відкритим кодом.**
+<details>
+<summary><b>Українська · Переглядач DICOM</b> — Переглядач DICOM, що працює в браузері. Безкоштовний і з відкритим кодом.</summary>
 
 Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
-**[⬇️ Завантажити (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Завантажити (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.
 
@@ -1577,24 +1465,24 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 ### Можливості
 
-**Перегляд**
+#### Перегляд
 
 - DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і RT. Завантаження з ZIP, 7z, RAR, tar.gz і папок. Стиснені зображення JPEG, JPEG-LS і JPEG 2000
 - Аксіальна, корональна й сагітальна площини одночасно (MPR). Сітки від 1×1 до 6×6 і панель серій з мініатюрами
 - Готові налаштування вікна, масштабування, зсув, інверсія, лінії локалізації, синхронізація зрізів, кінорежим і товстий зріз (Середнє, MIP, MinIP)
 
-**Вимірювання та радіологія**
+#### Вимірювання та радіологія
 
 - Лінійка, мітки, вимірювання еліпсом і сферою (середнє, стандартне відхилення, мінімум, максимум, площа, об'єм)
 - Інструменти для радіології: поворот і віддзеркалення, кут і кут Кобба, спостереження вогнищ за RECIST, стрілки з нотатками, лупа, об'єм вогнища одним клацанням (3D-нарощування ділянки), похилі зрізи
 - Меню «Ще»: клавіші вікон КТ, віднімання, калібрування, ключові зображення, порівняння з попереднім дослідженням, калькулятори (Fleischner, Lung-RADS, вимивання наднирника, кардіоторакальний індекс), експорт анонімного DICOM, нумерація хребта і гістограми ділянок
 - **Профіль, 3D-курсор, криві:** профіль уздовж лінійки, 3D-курсор у сітці (клітинки однієї системи координат переходять у ту саму точку), крива «час-інтенсивність» динамічної МРТ (тип I/II/III), частка жиру Dixon, обертова 3D MIP, калькулятори щільності ПСА, ACR TI-RADS і Bosniak 2019
 
-**ПЕТ**
+#### ПЕТ
 
 - Суміщення ПЕТ/КТ з ручним вирівнюванням. SUV (SUVbw), SUVmax, MTV і TLG
 
-**Променева терапія**
+#### Променева терапія
 
 - **V.9 · QA плівки (томотерапія)**: тести TG-148 аналізуються зі скану TIFF: площинність пучка та поворот шторок (Beam Planarity / Jaw Twist), центр поля та встановлення шторок (Field Center vs Jaw Setting), поворот MLC та центр обертання (MLC Twist / Center of Rotation), стельовий лазер (Overhead Laser). Пройдено/не пройдено за допусками TG-148, мітки клацанням по плівці (з прив'язкою та лупою), звіт як у RIT. Відмінність від RIT: ±0,1 мм для площинності, 0,03-0,06 мм для MLC і центру поля.
 - **Променева терапія V.8:** гамма-аналіз QA пацієнта (вимірювання PTW VeriSoft .mcc ↔ RTDOSE, автосуміщення, налаштовувані критерії, звіт як у VeriSoft), сумування доз (та сама й різні КТ, автоматична жорстка реєстрація, EQD2), кнопка DVH і доза/об'єм структури клацанням на кривій, VMAT-дуги, показ введеного рівня дози, посібник за розділами
@@ -1604,7 +1492,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 - Шкали кутів Varian та Elekta
 - **Якість плану:** CI RTOG, CI Paddick, HI (ICRU 83) і GI Paddick у вікні DVH; калькулятор EQD2/BED; FWHM, півтінь 20-80% і площинність на профілях
 
-**Щоденне використання**
+#### Щоденне використання
 
 - Збереження в PNG, звіт для друку, приховування імен пацієнтів, копіювання тегів і таблиць DVH у CSV
 - Працює без інтернету після першого відкриття, оновлюється самостійно й додається на головний екран телефона
@@ -1613,18 +1501,11 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 ### Знімки екрана
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="RT-структури, доза й напрямки пучків у трьох площинах">
-  <img src="docs/images/pet_en.png" width="49%" alt="Суміщення ПЕТ/КТ і вимірювання сферою: SUVmax, MTV і TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Інструменти для радіології: RECIST, кут, Кобб і нотатка">
-  <img src="docs/images/dvh_en.png" width="49%" alt="Порівняння DVH двох планів і дозові обмеження">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Сітка з кількома серіями">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Вигляд на телефоні">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="RT-структури, доза й напрямки пучків у трьох площинах"><br><sub>RT-структури, доза й напрямки пучків у трьох площинах</sub> | <img src="docs/images/pet_en.png" width="100%" alt="Суміщення ПЕТ/КТ і вимірювання сферою: SUVmax, MTV і TLG"><br><sub>Суміщення ПЕТ/КТ і вимірювання сферою: SUVmax, MTV і TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Інструменти для радіології: RECIST, кут, Кобб і нотатка"><br><sub>Інструменти для радіології: RECIST, кут, Кобб і нотатка</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="Порівняння DVH двох планів і дозові обмеження"><br><sub>Порівняння DVH двох планів і дозові обмеження</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Сітка з кількома серіями"><br><sub>Сітка з кількома серіями</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Вигляд на телефоні"><br><sub>Вигляд на телефоні</sub> |
 
 <sub>Зображення отримано із синтетичних тестових даних, створених разом із програмою; реальні дані пацієнтів не показано.</sub>
 
@@ -1651,19 +1532,16 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 Контакти та відгуки: yemlihaenestutenwork@gmail.com  
 **Розробник: медичний фізик Yemliha Enes Tüten.**
 
-<p align="right"><a href="#top">↑</a></p>
-
----
+</details>
 
 <a id="az"></a>
 
-## Azərbaycanca · DICOM baxıcı
-
-**Brauzerdə işləyən DICOM baxıcı. Pulsuz və açıq mənbəli.**
+<details>
+<summary><b>Azərbaycanca · DICOM baxıcı</b> — Brauzerdə işləyən DICOM baxıcı. Pulsuz və açıq mənbəli.</summary>
 
 Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
-**[⬇️ Endir (HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**
+**[⬇️ Endir (V.9.0.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.
 
@@ -1678,24 +1556,24 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 ### İmkanlar
 
-**Görüntüləmə**
+#### Görüntüləmə
 
 - KT, MR, rentgen, PET və RT DICOM faylları. ZIP, 7z, RAR, tar.gz və qovluqdan yükləmə. Sıxılmış JPEG, JPEG-LS və JPEG 2000 şəkilləri
 - Aksial, koronal və sagittal kəsiklər birlikdə (MPR). 1×1-dən 6×6-ya qədər şəbəkə düzəni və kiçik şəkilli seriya paneli
 - Hazır pəncərə ayarları, böyütmə, sürüşdürmə, tərsinə çevirmə, lokalizator xətləri, kəsiklərin sinxronlaşdırılması, sine və qalın kəsik (Orta, MIP, MinIP)
 
-**Ölçmə və radiologiya**
+#### Ölçmə və radiologiya
 
 - Xətkeş, işarələr, ellips və kürə ölçməsi (orta, standart sapma, minimum, maksimum, sahə, həcm)
 - Radiologiya alətləri: döndərmə və əks etdirmə, bucaq və Cobb bucağı, RECIST ilə lezyaların izlənməsi, qeydli oxlar, böyüdücü, bir kliklə lezya həcmi (3D bölgə böyütmə), əyri kəsik
 - Digər menyusu: KT pəncərə qısayolları, çıxma şəkli, kalibrləmə, əsas şəkillər, əvvəlki müayinə ilə müqayisə, hesablayıcılar (Fleischner, Lung-RADS, böyrəküstü vəzi yuyulması, kardiotorakal nisbət), anonim DICOM ixracı, onurğa nömrələnməsi və bölgə histoqramı
 - **Profil, 3D kursor, əyrilər:** xətkeş boyunca profil qrafiki, şəbəkədə 3D kursor (eyni istinad sistemindəki xanalar eyni nöqtəyə keçir), dinamik MR zaman-intensivlik əyrisi (Tip I/II/III), Dixon yağ payı, fırlanan 3D MIP, PSA sıxlığı, ACR TI-RADS və Bosniak 2019 kalkulyatorları
 
-**PET**
+#### PET
 
 - Əl ilə uyğunlaşdırma ilə PET/KT füzyonu. SUV (SUVbw), SUVmax, MTV və TLG
 
-**Radioterapiya**
+#### Radioterapiya
 
 - **V.9 · Film QA (Tomoterapiya)**: TG-148 film testləri TIFF skanından təhlil olunur: şüa müstəviliyi və çənə burulması (Beam Planarity / Jaw Twist), sahə mərkəzi və çənə ayarı (Field Center vs Jaw Setting), MLC burulması və fırlanma mərkəzi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser). TG-148 tolerantlığı ilə keçdi/keçmədi, filmə klikləməklə işarə (yapışdırma və böyüdücü ilə), RIT-ə bənzər hesabat. RIT ilə fərq: şüa müstəviliyində ±0,1 mm, MLC və sahə mərkəzində 0,03-0,06 mm.
 - **V.8 radioterapiya:** xəstə QA qamma analizi (PTW VeriSoft .mcc ölçməsi ↔ RTDOSE, avtomatik uyğunlaşdırma, tənzimlənən meyarlar, VeriSoft-a bənzər hesabat), doza toplama (eyni və fərqli KT, avtomatik rigid füzyon, EQD2), DVH düyməsi və əyriyə kliklə strukturun doza/həcmi, VMAT qövsləri, yazılan doza səviyyəsini göstərmə, bölmə-bölmə istifadə təlimatı
@@ -1705,7 +1583,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 - Varian və Elekta bucaq şkalaları
 - **Plan keyfiyyəti:** DVH pəncərəsində CI RTOG, CI Paddick, HI (ICRU 83) və GI Paddick; EQD2/BED kalkulyatoru; profildə FWHM, 20-80% penumbra və yastılıq
 
-**Gündəlik istifadə**
+#### Gündəlik istifadə
 
 - PNG kimi yadda saxlama, çap üçün hesabat, xəstə adlarını gizlətmə, teqləri və DVH cədvəlini CSV kimi kopyalama
 - İlk açılışdan sonra internetsiz işləyir, özü yenilənir və telefonun əsas ekranına əlavə edilə bilər
@@ -1714,18 +1592,11 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 ### Ekran görüntüləri
 
-<p align="center">
-  <img src="docs/images/rt_en.png" width="49%" alt="Üç kəsikdə RT strukturları, doza və sahə istiqamətləri">
-  <img src="docs/images/pet_en.png" width="49%" alt="PET/KT füzyonu və kürə ölçməsi: SUVmax, MTV və TLG">
-</p>
-<p align="center">
-  <img src="docs/images/rad_en.png" width="49%" alt="Radiologiya alətləri: RECIST, bucaq, Cobb və qeyd">
-  <img src="docs/images/dvh_en.png" width="49%" alt="İki planın DVH müqayisəsi və doza məhdudiyyətləri">
-</p>
-<p align="center">
-  <img src="docs/images/grid_en.png" width="49%" alt="Bir neçə seriyanın şəbəkə düzəni">
-  <img src="docs/images/mobile_en.png" width="24%" alt="Telefon görünüşü">
-</p>
+| | |
+|:---:|:---:|
+| <img src="docs/images/rt_en.png" width="100%" alt="Üç kəsikdə RT strukturları, doza və sahə istiqamətləri"><br><sub>Üç kəsikdə RT strukturları, doza və sahə istiqamətləri</sub> | <img src="docs/images/pet_en.png" width="100%" alt="PET/KT füzyonu və kürə ölçməsi: SUVmax, MTV və TLG"><br><sub>PET/KT füzyonu və kürə ölçməsi: SUVmax, MTV və TLG</sub> |
+| <img src="docs/images/rad_en.png" width="100%" alt="Radiologiya alətləri: RECIST, bucaq, Cobb və qeyd"><br><sub>Radiologiya alətləri: RECIST, bucaq, Cobb və qeyd</sub> | <img src="docs/images/dvh_en.png" width="100%" alt="İki planın DVH müqayisəsi və doza məhdudiyyətləri"><br><sub>İki planın DVH müqayisəsi və doza məhdudiyyətləri</sub> |
+| <img src="docs/images/grid_en.png" width="100%" alt="Bir neçə seriyanın şəbəkə düzəni"><br><sub>Bir neçə seriyanın şəbəkə düzəni</sub> | <img src="docs/images/mobile_en.png" width="48%" alt="Telefon görünüşü"><br><sub>Telefon görünüşü</sub> |
 
 <sub>Şəkillər proqramla birlikdə yaradılmış süni test məlumatlarından götürülüb, real xəstə məlumatı göstərilmir.</sub>
 
@@ -1752,4 +1623,4 @@ Fayllar yalnız brauzerdə emal olunur və heç bir serverə göndərilmir. Hesa
 Əlaqə və rəy: yemlihaenestutenwork@gmail.com  
 **Tibbi fizik Yemliha Enes Tüten tərəfindən hazırlanıb.**
 
-<p align="right"><a href="#top">↑</a></p>
+</details>
