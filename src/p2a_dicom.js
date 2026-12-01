@@ -11,7 +11,7 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
 /* örtük VR'de dizi olduğu bilinen etiketler (RT ve PET için gerekenler) */
 const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -398,7 +398,14 @@ function parseRTPlan(tags){
   const ps=sq(tags,0x300A0180)[0];if(ps)plan.pos=(sv(ps,0x00185100,'HFS')||'HFS').toUpperCase();
   for(const d of sq(tags,0x300A0010)){const v=nv(d,0x300A0026);if(v!=null){plan.rx=v;break;}}
   const fg=sq(tags,0x300A0070)[0],mu=new Map();
-  if(fg){plan.fx=nv(fg,0x300A0078);sq(fg,0x300C0004).forEach(rb=>mu.set(sv(rb,0x300C0006),nv(rb,0x300A0086)));}
+  let fxDose=0;
+  if(fg){plan.fx=nv(fg,0x300A0078);sq(fg,0x300C0004).forEach(rb=>{mu.set(sv(rb,0x300C0006),nv(rb,0x300A0086));const bd=nv(rb,0x300A0084);if(bd>0)fxDose+=bd;});}
+  /* plan toplam dozu = alanların fraksiyon dozu (BeamDose) toplamı × fraksiyon sayısı. Reçete alanı bundan farklıysa
+     (ör. Eclipse'in fraksiyon dozunu yazması: 3 Gy / 10 fx, ya da kür ortasında değişen planda kürün toplamı: 30 Gy / 9 fx)
+     doz dosyasıyla tutarlı olan plan toplamı kullanılır; dosyadaki değer rxRaw'da saklanır. */
+  plan.fxDose=fxDose||null;
+  if(fxDose>0&&plan.fx>0){const tot=Math.round(fxDose*plan.fx*1000)/1000;
+    if(!(plan.rx>0)||Math.abs(plan.rx-tot)>0.02*tot){plan.rxRaw=plan.rx;plan.rx=tot;plan.rxFromBeams=true;}}
   sq(tags,0x300A00B0).forEach(b=>{
     const cps=sq(b,0x300A0111);
     const first=t=>{for(const c of cps){const v=nv(c,t);if(v!=null)return v;}return null;};

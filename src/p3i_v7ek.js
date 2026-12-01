@@ -102,10 +102,12 @@ function renderPlanIdx(){
   const rows=[];
   [[res,ds,res2?' (A)':''],[res2,ds2,' (B)']].forEach(([L,dset,tag])=>{if(!L||!dset)return;const D=ensureVol(dset);
     let piv=null,piv50=null;if(ref){piv=dosePIV(D,ref);piv50=dosePIV(D,ref*.5);}
-    L.filter(isT).forEach(x=>{const tvp=ref?tvPIV(D,x.r,ref):null;
+    /* yalnız bu dozun hedefleri: reçete dozunun en az yarısını alan (D50 ≥ %50 Rx); başka planların hedefleri gösterilmez */
+    L.filter(isT).filter(x=>!ref||x.D50>=0.5*ref).forEach(x=>{const tvp=ref?tvPIV(D,x.r,ref):null;
       rows.push([x.r.name+tag,x.cc.toFixed(2),ref?(piv/x.cc).toFixed(2):'–',ref&&piv>0?(tvp*tvp/(x.cc*piv)).toFixed(2):'–',hi(x)!=null?hi(x).toFixed(3):'–',ref&&piv>0?(piv50/piv).toFixed(2):'–']);});});
+  if(!rows.length){box.innerHTML='';return;}
   box.innerHTML=`<h3 class="dch"><span>${esc(TX('Plan kalite indeksleri'))}</span></h3><div class="tagwrap"><table class="dvhtbl"><tr>${[TX('Yapı'),TX('Hacim (cm³)'),'CI RTOG','CI Paddick','HI (ICRU 83)','GI Paddick'].map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${tblRows(rows)}</table></div>
-<p class="menuhint">${esc(TX('CI RTOG = PIV / TV · CI Paddick = TV_PIV² / (TV × PIV) · HI = (D2 − D98) / D50 · GI = PIV %50 / PIV %100. PIV: referans dozu alan hacim (doz ızgarasının tamamı).'))}${ref?'':' '+esc(TX('CI ve GI için RT sekmesinde referans doz girin.'))}</p>`;
+<p class="menuhint">${ref?esc(TX('Referans doz'))+': '+fmt(ref)+' Gy · ':''}${esc(TX('CI RTOG = PIV / TV · CI Paddick = TV_PIV² / (TV × PIV) · HI = (D2 − D98) / D50 · GI = PIV %50 / PIV %100. PIV: referans dozu alan hacim (doz ızgarasının tamamı).'))}${ref?' '+esc(TX('Yalnız referans dozun en az yarısını alan hedefler gösterilir; başka planların hedefleri listelenmez.')):' '+esc(TX('CI ve GI için RT sekmesinde referans doz girin.'))}</p>`;
 }
 
 /* --- 3) ızgarada 3B imleç: tıklanan nokta aynı referans çerçevesindeki tüm kutularda işaretlenir --- */

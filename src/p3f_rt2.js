@@ -38,7 +38,9 @@ function renderRT(){
   $('#doseMode').value=S.doseMode;
   if(has&&!(S.refDose>0)){const d=S.series[+$('#rtDoseSel').value];$('#refDose').placeholder=d&&d.vol?fmt(d.vol.hmax):'';}
   else $('#refDose').value=S.refDose>0?S.refDose:'';
-  if(!(S.refDose>0)){const p=S.rt.plans.find(x=>x.rx>0);if(p)$('#refDose').placeholder=fmt(p.rx);}
+  if(!(S.refDose>0)){const d=has?S.series[+$('#rtDoseSel').value]:null,pl=S.rt.plans;
+    const p=(d&&d.refPlan&&pl.find(x=>x.sop===d.refPlan&&x.rx>0))||(d&&d.vol&&d.vol.forUid&&pl.find(x=>x.forUid===d.vol.forUid&&x.rx>0))||pl.find(x=>x.rx>0);
+    if(p)$('#refDose').placeholder=fmt(p.rx);}
   const us=S.rt.sets.find(x=>x.user);
   ['interpBtn','delSliceBtn','undoPenBtn','delStBtn'].forEach(id=>$('#'+id).disabled=!(us&&S.rt.active));
   renderPlan();
@@ -193,7 +195,7 @@ function renderPlan(){
   if(!S.rt.plans.length){box.innerHTML='<p class="hint">'+esc(TX('RT plan (RTPLAN) dosyası yüklenmedi.'))+'</p>';$('#beamLbl').hidden=true;return;}
   $('#beamLbl').hidden=false;
   const f=v=>v==null?'–':fmt(v);
-  box.innerHTML=S.rt.plans.map(p=>`<p class="pl"><b>${esc(p.label)}</b>${p.name?' · '+esc(p.name):''} · ${esc(TX('Reçete'))}: ${p.rx!=null?fmt(p.rx)+' Gy':'–'} · ${esc(TX('Fraksiyon'))}: ${f(p.fx)} · ${esc(TX('Pozisyon'))}: ${esc(p.pos)}</p>
+  box.innerHTML=S.rt.plans.map(p=>`<p class="pl"><b>${esc(p.label)}</b>${p.name?' · '+esc(p.name):''} · ${esc(TX('Reçete'))}: ${p.rx!=null?fmt(p.rx)+' Gy':'–'}${p.rxFromBeams&&p.rxRaw!=null?` (${esc(TX('planda yazan'))} ${fmt(p.rxRaw)} Gy)`:''} · ${esc(TX('Fraksiyon'))}: ${f(p.fx)} · ${esc(TX('Pozisyon'))}: ${esc(p.pos)}</p>
 <div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Alan'))}</th><th>${esc(TX('Tür'))}</th><th>${esc(TX('Enerji'))}</th><th>${esc(TX('Gantri'))}</th><th>${esc(TX('Kolimatör'))}</th><th>${esc(TX('Masa'))}</th><th>MU</th></tr>
 ${p.beams.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.type||'')}${b.treat?' '+esc(b.treat):''}</td><td>${f(b.energy)}</td><td>${f(b.gantry)}${b.gantryEnd!=null&&b.gantryEnd!==b.gantry?' → '+f(b.gantryEnd)+(b.dir&&b.dir!=='NONE'?' '+esc(b.dir):''):''}</td><td>${f(b.coll)}</td><td>${f(b.couch)}</td><td>${b.mu!=null?b.mu.toFixed(1):'–'}</td></tr>`).join('')}</table></div>`).join('');
 }

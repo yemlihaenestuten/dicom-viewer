@@ -12,6 +12,9 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["planda yazan", "in plan", "im Plan", "계획서 표기", "プラン記載", "в плане"],
+ ["Yalnız referans dozun en az yarısını alan hedefler gösterilir; başka planların hedefleri listelenmez.", "Only targets receiving at least half of the reference dose are shown; targets of other plans are not listed.", "Es werden nur Zielvolumen gezeigt, die mindestens die Hälfte der Referenzdosis erhalten; Ziele anderer Pläne werden nicht aufgeführt.", "기준 선량의 절반 이상을 받는 표적만 표시하며 다른 계획의 표적은 나열하지 않습니다.", "基準線量の半分以上を受ける標的のみ表示し、他のプランの標的は表示しません。", "Показаны только мишени, получающие не менее половины опорной дозы; мишени других планов не выводятся."],
+
  ["Bir yapının eğrisine tıklayın; basılı tutup sürükleyince o yapının değerleri eğri boyunca gösterilir.", "Click a structure's curve; hold and drag to follow that structure's values along the curve.", "Auf die Kurve einer Struktur klicken; mit gedrückter Taste ziehen, um ihre Werte entlang der Kurve zu sehen.", "구조물 곡선을 클릭하고 누른 채 끌면 그 구조물의 값이 곡선을 따라 표시됩니다.", "構造の曲線をクリックし、押したままドラッグすると曲線に沿ってその構造の値が表示されます。", "Щёлкните кривую структуры; удерживая кнопку и перемещая мышь, смотрите её значения вдоль кривой."],
 
  ["Yapı setleri", "Structure sets", "Struktursets", "구조물 세트", "構造セット", "Наборы структур"],
