@@ -363,4 +363,25 @@ const V9_N={
 "hi": "<b>V.9: फ़िल्म QA (टोमोथेरेपी)</b>: TIFF स्कैन से TG-148 फ़िल्म परीक्षणों का विश्लेषण: बीम समतलता और जॉ ट्विस्ट (Beam Planarity / Jaw Twist), फ़ील्ड केंद्र बनाम जॉ सेटिंग (Field Center vs Jaw Setting), MLC ट्विस्ट और घूर्णन केंद्र (MLC Twist / Center of Rotation), ओवरहेड लेज़र (Overhead Laser)। TG-148 सहनशीलता से उत्तीर्ण/अनुत्तीर्ण, फ़िल्म पर क्लिक से चिह्न (स्नैप और आवर्धक के साथ), RIT जैसी रिपोर्ट। RIT से अंतर: बीम समतलता में ±0.1 mm, MLC और फ़ील्ड केंद्र में 0.03-0.06 mm।"
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V9_N[l]||V9_N.en));
+/* V.9.1 */
+const V91_N={
+"tr": "<b>V.9.1</b>: DVH penceresinde yapıları tek tek ve yapı setlerini topluca açıp kapatma (ör. yalnız Lung_L, Lung_R ve Kidney_R'ye bakmak için), <b>Tümünü göster / gizle</b>.",
+"en": "<b>V.9.1</b>: in the DVH window structures can be switched one by one and structure sets as a whole (e.g. to look only at Lung_L, Lung_R and Kidney_R), with <b>Show all / Hide all</b>.",
+"de": "<b>V.9.1</b>: Im DVH-Fenster lassen sich Strukturen einzeln und Struktursets als Ganzes ein- und ausblenden (z. B. nur Lung_L, Lung_R und Kidney_R), mit <b>Alle anzeigen / ausblenden</b>.",
+"ko": "<b>V.9.1</b>: DVH 창에서 구조물을 하나씩, 구조물 세트를 한꺼번에 켜고 끌 수 있습니다(예: Lung_L, Lung_R, Kidney_R만 보기). <b>모두 보기 / 숨기기</b>.",
+"ja": "<b>V.9.1</b>: DVH ウィンドウで構造を 1 つずつ、構造セットをまとめて表示/非表示にできます（例: Lung_L、Lung_R、Kidney_R だけを見る）。<b>すべて表示 / 非表示</b>。",
+"ru": "<b>V.9.1</b>: в окне DVH структуры включаются по одной, а наборы структур — целиком (например, только Lung_L, Lung_R и Kidney_R), кнопки <b>Показать все / Скрыть все</b>.",
+"es": "<b>V.9.1</b>: en la ventana DVH las estructuras se activan una a una y los conjuntos de estructuras en bloque (p. ej. ver solo Lung_L, Lung_R y Kidney_R), con <b>Mostrar todo / Ocultar todo</b>.",
+"fr": "<b>V.9.1</b> : dans la fenêtre DVH, les structures s'affichent une à une et les jeux de structures en bloc (p. ex. voir seulement Lung_L, Lung_R et Kidney_R), avec <b>Tout afficher / Tout masquer</b>.",
+"pt": "<b>V.9.1</b>: na janela DVH as estruturas ligam-se uma a uma e os conjuntos de estruturas em bloco (p. ex. ver só Lung_L, Lung_R e Kidney_R), com <b>Mostrar tudo / Ocultar tudo</b>.",
+"it": "<b>V.9.1</b>: nella finestra DVH le strutture si attivano una per una e i set di strutture in blocco (es. vedere solo Lung_L, Lung_R e Kidney_R), con <b>Mostra tutto / Nascondi tutto</b>.",
+"zh": "<b>V.9.1</b>：在 DVH 窗口中可逐个开关结构，也可整体开关结构集（例如只看 Lung_L、Lung_R 和 Kidney_R），并有<b>全部显示 / 全部隐藏</b>。",
+"ar": "<b>V.9.1</b>: في نافذة DVH تُشغَّل البنى واحدة واحدة ومجموعات البنى دفعة واحدة (مثلًا عرض Lung_L وLung_R وKidney_R فقط)، مع <b>إظهار الكل / إخفاء الكل</b>.",
+"fa": "<b>V.9.1</b>: در پنجرهٔ DVH ساختارها یکی‌یکی و مجموعه‌های ساختار یکجا روشن و خاموش می‌شوند (مثلاً فقط Lung_L، Lung_R و Kidney_R)، با <b>نمایش همه / پنهان کردن همه</b>.",
+"az": "<b>V.9.1</b>: DVH pəncərəsində strukturları bir-bir, struktur setlərini isə birlikdə açıb bağlamaq olur (məs. yalnız Lung_L, Lung_R və Kidney_R), <b>Hamısını göstər / gizlət</b>.",
+"uk": "<b>V.9.1</b>: у вікні DVH структури вмикаються по одній, а набори структур — цілком (наприклад, лише Lung_L, Lung_R і Kidney_R), кнопки <b>Показати всі / Сховати всі</b>.",
+"pl": "<b>V.9.1</b>: w oknie DVH struktury włącza się pojedynczo, a zestawy struktur w całości (np. tylko Lung_L, Lung_R i Kidney_R), przyciski <b>Pokaż wszystkie / Ukryj wszystkie</b>.",
+"hi": "<b>V.9.1</b>: DVH विंडो में संरचनाएँ एक-एक करके और संरचना सेट एक साथ चालू/बंद होते हैं (जैसे केवल Lung_L, Lung_R और Kidney_R देखना), <b>सभी दिखाएँ / सभी छिपाएँ</b> के साथ।"
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V91_N[l]||V91_N.en));
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});

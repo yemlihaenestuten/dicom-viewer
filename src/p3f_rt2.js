@@ -281,8 +281,12 @@ async function computeDVH(){
   if(s2!==''&&s2!==si){ds2=S.series[+s2];setStatus(`DVH hesaplanıyor: ${ds2.desc||'RTDOSE'}`);await tick();res2=dvhFor(ensureVol(ds2),rois,2000,ref);}
   showDVH(res,ds,ref,res2,ds2);setStatus(`DVH hazır: ${res.length} yapı.`);
 }
+/* DVH'de gizlenen yapılar (yapı nesnesi); pencere kapanıp açılsa da korunur */
+const dvhHide=new Set();
 function showDVH(res,ds,ref,res2,ds2,pick){
+  if(pick&&dvhHide.has(pick.x.r))pick=null;
   dvhRes={res,ref,res2,ds,ds2,pick:pick||null};
+  const vis=x=>!dvhHide.has(x.r);
   const cv=$('#dvhCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,L=56,B=40,R=14,T=14;
   const xmax=Math.max(...res.map(x=>x.max),...(res2||[]).map(x=>x.max),ref||0)*1.05||1;
   ctx.fillStyle='#05080a';ctx.fillRect(0,0,W,H);ctx.strokeStyle='#26313a';ctx.fillStyle='#9aa7b2';ctx.font='12px sans-serif';ctx.lineWidth=1;
@@ -294,19 +298,32 @@ function showDVH(res,ds,ref,res2,ds2,pick){
   if(ref){const x=L+(W-L-R)*ref/xmax;ctx.strokeStyle='#ffffff55';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,H-B);ctx.stroke();ctx.setLineDash([]);}
   const curve=(x,dash)=>{ctx.strokeStyle=x.r.css;ctx.lineWidth=2;ctx.setLineDash(dash?[6,4]:[]);ctx.beginPath();
     for(let b=0;b<x.cum.length;b++){const d=(b+.5)*x.bw;if(d>xmax)break;const X=L+(W-L-R)*d/xmax,Y=T+(H-T-B)*(1-x.cum[b]/100);b?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();ctx.setLineDash([]);};
-  res.forEach(x=>curve(x,false));(res2||[]).forEach(x=>curve(x,true));
+  res.filter(vis).forEach(x=>curve(x,false));(res2||[]).filter(vis).forEach(x=>curve(x,true));
   ctx.fillStyle='#5c6b77';ctx.font='11px sans-serif';ctx.textAlign='right';ctx.fillText(signTx(),W-R-4,T+12);
   dvhRes.geo={L,B,R,T,W,H,xmax};if(pick)dvhPickDraw(ctx,pick);
   if(res2){ctx.fillStyle='#9aa7b2';ctx.fillText(`— A: ${ds.desc||'RTDOSE'}   - - B: ${ds2.desc||'RTDOSE'}`,W-R-4,T+28);}
   ctx.textAlign='left';
   const hd=['Yapı','Hacim (cm³)','Dmin','Dort','Dmaks','D98','D95','D50','D2'].map(TX);if(ref)hd.push(`V95% (${fmt(ref*.95)} Gy)`,`V100% (${fmt(ref)} Gy)`);
-  const row=(x,tag)=>`<tr><td><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${x.r.css}"></span>${esc(x.r.name)}${tag}</td><td>${x.cc.toFixed(2)}</td>${[x.min,x.mean,x.max,x.D98,x.D95,x.D50,x.D2].map(v=>`<td>${v.toFixed(2)}</td>`).join('')}${ref?`<td>${x.V95.toFixed(1)}%</td><td>${x.V100.toFixed(1)}%</td>`:''}</tr>`;
+  const sets=S.rt.sets.filter(st=>st.rois.some(r=>res.some(x=>x.r===r))),setNo=x=>{const i=sets.findIndex(st=>st.rois.includes(x.r));return sets.length>1&&i>=0?` <span class="menuhint">S${i+1}</span>`:'';};
+  const row=(x,tag)=>`<tr class="${vis(x)?'':'dvhoff'}"><td><input type="checkbox" data-dvh="${res.indexOf(x)>=0?res.indexOf(x):res.findIndex(z=>z.r===x.r)}" ${vis(x)?'checked':''} title="${esc(TX('Eğriyi göster ya da gizle'))}"><span class="sw" style="display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:${x.r.css}"></span>${esc(x.r.name)}${tag}${setNo(x)}</td><td>${x.cc.toFixed(2)}</td>${[x.min,x.mean,x.max,x.D98,x.D95,x.D50,x.D2].map(v=>`<td>${v.toFixed(2)}</td>`).join('')}${ref?`<td>${x.V95.toFixed(1)}%</td><td>${x.V100.toFixed(1)}%</td>`:''}</tr>`;
   let rows='';res.forEach(x=>{rows+=row(x,res2?' (A)':'');const y=res2&&res2.find(z=>z.r===x.r);if(y)rows+=row(y,' (B)');});
   $('#dvhTbl').innerHTML='<tr>'+hd.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'+rows;
+  /* yapı setleri: her set için onay kutusu (kısmi seçimde ara durum) ve tümünü göster/gizle */
+  const redraw=()=>showDVH(res,ds,ref,res2,ds2,dvhRes&&dvhRes.pick);
+  const box=$('#dvhSets');
+  box.innerHTML=`<b>${esc(TX('Yapı setleri'))}:</b>`+sets.map((st,i)=>{const rr=res.filter(x=>st.rois.includes(x.r)),on=rr.filter(vis).length;
+    return `<label><input type="checkbox" data-dset="${i}" ${on?'checked':''} ${on&&on<rr.length?'data-part="1"':''}> ${sets.length>1?'S'+(i+1)+': ':''}${esc(typeof stLabel==='function'?stLabel(st):(st.desc||st.label||'RTSTRUCT'))} (${on}/${rr.length})</label>`;}).join('')
+    +`<button class="btn" type="button" id="dvhAllOn">${esc(TX('Tümünü göster'))}</button><button class="btn" type="button" id="dvhAllOff">${esc(TX('Tümünü gizle'))}</button>`;
+  box.querySelectorAll('[data-part]').forEach(c=>c.indeterminate=true);
+  box.querySelectorAll('[data-dset]').forEach(c=>c.onchange=()=>{const st=sets[+c.dataset.dset];res.forEach(x=>{if(st.rois.includes(x.r)){if(c.checked)dvhHide.delete(x.r);else dvhHide.add(x.r);}});redraw();});
+  box.querySelector('#dvhAllOn').onclick=()=>{res.forEach(x=>dvhHide.delete(x.r));redraw();};
+  box.querySelector('#dvhAllOff').onclick=()=>{res.forEach(x=>dvhHide.add(x.r));redraw();};
+  $('#dvhTbl').querySelectorAll('[data-dvh]').forEach(c=>c.onchange=()=>{const x=res[+c.dataset.dvh];if(!x)return;if(c.checked)dvhHide.delete(x.r);else dvhHide.add(x.r);redraw();});
   $('#dvhSub').textContent=`${shortName(ds)}${ds2?' / '+shortName(ds2):''} · ${TX('Doz birimi Gy. D değerleri Gy, V değerleri yapı hacminin yüzdesi.')}${ref?'':' '+TX('V95% ve V100% için RT sekmesinde referans doz girin.')}`;
   renderConstraints();
   try{renderPlanIdx();}catch(_){}
   $('#dvhSub').textContent+=' '+TX('Bir yapının eğrisine tıklayın: o noktadaki doz ve hacim gösterilir.');
+  $('#dvhSub').textContent+=' '+TX('Tablodaki kutularla yapıları tek tek, üstteki kutularla yapı setlerini açıp kapatabilirsiniz.');
   $('#dvhWin')._redraw=()=>showDVH(res,ds,ref,res2,ds2,dvhRes&&dvhRes.pick);
   $('#dvhWin').hidden=false;
 }
@@ -330,7 +347,7 @@ function dvhPickDraw(ctx,pk){
 $('#dvhCv').addEventListener('click',e=>{
   if(!dvhRes||!dvhRes.geo)return;const cv=$('#dvhCv'),r=cv.getBoundingClientRect(),{L,B,R,T,W,H,xmax}=dvhRes.geo;
   const X=(e.clientX-r.left)*cv.width/r.width,Y=(e.clientY-r.top)*cv.height/r.height;
-  const all=[...dvhRes.res.map(x=>[x,dvhRes.res2?' (A)':'']),...(dvhRes.res2||[]).map(x=>[x,' (B)'])];
+  const all=[...dvhRes.res.map(x=>[x,dvhRes.res2?' (A)':'']),...(dvhRes.res2||[]).map(x=>[x,' (B)'])].filter(([x])=>!dvhHide.has(x.r));
   let best=null;
   all.forEach(([x,tag])=>{for(let b=0;b<x.cum.length;b++){const d=(b+.5)*x.bw;if(d>xmax)break;
     const px=L+(W-L-R)*d/xmax,py=T+(H-T-B)*(1-x.cum[b]/100),q=(px-X)*(px-X)+(py-Y)*(py-Y);if(!best||q<best.q)best={q,x,tag,d,v:x.cum[b]};}});

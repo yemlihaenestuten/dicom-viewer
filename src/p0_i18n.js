@@ -12,6 +12,10 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Yapı setleri", "Structure sets", "Struktursets", "구조물 세트", "構造セット", "Наборы структур"],
+ ["Eğriyi göster ya da gizle", "Show or hide the curve", "Kurve ein- oder ausblenden", "곡선 보이기/숨기기", "曲線の表示/非表示", "Показать или скрыть кривую"],
+ ["Tablodaki kutularla yapıları tek tek, üstteki kutularla yapı setlerini açıp kapatabilirsiniz.", "Use the boxes in the table to switch structures one by one and the boxes above to switch whole structure sets.", "Mit den Kästchen in der Tabelle schalten Sie Strukturen einzeln, mit den Kästchen oben ganze Struktursets ein und aus.", "표의 상자로 구조물을 하나씩, 위의 상자로 구조물 세트 전체를 켜고 끌 수 있습니다.", "表のチェックで構造を 1 つずつ、上のチェックで構造セット全体を表示/非表示にできます。", "Флажками в таблице структуры включаются по одной, флажками сверху — целые наборы структур."],
+
  ["Film", "Film", "Film", "필름", "フィルム", "Плёнка"],
  ["Film QA", "Film QA", "Film-QA", "필름 QA", "フィルム QA", "QA плёнки"],
  ["Film QA (Tomoterapi)", "Film QA (TomoTherapy)", "Film-QA (TomoTherapy)", "필름 QA (토모테라피)", "フィルム QA（トモセラピー）", "QA плёнки (томотерапия)"],
