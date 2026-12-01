@@ -386,12 +386,13 @@ async function loadFiles(list){
     else files.push({name:f.name,read:()=>readFileBuf(f)});
   }
   if(!files.length){setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;}
-  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0;
+  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   /* paralel okuma: dosya okuma ve kare çözme aynı anda en çok 6 dosyada */
   let next=0,done=0;
   const one=async i=>{
     try{if(/\.mcc$/i.test(files[i].name)){qaAdd(files[i].name,await files[i].read());nqa++;ok++;return;}
+      if(/\.tiff?$/i.test(files[i].name)){filmAdd(files[i].name,await files[i].read());nfilm++;ok++;return;}
       const m=await parseDicom(await files[i].read());
       if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
       if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
@@ -404,6 +405,8 @@ async function loadFiles(list){
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
   const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}`;
   if(nqa)setTimeout(()=>{try{qaWin();}catch(_){}},300);
+  if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
+  if(!all.length&&nfilm){setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
