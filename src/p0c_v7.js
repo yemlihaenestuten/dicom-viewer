@@ -300,4 +300,25 @@ const V8_OLD={
 };
 const V8NEWS={};
 Object.keys(V7NEWS).forEach(l=>{const a=V7NEWS[l];V8NEWS[l]=[V8_QA[l]||V8_QA.en,V8_DVH[l]||V8_DVH.en,a[13],a[12],...a.slice(0,12),V8_OLD[l]||V8_OLD.en];});
+/* V.8.1: yeni madde başa */
+const V81_N={
+"tr": "<b>V.8.1</b>: <b>Kullanım kılavuzu</b> artık 17 dilde. Kılavuz düğmesi üst şeritte Güncelle'nin yanında (telefonda alt bilgide).",
+"en": "<b>V.8.1</b>: the <b>User guide</b> is now in 17 languages. The guide button sits next to Update in the top bar (in the footer on phones).",
+"de": "<b>V.8.1</b>: Das <b>Benutzerhandbuch</b> gibt es jetzt in 17 Sprachen. Die Handbuch-Schaltfläche steht oben neben Aktualisieren (am Telefon in der Fußzeile).",
+"ko": "<b>V.8.1</b>: <b>사용 설명서</b>가 이제 17개 언어로 제공됩니다. 설명서 버튼은 위쪽 업데이트 옆에 있습니다(휴대폰에서는 하단).",
+"ja": "<b>V.8.1</b>: <b>使用説明書</b>が 17 言語に対応しました。説明書ボタンは上部の更新の隣にあります（スマートフォンではフッター）。",
+"ru": "<b>V.8.1</b>: <b>руководство пользователя</b> теперь на 17 языках. Кнопка руководства — вверху рядом с «Обновить» (на телефоне — внизу).",
+"es": "<b>V.8.1</b>: la <b>guía de uso</b> ya está en 17 idiomas. El botón de la guía está arriba junto a Actualizar (en el móvil, en el pie).",
+"fr": "<b>V.8.1</b> : le <b>guide d'utilisation</b> est désormais en 17 langues. Le bouton du guide est en haut à côté de Mettre à jour (en bas de page sur téléphone).",
+"pt": "<b>V.8.1</b>: o <b>guia de utilização</b> está agora em 17 idiomas. O botão do guia fica em cima, junto a Atualizar (no rodapé no telemóvel).",
+"it": "<b>V.8.1</b>: la <b>guida all'uso</b> è ora in 17 lingue. Il pulsante della guida è in alto accanto ad Aggiorna (nel piè di pagina sul telefono).",
+"zh": "<b>V.8.1</b>：<b>使用指南</b>现已支持 17 种语言。指南按钮位于顶部“更新”旁（手机上在页脚）。",
+"ar": "<b>V.8.1</b>: أصبح <b>دليل الاستخدام</b> متاحًا بـ17 لغة. زر الدليل في الأعلى بجانب تحديث (وفي التذييل على الهاتف).",
+"fa": "<b>V.8.1</b>: <b>راهنمای استفاده</b> اکنون به ۱۷ زبان است. دکمهٔ راهنما در بالا کنار به‌روزرسانی است (در تلفن در پانویس).",
+"az": "<b>V.8.1</b>: <b>İstifadə təlimatı</b> artıq 17 dildədir. Təlimat düyməsi yuxarıda Yenilə düyməsinin yanındadır (telefonda alt hissədə).",
+"uk": "<b>V.8.1</b>: <b>посібник користувача</b> тепер 17 мовами. Кнопка посібника — угорі поруч з «Оновити» (на телефоні — внизу).",
+"pl": "<b>V.8.1</b>: <b>instrukcja obsługi</b> jest teraz w 17 językach. Przycisk instrukcji jest u góry obok Aktualizuj (na telefonie w stopce).",
+"hi": "<b>V.8.1</b>: <b>उपयोग मार्गदर्शिका</b> अब 17 भाषाओं में है। मार्गदर्शिका बटन ऊपर अपडेट के बगल में है (फ़ोन पर फ़ुटर में)।"
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V81_N[l]||V81_N.en));
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});

@@ -112,4 +112,4 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 
 ## DVH tıklama ve kılavuz (V.8)
 - DVH grafiğinde tıklanan noktaya en yakın eğri seçilir (18 px), yalnız o yapının o noktadaki dozu ve hacmi (% ve cm³) kutuda yazar (`dvhPickDraw`, `dvhRes.pick`). Boş yere tıklayınca kalkar.
-- **Kullanım kılavuzu** `p0d_guide.js` (`GUIDE`, `guideWin`, 13 bölüm, Türkçe ve İngilizce; diğer dillerde İngilizce gösterilir, düğme adı `GUIDE_BTN` 17 dilde). Diğer menüsü `guide` ve karşılama penceresindeki 📖 düğmesi (`#wGuide`). Yeni özellik eklenince ilgili bölüm güncellenir.
+- **Kullanım kılavuzu** `p0d_guide.js` (`GUIDE`, `guideWin`, 13 bölüm, **17 dilde** (V.8.1); düğme adı `GUIDE_BTN`). Açılış yerleri: üst şeritte Güncelle'nin yanındaki `#guideTop` (telefonda alt bilgide; `placeUpd` ve `fillFooter` taşır ve yazısını dile göre yazar), Diğer menüsü `guide`, karşılama penceresindeki 📖 (`#wGuide`). Yeni özellik eklenince ilgili bölüm 17 dilde güncellenir (çeviriler masaüstü `yardimci-araclar/V8/kilavuz_dilleri/`).
