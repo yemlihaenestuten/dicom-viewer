@@ -2,6 +2,8 @@
 
 Tek dosyalık tarayıcı DICOM görüntüleyici (CT/MR/X-ray/PET, MPR, ızgara, füzyon). Sahibi: Medikal Fizik Uzmanı Yemliha Enes Tüten. Yayın: GitHub Pages (depo kökü). Kullanıcı Türkçe yazar: yanıtlar Türkçe, selamlama ve övgü yok, doğrudan konuya gir, hatayı açıkça söyle, virgülü az kullan, mümkünse geçmiş zaman, madde işareti yerine konuşma düzeni.
 
+Devralan kişi için başlangıç belgesi: masaüstü `~/Desktop/DICOM GÖRÜNTÜLEYİCİ/DICOM GÖRÜNTÜLEYİCİ - Devir.md` (klasörler, mimari, çeviri hattı, test, yayın, bekleyen işler). Çeviri hattının kalıcı yeri `yardimci-araclar/V6_diller/` (`metin_ekle.py`, `regen17.py`, `extra_v7.json`).
+
 ## Derleme
 Kaynak `src/` altındaki parçalardır. Çıktı depo köküne yazılır (Pages bunu yayınlar):
 
