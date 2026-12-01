@@ -506,13 +506,16 @@ function pickFusionPair(){
   const selS=S.mode==='grid'?(S.grid.cells[S.grid.sel]||{}).series:S.cur;
   const shown=S.mode==='grid'?S.grid.cells.filter(c=>c.series).map(c=>c.series):[];
   const pool=[selS,...shown,...S.series];
-  const base=pool.find(s=>s&&anat(s)),ov=pool.find(s=>s&&pet(s)&&s!==base);
+  /* kaplama: önce PET, PET yoksa aynı referans çerçevesindeki RTDOSE */
+  const base=pool.find(s=>s&&anat(s)),fr=s=>(s.vol&&s.vol.forUid)||(s.entries&&s.entries[0]&&s.entries[0].m.forUid)||'';
+  const ov=pool.find(s=>s&&pet(s)&&s!==base)||pool.find(s=>s&&s.mod==='RTDOSE'&&(!base||!fr(base)||!fr(s)||fr(s)===fr(base)));
   return base&&ov?{base,ov}:null;
 }
 function toggleFusion(){
   if(S.mode==='mpr'&&S.ov){unfuse();return;}
   const p=pickFusionPair();
   if(!p){setStatus('Füzyon için bir BT ya da MR serisi ile bir PET serisi gerekli.',true);return;}
+  if(p.ov.mod==='RTDOSE'){const i=S.series.indexOf(p.ov);$('#rtDoseSel').value=String(i);renderRT();}
   if(S.mode==='grid')S.lastGrid=[S.grid.r,S.grid.c];
   try{
     goMPR(p.base);setOverlay(p.ov);

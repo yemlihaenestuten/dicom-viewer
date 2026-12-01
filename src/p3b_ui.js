@@ -418,6 +418,17 @@ async function loadFiles(list){
   const msg=`${rtMsg}${ok} dosya okundu${bad?`, ${bad} dosya atlandı${reason?` (${reason[0]})`:''}`:''}. ${added.length} yeni seri eklendi${dup?`, ${dup} seri zaten yüklüydü`:''}. Toplam ${S.series.length} seri.${lite?' Hafif mod: görüntüler yarı çözünürlükte, ölçümler yine mm cinsinden.':''}`;
   try{await initStudies(msg,{add:!first});}
   catch(err){setStatus('Seri açılamadı: '+err.message,true);return;}
+  /* RT sekmesi yeni serilerle yeniden kurulur (doz listesi) */
+  try{renderRT();}catch(_){}
+  /* BT/MR ile RTDOSE birlikte geldiyse ve PET yoksa doz kendiliğinden BT üzerinde gösterilir */
+  try{
+    const nd=added.find(s=>s.mod==='RTDOSE'),hasPet=S.series.some(s=>isPET(s.mod)&&!s.color);
+    if(nd&&!hasPet&&S.series.some(s=>isAnat(s.mod)&&!s.color)){
+      $('#rtDoseSel').value=String(S.series.indexOf(nd));renderRT();$('#rtDoseOv').click();
+      const p=S.rt.plans.find(x=>x.rx>0);
+      setStatus(()=>`${msg} ${TX('Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
+    }
+  }catch(_){}
 }
 $('#fileIn').onchange=e=>{const l=[...e.target.files];e.target.value='';loadFiles(l);};
 $('#dirIn').onchange=e=>{const l=[...e.target.files];e.target.value='';loadFiles(l);};
