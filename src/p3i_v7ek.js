@@ -337,3 +337,31 @@ function groupHead(cls,key,text,n){
   h.setAttribute('aria-expanded',String(!fold));h.textContent=`${fold?'▸':'▾'} ${text} (${n})`;
   h.onclick=()=>{S.stFold[key]=!S.stFold[key];renderStudies();};return h;
 }
+
+
+/* --- 9) yazılan dozu gösterme: 'Doz … cGy' kutusu (boşsa tüm doz) --- */
+S.doseQ=0;
+function parseDoseQ(t){
+  t=String(t||'').trim().toLowerCase().replace(',','.');if(!t)return 0;
+  const gy=/gy/.test(t)&&!/cgy/.test(t),v=parseFloat(t);if(!(v>0))return 0;
+  return gy?v:v/100;
+}
+function applyDoseQ(){
+  const q=parseDoseQ($('#doseQ').value);S.doseQ=q;requestRender();
+  if(!S.ov||S.ov.vol.mod!=='RTDOSE')return;
+  const mx=S.ov.vol.hmax;
+  if(q>0)setStatus(()=>`${TX('Gösterilen doz')}: ≥ ${fmt(q*100)} cGy (${fmt(q)} Gy)${mx>0&&q>mx?' · '+TX('Bu doz plandaki en yüksek dozdan büyük.')+' '+fmt(mx*100)+' cGy':''}`,mx>0&&q>mx);
+  else setStatus(()=>TX('Tüm doz gösteriliyor.'));
+}
+$('#doseQ').addEventListener('input',applyDoseQ);
+$('#doseQ').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();$('#doseQ').value='';applyDoseQ();$('#doseQ').blur();}else if(e.key==='Enter'){e.preventDefault();$('#doseQ').blur();}});
+$('#doseQX').onclick=()=>{$('#doseQ').value='';applyDoseQ();};
+/* doz ekrandayken görüntü üzerinde rakam yazmak bu kutuya yazar (1-6 pencere kısayolları yerine) */
+addEventListener('keydown',e=>{
+  if(!S.ov||S.ov.vol.mod!=='RTDOSE'||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.isContentEditable)return;
+  if(!/^[0-9]$/.test(e.key))return;
+  if([...document.querySelectorAll('.welcome')].some(w=>!w.hidden))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const i=$('#doseQ');i.value=e.key;i.focus();applyDoseQ();
+},true);

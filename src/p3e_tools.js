@@ -111,7 +111,7 @@ function drawExtras(v,ctx,vol,g,T,dpr,obl){
     ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);
     v.iso.forEach(L=>{ctx.strokeStyle=L.col;ctx.lineWidth=1.6*dpr/sc;ctx.stroke(L.path);});
     ctx.restore();
-    if(W_ok(v,dpr)){let yy=34*dpr;v.iso.forEach(L=>{labelAt(ctx,`${L.pct}% · ${fmt(L.val)} Gy`,v.cv.width-110*dpr,yy,L.col,dpr);yy+=16*dpr;});}
+    if(W_ok(v,dpr)){let yy=34*dpr;v.iso.forEach(L=>{labelAt(ctx,S.doseQ>0?`≥ ${fmt(L.val*100)} cGy · ${L.pct.toFixed(1)}%`:`${L.pct}% · ${fmt(L.val)} Gy`,v.cv.width-(S.doseQ>0?150:110)*dpr,yy,L.col,dpr);yy+=16*dpr;});}
   }
   if(v.id===S.main)drawPatInfo(ctx,S.cur,v.cv.width,v.cv.height,dpr);
   if(obl){ctx.restore();return;}
@@ -151,10 +151,12 @@ const W_ok=(v,dpr)=>v.cv.width/dpr>320;
 /* --- izodoz: kare yürüme (marching squares), görüntü pikseli biriminde Path2D --- */
 const ISO_LV=[[107,'#ff2bd6'],[100,'#ff3030'],[95,'#ff8c1a'],[90,'#ffe11a'],[80,'#7dff3a'],[70,'#1ad9ff'],[50,'#3a6bff'],[30,'#a07bff']];
 function isoPaths(vals,W,H,O){
-  const ref=S.refDose>0?S.refDose:O.hmax;if(!(ref>0))return null;
-  const out=[];
-  for(const [pct,col] of ISO_LV){
-    const t=ref*pct/100,p=new Path2D();let any=false;
+  /* %100: girilen referans doz, yoksa plandaki reçete, o da yoksa en yüksek doz */
+  const rx=(S.rt&&S.rt.plans||[]).find(x=>x.rx>0),ref=S.refDose>0?S.refDose:rx?rx.rx:O.hmax;if(!(ref>0))return null;
+  const out=[],dq=O.mod==='RTDOSE'&&S.doseQ>0?S.doseQ:0;
+  /* yazılan doz varsa yalnız o düzey çizilir */
+  for(const [pct,col] of (dq?[[dq/ref*100,'#ffe11a']]:ISO_LV)){
+    const t=dq||ref*pct/100,p=new Path2D();let any=false;
     for(let y=0;y<H-1;y++)for(let x=0;x<W-1;x++){
       const a=vals[y*W+x],b=vals[y*W+x+1],c=vals[(y+1)*W+x+1],d=vals[(y+1)*W+x];
       if(a!==a||b!==b||c!==c||d!==d)continue;

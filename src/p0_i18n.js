@@ -12,6 +12,14 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["tümü", "all", "alle", "전체", "すべて", "все"],
+ ["Gösterilecek doz (cGy)", "Dose to show (cGy)", "Anzuzeigende Dosis (cGy)", "표시할 선량 (cGy)", "表示する線量 (cGy)", "Показываемая доза (сГр)"],
+ ["Tüm dozu göster", "Show the whole dose", "Gesamte Dosis anzeigen", "전체 선량 표시", "全線量を表示", "Показать всю дозу"],
+ ["Gösterilen doz", "Dose shown", "Angezeigte Dosis", "표시된 선량", "表示中の線量", "Показанная доза"],
+ ["Bu doz plandaki en yüksek dozdan büyük.", "This dose is higher than the maximum dose of the plan.", "Diese Dosis ist höher als die Maximaldosis des Plans.", "이 선량은 계획의 최대 선량보다 큽니다.", "この線量はプランの最大線量より高いです。", "Эта доза выше максимальной дозы плана."],
+ ["Tüm doz gösteriliyor.", "The whole dose is shown.", "Die gesamte Dosis wird angezeigt.", "전체 선량을 표시합니다.", "全線量を表示しています。", "Показана вся доза."],
+ ["Yazdığınız dozu (cGy) ve üstünü alan bölgeyi gösterir, o dozun izodoz çizgisini çizer. Boş bırakınca tüm doz görünür. Doz gösterilirken görüntü üzerinde rakam tuşlarına basmak bu kutuya yazar. Gy için sonuna Gy yazın (ör. 28,5 Gy).", "Shows the region receiving the dose you type (cGy) or more and draws that isodose line. Leave it empty to see the whole dose. While a dose is shown, pressing number keys over the image types into this box. For Gy, add Gy (e.g. 28.5 Gy).", "Zeigt das Gebiet, das die eingegebene Dosis (cGy) oder mehr erhält, und zeichnet diese Isodosenlinie. Leer lassen, um die gesamte Dosis zu sehen. Während eine Dosis angezeigt wird, schreiben Zifferntasten über dem Bild in dieses Feld. Für Gy „Gy“ anhängen (z. B. 28,5 Gy).", "입력한 선량(cGy) 이상을 받는 영역을 표시하고 그 등선량선을 그립니다. 비워 두면 전체 선량이 보입니다. 선량 표시 중 영상 위에서 숫자 키를 누르면 이 상자에 입력됩니다. Gy는 끝에 Gy를 붙이세요 (예: 28.5 Gy).", "入力した線量(cGy)以上を受ける領域を表示し、その等線量線を描きます。空欄にすると全線量が表示されます。線量表示中に画像上で数字キーを押すとこの欄に入力されます。Gy の場合は末尾に Gy を付けます(例: 28.5 Gy)。", "Показывает область, получающую введённую дозу (сГр) и выше, и рисует эту изодозу. Пустое поле — вся доза. Пока показана доза, цифровые клавиши над изображением вводятся в это поле. Для Гр добавьте Gy (напр. 28,5 Gy)."],
+
  ["Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.", "The dose is shown on the CT. A DVH needs an RT structure set (RTSTRUCT).", "Die Dosis wird auf dem CT angezeigt. Für ein DVH ist ein RT-Strukturset (RTSTRUCT) nötig.", "선량이 CT 위에 표시됩니다. DVH에는 RT 구조 세트(RTSTRUCT)가 필요합니다.", "線量を CT 上に表示しています。DVH には RT 構造セット(RTSTRUCT)が必要です。", "Доза показана на КТ. Для DVH нужен набор структур RT (RTSTRUCT)."],
 
  ["Nodül ya da kontrastlanan kısım varsa AML ile RCC ayırımı için MR önerilir.", "If there is a nodule or an enhancing component, MRI is recommended to distinguish AML from RCC.", "Bei Knoten oder kontrastmittelaufnehmendem Anteil wird zur Abgrenzung AML gegen RCC eine MRT empfohlen.", "결절이나 조영증강 부분이 있으면 AML과 RCC 감별을 위해 MRI를 권고합니다.", "結節や造影される部分がある場合、AML と RCC の鑑別のため MRI が推奨されます。", "При наличии узла или контрастирующегося компонента для дифференциации АМЛ и ПКР рекомендуется МРТ."],
@@ -1212,6 +1220,7 @@ const TIPS=[
  ["#uaYes","Yeni sürümü indirip kaydeder"],
  ["#uaNo","Şimdilik indirmez. Daha sonra Güncelle düğmesiyle indirebilirsiniz"],
  ["#nClose","Yenilikler penceresini kapatır"],
+ ["#doseQ","Yazdığınız dozu (cGy) ve üstünü alan bölgeyi gösterir, o dozun izodoz çizgisini çizer. Boş bırakınca tüm doz görünür. Doz gösterilirken görüntü üzerinde rakam tuşlarına basmak bu kutuya yazar. Gy için sonuna Gy yazın (ör. 28,5 Gy)."],
  ["#nHide","İşaretlenirse bu sürümün yenilikleri bir daha gösterilmez"],
  ["#langSel","Arayüz dilini seçin"],
  ["#seriesSel","Görüntülenecek seriyi seçer"],

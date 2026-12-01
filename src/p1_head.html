@@ -358,6 +358,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .histcv{position:static;inset:auto;cursor:default;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 #stList .sgh{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:6px 4px 2px;cursor:pointer}#stList .sgp{color:var(--text);font-weight:600;border-top:1px solid var(--line);margin-top:4px}#stList .sgs{padding-left:12px}
 .mipcv{position:static;inset:auto;width:auto;height:auto;display:block;max-width:100%;max-height:62vh;object-fit:contain;margin:0 auto;background:#fff;border-radius:6px;cursor:ew-resize;touch-action:none}
+.doseq{display:inline-flex;align-items:center;gap:6px;padding:0 4px;color:var(--text);font-size:13px}.doseq input{width:74px;padding:5px 7px;border-radius:8px;border:1px solid var(--accent);background:#0d1418;color:var(--text);font:inherit}.doseq .btn{padding:4px 8px}
 #rulerList .hist{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:2px 6px}#rulerList .hist:hover{color:var(--accent)}
 </style>
 </head>
@@ -423,6 +424,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   </div>
   <div class="grp" id="playGrp">
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
+    <label class="doseq" id="doseQLbl" hidden>Doz <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy)"> cGy <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
     <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>

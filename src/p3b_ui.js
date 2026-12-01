@@ -65,6 +65,8 @@ function updateOvUI(){
   const on=!!S.ov;
   if(typeof updateFusUI==='function')updateFusUI();
   ['ovCmap','ovA','ovLo','ovHi','ovAuto'].forEach(id=>$('#'+id).disabled=!on);
+  /* doz kaplamasında 'Doz … cGy' kutusu görünür; kaplama değişince tüm doz gösterimine dönülür */
+  {const dl=$('#doseQLbl'),isD=on&&S.ov.vol.mod==='RTDOSE';if(dl){dl.hidden=!isD;if(!isD&&S.doseQ){S.doseQ=0;$('#doseQ').value='';}}}
   $('#ovCmap').value=S.ovCmap;$('#ovA').value=Math.round(S.ovA*100);
   $('#ovLo').value=on?fmt(S.ovLo):'';$('#ovHi').value=on?fmt(S.ovHi):'';
   if(on){const r=S.ov.vol.hmax-S.ov.vol.hmin,st=r>500?1:r/200;$('#ovLo').step=$('#ovHi').step=st;}

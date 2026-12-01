@@ -56,14 +56,15 @@ function ensureLUT(vol){
   }
   vol.lutKey=key;
 }
-const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}|${S.doseMode}|${S.refDose}`:'';
+const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}`:'';
 function blendOverlay(v,vol,g,px){
   const O=S.ov.vol,M=S.ov.M;
   const {bi,ui,wi,bj,uj,wj,bk,uk,wk}=planeMap(v,vol);
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
   const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=CMAPS[S.ovCmap],a0=S.ovA,sl=O.slope,ic=O.icpt;
-  const dose=O.mod==='RTDOSE',keep=dose&&S.doseMode!=='wash',wash=!dose||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
+  /* S.doseQ (Gy): yalnızca bu doz ve üstünü alan bölge tek renkle, bu düzeyin izodoz çizgisiyle gösterilir */
+  const dose=O.mod==='RTDOSE',dq=dose&&S.doseQ>0?S.doseQ:0,keep=dose&&(dq||S.doseMode!=='wash'),wash=!dose||dq||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
   const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
   for(let w=0;w<g.h;w++)for(let u=0;u<g.w;u++){
     const val=sampleVol(O,xb+xu*u+xw*w,yb+yu*u+yw*w,zb+zu*u+zw*w);
@@ -71,6 +72,8 @@ function blendOverlay(v,vol,g,px){
     if(vals)vals[w*g.w+u]=val*sl+ic;
     if(!wash)continue;
     const ph=val*sl+ic;if(diff&&Math.abs(ph)<S.diffThr)continue;
+    if(dq){if(ph<dq)continue;const o=w*g.w+u,b=px[o],a=a0*.8,br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
+      px[o]=0xFF000000|(((bb+(48-bb)*a)|0)<<16)|(((bg+(48-bg)*a)|0)<<8)|((br+(255-br)*a)|0);continue;}
     let t=(ph-lo)/rng;if(diff){t=t<0?0:t>1?1:t;}else{if(t<=0)continue;if(t>1)t=1;}
     const c=cm[Math.round(t*255)],a=diff?a0:a0*(t<.25?t*4:1),o=w*g.w+u,b=px[o];
     const br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;

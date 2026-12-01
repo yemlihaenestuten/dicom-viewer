@@ -74,6 +74,11 @@ Playwright (chromium) ile denendi: dil taraması (Türkçe artık metin, taşma,
 - **Seri paneli gruplaması**: birden çok hasta ya da tetkik varsa Hasta → Tetkik başlıkları (`studyGroups`, `groupHead`, `S.stFold`), Adları gizle açıkken "Hasta n". `markStudies` artık `.scard[data-i]` kullanır.
 - Açık iç pencereler dil değişince `w._redraw` ile yeniden kurulur; `setStatus` fonksiyon alırsa (`ST_F`) mesaj da yeniden yazılır. Yeni pencerelerde canvas'a `position:static` verilmeli (genel `canvas{position:absolute}` kuralı).
 
+## Doz gösterimi (V.7)
+- BT/MR ile RTDOSE birlikte yüklenince doz kendiliğinden BT üzerinde açılır (`loadFiles` sonu); Füzyon düğmesi PET yoksa RTDOSE'u kaplar.
+- **Yazılan dozu gösterme**: doz kaplamasında araç çubuğunda `#doseQ` ("Doz … cGy") kutusu (`#doseQLbl`). Değer yazılınca `S.doseQ` (Gy) ve yalnız ≥ bu doz bölge tek renk + bu düzeyin izodoz çizgisi (`blendOverlay`, `isoPaths`). Boşsa tüm doz. "28,5 Gy" gibi Gy da kabul edilir. Doz gösterilirken görüntü üzerinde rakam tuşları bu kutuya yazar (pencere kısayolları 1-6 yerine; `p3i_v7ek.js` sonu, yakalama aşamasında).
+- İzodoz %100: girilen referans doz, yoksa RTPLAN reçetesi, o da yoksa en yüksek doz.
+
 ## Arşivler ve seri bölme (V.7)
 - ZIP (kendi okuyucu `zipEntries`), 7z (kendi `sevenZipEntries`), RAR v4/v5, tar, tar.gz/bz2/xz ve diğerleri libarchive ile (`laEntries`, `p2d_codecs.js` sonu). libarchive-wasm 1.2.0 (MIT) içindeki libarchive (BSD-2), zlib, bzip2, liblzma; yükleyici `p2e_libarchive.js` (değiştirilmeden, kapsama sarılı), WebAssembly `p2f_libarchive_wasm.js` içinde base64 (~800 KB), yalnızca böyle bir arşiv açılınca `wasmBinary` ile yüklenir. Tek dosya `.gz` tarayıcının `DecompressionStream` ile açılır. Şifreli arşiv ya da dosyalar açılmaz, uyarı verir. Lisanslar THIRD_PARTY_NOTICES.md içinde.
 - Seri bölme (`splitDupSeries`, `p3b_ui.js`): aynı Series UID içinde aynı konumda birden çok kesit varsa sırayla b değeri, TemporalPosition, AcquisitionNumber, EchoNumber, EchoTime, ImageType, TriggerTime, InversionTime ile alt serilere ayrılır; ad sonuna `· b=800`, `· #3` gibi etiket eklenir. Gerçek MR verisinde (Siemens difüzyon, Dixon dinamik) doğrulandı. Anonim dışa aktarma alt seriye ayrı UID ve etiketli açıklama yazar.
