@@ -1,9 +1,9 @@
 /* ===== V.9 Tomoterapi film QA (TG-148, RITG148+ testlerine karşılık) =====
    Film taraması: sıkıştırmasız TIFF (8/16 bit, gri ya da RGB). Kırmızı kanal kullanılır, kararma = 1 − değer / arka plan (%99'luk değer).
-   Testler: ışın düzlemi ve çene dönmesi (31-32), alan merkezi ve çene ayarı (33), MLC dönmesi ve dönme merkezi (34-35), tavan lazeri (40).
+   Testler: ışın düzlemi ve çene dönmesi (Beam Planarity / Jaw Twist), alan merkezi ve çene ayarı (Field Center vs Jaw Setting), MLC dönmesi ve dönme merkezi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser).
    Yöntemler ve RIT ile karşılaştırma: masaüstü rehberi 18c. */
 const FILM={list:[],cur:-1,test:'bp',dist:23,sad:85,gantry:'',mirror:true,mode:'',res:null,inst:'',phys:'',cmt:''};
-const FILM_TESTS=[['bp','Işın düzlemi ve çene dönmesi (test 31-32)'],['fc','Alan merkezi ve çene ayarı (test 33)'],['mlc','MLC dönmesi ve dönme merkezi (test 34-35)'],['las','Tavan lazeri (test 40)']];
+const FILM_TESTS=[['bp','Işın düzlemi ve çene dönmesi (Beam Planarity / Jaw Twist)'],['fc','Alan merkezi ve çene ayarı (Field Center vs Jaw Setting)'],['mlc','MLC dönmesi ve dönme merkezi (MLC Twist / Center of Rotation)'],['las','Tavan lazeri (Overhead Laser)']];
 const FILM_TOL={bp:[0.5,0.5],fc:[0.5],mlc:[1.5,0.5],las:[1,0.3]};
 
 /* --- TIFF okuyucu (sıkıştırmasız) --- */
