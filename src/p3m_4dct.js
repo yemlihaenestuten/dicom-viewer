@@ -310,7 +310,7 @@ async function ct4dWin(){
 <div id="c4Pills" class="cdbar" style="gap:4px">${CT4D.phases.map((ph,i)=>`<button class="btn" data-c4p="${i}" type="button" style="padding:3px 8px;font-size:12px">${esc(ph.label)}</button>`).join('')}</div>
 <div class="c4grid" style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-bottom:10px">
   <canvas id="c4Ax" width="540" height="540" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:crosshair;touch-action:none"></canvas>
-  <div style="display:flex;flex-direction:column;gap:8px">
+  <div class="c4sub" style="display:flex;flex-direction:column;gap:8px">
     <canvas id="c4Cor" width="440" height="266" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:crosshair;touch-action:none"></canvas>
     <canvas id="c4Sag" width="440" height="266" style="width:100%;height:auto;border:1px solid var(--line);border-radius:8px;cursor:crosshair;touch-action:none"></canvas>
   </div>

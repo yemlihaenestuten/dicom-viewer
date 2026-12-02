@@ -341,7 +341,7 @@ ${!O.pairs.length&&(O.pred.length||O.meas.length)?`<div class="cdbar" style="gap
   <canvas id="pqC3" width="320" height="320" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:crosshair"></canvas>
   <canvas id="pqC4" width="320" height="320" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;cursor:crosshair"></canvas>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
+<div class="pqprofs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px">
   <canvas id="pqPx" width="540" height="190" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px"></canvas>
   <canvas id="pqPy" width="540" height="190" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px"></canvas>
 </div>

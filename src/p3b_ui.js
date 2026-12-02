@@ -294,7 +294,25 @@ function eraseAt(v,e){
 document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{const t=b.dataset.tool;setTool(S.tool===t&&t!=='cross'?'cross':t);});
 const touchUI=matchMedia('(pointer:coarse)').matches;
 $('#lite').checked=touchUI;
-$('#advBtn').onclick=()=>{const o=$('#adv').classList.toggle('open');$('#advBtn').setAttribute('aria-expanded',o);$('#advBtn').classList.toggle('on',o);try{localStorage.setItem('dicomAdvOpen',o?'1':'0');}catch(_){}};
+$('#advBtn').onclick=()=>{const o=$('#adv').classList.toggle('open');$('#advBtn').setAttribute('aria-expanded',o);$('#advBtn').classList.toggle('on',o);if(o){const mm=$('#moreMenu');if(mm&&!mm.hidden){mm.hidden=true;const mb=$('#moreBtn');if(mb)mb.setAttribute('aria-expanded','false');}}try{localStorage.setItem('dicomAdvOpen',o?'1':'0');}catch(_){}};
+/* --- V.10.3: Mobil platform algılama (iPhone / iOS Safari vs Samsung Galaxy / Android One UI) --- */
+(function initMobPlatform(){
+  const ua=navigator.userAgent||'',de=document.documentElement;
+  const isIOS=/iPhone|iPod/i.test(ua)||(/iPad|Macintosh/i.test(ua)&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<=500);
+  const isSamsung=/SM-|Samsung|SamsungBrowser|Galaxy/i.test(ua);
+  const isAndroid=/Android/i.test(ua);
+  de.classList.remove('mob-ios','mob-samsung','mob-android');
+  if(isIOS)de.classList.add('mob-ios');
+  else if(isSamsung)de.classList.add('mob-samsung','mob-android');
+  else if(isAndroid)de.classList.add('mob-android');
+  const st=document.getElementById('status');
+  if(st)st.addEventListener('click',()=>{if(typeof DESK==='undefined'||!DESK.matches)st.classList.toggle('exp');});
+  if(isIOS){
+    const addM=(n,c)=>{if(!document.querySelector(`meta[name="${n}"]`)){const m=document.createElement('meta');m.name=n;m.content=c;document.head.appendChild(m);}};
+    addM('apple-mobile-web-app-capable','yes');
+    addM('apple-mobile-web-app-status-bar-style','black-translucent');
+  }
+})();
 try{if(localStorage.getItem('dicomAdvOpen')==='1'&&matchMedia('(min-width:721px)').matches){$('#adv').classList.add('open');$('#advBtn').setAttribute('aria-expanded',true);$('#advBtn').classList.add('on');}}catch(_){}
 $('#zIn').onclick=()=>zoomAll(1.25);$('#zOut').onclick=()=>zoomAll(.8);
 $('#zReset').onclick=()=>{resetOrient();if(S.mode==='grid'){gridZoom(0);return;}VIEWS.forEach(v=>{v.zoom=1;v.panx=0;v.pany=0;});requestRender();};

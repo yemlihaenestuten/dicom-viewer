@@ -438,6 +438,10 @@ async function exportAnon(onlyBlob){
   const close=()=>{menu.hidden=true;btn.setAttribute('aria-expanded','false');};
   btn.onclick=e=>{e.stopPropagation();if(!menu.hidden){close();return;}
     menu.hidden=false;btn.setAttribute('aria-expanded','true');
+    if(typeof DESK!=='undefined'&&!DESK.matches){
+      const adv=$('#adv');if(adv&&adv.classList.contains('open')){adv.classList.remove('open');$('#advBtn').setAttribute('aria-expanded','false');$('#advBtn').classList.remove('on');}
+      menu.style.top='';menu.style.left='';return;
+    }
     const r=btn.getBoundingClientRect(),mh=menu.offsetHeight,mw=menu.offsetWidth;
     let top=r.bottom+4;if(top+mh>innerHeight-8)top=Math.max(8,r.top-mh-4);
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};

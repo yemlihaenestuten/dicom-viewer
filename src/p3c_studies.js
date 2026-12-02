@@ -77,7 +77,9 @@ function renderStudies(){
   updateStPanel();markStudies();renderAllMarks();
 }
 function updateStPanel(){
-  $('#shell').classList.toggle('nost',S.series.length<2||!S.stOpen);
+  const hideSt=S.series.length<2||!S.stOpen;
+  $('#shell').classList.toggle('nost',hideSt);
+  document.body.classList.toggle('stHidden',hideSt);
   $('#stBtn').setAttribute('aria-pressed',S.stOpen);
 }
 $('#stBtn').onclick=()=>{S.stOpen=!S.stOpen;updateStPanel();};
