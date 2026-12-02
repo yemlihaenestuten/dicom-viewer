@@ -395,7 +395,7 @@ async function loadFiles(list,opts){
     if(dicomdir&&!zipErr){setStatus(TX('DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.'),true);return;}
     setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;
   }
-  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0;
+  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   /* paralel okuma: diskte en çok 6 dosya; optik CD/DVD'de kafa zıplamasın diye sıralı (1) */
   let next=0,done=0;
@@ -406,6 +406,7 @@ async function loadFiles(list,opts){
       const m=await parseDicom(await files[i].read());
       if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
       if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
+      if(m.portal){if(typeof portalAdd==='function'&&portalAdd(m.portal))nport++;ok++;return;}
       if($('#lite').checked&&downsample2(m))lite++;m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;}
     catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
   };
@@ -413,12 +414,15 @@ async function loadFiles(list,opts){
   const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}}};
   await Promise.all(Array.from({length:conc},worker));
   void dicomdir;
+  if(nport&&typeof portalRebuildPairs==='function')portalRebuildPairs();
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
-  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}`;
+  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}`;
   if(nqa)setTimeout(()=>{try{qaWin();}catch(_){}},300);
   else if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
+  else if(nport&&!all.length)setTimeout(()=>{try{portalWin();}catch(_){}},300);
   if(!all.length&&nfilm){setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
+  if(!all.length&&nport){if(nrt||nplan)renderRT();setStatus(TX('Portal dozimetri dosyaları yüklendi. Portal QA penceresi açıldı.'));return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
   if(nrt||nplan)renderRT();
@@ -442,6 +446,7 @@ async function loadFiles(list,opts){
   /* RT sekmesi yeni serilerle yeniden kurulur (doz listesi); yapay zekâ setleri klinik set varsa gizli başlar */
   try{applyRsDefaults();}catch(_){}
   try{renderRT();}catch(_){}
+  try{if(typeof detect4D==='function'){const g4=detect4D();if(g4.length)setStatus(`${msg} ${TX('4D-CT algılandı')}: ${g4[0].phases.length} ${TX('faz')}. ${TX('Oynatmak için 4D-CT düğmesine basın.')}`);}}catch(_){}
   /* BT/MR ile RTDOSE birlikte geldiyse ve PET yoksa doz kendiliğinden BT üzerinde gösterilir */
   try{
     const nd=added.find(s=>s.mod==='RTDOSE'),hasPet=S.series.some(s=>isPET(s.mod)&&!s.color);

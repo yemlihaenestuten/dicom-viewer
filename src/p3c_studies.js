@@ -598,11 +598,13 @@ function loadSample(){
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;}
   if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}
   if(typeof FILM!=='undefined'){FILM.list=[];FILM.cur=-1;FILM.res=null;FILM.mode='';}
+  if(typeof CT4D!=='undefined'){try{stop4DCine();}catch(_){}CT4D.groups=[];CT4D.gi=0;CT4D.phases=[];CT4D.pi=0;CT4D.P=null;CT4D.refP=null;CT4D.vols=[];const b4=$('#ct4dBtn');if(b4)b4.hidden=true;}
+  if(typeof PORTAL!=='undefined'){PORTAL.pred=[];PORTAL.meas=[];PORTAL.pairs=[];PORTAL.cur=0;PORTAL.res=null;PORTAL.batch=[];PORTAL.dx=0;PORTAL.dy=0;PORTAL.cx=0;PORTAL.cy=0;}
   if(typeof cdState!=='undefined')cdState=null;
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;

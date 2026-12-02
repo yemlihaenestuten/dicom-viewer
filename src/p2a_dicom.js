@@ -9,9 +9,9 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00081030:'LO',0x0008103E:'LO',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -331,6 +331,29 @@ async function parseDicom(buf){
   }
   info.color=info.spp===3||!!info.pal;
   const frames=await getFrames(c,info,ts,c.le);
+  /* Portal Dozimetri (EPID): CALCULATED_DOSE (hesaplanan) ya da ACQUIRED_DOSE (ölçülen) RTIMAGE */
+  if(mod0==='RTIMAGE'&&!info.color){
+    const itE=tags.get(0x00080008),itype=itE&&itE.v?itE.v.join('/').toUpperCase():'';
+    const rtType=str(0x00281054,'');
+    const isCalc=itype.includes('CALCULATED_DOSE')||(itype.includes('PORTAL')&&/GY\/MU/i.test(rtType));
+    const isAcq=itype.includes('ACQUIRED_DOSE')||(itype.includes('PORTAL')&&/^CU$/i.test(rtType));
+    if(isCalc||isAcq){
+      const px2=nums(0x30020011)||nums(T.ps)||[1,1],pos2=nums(0x30020012)||[-info.cols*px2[0]/2,info.rows*px2[1]/2];
+      const rpE=tags.get(0x300C0002),rpIt=rpE&&rpE.items&&rpE.items[0],rpU=rpIt&&rpIt.get(0x00081155);
+      const exE=tags.get(0x30020030),exIt=exE&&exE.items&&exE.items[0],msE=exIt&&exIt.get(0x30020032);
+      const muVal=msE&&msE.v&&msE.v[0]!=null&&msE.v[0]!==''?Number(msE.v[0]):null;
+      const slopeP=num(T.slope,0,1)||1,icptP=num(T.icpt,0,0)||0;
+      const d0=str(0x00080023,str(0x00080020,''));
+      const fmtD=s=>/^\d{8}$/.test(s)?`${s.slice(6,8)}.${s.slice(4,6)}.${s.slice(0,4)}`:s;
+      return {portal:{kind:isCalc?'pred':'meas',sop:str(0x00080018,''),label:str(0x30020002,'')||str(T.desc,'RTIMAGE'),
+        desc:str(0x30020004,'').replace(/[\r\n]+/g,' ').trim(),rows:info.rows,cols:info.cols,data:frames[0],
+        slope:slopeP,icpt:icptP,rtType,px:[px2[0],px2[1]??px2[0]],pos:[pos2[0],pos2[1]],
+        sad:num(0x30020022,0,1000)||1000,sid:num(0x30020026,0,1000)||1000,gantry:num(0x300A011E,0,null),
+        refPlan:rpU&&rpU.v?String(rpU.v[0]):'',refBeam:num(0x300C0006,0,null),
+        mu:Number.isFinite(muVal)&&muVal>0?muVal:null,date:fmtD(d0),
+        patient:str(0x00100010,'').replace(/\^+/g,' ').trim(),patId:str(0x00100020,'')},tags,mod:'RTIMAGE'};
+    }
+  }
   const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010),ps=psTag||[1,1];
   const vec=(t,n)=>{const a=nums(t);return a&&a.length>=n?a:null;};
   /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */

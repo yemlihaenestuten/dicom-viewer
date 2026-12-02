@@ -375,6 +375,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .cdrow:hover{border-color:var(--accent)}.cdrow input{accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
 .cdmod{display:inline-block;min-width:44px;text-align:center;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;background:#1a2630;color:var(--accent)}
 .cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+@media(max-width:720px){.c4grid{grid-template-columns:1fr!important}#pqMaps{grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -394,6 +395,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <div class="grp" id="viewGrp">
     <select id="layoutSel" aria-label="Görünüm düzeni" title="Görünüm düzeni"></select>
     <button class="btn" id="fusBtn" type="button" aria-pressed="false" title="Seçili BT/MR ile PET serisini birleştirir">Füzyon</button>
+    <button class="btn" id="ct4dBtn" type="button" title="4D-CT solunum fazlarını eşleştirip oynatır, MIP ve ortalama BT üretir" hidden>4D-CT</button>
     <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
   </div>
   <div class="grp" id="toolGrp" role="group" aria-label="Fare aracı">
@@ -464,7 +466,9 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
   <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
   <button type="button" role="menuitem" data-a="dsum">Doz toplama (plan toplamı, füzyon)</button>
+  <button type="button" role="menuitem" data-a="ct4d">4D-CT (solunum fazları)</button>
   <button type="button" role="menuitem" data-a="qa">Hasta QA (gamma analizi)</button>
+  <button type="button" role="menuitem" data-a="portal">Portal QA (EPID gamma)</button>
   <button type="button" role="menuitem" data-a="film">Film QA (Tomoterapi)</button>
   <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
   <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
@@ -559,7 +563,9 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
         <label>Karşılaştır <select id="rtDose2"></select></label>
         <button class="btn" id="rtDiffBtn" type="button">Fark haritası (A−B)</button>
         <button class="btn" id="rtSumBtn" type="button">Doz toplama</button>
+        <button class="btn" id="rt4dBtn" type="button">4D-CT</button>
         <button class="btn" id="rtQaBtn" type="button">Hasta QA (gamma)</button>
+        <button class="btn" id="rtPortalBtn" type="button">Portal QA (EPID)</button>
         <button class="btn" id="rtFilmBtn" type="button">Film QA</button>
         <button class="btn go" id="dvhBtn" type="button">DVH hesapla</button>
       </div>
