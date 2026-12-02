@@ -378,6 +378,8 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 .fbar{display:contents}
 /* ---- V.10.5: Renk ve kontrast profili stüdyosu ---- */
+.cp-ico{display:inline-block;width:18px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(90deg,#000,#fff);vertical-align:middle;flex:none}
+#cprofTopBtn{display:inline-flex;align-items:center;gap:6px}
 .cp-top{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:stretch;margin-bottom:10px}
 .cp-barwrap{display:flex;flex-direction:column;gap:4px}
 .cp-grad{width:100%;height:32px;border-radius:8px;border:1px solid var(--line);display:block;position:static!important;inset:auto!important}
@@ -432,7 +434,8 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .scard .sx{top:3px;right:3px;width:22px;height:22px;font-size:15px}
   .toolrow{padding:7px calc(10px + env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));gap:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;box-shadow:0 -6px 24px rgba(0,0,0,.55)}
   .toolrow .btn,.toolrow select{min-height:42px;border-radius:11px;scroll-snap-align:start}
-  .toolrow #layoutSel{min-width:98px;font-size:13px;padding:4px 8px}
+  .toolrow #layoutSel{min-width:90px;max-width:112px;font-size:13px;padding:4px 8px}
+  .toolrow #cprofTopBtn{order:-1;padding:4px 9px;font-size:12.5px;gap:5px}
   .toolrow .btn:active{transform:scale(.96)}
   .adv.open{left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-height:52dvh;border-radius:16px;padding:12px 12px 14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 -12px 34px rgba(0,0,0,.7)}
   .adv.open::before,#moreMenu::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:0 auto 10px;flex:none}
@@ -548,6 +551,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <div class="grp" id="viewGrp">
     <select id="layoutSel" aria-label="Görünüm düzeni" title="Görünüm düzeni"></select>
     <button class="btn" id="fusBtn" type="button" aria-pressed="false" title="Seçili BT/MR ile PET serisini birleştirir">Füzyon</button>
+    <button class="btn" id="cprofTopBtn" type="button" title="BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyici"><span class="cp-ico" id="cpTopIco" aria-hidden="true"></span><span>Renk / Profil</span></button>
     <button class="btn" id="ct4dBtn" type="button" title="4D-CT solunum fazlarını eşleştirip oynatır, MIP ve ortalama BT üretir" hidden>4D-CT</button>
     <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
   </div>

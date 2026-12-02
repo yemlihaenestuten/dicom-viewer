@@ -189,6 +189,7 @@ $('#gamR').oninput=e=>{S.gamma=+e.target.value;$('#gamO').textContent=S.gamma.to
 if($('#curveSel'))$('#curveSel').onchange=e=>{S.curve=e.target.value;requestRender();};
 if($('#sharpR'))$('#sharpR').oninput=e=>{S.sharp=+e.target.value/100;$('#sharpO').textContent='%'+e.target.value;requestRender();};
 if($('#profBtn'))$('#profBtn').onclick=()=>{if(typeof colorProfWin==='function')colorProfWin();};
+if($('#cprofTopBtn'))$('#cprofTopBtn').onclick=()=>{if(typeof colorProfWin==='function')colorProfWin();};
 
 /* --- değer okuma --- */
 function volAt(vol,c){

@@ -378,6 +378,8 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 .fbar{display:contents}
 /* ---- V.10.5: Renk ve kontrast profili stüdyosu ---- */
+.cp-ico{display:inline-block;width:18px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(90deg,#000,#fff);vertical-align:middle;flex:none}
+#cprofTopBtn{display:inline-flex;align-items:center;gap:6px}
 .cp-top{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:stretch;margin-bottom:10px}
 .cp-barwrap{display:flex;flex-direction:column;gap:4px}
 .cp-grad{width:100%;height:32px;border-radius:8px;border:1px solid var(--line);display:block;position:static!important;inset:auto!important}
@@ -432,7 +434,8 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .scard .sx{top:3px;right:3px;width:22px;height:22px;font-size:15px}
   .toolrow{padding:7px calc(10px + env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));gap:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;box-shadow:0 -6px 24px rgba(0,0,0,.55)}
   .toolrow .btn,.toolrow select{min-height:42px;border-radius:11px;scroll-snap-align:start}
-  .toolrow #layoutSel{min-width:98px;font-size:13px;padding:4px 8px}
+  .toolrow #layoutSel{min-width:90px;max-width:112px;font-size:13px;padding:4px 8px}
+  .toolrow #cprofTopBtn{order:-1;padding:4px 9px;font-size:12.5px;gap:5px}
   .toolrow .btn:active{transform:scale(.96)}
   .adv.open{left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-height:52dvh;border-radius:16px;padding:12px 12px 14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 -12px 34px rgba(0,0,0,.7)}
   .adv.open::before,#moreMenu::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:0 auto 10px;flex:none}
@@ -548,6 +551,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <div class="grp" id="viewGrp">
     <select id="layoutSel" aria-label="Görünüm düzeni" title="Görünüm düzeni"></select>
     <button class="btn" id="fusBtn" type="button" aria-pressed="false" title="Seçili BT/MR ile PET serisini birleştirir">Füzyon</button>
+    <button class="btn" id="cprofTopBtn" type="button" title="BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyici"><span class="cp-ico" id="cpTopIco" aria-hidden="true"></span><span>Renk / Profil</span></button>
     <button class="btn" id="ct4dBtn" type="button" title="4D-CT solunum fazlarını eşleştirip oynatır, MIP ve ortalama BT üretir" hidden>4D-CT</button>
     <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
   </div>
@@ -819,7 +823,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.10.5';
+const VER='V.10.5.1';
 const BUILD_DATE='02.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2358,6 +2362,7 @@ const TIPS=[
  ["#wlR","Pencere merkezi: görüntünün hangi yoğunluk düzeyine odaklanıldığını belirler"],
  ["#cmap","Görüntünün renk haritasını seçer (BT, CBCT, MR, PET)"],
  ["#profBtn","Renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyiciyi açar"],
+ ["#cprofTopBtn","BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyiciyi açar"],
  ["#curveSel","Kontrast eğrisi: Doğrusal (BT), Sigmoid (MR/PET net), S-Eğrisi Güçlü (CBCT), DICOM GSDF veya Logaritmik"],
  ["#sharpR","Netlik: kenar keskinliğini artırır (ham DICOM değerlerini değiştirmez)"],
  ["#gamR","Gama: orta tonların parlaklığını değiştirir"],
@@ -3005,7 +3010,7 @@ const V105_N={
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V105_N[l]||V105_N.en));
 if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
-  'Profil…':'Profiles…','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
+  'Profil…':'Profiles…','Renk / Profil':'Color / Profile','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
   'Renk ve kontrast profili':'Color & contrast profiles','Ana görüntü':'Main image','Füzyon kaplaması':'Fusion overlay',
   'Monokrom & Netlik':'Monochrome & Clarity','Algısal Düzgün (En Net)':'Perceptually Uniform (Clearest)','DICOM & Klinik PET / Akım':'DICOM & Clinical PET / Flow',
   'Altın (CBCT/BT)':'Gold (CBCT/CT)','Buz (MR/CBCT)':'Cyan/Ice (MR/CBCT)','Sepya (Göz dostu)':'Sepia (Eye-friendly)',
@@ -9335,7 +9340,7 @@ function drawAngles(ctx,W,H,dpr,T){
   }
   ctx.restore();
 }
-function renderAll(){if(S.mode==='grid'){renderGrid();return;}if(!S.cur)return;ensureLUT(S.cur.vol);VIEWS.forEach(renderView);}
+function renderAll(){if(typeof updateTopCprofIco==='function')updateTopCprofIco();if(S.mode==='grid'){renderGrid();return;}if(!S.cur)return;ensureLUT(S.cur.vol);VIEWS.forEach(renderView);}
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Arayüz: kontrast, füzyon, işaret, etiket, fare, yükleme ---------- */
 const NAMES={0x00020010:'Transfer Syntax',0x00080005:'Karakter Seti',0x00080008:'Image Type',0x00080016:'SOP Class',0x00080020:'Study Date',0x00080060:'Modality',0x00080070:'Manufacturer',0x00080080:'Institution',0x00080090:'Referring Physician',0x0008103E:'Series Description',0x00100010:'Patient Name',0x00100020:'Patient ID',0x00100030:'Birth Date',0x00100040:'Sex',0x00180050:'Slice Thickness',0x00180060:'kVp',0x00180088:'Spacing Between Slices',0x00181164:'Imager Pixel Spacing',0x00200013:'Instance Number',0x00200032:'Image Position',0x00200037:'Image Orientation',0x00200052:'Frame of Reference',0x00201041:'Slice Location',0x00280002:'Samples/Pixel',0x00280004:'Photometric',0x00280010:'Rows',0x00280011:'Columns',0x00280030:'Pixel Spacing',0x00280100:'Bits Allocated',0x00280101:'Bits Stored',0x00280103:'Pixel Representation',0x00281050:'Window Center',0x00281051:'Window Width',0x00281052:'Rescale Intercept',0x00281053:'Rescale Slope',0x00541001:'Units (PET)'};
@@ -9528,6 +9533,7 @@ $('#gamR').oninput=e=>{S.gamma=+e.target.value;$('#gamO').textContent=S.gamma.to
 if($('#curveSel'))$('#curveSel').onchange=e=>{S.curve=e.target.value;requestRender();};
 if($('#sharpR'))$('#sharpR').oninput=e=>{S.sharp=+e.target.value/100;$('#sharpO').textContent='%'+e.target.value;requestRender();};
 if($('#profBtn'))$('#profBtn').onclick=()=>{if(typeof colorProfWin==='function')colorProfWin();};
+if($('#cprofTopBtn'))$('#cprofTopBtn').onclick=()=>{if(typeof colorProfWin==='function')colorProfWin();};
 
 /* --- değer okuma --- */
 function volAt(vol,c){
@@ -15292,7 +15298,14 @@ function colorProfWin(){
   renderModal();
   w.hidden=false;
 }
+function updateTopCprofIco(){
+  const el=$('#cpTopIco');if(!el||typeof S==='undefined')return;
+  const st=CMAP_STOPS[S.cmap]||CMAP_STOPS.gray;
+  const grad=st.map(([p,c])=>`rgb(${c[0]},${c[1]},${c[2]}) ${Math.round(p*100)}%`).join(',');
+  el.style.background=`linear-gradient(90deg,${grad})`;
+}
 loadUserProfiles();
+updateTopCprofIco();
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
 const NO_UPD_KEY='dicomNoUpd';

@@ -351,4 +351,11 @@ function colorProfWin(){
   renderModal();
   w.hidden=false;
 }
+function updateTopCprofIco(){
+  const el=$('#cpTopIco');if(!el||typeof S==='undefined')return;
+  const st=CMAP_STOPS[S.cmap]||CMAP_STOPS.gray;
+  const grad=st.map(([p,c])=>`rgb(${c[0]},${c[1]},${c[2]}) ${Math.round(p*100)}%`).join(',');
+  el.style.background=`linear-gradient(90deg,${grad})`;
+}
 loadUserProfiles();
+updateTopCprofIco();

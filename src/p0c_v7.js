@@ -475,7 +475,7 @@ const V105_N={
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V105_N[l]||V105_N.en));
 if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
-  'Profil…':'Profiles…','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
+  'Profil…':'Profiles…','Renk / Profil':'Color / Profile','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
   'Renk ve kontrast profili':'Color & contrast profiles','Ana görüntü':'Main image','Füzyon kaplaması':'Fusion overlay',
   'Monokrom & Netlik':'Monochrome & Clarity','Algısal Düzgün (En Net)':'Perceptually Uniform (Clearest)','DICOM & Klinik PET / Akım':'DICOM & Clinical PET / Flow',
   'Altın (CBCT/BT)':'Gold (CBCT/CT)','Buz (MR/CBCT)':'Cyan/Ice (MR/CBCT)','Sepya (Göz dostu)':'Sepia (Eye-friendly)',

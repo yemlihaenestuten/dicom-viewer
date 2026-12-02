@@ -1539,6 +1539,7 @@ const TIPS=[
  ["#wlR","Pencere merkezi: görüntünün hangi yoğunluk düzeyine odaklanıldığını belirler"],
  ["#cmap","Görüntünün renk haritasını seçer (BT, CBCT, MR, PET)"],
  ["#profBtn","Renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyiciyi açar"],
+ ["#cprofTopBtn","BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyiciyi açar"],
  ["#curveSel","Kontrast eğrisi: Doğrusal (BT), Sigmoid (MR/PET net), S-Eğrisi Güçlü (CBCT), DICOM GSDF veya Logaritmik"],
  ["#sharpR","Netlik: kenar keskinliğini artırır (ham DICOM değerlerini değiştirmez)"],
  ["#gamR","Gama: orta tonların parlaklığını değiştirir"],

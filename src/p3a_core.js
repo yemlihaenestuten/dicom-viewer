@@ -200,4 +200,4 @@ function drawAngles(ctx,W,H,dpr,T){
   }
   ctx.restore();
 }
-function renderAll(){if(S.mode==='grid'){renderGrid();return;}if(!S.cur)return;ensureLUT(S.cur.vol);VIEWS.forEach(renderView);}
+function renderAll(){if(typeof updateTopCprofIco==='function')updateTopCprofIco();if(S.mode==='grid'){renderGrid();return;}if(!S.cur)return;ensureLUT(S.cur.vol);VIEWS.forEach(renderView);}
