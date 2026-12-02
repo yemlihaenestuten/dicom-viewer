@@ -127,7 +127,7 @@ function assignCell(c,si,pool){
   const s=S.series[si];let vol;
   try{vol=ensureVol(s);}catch(err){c.si=-1;c.vol=null;c.series=null;throw err;}
   s.rulers=s.rulers||[];s.trul=s.trul||[];
-  Object.assign(c,{series:s,vol,k:vol.nz>>1,zoom:1,panx:0,pany:0,invert:false,gamma:1,cmap:isPET(vol.mod)?'igray':'gray',preset:defaultPreset(vol)});
+  Object.assign(c,{series:s,vol,k:vol.nz>>1,zoom:1,panx:0,pany:0,invert:false,gamma:1,curve:'linear',sharp:0,cmap:isPET(vol.mod)?'igray':'gray',preset:defaultPreset(vol,s)});
   [c.ww,c.wl]=presetWL(vol,c.preset);
   if(pool&&S.grid.sync){const ref=pool.find(o=>o!==c&&o.vol&&parallel(o.vol,vol));if(ref)c.k=kFrom(ref.vol,ref.k,vol);}
 }
@@ -156,11 +156,13 @@ function buildGridDOM(){
 }
 function adoptCell(c){
   const vol=c.vol;S.cur=c.series;S.c=[vol.nx>>1,vol.ny>>1,c.k];
-  S.ww=c.ww;S.wl=c.wl;S.gamma=c.gamma;S.cmap=c.cmap;S.invert=c.invert;
+  S.ww=c.ww;S.wl=c.wl;S.gamma=c.gamma;S.curve=c.curve||'linear';S.sharp=c.sharp||0;S.cmap=c.cmap;S.invert=c.invert;
   configWLRange(vol);
   $('#preset').value=c.preset;$('#wwR').value=S.ww;$('#wlR').value=S.wl;$('#wwN').value=fmt(S.ww);$('#wlN').value=fmt(S.wl);
   $('#cmap').value=S.cmap;$('#cmap').disabled=vol.color;$('#gamR').value=S.gamma;$('#gamR').disabled=vol.color;
   $('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');$('#inv').checked=S.invert;
+  if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
+  if($('#sharpR')){$('#sharpR').value=Math.round(S.sharp*100);$('#sharpO').textContent='%'+Math.round(S.sharp*100);}
   refreshOvSelect();renderTags();updateKgUI();
 }
 function selectCell(i){
@@ -193,13 +195,13 @@ $('#syncChk').onchange=e=>{
 
 /* --- hücre çizimi --- */
 function cellLUT(c){
-  const vol=c.vol,key=`${c.ww}|${c.wl}|${c.invert}|${c.gamma}|${c.cmap}|${vol.id}`;if(c.lutKey===key)return;
+  const vol=c.vol,crv=c.curve||'linear',key=`${c.ww}|${c.wl}|${c.invert}|${c.gamma}|${crv}|${c.cmap}|${S.cmapRev}|${vol.id}`;if(c.lutKey===key)return;
   const n=vol.max-vol.min+1;
   if(!c.lutG||c.lutG.length!==n){c.lutG=new Uint8Array(n);c.lut=new Uint32Array(n);}
-  const lo=c.wl-c.ww/2,inv=c.invert!==vol.mono1,gi=1/c.gamma,cm=CMAPS[c.cmap];
+  const lo=c.wl-c.ww/2,inv=c.invert!==vol.mono1,cm=getCmap(c.cmap),gm=c.gamma;
   for(let i=0;i<n;i++){
     let t=((i+vol.min)*vol.slope+vol.icpt-lo)/c.ww;t=t<0?0:t>1?1:t;
-    if(c.gamma!==1)t=Math.pow(t,gi);
+    if(crv!=='linear'||gm!==1)t=applyCurve(t,crv,gm);
     let g=Math.round(t*255);if(inv)g=255-g;
     c.lutG[i]=g;c.lut[i]=cm[g];
   }
@@ -240,7 +242,7 @@ function drawRefLine(c,src,ctx,g,dpr){
 $('#refChk').onchange=e=>{S.refLines=e.target.checked;requestRender();};
 function renderGrid(){
   const G=S.grid,sc=G.cells[G.sel];
-  if(sc&&sc.vol){sc.ww=S.ww;sc.wl=S.wl;sc.gamma=S.gamma;sc.cmap=S.cmap;sc.invert=S.invert;sc.preset=$('#preset').value;}
+  if(sc&&sc.vol){sc.ww=S.ww;sc.wl=S.wl;sc.gamma=S.gamma;sc.curve=S.curve;sc.sharp=S.sharp;sc.cmap=S.cmap;sc.invert=S.invert;sc.preset=$('#preset').value;}
   G.cells.forEach(renderTile);
 }
 function renderTile(c){
@@ -253,12 +255,13 @@ function renderTile(c){
   }
   const vol=c.vol,nx=vol.nx,ny=vol.ny,nxy=nx*ny;
   cellLUT(c);
-  const key=`${vol.id}|${c.k}|${c.lutKey}`;
+  const key=`${vol.id}|${c.k}|${c.lutKey}|${c.sharp||0}`;
   if(key!==el.key){
     if(el.off.width!==nx||el.off.height!==ny){el.off.width=nx;el.off.height=ny;el.img=el.octx.createImageData(nx,ny);}
     const px=new Uint32Array(el.img.data.buffer),d=vol.data,lut=c.lut,lg=c.lutG,mn=vol.min,b=c.k*nxy;
     if(vol.color){for(let n=0;n<nxy;n++){const q=3*(b+n);px[n]=0xFF000000|(lg[d[q+2]-mn]<<16)|(lg[d[q+1]-mn]<<8)|lg[d[q]-mn];}}
     else for(let n=0;n<nxy;n++)px[n]=lut[d[b+n]-mn];
+    if((c.sharp||0)>0)applySharp(el.img.data,nx,ny,c.sharp);
     el.octx.putImageData(el.img,0,0);el.key=key;
   }
   const T=viewT(nx,ny,vol.sx,vol.sy,W,H,c.zoom,c.panx,c.pany,c.o),P=T.P;
@@ -606,7 +609,7 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;

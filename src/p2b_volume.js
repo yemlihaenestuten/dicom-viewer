@@ -85,29 +85,96 @@ function sampleVol(O,x,y,z){
   return (c00*(1-fy)+c10*fy)*(1-fz)+(d00*(1-fy)+d10*fy)*fz;
 }
 
-/* ---------- Renk haritaları ---------- */
-function mkCmap(stops){
+/* ---------- Renk haritaları ve VOI LUT kontrast eğrileri ---------- */
+function mkCmap(stops,stepped){
   const o=new Uint32Array(256);
+  const st=stops.slice().sort((a,b)=>a[0]-b[0]);
+  if(stepped&&st.length>=2){
+    const n=st.length;
+    for(let i=0;i<256;i++){
+      const c=st[Math.min(n-1,Math.floor(i/256*n))][1];
+      o[i]=0xFF000000|(c[2]<<16)|(c[1]<<8)|c[0];
+    }
+    return o;
+  }
   for(let i=0;i<256;i++){
-    const t=i/255;let k=0;while(k<stops.length-2&&t>stops[k+1][0])k++;
-    const [t0,a]=stops[k],[t1,b]=stops[k+1],f=t1>t0?Math.min(1,Math.max(0,(t-t0)/(t1-t0))):0;
+    const t=i/255;let k=0;while(k<st.length-2&&t>st[k+1][0])k++;
+    const [t0,a]=st[k],[t1,b]=st[k+1],f=t1>t0?Math.min(1,Math.max(0,(t-t0)/(t1-t0))):0;
     const c=a.map((v,j)=>Math.round(v+(b[j]-v)*f));
     o[i]=0xFF000000|(c[2]<<16)|(c[1]<<8)|c[0];
   }
   return o;
 }
-const CMAP_LIST=[['gray','Gri'],['igray','Ters gri'],['hot','Sıcak'],['fire','Ateş (PET)'],['jet','Jet'],['rainbow','Gökkuşağı'],['viridis','Viridis'],['coolwarm','Soğuk-sıcak'],['bone','Kemik']];
-const CMAPS={
-  gray:mkCmap([[0,[0,0,0]],[1,[255,255,255]]]),
-  igray:mkCmap([[0,[255,255,255]],[1,[0,0,0]]]),
-  hot:mkCmap([[0,[0,0,0]],[.4,[230,0,0]],[.8,[255,220,0]],[1,[255,255,255]]]),
-  fire:mkCmap([[0,[0,0,0]],[.2,[60,0,110]],[.45,[200,30,60]],[.7,[255,150,0]],[.9,[255,240,80]],[1,[255,255,255]]]),
-  jet:mkCmap([[0,[0,0,128]],[.125,[0,0,255]],[.375,[0,255,255]],[.625,[255,255,0]],[.875,[255,0,0]],[1,[128,0,0]]]),
-  rainbow:mkCmap([[0,[75,0,130]],[.2,[0,0,255]],[.4,[0,200,0]],[.6,[255,255,0]],[.8,[255,128,0]],[1,[255,0,0]]]),
-  viridis:mkCmap([[0,[68,1,84]],[.25,[59,82,139]],[.5,[33,145,140]],[.75,[94,201,98]],[1,[253,231,37]]]),
-  coolwarm:mkCmap([[0,[59,76,192]],[.5,[221,221,221]],[1,[180,4,38]]]),
-  bone:mkCmap([[0,[0,0,0]],[.375,[84,84,116]],[.75,[166,198,198]],[1,[255,255,255]]])
+const CMAP_STOPS={
+  gray:[[0,[0,0,0]],[1,[255,255,255]]],
+  igray:[[0,[255,255,255]],[1,[0,0,0]]],
+  bone:[[0,[0,0,0]],[.375,[84,84,116]],[.75,[166,198,198]],[1,[255,255,255]]],
+  gold:[[0,[0,0,0]],[.25,[72,38,8]],[.55,[188,118,22]],[.82,[248,204,88]],[1,[255,252,232]]],
+  cyan:[[0,[0,0,0]],[.28,[12,48,96]],[.6,[32,154,204]],[.85,[148,232,250]],[1,[255,255,255]]],
+  sepia:[[0,[0,0,0]],[.35,[86,58,36]],[.7,[186,148,108]],[1,[252,242,226]]],
+  turbo:[[0,[48,18,59]],[.125,[65,69,171]],[.25,[42,155,235]],[.375,[31,218,175]],[.5,[121,252,102]],[.625,[221,234,53]],[.75,[253,166,47]],[.875,[229,76,12]],[1,[122,4,3]]],
+  inferno:[[0,[0,0,4]],[.14,[27,12,65]],[.28,[74,12,107]],[.43,[120,28,109]],[.57,[165,44,96]],[.71,[207,68,70]],[.86,[247,130,18]],[1,[252,255,164]]],
+  magma:[[0,[0,0,4]],[.14,[24,15,61]],[.28,[69,16,119]],[.43,[114,31,129]],[.57,[159,47,127]],[.71,[205,64,113]],[.86,[241,96,93]],[.93,[253,154,106]],[1,[252,253,191]]],
+  plasma:[[0,[13,8,135]],[.16,[84,2,163]],[.33,[139,10,165]],[.5,[185,50,137]],[.66,[219,92,104]],[.83,[244,136,73]],[.92,[254,188,43]],[1,[240,249,33]]],
+  viridis:[[0,[68,1,84]],[.25,[59,82,139]],[.5,[33,145,140]],[.75,[94,201,98]],[1,[253,231,37]]],
+  cividis:[[0,[0,32,77]],[.2,[42,64,108]],[.4,[87,92,109]],[.6,[124,123,120]],[.8,[178,166,111]],[1,[253,234,69]]],
+  hotiron:[[0,[0,0,0]],[.25,[128,0,0]],[.5,[255,0,0]],[.68,[255,128,0]],[.85,[255,230,0]],[1,[255,255,255]]],
+  pet20:[[0,[0,0,0]],[.05,[48,0,64]],[.1,[72,0,128]],[.15,[0,0,160]],[.2,[0,48,220]],[.25,[0,120,255]],[.3,[0,180,220]],[.35,[0,210,160]],[.4,[0,190,80]],[.45,[0,160,0]],[.5,[96,200,0]],[.55,[180,225,0]],[.6,[245,245,0]],[.65,[255,205,0]],[.7,[255,160,0]],[.75,[255,110,0]],[.8,[255,55,0]],[.85,[225,0,0]],[.92,[255,120,160]],[1,[255,255,255]]],
+  ge:[[0,[0,0,0]],[.1,[0,0,90]],[.22,[0,90,210]],[.36,[0,190,190]],[.5,[30,210,70]],[.65,[240,235,0]],[.8,[255,135,0]],[.92,[235,20,20]],[1,[255,255,255]]],
+  fire:[[0,[0,0,0]],[.2,[60,0,110]],[.45,[200,30,60]],[.7,[255,150,0]],[.9,[255,240,80]],[1,[255,255,255]]],
+  hot:[[0,[0,0,0]],[.4,[230,0,0]],[.8,[255,220,0]],[1,[255,255,255]]],
+  nih:[[0,[0,0,0]],[.12,[0,0,128]],[.25,[0,0,255]],[.4,[0,180,255]],[.55,[0,215,60]],[.72,[255,245,0]],[.88,[255,60,0]],[1,[255,255,255]]],
+  perfusion:[[0,[0,0,0]],[.15,[16,24,120]],[.35,[0,128,220]],[.55,[20,205,110]],[.75,[250,230,20]],[.9,[240,55,16]],[1,[255,220,220]]],
+  jet:[[0,[0,0,128]],[.125,[0,0,255]],[.375,[0,255,255]],[.625,[255,255,0]],[.875,[255,0,0]],[1,[128,0,0]]],
+  rainbow:[[0,[75,0,130]],[.2,[0,0,255]],[.4,[0,200,0]],[.6,[255,255,0]],[.8,[255,128,0]],[1,[255,0,0]]],
+  coolwarm:[[0,[59,76,192]],[.5,[221,221,221]],[1,[180,4,38]]]
 };
+const CMAP_GROUPS=[
+  ['Monokrom & Netlik',[['gray','Gri'],['igray','Ters gri'],['bone','Kemik'],['gold','Altın (CBCT/BT)'],['cyan','Buz (MR/CBCT)'],['sepia','Sepya (Göz dostu)']]],
+  ['Algısal Düzgün (En Net)',[['turbo','Turbo (Net spektrum)'],['inferno','Inferno (PET net)'],['magma','Magma (MR/PET)'],['plasma','Plasma'],['viridis','Viridis'],['cividis','Cividis (Renk körü dostu)']]],
+  ['DICOM & Klinik PET / Akım',[['hotiron','Hot Iron (DICOM PET)'],['pet20','PET 20-Adım (DICOM)'],['ge','GE Color (PET-BT)'],['fire','Ateş (PET)'],['hot','Sıcak'],['nih','NIH (Nöro)'],['perfusion','Perfüzyon'],['jet','Jet'],['rainbow','Gökkuşağı'],['coolwarm','Soğuk-sıcak']]]
+];
+const CMAP_LIST=CMAP_GROUPS.flatMap(([,items])=>items);
+const CMAPS={};
+Object.keys(CMAP_STOPS).forEach(k=>{CMAPS[k]=mkCmap(CMAP_STOPS[k],k==='pet20');});
+function getCmap(id){return CMAPS[id]||CMAPS.gray;}
+function registerCustomCmap(id,stops){CMAP_STOPS[id]=stops.map(([p,c])=>[p,c.slice()]);CMAPS[id]=mkCmap(stops,false);}
+function removeCustomCmap(id){delete CMAP_STOPS[id];delete CMAPS[id];}
+
+/* VOI LUT kontrast eğrileri: DICOM LINEAR, SIGMOID, güçlü S-eğrisi, DICOM GSDF (Part 14 yaklaşımı) ve Logaritmik */
+const CURVE_LIST=[
+  ['linear','Doğrusal (Standart)'],
+  ['sigmoid','Sigmoid (MR / PET net)'],
+  ['sstrong','S-Eğrisi Güçlü (CBCT / MR)'],
+  ['gsdf','DICOM GSDF (Gölge netliği)'],
+  ['log','Logaritmik (Geniş aralık)']
+];
+const _S4_0=1/(1+Math.exp(2)),_S4_R=1/(1+Math.exp(-2))-_S4_0;
+const _S7_0=1/(1+Math.exp(3.5)),_S7_R=1/(1+Math.exp(-3.5))-_S7_0;
+function applyCurve(t,curve,gamma){
+  if(t<=0)t=0;else if(t>=1)t=1;
+  if(curve==='sigmoid')t=(1/(1+Math.exp(-4*(t-.5)))-_S4_0)/_S4_R;
+  else if(curve==='sstrong')t=(1/(1+Math.exp(-7*(t-.5)))-_S7_0)/_S7_R;
+  else if(curve==='gsdf')t=Math.pow(t,.82)*(.85+.15*t);
+  else if(curve==='log')t=Math.log1p(t*9)/Math.LN10;
+  if(gamma!==1&&gamma>0)t=Math.pow(t<0?0:t>1?1:t,1/gamma);
+  return t<0?0:t>1?1:t;
+}
+/* Görüntü katmanı netleştirme (ham DICOM piksellerine dokunmaz, yalnız ekrandaki RGBA üzerinde 5-komşu unsharp mask) */
+function applySharp(rgba,w,h,amt){
+  if(!(amt>0)||w<3||h<3)return;
+  const k=amt*0.48,src=new Uint8Array(rgba),row=w*4;
+  for(let y=1;y<h-1;y++){
+    let p=y*row+4;
+    for(let x=1;x<w-1;x++,p+=4){
+      for(let c=0;c<3;c++){
+        const v=src[p+c],avg=(src[p-4+c]+src[p+4+c]+src[p-row+c]+src[p+row+c])*0.25;
+        const out=v+(v-avg)*4*k;
+        rgba[p+c]=out<0?0:out>255?255:out|0;
+      }
+    }
+  }
+}
 
 /* ---------- Örnek fantom: BT + PET (yapay veri) ---------- */
 function phantomTags(desc,mod){return new Map([[0x00080060,{vr:'CS',v:[mod]}],[0x0008103E,{vr:'LO',v:[desc]}]]);}

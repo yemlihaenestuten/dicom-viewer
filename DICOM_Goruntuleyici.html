@@ -377,6 +377,32 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .cdmod{display:inline-block;min-width:44px;text-align:center;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;background:#1a2630;color:var(--accent)}
 .cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 .fbar{display:contents}
+/* ---- V.10.5: Renk ve kontrast profili stüdyosu ---- */
+.cp-top{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:stretch;margin-bottom:10px}
+.cp-barwrap{display:flex;flex-direction:column;gap:4px}
+.cp-grad{width:100%;height:32px;border-radius:8px;border:1px solid var(--line);display:block;position:static!important;inset:auto!important}
+.cp-curve{width:128px;height:66px;border-radius:8px;border:1px solid var(--line);background:#0c1116;display:block}
+.cp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cp-tabs .btn.on{border-color:var(--accent);color:var(--accent);background:rgba(76,194,176,.12)}
+.cp-sec{margin:10px 0;padding-top:8px;border-top:1px solid var(--line)}
+.cp-sec h3{margin:0 0 6px;font-size:12.5px;color:var(--accent);font-weight:600}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:6px}
+.cp-sw{display:flex;flex-direction:column;gap:4px;padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:#10171c;cursor:pointer;text-align:left;color:var(--text);font:inherit;font-size:12px;position:relative}
+.cp-sw:hover,.cp-sw.on{border-color:var(--accent);background:#152028}
+.cp-sw canvas{width:100%;height:14px;border-radius:4px;display:block;position:static!important;inset:auto!important}
+.cp-sw .cp-del{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);border:0;color:#ff8686;border-radius:4px;width:20px;height:20px;line-height:18px;padding:0;cursor:pointer;font-size:14px}
+.cp-pre{display:flex;flex-wrap:wrap;gap:5px}
+.cp-pre .btn{font-size:12px;padding:4px 9px;min-height:30px}
+.cp-ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.cp-ctrl label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text)}
+.cp-ctrl input[type=number]{width:78px}
+.cp-ctrl input[type=range]{width:110px;accent-color:var(--accent)}
+.cp-stops{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.cp-stop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#10171c;font-size:12px}
+.cp-stop input[type=color]{width:36px;height:28px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0;cursor:pointer}
+.cp-stop input[type=range]{flex:1;min-width:90px;accent-color:var(--accent)}
+.cp-stop input[type=number]{width:62px}
+@media(max-width:720px){.cp-top{grid-template-columns:1fr}.cp-curve{width:100%;height:54px}.cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---- V.10.3: Mobil tarayıcı optimizasyonu (ortak + iPhone / iOS Safari + Samsung Galaxy / One UI) ---- */
 @media(max-width:720px),(pointer:coarse) and (max-height:520px){
@@ -583,6 +609,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   </div>
 </nav>
 <div class="menu" id="moreMenu" role="menu" hidden>
+  <button type="button" role="menuitem" data-a="cprof">Renk &amp; kontrast profili</button>
   <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
   <button type="button" role="menuitem" data-a="keydl">Anahtar görüntüleri PNG olarak indir</button>
   <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
@@ -600,7 +627,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
   <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
   <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
-  <p class="menuhint">Pencere kısayolları (BT): 1 akciğer · 2 mediasten · 3 kemik · 4 beyin · 5 batın · 6 karaciğer</p>
+  <p class="menuhint">Pencere kısayolları (1–6): BT, CBCT, MR ve PET için otomatik değişir</p>
 </div>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
   <div class="grp wl">
@@ -608,7 +635,10 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <label>Genişlik <input id="wwR" type="range" min="1" max="4000" value="400"><input id="wwN" type="number" step="1"></label>
     <label>Merkez <input id="wlR" type="range" min="-1000" max="3000" value="40"><input id="wlN" type="number" step="1"></label>
     <label>Renk <select id="cmap"></select></label>
+    <button class="btn" id="profBtn" type="button" title="Renk paleti, kontrast eğrisi ve özel profil düzenleyici">Profil…</button>
+    <label>Eğri <select id="curveSel"></select></label>
     <label>Gama <input id="gamR" type="range" min="0.3" max="3" step="0.05" value="1"><output id="gamO">1,00</output></label>
+    <label>Netlik <input id="sharpR" type="range" min="0" max="100" step="5" value="0"><output id="sharpO">%0</output></label>
     <label class="chk"><input id="inv" type="checkbox"> Ters çevir</label>
     <label id="kgLbl" hidden>Kilo <input id="kgIn" type="number" min="1" max="400" step="0.1"> kg</label>
     <label title="Kalın kesit kalınlığı (mm). 0 ince kesittir">Kalın kesit <input id="slabT" type="number" min="0" max="300" step="1" value="0"> mm</label>
@@ -789,7 +819,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.10.4';
+const VER='V.10.5';
 const BUILD_DATE='02.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2323,10 +2353,13 @@ const TIPS=[
  ["[data-tool=\"mark\"]","İşaretle (M): tıkladığınız noktaya numaralı bir işaret koyar"],
  ["#alignBtn","Hizala (A): PET kaplamasını sürükleyerek BT ile elle hizalar"],
  ["#advBtn","Kontrast, renk, kaplama ve hizalama ayarlarını açar ya da kapatır"],
- ["#preset","Hazır pencere ayarını seçer (BT, MR ya da PET için)"],
+ ["#preset","Hazır pencere ayarını seçer (BT, CBCT, MR ya da PET için)"],
  ["#wwR","Pencere genişliği: büyüdükçe kontrast azalır, daha geniş yoğunluk aralığı görünür"],
  ["#wlR","Pencere merkezi: görüntünün hangi yoğunluk düzeyine odaklanıldığını belirler"],
- ["#cmap","Görüntünün renk haritasını seçer"],
+ ["#cmap","Görüntünün renk haritasını seçer (BT, CBCT, MR, PET)"],
+ ["#profBtn","Renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyiciyi açar"],
+ ["#curveSel","Kontrast eğrisi: Doğrusal (BT), Sigmoid (MR/PET net), S-Eğrisi Güçlü (CBCT), DICOM GSDF veya Logaritmik"],
+ ["#sharpR","Netlik: kenar keskinliğini artırır (ham DICOM değerlerini değiştirmez)"],
  ["#gamR","Gama: orta tonların parlaklığını değiştirir"],
  ["#inv","Siyah ile beyazı birbiriyle değiştirir"],
  ["#ovSel","PET gibi ikinci bir seriyi taban görüntünün üstüne bindirir"],
@@ -2490,6 +2523,8 @@ function applyLang(l,keepStore){
   /* ST_F p3b_ui.js içinde tanımlı; açılışta henüz yoksa (TDZ) atlanır */
   try{if(ST_F)setStatus(ST_F[0],ST_F[1]);}catch(_){}
   /* açık iç pencereler (profil, histogram, eğri, MIP) dile göre yeniden kurulur */
+  if(typeof populateCmapSelects==='function')try{populateCmapSelects(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
+  if(typeof populatePresetSelect==='function')try{populatePresetSelect(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
   document.querySelectorAll('.welcome').forEach(w=>{if(!w.hidden&&w._redraw)try{w._redraw();}catch(_){}});
 }
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
@@ -2963,6 +2998,29 @@ const V10_N={
 "hi": "<b>V.10: 4D-CT और पोर्टल डोज़िमेट्री QA</b>: श्वसन चरण <b>4D-CT</b> सीरीज़ अपने आप पहचानी जाती हैं, भौतिक निर्देशांक में मिलान होकर 3 तलों में चलती हैं; RTSTRUCT कंटूर ओवरले, 3D गति माप और एक क्लिक में <b>4D-MIP / औसत CT (AIP) / 4D-MinIP</b> बनता है। Varian EPID <b>पोर्टल डोज़िमेट्री रोगी QA</b> भी जोड़ा गया: गणना व मापी गई RTIMAGE का स्वतः मिलान, CU स्केलिंग, AAPM TG-218 2D गामा, ऑटो-अलाइन, X/Y प्रोफ़ाइल, सभी फ़ील्ड तालिका और रिपोर्ट।"
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V10_N[l]||V10_N.en));
+/* V.10.5 */
+const V105_N={
+"tr": "<b>V.10.5: Evrensel Renk ve Kontrast Profili Stüdyosu (BT · CBCT · MR · PET)</b>: 13 yeni klinik ve algısal düzgün tıbbi renk haritası (<b>Turbo, Inferno, Magma, Plasma, Cividis, Hot Iron, PET 20-Adım, GE Color, Altın, Buz, Sepya, NIH, Perfüzyon</b>), 5 VOI LUT kontrast eğrisi (<b>Doğrusal, Sigmoid, S-Eğrisi Güçlü, DICOM GSDF, Logaritmik</b>), görüntü katmanı <b>Netlik</b> ayarı, BT/CBCT/MR/PET için modaliteye özel hazır pencereler ve <b>1–6</b> kısayolları ile canlı renk durağı düzenleyicili <b>özel profil kaydetme</b> eklendi.",
+"en": "<b>V.10.5: Universal Color & Contrast Profile Studio (CT · CBCT · MR · PET)</b>: added 13 clinical and perceptually uniform medical LUTs (<b>Turbo, Inferno, Magma, Plasma, Cividis, Hot Iron, PET 20-Step, GE Color, Gold, Cyan/Ice, Sepia, NIH, Perfusion</b>), 5 VOI LUT tone curves (<b>Linear, Sigmoid, Strong S-Curve, DICOM GSDF, Logarithmic</b>), display-layer <b>Clarity / Sharpening</b>, dedicated CT/CBCT/MR/PET presets & <b>1–6</b> shortcuts, and a live <b>custom color profile editor</b> saved locally."
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V105_N[l]||V105_N.en));
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'Profil…':'Profiles…','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
+  'Renk ve kontrast profili':'Color & contrast profiles','Ana görüntü':'Main image','Füzyon kaplaması':'Fusion overlay',
+  'Monokrom & Netlik':'Monochrome & Clarity','Algısal Düzgün (En Net)':'Perceptually Uniform (Clearest)','DICOM & Klinik PET / Akım':'DICOM & Clinical PET / Flow',
+  'Altın (CBCT/BT)':'Gold (CBCT/CT)','Buz (MR/CBCT)':'Cyan/Ice (MR/CBCT)','Sepya (Göz dostu)':'Sepia (Eye-friendly)',
+  'Turbo (Net spektrum)':'Turbo (Crisp spectrum)','Inferno (PET net)':'Inferno (Crisp PET)','Magma (MR/PET)':'Magma (MR/PET)',
+  'Cividis (Renk körü dostu)':'Cividis (Colorblind-safe)','Hot Iron (DICOM PET)':'Hot Iron (DICOM PET)','PET 20-Adım (DICOM)':'PET 20-Step (DICOM)',
+  'GE Color (PET-BT)':'GE Color (PET-CT)','NIH (Nöro)':'NIH (Neuro)','Perfüzyon':'Perfusion',
+  'Doğrusal (Standart)':'Linear (Standard)','Sigmoid (MR / PET net)':'Sigmoid (Crisp MR / PET)','S-Eğrisi Güçlü (CBCT / MR)':'Strong S-Curve (CBCT / MR)',
+  'DICOM GSDF (Gölge netliği)':'DICOM GSDF (Shadow clarity)','Logaritmik (Geniş aralık)':'Logarithmic (Wide range)',
+  'Manuel kontrast, eğri ve netlik ayarı':'Manual contrast, curve & clarity','Modaliteye göre hazır kontrast profilleri (BT · CBCT · MR · PET)':'Modality contrast presets (CT · CBCT · MR · PET)',
+  'Kayıtlı profillerim':'My saved profiles','Özel renk profillerim':'My custom color maps','Manuel renk paleti oluşturucu (canlı önizleme)':'Manual color palette editor (live preview)',
+  'Durak ekle':'Add stop','Mevcut paleti al':'Copy current palette','Paleti ters çevir':'Flip palette','Profili kaydet':'Save profile',
+  'Kontrast, eğri ve netliği de kaydet':'Also save contrast, curve & clarity','Profil adı (ör. Benim PET / Net CBCT)':'Profile name (e.g. My PET / Crisp CBCT)',
+  'Profil kaydedildi':'Profile saved','Profil uygulandı':'Profile applied',
+  'Pencere kısayolları (1–6): BT, CBCT, MR ve PET için otomatik değişir':'Window shortcuts (1–6): adapt automatically to CT, CBCT, MR & PET'
+});
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Kullanım kılavuzu (bölüm bölüm, 17 dil; V.8.1). Yeni özellik eklenince TR ve EN ile birlikte diğer 15 dil de güncellenir. ---------- */
@@ -8945,29 +9003,96 @@ function sampleVol(O,x,y,z){
   return (c00*(1-fy)+c10*fy)*(1-fz)+(d00*(1-fy)+d10*fy)*fz;
 }
 
-/* ---------- Renk haritaları ---------- */
-function mkCmap(stops){
+/* ---------- Renk haritaları ve VOI LUT kontrast eğrileri ---------- */
+function mkCmap(stops,stepped){
   const o=new Uint32Array(256);
+  const st=stops.slice().sort((a,b)=>a[0]-b[0]);
+  if(stepped&&st.length>=2){
+    const n=st.length;
+    for(let i=0;i<256;i++){
+      const c=st[Math.min(n-1,Math.floor(i/256*n))][1];
+      o[i]=0xFF000000|(c[2]<<16)|(c[1]<<8)|c[0];
+    }
+    return o;
+  }
   for(let i=0;i<256;i++){
-    const t=i/255;let k=0;while(k<stops.length-2&&t>stops[k+1][0])k++;
-    const [t0,a]=stops[k],[t1,b]=stops[k+1],f=t1>t0?Math.min(1,Math.max(0,(t-t0)/(t1-t0))):0;
+    const t=i/255;let k=0;while(k<st.length-2&&t>st[k+1][0])k++;
+    const [t0,a]=st[k],[t1,b]=st[k+1],f=t1>t0?Math.min(1,Math.max(0,(t-t0)/(t1-t0))):0;
     const c=a.map((v,j)=>Math.round(v+(b[j]-v)*f));
     o[i]=0xFF000000|(c[2]<<16)|(c[1]<<8)|c[0];
   }
   return o;
 }
-const CMAP_LIST=[['gray','Gri'],['igray','Ters gri'],['hot','Sıcak'],['fire','Ateş (PET)'],['jet','Jet'],['rainbow','Gökkuşağı'],['viridis','Viridis'],['coolwarm','Soğuk-sıcak'],['bone','Kemik']];
-const CMAPS={
-  gray:mkCmap([[0,[0,0,0]],[1,[255,255,255]]]),
-  igray:mkCmap([[0,[255,255,255]],[1,[0,0,0]]]),
-  hot:mkCmap([[0,[0,0,0]],[.4,[230,0,0]],[.8,[255,220,0]],[1,[255,255,255]]]),
-  fire:mkCmap([[0,[0,0,0]],[.2,[60,0,110]],[.45,[200,30,60]],[.7,[255,150,0]],[.9,[255,240,80]],[1,[255,255,255]]]),
-  jet:mkCmap([[0,[0,0,128]],[.125,[0,0,255]],[.375,[0,255,255]],[.625,[255,255,0]],[.875,[255,0,0]],[1,[128,0,0]]]),
-  rainbow:mkCmap([[0,[75,0,130]],[.2,[0,0,255]],[.4,[0,200,0]],[.6,[255,255,0]],[.8,[255,128,0]],[1,[255,0,0]]]),
-  viridis:mkCmap([[0,[68,1,84]],[.25,[59,82,139]],[.5,[33,145,140]],[.75,[94,201,98]],[1,[253,231,37]]]),
-  coolwarm:mkCmap([[0,[59,76,192]],[.5,[221,221,221]],[1,[180,4,38]]]),
-  bone:mkCmap([[0,[0,0,0]],[.375,[84,84,116]],[.75,[166,198,198]],[1,[255,255,255]]])
+const CMAP_STOPS={
+  gray:[[0,[0,0,0]],[1,[255,255,255]]],
+  igray:[[0,[255,255,255]],[1,[0,0,0]]],
+  bone:[[0,[0,0,0]],[.375,[84,84,116]],[.75,[166,198,198]],[1,[255,255,255]]],
+  gold:[[0,[0,0,0]],[.25,[72,38,8]],[.55,[188,118,22]],[.82,[248,204,88]],[1,[255,252,232]]],
+  cyan:[[0,[0,0,0]],[.28,[12,48,96]],[.6,[32,154,204]],[.85,[148,232,250]],[1,[255,255,255]]],
+  sepia:[[0,[0,0,0]],[.35,[86,58,36]],[.7,[186,148,108]],[1,[252,242,226]]],
+  turbo:[[0,[48,18,59]],[.125,[65,69,171]],[.25,[42,155,235]],[.375,[31,218,175]],[.5,[121,252,102]],[.625,[221,234,53]],[.75,[253,166,47]],[.875,[229,76,12]],[1,[122,4,3]]],
+  inferno:[[0,[0,0,4]],[.14,[27,12,65]],[.28,[74,12,107]],[.43,[120,28,109]],[.57,[165,44,96]],[.71,[207,68,70]],[.86,[247,130,18]],[1,[252,255,164]]],
+  magma:[[0,[0,0,4]],[.14,[24,15,61]],[.28,[69,16,119]],[.43,[114,31,129]],[.57,[159,47,127]],[.71,[205,64,113]],[.86,[241,96,93]],[.93,[253,154,106]],[1,[252,253,191]]],
+  plasma:[[0,[13,8,135]],[.16,[84,2,163]],[.33,[139,10,165]],[.5,[185,50,137]],[.66,[219,92,104]],[.83,[244,136,73]],[.92,[254,188,43]],[1,[240,249,33]]],
+  viridis:[[0,[68,1,84]],[.25,[59,82,139]],[.5,[33,145,140]],[.75,[94,201,98]],[1,[253,231,37]]],
+  cividis:[[0,[0,32,77]],[.2,[42,64,108]],[.4,[87,92,109]],[.6,[124,123,120]],[.8,[178,166,111]],[1,[253,234,69]]],
+  hotiron:[[0,[0,0,0]],[.25,[128,0,0]],[.5,[255,0,0]],[.68,[255,128,0]],[.85,[255,230,0]],[1,[255,255,255]]],
+  pet20:[[0,[0,0,0]],[.05,[48,0,64]],[.1,[72,0,128]],[.15,[0,0,160]],[.2,[0,48,220]],[.25,[0,120,255]],[.3,[0,180,220]],[.35,[0,210,160]],[.4,[0,190,80]],[.45,[0,160,0]],[.5,[96,200,0]],[.55,[180,225,0]],[.6,[245,245,0]],[.65,[255,205,0]],[.7,[255,160,0]],[.75,[255,110,0]],[.8,[255,55,0]],[.85,[225,0,0]],[.92,[255,120,160]],[1,[255,255,255]]],
+  ge:[[0,[0,0,0]],[.1,[0,0,90]],[.22,[0,90,210]],[.36,[0,190,190]],[.5,[30,210,70]],[.65,[240,235,0]],[.8,[255,135,0]],[.92,[235,20,20]],[1,[255,255,255]]],
+  fire:[[0,[0,0,0]],[.2,[60,0,110]],[.45,[200,30,60]],[.7,[255,150,0]],[.9,[255,240,80]],[1,[255,255,255]]],
+  hot:[[0,[0,0,0]],[.4,[230,0,0]],[.8,[255,220,0]],[1,[255,255,255]]],
+  nih:[[0,[0,0,0]],[.12,[0,0,128]],[.25,[0,0,255]],[.4,[0,180,255]],[.55,[0,215,60]],[.72,[255,245,0]],[.88,[255,60,0]],[1,[255,255,255]]],
+  perfusion:[[0,[0,0,0]],[.15,[16,24,120]],[.35,[0,128,220]],[.55,[20,205,110]],[.75,[250,230,20]],[.9,[240,55,16]],[1,[255,220,220]]],
+  jet:[[0,[0,0,128]],[.125,[0,0,255]],[.375,[0,255,255]],[.625,[255,255,0]],[.875,[255,0,0]],[1,[128,0,0]]],
+  rainbow:[[0,[75,0,130]],[.2,[0,0,255]],[.4,[0,200,0]],[.6,[255,255,0]],[.8,[255,128,0]],[1,[255,0,0]]],
+  coolwarm:[[0,[59,76,192]],[.5,[221,221,221]],[1,[180,4,38]]]
 };
+const CMAP_GROUPS=[
+  ['Monokrom & Netlik',[['gray','Gri'],['igray','Ters gri'],['bone','Kemik'],['gold','Altın (CBCT/BT)'],['cyan','Buz (MR/CBCT)'],['sepia','Sepya (Göz dostu)']]],
+  ['Algısal Düzgün (En Net)',[['turbo','Turbo (Net spektrum)'],['inferno','Inferno (PET net)'],['magma','Magma (MR/PET)'],['plasma','Plasma'],['viridis','Viridis'],['cividis','Cividis (Renk körü dostu)']]],
+  ['DICOM & Klinik PET / Akım',[['hotiron','Hot Iron (DICOM PET)'],['pet20','PET 20-Adım (DICOM)'],['ge','GE Color (PET-BT)'],['fire','Ateş (PET)'],['hot','Sıcak'],['nih','NIH (Nöro)'],['perfusion','Perfüzyon'],['jet','Jet'],['rainbow','Gökkuşağı'],['coolwarm','Soğuk-sıcak']]]
+];
+const CMAP_LIST=CMAP_GROUPS.flatMap(([,items])=>items);
+const CMAPS={};
+Object.keys(CMAP_STOPS).forEach(k=>{CMAPS[k]=mkCmap(CMAP_STOPS[k],k==='pet20');});
+function getCmap(id){return CMAPS[id]||CMAPS.gray;}
+function registerCustomCmap(id,stops){CMAP_STOPS[id]=stops.map(([p,c])=>[p,c.slice()]);CMAPS[id]=mkCmap(stops,false);}
+function removeCustomCmap(id){delete CMAP_STOPS[id];delete CMAPS[id];}
+
+/* VOI LUT kontrast eğrileri: DICOM LINEAR, SIGMOID, güçlü S-eğrisi, DICOM GSDF (Part 14 yaklaşımı) ve Logaritmik */
+const CURVE_LIST=[
+  ['linear','Doğrusal (Standart)'],
+  ['sigmoid','Sigmoid (MR / PET net)'],
+  ['sstrong','S-Eğrisi Güçlü (CBCT / MR)'],
+  ['gsdf','DICOM GSDF (Gölge netliği)'],
+  ['log','Logaritmik (Geniş aralık)']
+];
+const _S4_0=1/(1+Math.exp(2)),_S4_R=1/(1+Math.exp(-2))-_S4_0;
+const _S7_0=1/(1+Math.exp(3.5)),_S7_R=1/(1+Math.exp(-3.5))-_S7_0;
+function applyCurve(t,curve,gamma){
+  if(t<=0)t=0;else if(t>=1)t=1;
+  if(curve==='sigmoid')t=(1/(1+Math.exp(-4*(t-.5)))-_S4_0)/_S4_R;
+  else if(curve==='sstrong')t=(1/(1+Math.exp(-7*(t-.5)))-_S7_0)/_S7_R;
+  else if(curve==='gsdf')t=Math.pow(t,.82)*(.85+.15*t);
+  else if(curve==='log')t=Math.log1p(t*9)/Math.LN10;
+  if(gamma!==1&&gamma>0)t=Math.pow(t<0?0:t>1?1:t,1/gamma);
+  return t<0?0:t>1?1:t;
+}
+/* Görüntü katmanı netleştirme (ham DICOM piksellerine dokunmaz, yalnız ekrandaki RGBA üzerinde 5-komşu unsharp mask) */
+function applySharp(rgba,w,h,amt){
+  if(!(amt>0)||w<3||h<3)return;
+  const k=amt*0.48,src=new Uint8Array(rgba),row=w*4;
+  for(let y=1;y<h-1;y++){
+    let p=y*row+4;
+    for(let x=1;x<w-1;x++,p+=4){
+      for(let c=0;c<3;c++){
+        const v=src[p+c],avg=(src[p-4+c]+src[p+4+c]+src[p-row+c]+src[p+row+c])*0.25;
+        const out=v+(v-avg)*4*k;
+        rgba[p+c]=out<0?0:out>255?255:out|0;
+      }
+    }
+  }
+}
 
 /* ---------- Örnek fantom: BT + PET (yapay veri) ---------- */
 function phantomTags(desc,mod){return new Map([[0x00080060,{vr:'CS',v:[mod]}],[0x0008103E,{vr:'LO',v:[desc]}]]);}
@@ -9012,7 +9137,7 @@ function makePhantom(){
 const $=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,cmap:'gray',invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
+const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,curve:'linear',sharp:0,cmap:'gray',cmapRev:0,invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
   slab:0,slabMode:'avg',doseMode:'wash',refDose:0,ov:null,ovCmap:'fire',ovA:.55,ovLo:0,ovHi:1,ovOff:[0,0,0],offs:{},mode:'mpr',lastGrid:null,
   grid:{r:2,c:2,cells:[],sel:0,sync:true}};
 const VIEWS=[{id:'ax',name:'Aksiyel',hex:'#4cc2b0',d:2},{id:'co',name:'Koronal',hex:'#7aa2ff',d:1},{id:'sa',name:'Sagittal',hex:'#e58fc0',d:0}];
@@ -9054,25 +9179,25 @@ VIEWS.forEach(v=>{$('#mx-'+v.id).onclick=()=>{if(v.id===S.main)S.full=!S.full;el
 let raf=0;
 const requestRender=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderAll();});};
 function ensureLUT(vol){
-  const key=`${S.ww}|${S.wl}|${S.invert}|${S.gamma}|${S.cmap}`;if(vol.lutKey===key)return;
+  const key=`${S.ww}|${S.wl}|${S.invert}|${S.gamma}|${S.curve}|${S.cmap}|${S.cmapRev}`;if(vol.lutKey===key)return;
   const n=vol.max-vol.min+1;
   if(!vol.lutG||vol.lutG.length!==n){vol.lutG=new Uint8Array(n);vol.lut=new Uint32Array(n);}
-  const lo=S.wl-S.ww/2,inv=S.invert!==vol.mono1,gi=1/S.gamma,cm=CMAPS[S.cmap];
+  const lo=S.wl-S.ww/2,inv=S.invert!==vol.mono1,cm=getCmap(S.cmap),crv=S.curve||'linear',gm=S.gamma;
   for(let i=0;i<n;i++){
     let t=((i+vol.min)*vol.slope+vol.icpt-lo)/S.ww;t=t<0?0:t>1?1:t;
-    if(S.gamma!==1)t=Math.pow(t,gi);
+    if(crv!=='linear'||gm!==1)t=applyCurve(t,crv,gm);
     let g=Math.round(t*255);if(inv)g=255-g;
     vol.lutG[i]=g;vol.lut[i]=cm[g];
   }
   vol.lutKey=key;
 }
-const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}`:'';
+const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.cmapRev}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}`:'';
 function blendOverlay(v,vol,g,px){
   const O=S.ov.vol,M=S.ov.M;
   const {bi,ui,wi,bj,uj,wj,bk,uk,wk}=planeMap(v,vol);
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
-  const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=CMAPS[S.ovCmap],a0=S.ovA,sl=O.slope,ic=O.icpt;
+  const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=getCmap(S.ovCmap),a0=S.ovA,sl=O.slope,ic=O.icpt;
   /* S.doseQ (Gy): yalnızca bu doz ve üstünü alan bölge tek renkle, bu düzeyin izodoz çizgisiyle gösterilir */
   const dose=O.mod==='RTDOSE',dq=dose&&S.doseQ>0?S.doseQ:0,keep=dose&&(dq||S.doseMode!=='wash'),wash=!dose||dq||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
   const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
@@ -9111,6 +9236,7 @@ function renderSlice(v,vol,g){
   else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
+  if(S.sharp>0)applySharp(v.img.data,g.w,g.h,S.sharp);
   if(S.ov)blendOverlay(v,vol,g,px);
   v.octx.putImageData(v.img,0,0);
 }
@@ -9133,7 +9259,7 @@ function renderView(v){
   v.hits=[];v.shapes=[];
   if(v.id!=='ax'&&vol.nz<2){v.g=null;return;}
   const obl=oblOn()&&v.id!=='ax';
-  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${obl?S.c.join(',')+'|'+S.obl:''}`;
+  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${obl?S.c.join(',')+'|'+S.obl:''}`;
   if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
   const T=viewT(g.w,g.h,g.pw,g.ph,W,H,v.zoom,v.panx,v.pany,v.o),P=T.P;
   ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(g.pw,g.ph)<3;ctx.drawImage(v.off,0,0);ctx.restore();
@@ -9215,15 +9341,66 @@ function renderAll(){if(S.mode==='grid'){renderGrid();return;}if(!S.cur)return;e
 const NAMES={0x00020010:'Transfer Syntax',0x00080005:'Karakter Seti',0x00080008:'Image Type',0x00080016:'SOP Class',0x00080020:'Study Date',0x00080060:'Modality',0x00080070:'Manufacturer',0x00080080:'Institution',0x00080090:'Referring Physician',0x0008103E:'Series Description',0x00100010:'Patient Name',0x00100020:'Patient ID',0x00100030:'Birth Date',0x00100040:'Sex',0x00180050:'Slice Thickness',0x00180060:'kVp',0x00180088:'Spacing Between Slices',0x00181164:'Imager Pixel Spacing',0x00200013:'Instance Number',0x00200032:'Image Position',0x00200037:'Image Orientation',0x00200052:'Frame of Reference',0x00201041:'Slice Location',0x00280002:'Samples/Pixel',0x00280004:'Photometric',0x00280010:'Rows',0x00280011:'Columns',0x00280030:'Pixel Spacing',0x00280100:'Bits Allocated',0x00280101:'Bits Stored',0x00280103:'Pixel Representation',0x00281050:'Window Center',0x00281051:'Window Width',0x00281052:'Rescale Intercept',0x00281053:'Rescale Slope',0x00541001:'Units (PET)'};
 const PRESET_GROUPS=[
  ['Otomatik',[['dicom','Dosyadaki pencere'],['p1_99','Otomatik %1–%99'],['p01_999','Kontrastı artır %0,1–%99,9'],['p5_95','Yüksek kontrast %5–%95'],['pet','PET sıcak nokta %0–%99,5'],['full','Tam aralık']]],
- ['BT',[['abd','Abdomen 400 / 50'],['soft','Yumuşak doku 400 / 40'],['medi','Mediasten 350 / 50'],['liver','Karaciğer 150 / 60'],['renal','Böbrek 500 / 100'],['fat','Yağ 250 / −80'],['lung','Akciğer 1500 / −600'],['lungn','Akciğer dar 800 / −600'],['bone','Kemik 2000 / 500'],['bonen','Kemik dar 1000 / 300'],['spine','Omurga yumuşak doku 250 / 50'],['brain','Beyin 80 / 40'],['stroke','İnme 40 / 40'],['subd','Subdural 250 / 80'],['pf','Posterior fossa 140 / 40'],['angio','Anjiyo 700 / 200']]],
+ ['BT',[['abd','Abdomen 400 / 50'],['soft','Yumuşak doku 400 / 40'],['medi','Mediasten 350 / 50'],['hn','Baş-Boyun 350 / 50'],['liver','Karaciğer 150 / 60'],['renal','Böbrek 500 / 100'],['fat','Yağ 250 / −80'],['lung','Akciğer 1500 / −600'],['lungn','Akciğer dar 800 / −600'],['bone','Kemik 2000 / 500'],['bonen','Kemik dar 1000 / 300'],['spine','Omurga yumuşak doku 250 / 50'],['brain','Beyin 80 / 40'],['stroke','İnme 40 / 40'],['subd','Subdural 250 / 80'],['pf','Posterior fossa 140 / 40'],['angio','Anjiyo 700 / 200']]],
+ ['CBCT (IGRT)',[['cbct_pelvis','CBCT Pelvis 300 / 45'],['cbct_soft','CBCT Yumuşak doku 320 / 40'],['cbct_hn','CBCT Baş-Boyun 350 / 50'],['cbct_lung','CBCT Akciğer 1100 / −350'],['cbct_bone','CBCT Kemik 1800 / 400'],['cbct_hi','CBCT Yüksek kontrast %2–%98']]],
+ ['MR',[['mr_std','MR Standart %1–%99'],['mr_t1','MR T1 / Beyin (%2–%98 · Sigmoid)'],['mr_t2','MR T2 / Ödem (%1–%99,5 · Sigmoid)'],['mr_flair','MR FLAIR Net (%3–%97 · Sigmoid)'],['mr_dwi','MR DWI / Difüzyon (%5–%99,8)'],['mr_pelvis','MR Pelvis / Prostat (%2–%96 · Sigmoid)']]],
+ ['PET',[['pet_s6','PET Onkoloji SUV 0–6'],['pet_s10','PET Standart SUV 0–10'],['pet_s15','PET Yüksek SUV 0–15'],['pet_s4','PET Hassas SUV 0–4'],['pet_s8','PET Beyin SUV 0–8']]],
  ['Elle',[['custom','Özel']]]];
-const PRE={abd:[400,50],soft:[400,40],medi:[350,50],liver:[150,60],renal:[500,100],fat:[250,-80],lung:[1500,-600],lungn:[800,-600],bone:[2000,500],bonen:[1000,300],spine:[250,50],brain:[80,40],stroke:[40,40],subd:[250,80],pf:[140,40],angio:[700,200]};
-const PCT={p1_99:[1,99],p01_999:[.1,99.9],p5_95:[5,95],pet:[0,99.5]};
+const PRE={abd:[400,50],soft:[400,40],medi:[350,50],hn:[350,50],liver:[150,60],renal:[500,100],fat:[250,-80],lung:[1500,-600],lungn:[800,-600],bone:[2000,500],bonen:[1000,300],spine:[250,50],brain:[80,40],stroke:[40,40],subd:[250,80],pf:[140,40],angio:[700,200],
+  cbct_pelvis:[300,45],cbct_soft:[320,40],cbct_hn:[350,50],cbct_lung:[1100,-350],cbct_bone:[1800,400]};
+const PCT={p1_99:[1,99],p01_999:[.1,99.9],p5_95:[5,95],pet:[0,99.5],cbct_hi:[2,98],mr_std:[1,99],mr_t1:[2,98],mr_t2:[1,99.5],mr_flair:[3,97],mr_dwi:[5,99.8],mr_pelvis:[2,96]};
+const PET_SUV={pet_s4:4,pet_s6:6,pet_s8:8,pet_s10:10,pet_s15:15};
+const PRESET_CURVE={mr_t1:'sigmoid',mr_t2:'sigmoid',mr_flair:'sigmoid',mr_pelvis:'sigmoid',cbct_hi:'sstrong'};
 const isPET=m=>m==='PT'||m==='NM',isAnat=m=>m==='CT'||m==='MR';
+function isCBCT(vol,ser){
+  if(!vol||vol.mod!=='CT')return false;
+  const rx=/cbct|cone[\s_-]*beam|kv[\s_-]*cbct|mvct|\bobi\b|\bxvi\b|\bigrt\b/i;
+  if(ser&&rx.test((ser.desc||'')+' '+(ser.name||'')))return true;
+  const t0=vol.sliceTags&&vol.sliceTags[0];
+  if(t0){
+    const imgT=t0.get(0x00080008),mdl=t0.get(0x00081090),desc=t0.get(0x0008103E);
+    const txt=[imgT&&imgT.v,mdl&&mdl.v,desc&&desc.v].flat().filter(Boolean).join(' ');
+    if(rx.test(txt))return true;
+  }
+  return false;
+}
+function modKind(vol,ser){
+  if(!vol)return 'CT';
+  if(isPET(vol.mod))return 'PET';
+  if(vol.mod==='MR')return 'MR';
+  if(isCBCT(vol,ser))return 'CBCT';
+  return 'CT';
+}
+function populatePresetSelect(customList){
+  const sel=$('#preset'),prev=sel.value;sel.innerHTML='';
+  PRESET_GROUPS.forEach(([n,items])=>{const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX(n):n;items.forEach(([v,t])=>g.appendChild(new Option(typeof TX==='function'?TX(t):t,v)));sel.appendChild(g);});
+  if(customList&&customList.length){
+    const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX('Kayıtlı profillerim'):'Kayıtlı profillerim';
+    customList.forEach(p=>g.appendChild(new Option('★ '+p.name,'uprof:'+p.id)));
+    sel.appendChild(g);
+  }
+  if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+function populateCmapSelects(customList){
+  [$('#cmap'),$('#ovCmap')].forEach(sel=>{
+    const prev=sel.value;sel.innerHTML='';
+    CMAP_GROUPS.forEach(([n,items])=>{
+      const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX(n):n;
+      items.forEach(([v,t])=>g.appendChild(new Option(typeof TX==='function'?TX(t):t,v)));
+      sel.appendChild(g);
+    });
+    if(customList&&customList.length){
+      const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX('Özel renk profillerim'):'Özel renk profillerim';
+      customList.forEach(p=>{if(p.stops&&p.stops.length>=2)g.appendChild(new Option('★ '+p.name,'ucm:'+p.id));});
+      if(g.children.length)sel.appendChild(g);
+    }
+    if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+  });
+}
 {
-  const sel=$('#preset');
-  PRESET_GROUPS.forEach(([n,items])=>{const g=document.createElement('optgroup');g.label=n;items.forEach(([v,t])=>g.appendChild(new Option(t,v)));sel.appendChild(g);});
-  [$('#cmap'),$('#ovCmap')].forEach(s=>CMAP_LIST.forEach(([v,t])=>s.add(new Option(t,v))));
+  populatePresetSelect();
+  populateCmapSelects();
+  const cs=$('#curveSel');if(cs)CURVE_LIST.forEach(([v,t])=>cs.add(new Option(t,v)));
 }
 const fmt=x=>Math.abs(x)>=100?String(Math.round(x)):String(+x.toFixed(2));
 
@@ -9232,20 +9409,52 @@ function syncUI(){
   const vol=S.cur.vol,dims=dimsOf(vol);
   VIEWS.forEach(v=>{const r=$('#rg-'+v.id);r.max=dims[v.d]-1;r.value=S.c[v.d];r.disabled=dims[v.d]<2;$('#sl-'+v.id).textContent=`${S.c[v.d]+1} / ${dims[v.d]}`;});
   ['ww','wl'].forEach(k=>{$(`#${k}R`).value=S[k];$(`#${k}N`).value=fmt(S[k]);});
-  $('#inv').checked=S.invert;renderTags();
+  $('#inv').checked=S.invert;
+  if($('#curveSel'))$('#curveSel').value=S.curve||'linear';
+  if($('#sharpR')){$('#sharpR').value=Math.round((S.sharp||0)*100);$('#sharpO').textContent='%'+Math.round((S.sharp||0)*100);}
+  renderTags();
 }
 function setWL(ww,wl,custom=true){
   S.ww=Math.max(1e-6,ww);S.wl=wl;if(custom)$('#preset').value='custom';
   $('#wwR').value=S.ww;$('#wlR').value=S.wl;$('#wwN').value=fmt(S.ww);$('#wlN').value=fmt(S.wl);requestRender();
 }
 function presetWL(vol,val){
+  if(val&&val.startsWith('uprof:')&&typeof getUserProfile==='function'){
+    const p=getUserProfile(val.slice(6));
+    if(p){
+      if(p.wlMode==='fixed'&&p.ww>0)return [p.ww,p.wl];
+      if(p.wlMode==='pct'){const lo=pct(vol,p.pLo??1),hi=pct(vol,p.pHi??99);return [hi-lo||1,(hi+lo)/2];}
+      return [S.ww||vol.hmax-vol.hmin||1,S.wl??(vol.hmax+vol.hmin)/2];
+    }
+  }
   if(val==='dicom'&&vol.ww>0)return [vol.ww,vol.wc];
+  if(PET_SUV[val]!=null){
+    const hi=PET_SUV[val];
+    if(vol.suv||/suv/i.test(vol.units||''))return [hi,hi/2];
+    const p995=pct(vol,99.5),p0=Math.max(0,pct(vol,0)),sc=Math.max(1e-6,(p995-p0)*(hi/8));
+    return [sc,p0+sc/2];
+  }
   if(PCT[val]){const lo=pct(vol,PCT[val][0]),hi=pct(vol,PCT[val][1]);return [hi-lo||1,(hi+lo)/2];}
   if(PRE[val])return PRE[val];
   return [vol.hmax-vol.hmin||1,(vol.hmax+vol.hmin)/2];
 }
-function defaultPreset(vol){return vol.color?'full':vol.ww>0?'dicom':isPET(vol.mod)?'pet':vol.mod==='CT'?'soft':'p1_99';}
-function applyPreset(val){const [a,b]=presetWL(S.cur.vol,val);setWL(a,b,false);}
+function defaultPreset(vol,ser){
+  if(vol.color)return 'full';
+  if(vol.ww>0)return 'dicom';
+  if(isPET(vol.mod))return 'pet';
+  if(isCBCT(vol,ser))return 'cbct_soft';
+  if(vol.mod==='CT')return 'soft';
+  if(vol.mod==='MR')return 'mr_std';
+  return 'p1_99';
+}
+function applyPreset(val){
+  const vol=S.cur.vol;
+  if(val&&val.startsWith('uprof:')&&typeof applyUserProfile==='function'){applyUserProfile(val.slice(6));return;}
+  const [a,b]=presetWL(vol,val);
+  if(PRESET_CURVE[val]){S.curve=PRESET_CURVE[val];if($('#curveSel'))$('#curveSel').value=S.curve;}
+  else if(PRE[val]&&!val.startsWith('cbct_')){S.curve='linear';if($('#curveSel'))$('#curveSel').value='linear';}
+  setWL(a,b,false);
+}
 function configWLRange(vol){
   const range=Math.max(1e-6,vol.hmax-vol.hmin),stp=range>500?1:range/500;
   $('#wwR').min=stp;$('#wwR').max=range*1.5;$('#wwR').step=stp;$('#wlR').min=vol.hmin-range*.25;$('#wlR').max=vol.hmax+range*.25;$('#wlR').step=stp;
@@ -9258,12 +9467,14 @@ function setStatus(t,err){ST_F=typeof t==='function'?[t,err]:null;if(ST_F)t=t();
 function setSeries(s){
   const vol=ensureVol(s);
   s.rulers=s.rulers||[];
-  S.cur=s;S.ov=null;S.c=[vol.nx>>1,vol.ny>>1,vol.nz>>1];S.invert=false;S.gamma=1;S.cmap=isPET(vol.mod)?'igray':'gray';S.full=false;
+  S.cur=s;S.ov=null;S.c=[vol.nx>>1,vol.ny>>1,vol.nz>>1];S.invert=false;S.gamma=1;S.curve='linear';S.sharp=0;S.cmap=isPET(vol.mod)?'igray':'gray';S.full=false;
   VIEWS.forEach(v=>{v.zoom=1;v.panx=0;v.pany=0;v.key='';v.o=null;v.rtmp=null;v.lens=null;});S.obl=0;
   configWLRange(vol);
-  const pre=defaultPreset(vol);
+  const pre=defaultPreset(vol,s);
   $('#preset').value=pre;applyPreset(pre);
   $('#cmap').value=S.cmap;$('#gamR').value=1;$('#gamO').textContent='1,00';$('#cmap').disabled=vol.color;$('#gamR').disabled=vol.color;
+  if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
+  if($('#sharpR')){$('#sharpR').value=0;$('#sharpO').textContent='%0';}
   refreshOvSelect();updateOvUI();layout();renderMarks();renderRulers();syncUI();requestRender();markStudies();syncSeriesSel();updateKgUI();
   if(!vol.uniform)setStatus(`${s.name}. Uyarı: kesit aralığı düzensiz ya da kesitler aynı konumda, koronal ve sagittal görünümler bozuk olabilir.`);
 }
@@ -9314,6 +9525,9 @@ $('#ovHi').onchange=e=>{S.ovHi=+e.target.value;requestRender();};
 $('#ovAuto').onclick=ovAuto;
 $('#cmap').onchange=e=>{S.cmap=e.target.value;requestRender();};
 $('#gamR').oninput=e=>{S.gamma=+e.target.value;$('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');requestRender();};
+if($('#curveSel'))$('#curveSel').onchange=e=>{S.curve=e.target.value;requestRender();};
+if($('#sharpR'))$('#sharpR').oninput=e=>{S.sharp=+e.target.value/100;$('#sharpO').textContent='%'+e.target.value;requestRender();};
+if($('#profBtn'))$('#profBtn').onclick=()=>{if(typeof colorProfWin==='function')colorProfWin();};
 
 /* --- değer okuma --- */
 function volAt(vol,c){
@@ -10195,7 +10409,7 @@ function assignCell(c,si,pool){
   const s=S.series[si];let vol;
   try{vol=ensureVol(s);}catch(err){c.si=-1;c.vol=null;c.series=null;throw err;}
   s.rulers=s.rulers||[];s.trul=s.trul||[];
-  Object.assign(c,{series:s,vol,k:vol.nz>>1,zoom:1,panx:0,pany:0,invert:false,gamma:1,cmap:isPET(vol.mod)?'igray':'gray',preset:defaultPreset(vol)});
+  Object.assign(c,{series:s,vol,k:vol.nz>>1,zoom:1,panx:0,pany:0,invert:false,gamma:1,curve:'linear',sharp:0,cmap:isPET(vol.mod)?'igray':'gray',preset:defaultPreset(vol,s)});
   [c.ww,c.wl]=presetWL(vol,c.preset);
   if(pool&&S.grid.sync){const ref=pool.find(o=>o!==c&&o.vol&&parallel(o.vol,vol));if(ref)c.k=kFrom(ref.vol,ref.k,vol);}
 }
@@ -10224,11 +10438,13 @@ function buildGridDOM(){
 }
 function adoptCell(c){
   const vol=c.vol;S.cur=c.series;S.c=[vol.nx>>1,vol.ny>>1,c.k];
-  S.ww=c.ww;S.wl=c.wl;S.gamma=c.gamma;S.cmap=c.cmap;S.invert=c.invert;
+  S.ww=c.ww;S.wl=c.wl;S.gamma=c.gamma;S.curve=c.curve||'linear';S.sharp=c.sharp||0;S.cmap=c.cmap;S.invert=c.invert;
   configWLRange(vol);
   $('#preset').value=c.preset;$('#wwR').value=S.ww;$('#wlR').value=S.wl;$('#wwN').value=fmt(S.ww);$('#wlN').value=fmt(S.wl);
   $('#cmap').value=S.cmap;$('#cmap').disabled=vol.color;$('#gamR').value=S.gamma;$('#gamR').disabled=vol.color;
   $('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');$('#inv').checked=S.invert;
+  if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
+  if($('#sharpR')){$('#sharpR').value=Math.round(S.sharp*100);$('#sharpO').textContent='%'+Math.round(S.sharp*100);}
   refreshOvSelect();renderTags();updateKgUI();
 }
 function selectCell(i){
@@ -10261,13 +10477,13 @@ $('#syncChk').onchange=e=>{
 
 /* --- hücre çizimi --- */
 function cellLUT(c){
-  const vol=c.vol,key=`${c.ww}|${c.wl}|${c.invert}|${c.gamma}|${c.cmap}|${vol.id}`;if(c.lutKey===key)return;
+  const vol=c.vol,crv=c.curve||'linear',key=`${c.ww}|${c.wl}|${c.invert}|${c.gamma}|${crv}|${c.cmap}|${S.cmapRev}|${vol.id}`;if(c.lutKey===key)return;
   const n=vol.max-vol.min+1;
   if(!c.lutG||c.lutG.length!==n){c.lutG=new Uint8Array(n);c.lut=new Uint32Array(n);}
-  const lo=c.wl-c.ww/2,inv=c.invert!==vol.mono1,gi=1/c.gamma,cm=CMAPS[c.cmap];
+  const lo=c.wl-c.ww/2,inv=c.invert!==vol.mono1,cm=getCmap(c.cmap),gm=c.gamma;
   for(let i=0;i<n;i++){
     let t=((i+vol.min)*vol.slope+vol.icpt-lo)/c.ww;t=t<0?0:t>1?1:t;
-    if(c.gamma!==1)t=Math.pow(t,gi);
+    if(crv!=='linear'||gm!==1)t=applyCurve(t,crv,gm);
     let g=Math.round(t*255);if(inv)g=255-g;
     c.lutG[i]=g;c.lut[i]=cm[g];
   }
@@ -10308,7 +10524,7 @@ function drawRefLine(c,src,ctx,g,dpr){
 $('#refChk').onchange=e=>{S.refLines=e.target.checked;requestRender();};
 function renderGrid(){
   const G=S.grid,sc=G.cells[G.sel];
-  if(sc&&sc.vol){sc.ww=S.ww;sc.wl=S.wl;sc.gamma=S.gamma;sc.cmap=S.cmap;sc.invert=S.invert;sc.preset=$('#preset').value;}
+  if(sc&&sc.vol){sc.ww=S.ww;sc.wl=S.wl;sc.gamma=S.gamma;sc.curve=S.curve;sc.sharp=S.sharp;sc.cmap=S.cmap;sc.invert=S.invert;sc.preset=$('#preset').value;}
   G.cells.forEach(renderTile);
 }
 function renderTile(c){
@@ -10321,12 +10537,13 @@ function renderTile(c){
   }
   const vol=c.vol,nx=vol.nx,ny=vol.ny,nxy=nx*ny;
   cellLUT(c);
-  const key=`${vol.id}|${c.k}|${c.lutKey}`;
+  const key=`${vol.id}|${c.k}|${c.lutKey}|${c.sharp||0}`;
   if(key!==el.key){
     if(el.off.width!==nx||el.off.height!==ny){el.off.width=nx;el.off.height=ny;el.img=el.octx.createImageData(nx,ny);}
     const px=new Uint32Array(el.img.data.buffer),d=vol.data,lut=c.lut,lg=c.lutG,mn=vol.min,b=c.k*nxy;
     if(vol.color){for(let n=0;n<nxy;n++){const q=3*(b+n);px[n]=0xFF000000|(lg[d[q+2]-mn]<<16)|(lg[d[q+1]-mn]<<8)|lg[d[q]-mn];}}
     else for(let n=0;n<nxy;n++)px[n]=lut[d[b+n]-mn];
+    if((c.sharp||0)>0)applySharp(el.img.data,nx,ny,c.sharp);
     el.octx.putImageData(el.img,0,0);el.key=key;
   }
   const T=viewT(nx,ny,vol.sx,vol.sy,W,H,c.zoom,c.panx,c.pany,c.o),P=T.P;
@@ -10674,7 +10891,7 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
@@ -12180,15 +12397,23 @@ function pickDialog(title,items){
 }
 function curSeries(){if(S.mode==='grid'){const c=S.grid.cells[S.grid.sel];return c&&c.vol?c.series:null;}return S.cur;}
 
-/* --- 1) pencere kısayolları (BT): 1 akciğer, 2 mediasten, 3 kemik, 4 beyin, 5 batın, 6 karaciğer --- */
-const WIN_KEYS={'1':'lung','2':'medi','3':'bone','4':'brain','5':'abd','6':'liver'};
+/* --- 1) pencere kısayolları (1–6): BT, CBCT, MR ve PET modalitesine göre otomatik --- */
+const WIN_KEYS_BY_MOD={
+  CT:{'1':'lung','2':'medi','3':'bone','4':'brain','5':'abd','6':'liver'},
+  CBCT:{'1':'cbct_lung','2':'cbct_pelvis','3':'cbct_bone','4':'cbct_hn','5':'cbct_soft','6':'cbct_hi'},
+  MR:{'1':'mr_std','2':'mr_t1','3':'mr_t2','4':'mr_flair','5':'mr_dwi','6':'mr_pelvis'},
+  PET:{'1':'pet_s6','2':'pet_s10','3':'pet_s15','4':'pet_s4','5':'pet_s8','6':'pet'}
+};
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||!S.cur)return;
-  const p=WIN_KEYS[e.key];if(!p)return;
+  if(!'123456'.includes(e.key))return;
+  /* doz kaplaması açıkken rakamlar 'Doz … cGy' kutusuna gider (p3f_rt2.js) */
+  if(S.ov&&S.ov.vol&&S.ov.vol.mod==='RTDOSE')return;
   const s=curSeries();if(!s||!s.vol||s.vol.color)return;
-  if(s.vol.mod!=='CT'){setStatus('Pencere kısayolları BT için hazırlanmıştır.',true);return;}
+  const mk=modKind(s.vol,s),p=(WIN_KEYS_BY_MOD[mk]||WIN_KEYS_BY_MOD.CT)[e.key];
+  if(!p)return;
   $('#preset').value=p;applyPreset(p);
-  const o=$('#preset').selectedOptions[0];setStatus(TX('Pencere')+': '+(o?o.textContent:p));
+  const o=$('#preset').selectedOptions[0];setStatus(`${TX('Pencere')} (${mk}): ${o?o.textContent:p}`);
 });
 
 /* --- 2) çıkarma görüntüsü: ana seri − kaplama (füzyon eşlemesiyle, hizalama dahil) --- */
@@ -12603,7 +12828,7 @@ async function exportAnon(onlyBlob){
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close();});
-  const act={dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
+  const act={cprof:()=>colorProfWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
 })();
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
@@ -13820,8 +14045,8 @@ function filmReport(){
 $('#rtFilmBtn').onclick=()=>filmWin();
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ===== V.10: 4D-CT (solunum fazları eşleştirme, 3 düzlem oynatma, hareket ölçümü, 4D-MIP / Ortalama BT / MinIP) ===== */
-const CT4D={groups:[],gi:0,phases:[],pi:0,playing:false,timer:0,fps:4,P:null,refP:null,wl:'lung',wc:-600,ww:1500,showRS:true,pingpong:false,dir:1,vols:[]};
-const CT4D_WL={lung:[-600,1500,'Akciğer'],med:[40,400,'Mediasten'],bone:[400,1800,'Kemik'],abd:[50,350,'Batın']};
+const CT4D={groups:[],gi:0,phases:[],pi:0,playing:false,timer:0,fps:4,P:null,refP:null,wl:'lung',wc:-600,ww:1500,cmap:'gray',showRS:true,pingpong:false,dir:1,vols:[]};
+const CT4D_WL={lung:[-600,1500,'Akciğer'],med:[40,400,'Mediasten'],bone:[400,1800,'Kemik'],abd:[50,350,'Batın'],cbct_lung:[-350,1100,'CBCT Akciğer'],cbct_soft:[40,320,'CBCT Yumuşak doku']};
 
 /* seri adından solunum fazını ve fizyolojik sırasını çıkarır (Siemens Ex/In/TPS_SORT, GE/Philips 0%-90%, T00-T90) */
 function parse4DPhase(desc,snum){
@@ -13903,7 +14128,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
     cv._off=document.createElement('canvas');cv._off.width=W;cv._off.height=H;
     cv._octx=cv._off.getContext('2d');cv._img=cv._octx.createImageData(W,H);
   }
-  const px=cv._img.data,data=V.data,sl=V.slope,ic=V.icpt,lo=wc-ww/2,inv=255/(ww||1),nxy=V.nx*V.ny;
+  const px32=new Uint32Array(cv._img.data.buffer),cm=getCmap(CT4D.cmap||'gray'),data=V.data,sl=V.slope,ic=V.icpt,lo=wc-ww/2,inv=255/(ww||1),nxy=V.nx*V.ny;
   let o=0;
   if(plane==='ax'){
     const base=ck*nxy;
@@ -13911,7 +14136,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
       const row=base+y*V.nx;
       for(let x=0;x<W;x++){
         let g=((data[row+x]*sl+ic)-lo)*inv;g=g<0?0:g>255?255:g|0;
-        px[o++]=g;px[o++]=g;px[o++]=g;px[o++]=255;
+        px32[o++]=cm[g];
       }
     }
   }else if(plane==='cor'){
@@ -13920,7 +14145,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
       const k=V.nz-1-y,base=k*nxy+rowOff;
       for(let x=0;x<W;x++){
         let g=((data[base+x]*sl+ic)-lo)*inv;g=g<0?0:g>255?255:g|0;
-        px[o++]=g;px[o++]=g;px[o++]=g;px[o++]=255;
+        px32[o++]=cm[g];
       }
     }
   }else{
@@ -13928,7 +14153,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
       const k=V.nz-1-y,base=k*nxy+ci;
       for(let x=0;x<W;x++){
         let g=((data[base+x*V.nx]*sl+ic)-lo)*inv;g=g<0?0:g>255?255:g|0;
-        px[o++]=g;px[o++]=g;px[o++]=g;px[o++]=255;
+        px32[o++]=cm[g];
       }
     }
   }
@@ -14112,6 +14337,7 @@ async function ct4dWin(){
   w.querySelector('#c4Sub').textContent=`${CT4D.phases.length} ${TX('faz')} · ${V0.nx}×${V0.ny}×${V0.nz} · ${TX('Fiziksel koordinatta eşleştirildi. Kesitlere tıklayın, sürükleyin ya da tekerlekle gezin.')}`;
   const grpSel=CT4D.groups.length>1?`<label>${T_('4D seti')} <select id="c4Grp">${CT4D.groups.map((g,i)=>`<option value="${i}"${i===CT4D.gi?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`:'';
   const wlOpts=Object.entries(CT4D_WL).map(([k,v])=>`<option value="${k}"${k===CT4D.wl?' selected':''}>${T_(v[2])}</option>`).join('');
+  const cmOpts=CMAP_LIST.map(([v,t])=>`<option value="${v}"${v===CT4D.cmap?' selected':''}>${T_(t)}</option>`).join('');
 
   w.querySelector('#c4Body').innerHTML=`
 <div class="cdbar" style="gap:8px">
@@ -14119,6 +14345,7 @@ async function ct4dWin(){
   <button class="btn go" id="c4Play" type="button">▶ ${T_('Oynat')}</button>
   <label>${T_('Hız')} <select id="c4Fps">${[2,4,6,8,12].map(v=>`<option value="${v}"${v===CT4D.fps?' selected':''}>${v} ${T_('faz/sn')}</option>`).join('')}</select></label>
   <label>${T_('Ön ayar')} <select id="c4Wl">${wlOpts}</select></label>
+  <label>${T_('Renk')} <select id="c4Cmap">${cmOpts}</select></label>
   <label class="chk"><input id="c4Rs" type="checkbox"${CT4D.showRS?' checked':''}> ${T_('Konturları göster')}</label>
   <label class="chk"><input id="c4Pp" type="checkbox"${CT4D.pingpong?' checked':''}> ${T_('İleri-geri')}</label>
   <button class="btn" id="c4Pin" type="button">${T_('Referans nokta koy')}</button>
@@ -14205,6 +14432,7 @@ async function ct4dWin(){
   $q('#c4Play').onclick=()=>{if(CT4D.playing)stop4DCine();else startCine();};
   $q('#c4Fps').onchange=e=>{CT4D.fps=+e.target.value;if(CT4D.playing)startCine();};
   $q('#c4Wl').onchange=e=>{CT4D.wl=e.target.value;const v=CT4D_WL[CT4D.wl];if(v){CT4D.wc=v[0];CT4D.ww=v[1];}draw();};
+  $q('#c4Cmap').onchange=e=>{CT4D.cmap=e.target.value;draw();};
   $q('#c4Rs').onchange=e=>{CT4D.showRS=e.target.checked;draw();};
   $q('#c4Pp').onchange=e=>{CT4D.pingpong=e.target.checked;};
   $q('#c4Rng').oninput=e=>{CT4D.pi=+e.target.value;draw();};
@@ -14710,6 +14938,361 @@ function portalReport(){
   else{download(URL.createObjectURL(new Blob([html],{type:'text/html'})),`Portal_QA_${stamp()}.html`);setStatus(TX('Açılır pencere engellendi. Rapor HTML dosyası olarak indirildi.'));}
 }
 if($('#rtPortalBtn'))$('#rtPortalBtn').onclick=()=>portalWin();
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
+/* ===== V.10.5: Evrensel Renk ve Kontrast Profili Stüdyosu (BT, CBCT, MR, PET + manuel düzenleyici) ===== */
+const CPROF_KEY='dicomProfV1';
+let USER_PROFS=[];
+
+function hexToRgb(h){
+  const m=/^#?([0-9a-f]{6})$/i.exec(String(h||'').trim());
+  if(!m)return [128,128,128];
+  const v=parseInt(m[1],16);
+  return [(v>>16)&255,(v>>8)&255,v&255];
+}
+function rgbToHex(c){
+  return '#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+}
+function valToPct(vol,v){
+  const h=vol.hist;if(!h||!h.length)return 50;
+  let tot=0,acc=0;const idx=Math.round((v-vol.icpt)/vol.slope)-vol.min;
+  for(let i=0;i<h.length;i++){tot+=h[i];if(i<=idx)acc+=h[i];}
+  return tot?clamp(+(acc/tot*100).toFixed(2),0,100):50;
+}
+function loadUserProfiles(){
+  try{
+    const raw=localStorage.getItem(CPROF_KEY);
+    const arr=raw?JSON.parse(raw):[];
+    USER_PROFS=Array.isArray(arr)?arr.filter(p=>p&&p.id&&p.name):[];
+  }catch(_){USER_PROFS=[];}
+  USER_PROFS.forEach(p=>{
+    if(Array.isArray(p.stops)&&p.stops.length>=2)registerCustomCmap('ucm:'+p.id,p.stops);
+  });
+  if(typeof populateCmapSelects==='function')populateCmapSelects(USER_PROFS);
+  if(typeof populatePresetSelect==='function')populatePresetSelect(USER_PROFS);
+}
+function saveUserProfiles(){
+  try{localStorage.setItem(CPROF_KEY,JSON.stringify(USER_PROFS));}catch(_){}
+  if(typeof populateCmapSelects==='function')populateCmapSelects(USER_PROFS);
+  if(typeof populatePresetSelect==='function')populatePresetSelect(USER_PROFS);
+}
+function getUserProfile(id){return USER_PROFS.find(p=>p.id===id)||null;}
+function applyUserProfile(id){
+  const p=getUserProfile(id);if(!p||!S.cur)return;
+  const vol=S.cur.vol;
+  if(p.cmap&&CMAPS[p.cmap])S.cmap=p.cmap;
+  else if(p.stops&&p.stops.length>=2&&CMAPS['ucm:'+p.id])S.cmap='ucm:'+p.id;
+  if(p.curve)S.curve=p.curve;
+  if(typeof p.gamma==='number'&&p.gamma>0)S.gamma=p.gamma;
+  if(typeof p.sharp==='number')S.sharp=clamp(p.sharp,0,1);
+  if(typeof p.invert==='boolean')S.invert=p.invert;
+  if(p.wlMode==='fixed'&&p.ww>0)setWL(p.ww,p.wl,false);
+  else if(p.wlMode==='pct'){const lo=pct(vol,p.pLo??1),hi=pct(vol,p.pHi??99);setWL(hi-lo||1,(hi+lo)/2,false);}
+  $('#cmap').value=CMAPS[S.cmap]?S.cmap:'gray';
+  $('#gamR').value=S.gamma;$('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');
+  if($('#curveSel'))$('#curveSel').value=S.curve;
+  if($('#sharpR')){$('#sharpR').value=Math.round(S.sharp*100);$('#sharpO').textContent='%'+Math.round(S.sharp*100);}
+  $('#inv').checked=S.invert;
+  $('#preset').value='uprof:'+p.id;
+  requestRender();
+  setStatus(`${TX('Profil uygulandı')}: ${p.name}`);
+}
+
+const CPST={target:'main',tab:'CT',stops:[[0,[0,0,0]],[.5,[200,80,40]],[1,[255,250,210]]]};
+
+function drawGradCanvas(cv,cmapId,curve,gamma,invert){
+  const ctx=cv.getContext('2d'),w=cv.width,h=cv.height;
+  const img=ctx.createImageData(w,h),px=new Uint32Array(img.data.buffer),cm=getCmap(cmapId);
+  for(let x=0;x<w;x++){
+    let t=x/(w-1);
+    if(curve||gamma!==1)t=applyCurve(t,curve||'linear',gamma||1);
+    let g=Math.round(t*255);if(invert)g=255-g;
+    const col=cm[g];
+    for(let y=0;y<h;y++)px[y*w+x]=col;
+  }
+  ctx.putImageData(img,0,0);
+}
+function curveSvgPath(curve,gamma,invert){
+  const pts=[];
+  for(let i=0;i<=40;i++){
+    const x=i/40;let y=applyCurve(x,curve||'linear',gamma||1);
+    if(invert)y=1-y;
+    pts.push(`${(6+x*116).toFixed(1)},${(60-y*54).toFixed(1)}`);
+  }
+  return pts.join(' ');
+}
+
+function colorProfWin(){
+  const s=typeof curSeries==='function'?curSeries():S.cur;
+  if(!s||!s.vol){setStatus(TX('Önce bir görüntü yükleyin.'),true);return;}
+  const vol=s.vol;
+  const hasOv=!!(S.ov&&S.mode==='mpr');
+  if(!hasOv)CPST.target='main';
+  CPST.tab=modKind(vol,s);
+
+  const curId=CPST.target==='ov'?S.ovCmap:S.cmap;
+  if(CMAP_STOPS[curId])CPST.stops=CMAP_STOPS[curId].map(([p,c])=>[p,c.slice()]);
+  else CPST.stops=[[0,[0,0,0]],[.5,[128,128,128]],[1,[255,255,255]]];
+
+  const w=mkWin('cprofWin','Renk ve kontrast profili',860);
+  const T_=t=>esc(TX(t));
+  w.querySelector('h2').textContent=TX('Renk ve kontrast profili');
+  w.querySelector('.sub').textContent=`${s.desc||s.name} · ${CPST.tab} · ${TX('BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi, netlik ve özel profil düzenleyici.')}`;
+  w.querySelector('.wfoot .go').textContent=TX('Kapat');
+
+  const b=w.querySelector('.wbody');
+  const modPreMap={
+    CT:[['lung','Akciğer'],['medi','Mediasten'],['soft','Yumuşak doku'],['hn','Baş-Boyun'],['abd','Abdomen'],['liver','Karaciğer'],['bone','Kemik'],['brain','Beyin'],['stroke','İnme'],['angio','Anjiyo'],['dicom','Dosyadaki']],
+    CBCT:[['cbct_pelvis','CBCT Pelvis'],['cbct_soft','CBCT Yumuşak doku'],['cbct_hn','CBCT Baş-Boyun'],['cbct_lung','CBCT Akciğer'],['cbct_bone','CBCT Kemik'],['cbct_hi','CBCT Yüksek kontrast'],['dicom','Dosyadaki']],
+    MR:[['mr_std','MR Standart'],['mr_t1','MR T1 / Beyin (Sigmoid)'],['mr_t2','MR T2 / Ödem (Sigmoid)'],['mr_flair','MR FLAIR Net'],['mr_dwi','MR DWI / Difüzyon'],['mr_pelvis','MR Pelvis (Sigmoid)'],['p01_999','Kontrastı artır'],['dicom','Dosyadaki']],
+    PET:[['pet_s6','PET SUV 0–6'],['pet_s10','PET SUV 0–10'],['pet_s15','PET SUV 0–15'],['pet_s4','PET SUV 0–4'],['pet_s8','PET Beyin SUV 0–8'],['pet','PET %0–%99,5'],['full','Tam aralık']]
+  };
+
+  function renderModal(){
+    const isOv=CPST.target==='ov'&&!!S.ov&&S.mode==='mpr';
+    const actCm=isOv?S.ovCmap:S.cmap;
+    const actCrv=isOv?'linear':(S.curve||'linear');
+    const actGam=isOv?1:S.gamma;
+    const actInv=isOv?false:S.invert;
+    const range=Math.max(1e-6,vol.hmax-vol.hmin),stp=range>500?1:+(range/500).toPrecision(3);
+
+    const swatchHtml=(id,label,delId)=>{
+      const on=actCm===id?' on':'';
+      const del=delId?`<button class="cp-del" type="button" data-delp="${esc(delId)}" title="${T_('Sil')}">×</button>`:'';
+      return `<div class="cp-sw${on}" role="button" tabindex="0" data-cm="${esc(id)}"><canvas width="140" height="14" data-sw="${esc(id)}"></canvas><span>${esc(label)}</span>${del}</div>`;
+    };
+
+    const groupsHtml=CMAP_GROUPS.map(([gn,items])=>`
+      <div class="cp-sec"><h3>${T_(gn)}</h3><div class="cp-grid">${items.map(([id,lb])=>swatchHtml(id,TX(lb))).join('')}</div></div>
+    `).join('');
+
+    const savedHtml=`<div class="cp-sec"><h3>${T_('Kayıtlı profillerim')} (${USER_PROFS.length})</h3>${
+      USER_PROFS.length
+        ? `<div class="cp-grid">${USER_PROFS.map(p=>swatchHtml(p.stops&&p.stops.length>=2?'ucm:'+p.id:(p.cmap||'gray'),p.name+(p.curve&&p.curve!=='linear'?' · '+p.curve:''),p.id)).join('')}</div>`
+        : `<p class="menuhint" style="margin:2px 0">${T_('Henüz kayıtlı özel profil yok. Aşağıdan renk duraklarını ve kontrastı ayarlayıp kaydedebilirsiniz.')}</p>`
+    }</div>`;
+
+    const ctrlHtml=isOv?`
+      <div class="cp-ctrl">
+        <label>${T_('Alt')} <input id="cpOvLo" type="number" step="any" value="${fmt(S.ovLo)}"></label>
+        <label>${T_('Üst')} <input id="cpOvHi" type="number" step="any" value="${fmt(S.ovHi)}"></label>
+        <label>${T_('Saydamlık')} <input id="cpOvA" type="range" min="0" max="100" value="${Math.round(S.ovA*100)}"><output id="cpOvAO">%${Math.round(S.ovA*100)}</output></label>
+        <button class="btn" id="cpOvAuto" type="button">${T_('Otomatik aralık')}</button>
+      </div>
+    `:`
+      <div class="cp-ctrl">
+        <label>${T_('Genişlik')} <input id="cpWwR" type="range" min="${stp}" max="${range*1.5}" step="${stp}" value="${S.ww}"><input id="cpWwN" type="number" step="${stp}" value="${fmt(S.ww)}"></label>
+        <label>${T_('Merkez')} <input id="cpWlR" type="range" min="${vol.hmin-range*.25}" max="${vol.hmax+range*.25}" step="${stp}" value="${S.wl}"><input id="cpWlN" type="number" step="${stp}" value="${fmt(S.wl)}"></label>
+        <label>${T_('Eğri')} <select id="cpCrv">${CURVE_LIST.map(([v,t])=>`<option value="${v}"${v===actCrv?' selected':''}>${T_(t)}</option>`).join('')}</select></label>
+        <label>${T_('Gama')} <input id="cpGamR" type="range" min="0.3" max="3" step="0.05" value="${S.gamma}"><output id="cpGamO">${S.gamma.toFixed(2).replace('.',',')}</output></label>
+        <label>${T_('Netlik')} <input id="cpShR" type="range" min="0" max="100" step="5" value="${Math.round((S.sharp||0)*100)}"><output id="cpShO">%${Math.round((S.sharp||0)*100)}</output></label>
+        <label class="chk"><input id="cpInv" type="checkbox"${S.invert?' checked':''}> ${T_('Ters çevir')}</label>
+        <button class="btn" id="cpReset" type="button">${T_('Sıfırla')}</button>
+      </div>
+    `;
+
+    const preTabs=['CT','CBCT','MR','PET'];
+    const preSec=isOv?'':`
+      <div class="cp-sec">
+        <h3>${T_('Modaliteye göre hazır kontrast profilleri (BT · CBCT · MR · PET)')}</h3>
+        <div class="cp-tabs">${preTabs.map(m=>`<button class="btn${CPST.tab===m?' on':''}" type="button" data-mtab="${m}">${m==='CT'?'BT':m}</button>`).join('')}</div>
+        <div class="cp-pre">${(modPreMap[CPST.tab]||modPreMap.CT).map(([k,lb])=>`<button class="btn" type="button" data-mpre="${k}">${T_(lb)}</button>`).join('')}</div>
+      </div>
+    `;
+
+    const stopsHtml=CPST.stops.map(([pos,rgb],idx)=>`
+      <div class="cp-stop" data-si="${idx}">
+        <input type="color" value="${rgbToHex(rgb)}" data-scol="${idx}" aria-label="${T_('Renk')} ${idx+1}">
+        <input type="range" min="0" max="100" step="1" value="${Math.round(pos*100)}" data-srng="${idx}">
+        <input type="number" min="0" max="100" step="1" value="${Math.round(pos*100)}" data-snum="${idx}"><span>%</span>
+        ${CPST.stops.length>2?`<button class="btn" type="button" data-sdel="${idx}" style="padding:2px 8px">×</button>`:''}
+      </div>
+    `).join('');
+
+    b.innerHTML=`
+      <div class="cp-tabs">
+        <button class="btn${!isOv?' on':''}" type="button" data-tgt="main">${T_('Ana görüntü')} (${esc(CPST.tab)})</button>
+        <button class="btn${isOv?' on':''}" type="button" data-tgt="ov"${hasOv?'':' disabled'}>${T_('Füzyon kaplaması')}${hasOv?' ('+esc(S.ov.series.mod||'')+')':''}</button>
+      </div>
+      <div class="cp-top">
+        <div class="cp-barwrap">
+          <canvas class="cp-grad" id="cpLiveGrad" width="256" height="32"></canvas>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mute)">
+            <span id="cpMinLbl">${isOv?fmt(S.ovLo):fmt(S.wl-S.ww/2)}</span>
+            <span id="cpMidLbl">${esc(actCm)} · ${T_(CURVE_LIST.find(x=>x[0]===actCrv)?.[1]||'Doğrusal')}</span>
+            <span id="cpMaxLbl">${isOv?fmt(S.ovHi):fmt(S.wl+S.ww/2)}</span>
+          </div>
+        </div>
+        <svg class="cp-curve" id="cpCurveSvg" viewBox="0 0 128 66" aria-hidden="true">
+          <line x1="6" y1="60" x2="122" y2="6" stroke="#2a3540" stroke-dasharray="3 3" stroke-width="1"/>
+          <polyline id="cpCurveLn" fill="none" stroke="#4cc2b0" stroke-width="2" points="${curveSvgPath(actCrv,actGam,actInv)}"/>
+        </svg>
+      </div>
+      <div class="cp-sec" style="border-top:0;padding-top:0;margin-top:0"><h3>${T_('Manuel kontrast, eğri ve netlik ayarı')}</h3>${ctrlHtml}</div>
+      ${preSec}
+      ${groupsHtml}
+      ${savedHtml}
+      <div class="cp-sec">
+        <h3>${T_('Manuel renk paleti oluşturucu (canlı önizleme)')}</h3>
+        <div class="cdbar" style="margin-bottom:6px">
+          <button class="btn" id="cpAddStop" type="button">+ ${T_('Durak ekle')}</button>
+          <button class="btn" id="cpCopyCur" type="button">${T_('Mevcut paleti al')}</button>
+          <button class="btn" id="cpFlipStops" type="button">${T_('Paleti ters çevir')}</button>
+        </div>
+        <div class="cp-stops" id="cpStops">${stopsHtml}</div>
+        <div class="cdbar" style="margin-top:8px">
+          <input id="cpName" type="text" placeholder="${T_('Profil adı (ör. Benim PET / Net CBCT)')}" style="flex:1;min-width:170px">
+          <label class="chk"><input id="cpSaveWL" type="checkbox" checked> ${T_('Kontrast, eğri ve netliği de kaydet')}</label>
+          <button class="btn go" id="cpSaveBtn" type="button">${T_('Profili kaydet')}</button>
+        </div>
+      </div>
+    `;
+
+    const refreshPreview=()=>{
+      const ovNow=CPST.target==='ov'&&!!S.ov&&S.mode==='mpr';
+      const cid=ovNow?S.ovCmap:S.cmap,crv=ovNow?'linear':(S.curve||'linear'),gm=ovNow?1:S.gamma,iv=ovNow?false:S.invert;
+      const gcv=b.querySelector('#cpLiveGrad');if(gcv)drawGradCanvas(gcv,cid,crv,gm,iv);
+      const ln=b.querySelector('#cpCurveLn');if(ln)ln.setAttribute('points',curveSvgPath(crv,gm,iv));
+      const mn=b.querySelector('#cpMinLbl'),md=b.querySelector('#cpMidLbl'),mx=b.querySelector('#cpMaxLbl');
+      if(mn)mn.textContent=ovNow?fmt(S.ovLo):fmt(S.wl-S.ww/2);
+      if(mx)mx.textContent=ovNow?fmt(S.ovHi):fmt(S.wl+S.ww/2);
+      if(md)md.textContent=`${cid} · ${TX(CURVE_LIST.find(x=>x[0]===crv)?.[1]||'Doğrusal')}`;
+    };
+
+    refreshPreview();
+    b.querySelectorAll('canvas[data-sw]').forEach(cv=>drawGradCanvas(cv,cv.dataset.sw,'linear',1,false));
+
+    /* hedef ve modalite sekmeleri */
+    b.querySelectorAll('[data-tgt]').forEach(bt=>bt.onclick=()=>{CPST.target=bt.dataset.tgt;renderModal();});
+    b.querySelectorAll('[data-mtab]').forEach(bt=>bt.onclick=()=>{CPST.tab=bt.dataset.mtab;renderModal();});
+    b.querySelectorAll('[data-mpre]').forEach(bt=>bt.onclick=()=>{
+      const k=bt.dataset.mpre;$('#preset').value=k;applyPreset(k);renderModal();
+    });
+
+    /* palet seçimi */
+    b.querySelectorAll('.cp-sw').forEach(el=>{
+      const pick=()=>{
+        const id=el.dataset.cm;
+        if(isOv){S.ovCmap=id;if([...$('#ovCmap').options].some(o=>o.value===id))$('#ovCmap').value=id;requestRender();}
+        else{
+          const up=id.startsWith('ucm:')?getUserProfile(id.slice(4)):null;
+          if(up&&up.saveWL){applyUserProfile(up.id);}
+          else{S.cmap=id;if([...$('#cmap').options].some(o=>o.value===id))$('#cmap').value=id;requestRender();}
+        }
+        if(CMAP_STOPS[id])CPST.stops=CMAP_STOPS[id].map(([p,c])=>[p,c.slice()]);
+        renderModal();
+      };
+      el.onclick=e=>{if(e.target.closest('[data-delp]'))return;pick();};
+      el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}};
+    });
+    b.querySelectorAll('[data-delp]').forEach(bt=>bt.onclick=e=>{
+      e.stopPropagation();
+      const id=bt.dataset.delp;
+      USER_PROFS=USER_PROFS.filter(p=>p.id!==id);
+      removeCustomCmap('ucm:'+id);
+      if(S.cmap==='ucm:'+id){S.cmap='gray';$('#cmap').value='gray';}
+      if(S.ovCmap==='ucm:'+id){S.ovCmap='fire';$('#ovCmap').value='fire';}
+      saveUserProfiles();requestRender();renderModal();
+    });
+
+    /* manuel ince ayarlar */
+    if(isOv){
+      b.querySelector('#cpOvLo').onchange=e=>{S.ovLo=+e.target.value;updateOvUI();requestRender();refreshPreview();};
+      b.querySelector('#cpOvHi').onchange=e=>{S.ovHi=+e.target.value;updateOvUI();requestRender();refreshPreview();};
+      b.querySelector('#cpOvA').oninput=e=>{S.ovA=+e.target.value/100;b.querySelector('#cpOvAO').textContent='%'+e.target.value;$('#ovA').value=e.target.value;requestRender();};
+      b.querySelector('#cpOvAuto').onclick=()=>{ovAuto();renderModal();};
+    }else{
+      const syncWL=(ww,wl)=>{setWL(ww,wl);b.querySelector('#cpWwR').value=S.ww;b.querySelector('#cpWwN').value=fmt(S.ww);b.querySelector('#cpWlR').value=S.wl;b.querySelector('#cpWlN').value=fmt(S.wl);refreshPreview();};
+      b.querySelector('#cpWwR').oninput=e=>syncWL(+e.target.value,S.wl);
+      b.querySelector('#cpWwN').onchange=e=>syncWL(+e.target.value||1,S.wl);
+      b.querySelector('#cpWlR').oninput=e=>syncWL(S.ww,+e.target.value);
+      b.querySelector('#cpWlN').onchange=e=>syncWL(S.ww,+e.target.value||0);
+      b.querySelector('#cpCrv').onchange=e=>{S.curve=e.target.value;if($('#curveSel'))$('#curveSel').value=S.curve;requestRender();refreshPreview();};
+      b.querySelector('#cpGamR').oninput=e=>{S.gamma=+e.target.value;const tx=S.gamma.toFixed(2).replace('.',',');b.querySelector('#cpGamO').textContent=tx;$('#gamR').value=S.gamma;$('#gamO').textContent=tx;requestRender();refreshPreview();};
+      b.querySelector('#cpShR').oninput=e=>{S.sharp=+e.target.value/100;b.querySelector('#cpShO').textContent='%'+e.target.value;if($('#sharpR')){$('#sharpR').value=e.target.value;$('#sharpO').textContent='%'+e.target.value;}requestRender();};
+      b.querySelector('#cpInv').onchange=e=>{S.invert=e.target.checked;$('#inv').checked=S.invert;requestRender();refreshPreview();};
+      b.querySelector('#cpReset').onclick=()=>{
+        S.gamma=1;S.curve='linear';S.sharp=0;S.invert=false;S.cmap=isPET(vol.mod)?'igray':'gray';
+        const pre=defaultPreset(vol,s);$('#preset').value=pre;applyPreset(pre);
+        $('#cmap').value=S.cmap;$('#gamR').value=1;$('#gamO').textContent='1,00';$('#inv').checked=false;
+        if($('#curveSel'))$('#curveSel').value='linear';
+        if($('#sharpR')){$('#sharpR').value=0;$('#sharpO').textContent='%0';}
+        requestRender();renderModal();
+      };
+    }
+
+    /* canlı özel palet düzenleyici */
+    const applyLiveStops=()=>{
+      const sorted=CPST.stops.map(([p,c])=>[clamp(p,0,1),c.slice()]).sort((a,b)=>a[0]-b[0]);
+      registerCustomCmap('__live',sorted);
+      S.cmapRev=(S.cmapRev||0)+1;
+      if(isOv)S.ovCmap='__live';else S.cmap='__live';
+      requestRender();refreshPreview();
+    };
+    b.querySelectorAll('[data-scol]').forEach(inp=>inp.oninput=e=>{
+      CPST.stops[+inp.dataset.scol][1]=hexToRgb(e.target.value);applyLiveStops();
+    });
+    b.querySelectorAll('[data-srng]').forEach(inp=>inp.oninput=e=>{
+      const idx=+inp.dataset.srng;CPST.stops[idx][0]=+e.target.value/100;
+      const num=b.querySelector(`[data-snum="${idx}"]`);if(num)num.value=e.target.value;
+      applyLiveStops();
+    });
+    b.querySelectorAll('[data-snum]').forEach(inp=>inp.onchange=e=>{
+      const idx=+inp.dataset.snum,v=clamp(+e.target.value||0,0,100);CPST.stops[idx][0]=v/100;
+      const rng=b.querySelector(`[data-srng="${idx}"]`);if(rng)rng.value=v;
+      applyLiveStops();
+    });
+    b.querySelectorAll('[data-sdel]').forEach(bt=>bt.onclick=()=>{
+      if(CPST.stops.length<=2)return;
+      CPST.stops.splice(+bt.dataset.sdel,1);applyLiveStops();renderModal();
+    });
+    b.querySelector('#cpAddStop').onclick=()=>{
+      if(CPST.stops.length>=8){setStatus(TX('En fazla 8 renk durağı eklenebilir.'),true);return;}
+      const sorted=CPST.stops.slice().sort((a,b)=>a[0]-b[0]);
+      let bi=0,bg=-1;for(let i=0;i<sorted.length-1;i++){const d=sorted[i+1][0]-sorted[i][0];if(d>bg){bg=d;bi=i;}}
+      const p=(sorted[bi][0]+sorted[bi+1][0])/2;
+      const c=sorted[bi][1].map((v,j)=>Math.round((v+sorted[bi+1][1][j])/2));
+      CPST.stops.push([p,c]);CPST.stops.sort((a,b)=>a[0]-b[0]);
+      applyLiveStops();renderModal();
+    };
+    b.querySelector('#cpCopyCur').onclick=()=>{
+      const src=CMAP_STOPS[actCm]||CMAP_STOPS.gray;
+      CPST.stops=src.map(([p,c])=>[p,c.slice()]);renderModal();
+    };
+    b.querySelector('#cpFlipStops').onclick=()=>{
+      CPST.stops=CPST.stops.map(([p,c])=>[+(1-p).toFixed(3),c.slice()]).sort((a,b)=>a[0]-b[0]);
+      applyLiveStops();renderModal();
+    };
+    b.querySelector('#cpSaveBtn').onclick=()=>{
+      const nm=(b.querySelector('#cpName').value||'').trim()||`${TX('Özel')} ${USER_PROFS.length+1}`;
+      const saveWL=!!b.querySelector('#cpSaveWL').checked;
+      const id='p'+Date.now().toString(36);
+      const stops=CPST.stops.map(([p,c])=>[clamp(+p.toFixed(3),0,1),c.slice()]).sort((a,b)=>a[0]-b[0]);
+      const prof={id,name:nm,stops,cmap:'ucm:'+id,saveWL};
+      if(saveWL&&!isOv){
+        prof.curve=S.curve||'linear';prof.gamma=S.gamma;prof.sharp=S.sharp||0;prof.invert=S.invert;
+        if(CPST.tab==='CT'||CPST.tab==='CBCT'||(CPST.tab==='PET'&&(vol.suv||/suv/i.test(vol.units||'')))){
+          prof.wlMode='fixed';prof.ww=S.ww;prof.wl=S.wl;
+        }else{
+          prof.wlMode='pct';prof.pLo=valToPct(vol,S.wl-S.ww/2);prof.pHi=valToPct(vol,S.wl+S.ww/2);
+          if(prof.pHi<=prof.pLo){prof.pLo=1;prof.pHi=99;}
+        }
+      }
+      registerCustomCmap('ucm:'+id,stops);
+      USER_PROFS.push(prof);
+      saveUserProfiles();
+      if(isOv){S.ovCmap='ucm:'+id;$('#ovCmap').value='ucm:'+id;}
+      else{S.cmap='ucm:'+id;$('#cmap').value='ucm:'+id;if(saveWL)$('#preset').value='uprof:'+id;}
+      requestRender();
+      setStatus(`${TX('Profil kaydedildi')}: ${nm}`);
+      renderModal();
+    };
+  }
+
+  w._redraw=renderModal;
+  renderModal();
+  w.hidden=false;
+}
+loadUserProfiles();
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
 const NO_UPD_KEY='dicomNoUpd';

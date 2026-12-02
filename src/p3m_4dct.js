@@ -1,6 +1,6 @@
 /* ===== V.10: 4D-CT (solunum fazları eşleştirme, 3 düzlem oynatma, hareket ölçümü, 4D-MIP / Ortalama BT / MinIP) ===== */
-const CT4D={groups:[],gi:0,phases:[],pi:0,playing:false,timer:0,fps:4,P:null,refP:null,wl:'lung',wc:-600,ww:1500,showRS:true,pingpong:false,dir:1,vols:[]};
-const CT4D_WL={lung:[-600,1500,'Akciğer'],med:[40,400,'Mediasten'],bone:[400,1800,'Kemik'],abd:[50,350,'Batın']};
+const CT4D={groups:[],gi:0,phases:[],pi:0,playing:false,timer:0,fps:4,P:null,refP:null,wl:'lung',wc:-600,ww:1500,cmap:'gray',showRS:true,pingpong:false,dir:1,vols:[]};
+const CT4D_WL={lung:[-600,1500,'Akciğer'],med:[40,400,'Mediasten'],bone:[400,1800,'Kemik'],abd:[50,350,'Batın'],cbct_lung:[-350,1100,'CBCT Akciğer'],cbct_soft:[40,320,'CBCT Yumuşak doku']};
 
 /* seri adından solunum fazını ve fizyolojik sırasını çıkarır (Siemens Ex/In/TPS_SORT, GE/Philips 0%-90%, T00-T90) */
 function parse4DPhase(desc,snum){
@@ -82,7 +82,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
     cv._off=document.createElement('canvas');cv._off.width=W;cv._off.height=H;
     cv._octx=cv._off.getContext('2d');cv._img=cv._octx.createImageData(W,H);
   }
-  const px=cv._img.data,data=V.data,sl=V.slope,ic=V.icpt,lo=wc-ww/2,inv=255/(ww||1),nxy=V.nx*V.ny;
+  const px32=new Uint32Array(cv._img.data.buffer),cm=getCmap(CT4D.cmap||'gray'),data=V.data,sl=V.slope,ic=V.icpt,lo=wc-ww/2,inv=255/(ww||1),nxy=V.nx*V.ny;
   let o=0;
   if(plane==='ax'){
     const base=ck*nxy;
@@ -90,7 +90,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
       const row=base+y*V.nx;
       for(let x=0;x<W;x++){
         let g=((data[row+x]*sl+ic)-lo)*inv;g=g<0?0:g>255?255:g|0;
-        px[o++]=g;px[o++]=g;px[o++]=g;px[o++]=255;
+        px32[o++]=cm[g];
       }
     }
   }else if(plane==='cor'){
@@ -99,7 +99,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
       const k=V.nz-1-y,base=k*nxy+rowOff;
       for(let x=0;x<W;x++){
         let g=((data[base+x]*sl+ic)-lo)*inv;g=g<0?0:g>255?255:g|0;
-        px[o++]=g;px[o++]=g;px[o++]=g;px[o++]=255;
+        px32[o++]=cm[g];
       }
     }
   }else{
@@ -107,7 +107,7 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl){
       const k=V.nz-1-y,base=k*nxy+ci;
       for(let x=0;x<W;x++){
         let g=((data[base+x*V.nx]*sl+ic)-lo)*inv;g=g<0?0:g>255?255:g|0;
-        px[o++]=g;px[o++]=g;px[o++]=g;px[o++]=255;
+        px32[o++]=cm[g];
       }
     }
   }
@@ -291,6 +291,7 @@ async function ct4dWin(){
   w.querySelector('#c4Sub').textContent=`${CT4D.phases.length} ${TX('faz')} · ${V0.nx}×${V0.ny}×${V0.nz} · ${TX('Fiziksel koordinatta eşleştirildi. Kesitlere tıklayın, sürükleyin ya da tekerlekle gezin.')}`;
   const grpSel=CT4D.groups.length>1?`<label>${T_('4D seti')} <select id="c4Grp">${CT4D.groups.map((g,i)=>`<option value="${i}"${i===CT4D.gi?' selected':''}>${esc(g.name)}</option>`).join('')}</select></label>`:'';
   const wlOpts=Object.entries(CT4D_WL).map(([k,v])=>`<option value="${k}"${k===CT4D.wl?' selected':''}>${T_(v[2])}</option>`).join('');
+  const cmOpts=CMAP_LIST.map(([v,t])=>`<option value="${v}"${v===CT4D.cmap?' selected':''}>${T_(t)}</option>`).join('');
 
   w.querySelector('#c4Body').innerHTML=`
 <div class="cdbar" style="gap:8px">
@@ -298,6 +299,7 @@ async function ct4dWin(){
   <button class="btn go" id="c4Play" type="button">▶ ${T_('Oynat')}</button>
   <label>${T_('Hız')} <select id="c4Fps">${[2,4,6,8,12].map(v=>`<option value="${v}"${v===CT4D.fps?' selected':''}>${v} ${T_('faz/sn')}</option>`).join('')}</select></label>
   <label>${T_('Ön ayar')} <select id="c4Wl">${wlOpts}</select></label>
+  <label>${T_('Renk')} <select id="c4Cmap">${cmOpts}</select></label>
   <label class="chk"><input id="c4Rs" type="checkbox"${CT4D.showRS?' checked':''}> ${T_('Konturları göster')}</label>
   <label class="chk"><input id="c4Pp" type="checkbox"${CT4D.pingpong?' checked':''}> ${T_('İleri-geri')}</label>
   <button class="btn" id="c4Pin" type="button">${T_('Referans nokta koy')}</button>
@@ -384,6 +386,7 @@ async function ct4dWin(){
   $q('#c4Play').onclick=()=>{if(CT4D.playing)stop4DCine();else startCine();};
   $q('#c4Fps').onchange=e=>{CT4D.fps=+e.target.value;if(CT4D.playing)startCine();};
   $q('#c4Wl').onchange=e=>{CT4D.wl=e.target.value;const v=CT4D_WL[CT4D.wl];if(v){CT4D.wc=v[0];CT4D.ww=v[1];}draw();};
+  $q('#c4Cmap').onchange=e=>{CT4D.cmap=e.target.value;draw();};
   $q('#c4Rs').onchange=e=>{CT4D.showRS=e.target.checked;draw();};
   $q('#c4Pp').onchange=e=>{CT4D.pingpong=e.target.checked;};
   $q('#c4Rng').oninput=e=>{CT4D.pi=+e.target.value;draw();};

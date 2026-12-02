@@ -468,4 +468,27 @@ const V10_N={
 "hi": "<b>V.10: 4D-CT और पोर्टल डोज़िमेट्री QA</b>: श्वसन चरण <b>4D-CT</b> सीरीज़ अपने आप पहचानी जाती हैं, भौतिक निर्देशांक में मिलान होकर 3 तलों में चलती हैं; RTSTRUCT कंटूर ओवरले, 3D गति माप और एक क्लिक में <b>4D-MIP / औसत CT (AIP) / 4D-MinIP</b> बनता है। Varian EPID <b>पोर्टल डोज़िमेट्री रोगी QA</b> भी जोड़ा गया: गणना व मापी गई RTIMAGE का स्वतः मिलान, CU स्केलिंग, AAPM TG-218 2D गामा, ऑटो-अलाइन, X/Y प्रोफ़ाइल, सभी फ़ील्ड तालिका और रिपोर्ट।"
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V10_N[l]||V10_N.en));
+/* V.10.5 */
+const V105_N={
+"tr": "<b>V.10.5: Evrensel Renk ve Kontrast Profili Stüdyosu (BT · CBCT · MR · PET)</b>: 13 yeni klinik ve algısal düzgün tıbbi renk haritası (<b>Turbo, Inferno, Magma, Plasma, Cividis, Hot Iron, PET 20-Adım, GE Color, Altın, Buz, Sepya, NIH, Perfüzyon</b>), 5 VOI LUT kontrast eğrisi (<b>Doğrusal, Sigmoid, S-Eğrisi Güçlü, DICOM GSDF, Logaritmik</b>), görüntü katmanı <b>Netlik</b> ayarı, BT/CBCT/MR/PET için modaliteye özel hazır pencereler ve <b>1–6</b> kısayolları ile canlı renk durağı düzenleyicili <b>özel profil kaydetme</b> eklendi.",
+"en": "<b>V.10.5: Universal Color & Contrast Profile Studio (CT · CBCT · MR · PET)</b>: added 13 clinical and perceptually uniform medical LUTs (<b>Turbo, Inferno, Magma, Plasma, Cividis, Hot Iron, PET 20-Step, GE Color, Gold, Cyan/Ice, Sepia, NIH, Perfusion</b>), 5 VOI LUT tone curves (<b>Linear, Sigmoid, Strong S-Curve, DICOM GSDF, Logarithmic</b>), display-layer <b>Clarity / Sharpening</b>, dedicated CT/CBCT/MR/PET presets & <b>1–6</b> shortcuts, and a live <b>custom color profile editor</b> saved locally."
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V105_N[l]||V105_N.en));
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'Profil…':'Profiles…','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
+  'Renk ve kontrast profili':'Color & contrast profiles','Ana görüntü':'Main image','Füzyon kaplaması':'Fusion overlay',
+  'Monokrom & Netlik':'Monochrome & Clarity','Algısal Düzgün (En Net)':'Perceptually Uniform (Clearest)','DICOM & Klinik PET / Akım':'DICOM & Clinical PET / Flow',
+  'Altın (CBCT/BT)':'Gold (CBCT/CT)','Buz (MR/CBCT)':'Cyan/Ice (MR/CBCT)','Sepya (Göz dostu)':'Sepia (Eye-friendly)',
+  'Turbo (Net spektrum)':'Turbo (Crisp spectrum)','Inferno (PET net)':'Inferno (Crisp PET)','Magma (MR/PET)':'Magma (MR/PET)',
+  'Cividis (Renk körü dostu)':'Cividis (Colorblind-safe)','Hot Iron (DICOM PET)':'Hot Iron (DICOM PET)','PET 20-Adım (DICOM)':'PET 20-Step (DICOM)',
+  'GE Color (PET-BT)':'GE Color (PET-CT)','NIH (Nöro)':'NIH (Neuro)','Perfüzyon':'Perfusion',
+  'Doğrusal (Standart)':'Linear (Standard)','Sigmoid (MR / PET net)':'Sigmoid (Crisp MR / PET)','S-Eğrisi Güçlü (CBCT / MR)':'Strong S-Curve (CBCT / MR)',
+  'DICOM GSDF (Gölge netliği)':'DICOM GSDF (Shadow clarity)','Logaritmik (Geniş aralık)':'Logarithmic (Wide range)',
+  'Manuel kontrast, eğri ve netlik ayarı':'Manual contrast, curve & clarity','Modaliteye göre hazır kontrast profilleri (BT · CBCT · MR · PET)':'Modality contrast presets (CT · CBCT · MR · PET)',
+  'Kayıtlı profillerim':'My saved profiles','Özel renk profillerim':'My custom color maps','Manuel renk paleti oluşturucu (canlı önizleme)':'Manual color palette editor (live preview)',
+  'Durak ekle':'Add stop','Mevcut paleti al':'Copy current palette','Paleti ters çevir':'Flip palette','Profili kaydet':'Save profile',
+  'Kontrast, eğri ve netliği de kaydet':'Also save contrast, curve & clarity','Profil adı (ör. Benim PET / Net CBCT)':'Profile name (e.g. My PET / Crisp CBCT)',
+  'Profil kaydedildi':'Profile saved','Profil uygulandı':'Profile applied',
+  'Pencere kısayolları (1–6): BT, CBCT, MR ve PET için otomatik değişir':'Window shortcuts (1–6): adapt automatically to CT, CBCT, MR & PET'
+});
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});

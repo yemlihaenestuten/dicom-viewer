@@ -377,6 +377,32 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .cdmod{display:inline-block;min-width:44px;text-align:center;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;background:#1a2630;color:var(--accent)}
 .cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 .fbar{display:contents}
+/* ---- V.10.5: Renk ve kontrast profili stüdyosu ---- */
+.cp-top{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:stretch;margin-bottom:10px}
+.cp-barwrap{display:flex;flex-direction:column;gap:4px}
+.cp-grad{width:100%;height:32px;border-radius:8px;border:1px solid var(--line);display:block;position:static!important;inset:auto!important}
+.cp-curve{width:128px;height:66px;border-radius:8px;border:1px solid var(--line);background:#0c1116;display:block}
+.cp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cp-tabs .btn.on{border-color:var(--accent);color:var(--accent);background:rgba(76,194,176,.12)}
+.cp-sec{margin:10px 0;padding-top:8px;border-top:1px solid var(--line)}
+.cp-sec h3{margin:0 0 6px;font-size:12.5px;color:var(--accent);font-weight:600}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:6px}
+.cp-sw{display:flex;flex-direction:column;gap:4px;padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:#10171c;cursor:pointer;text-align:left;color:var(--text);font:inherit;font-size:12px;position:relative}
+.cp-sw:hover,.cp-sw.on{border-color:var(--accent);background:#152028}
+.cp-sw canvas{width:100%;height:14px;border-radius:4px;display:block;position:static!important;inset:auto!important}
+.cp-sw .cp-del{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);border:0;color:#ff8686;border-radius:4px;width:20px;height:20px;line-height:18px;padding:0;cursor:pointer;font-size:14px}
+.cp-pre{display:flex;flex-wrap:wrap;gap:5px}
+.cp-pre .btn{font-size:12px;padding:4px 9px;min-height:30px}
+.cp-ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.cp-ctrl label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text)}
+.cp-ctrl input[type=number]{width:78px}
+.cp-ctrl input[type=range]{width:110px;accent-color:var(--accent)}
+.cp-stops{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.cp-stop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#10171c;font-size:12px}
+.cp-stop input[type=color]{width:36px;height:28px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0;cursor:pointer}
+.cp-stop input[type=range]{flex:1;min-width:90px;accent-color:var(--accent)}
+.cp-stop input[type=number]{width:62px}
+@media(max-width:720px){.cp-top{grid-template-columns:1fr}.cp-curve{width:100%;height:54px}.cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---- V.10.3: Mobil tarayıcı optimizasyonu (ortak + iPhone / iOS Safari + Samsung Galaxy / One UI) ---- */
 @media(max-width:720px),(pointer:coarse) and (max-height:520px){
@@ -583,6 +609,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   </div>
 </nav>
 <div class="menu" id="moreMenu" role="menu" hidden>
+  <button type="button" role="menuitem" data-a="cprof">Renk &amp; kontrast profili</button>
   <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
   <button type="button" role="menuitem" data-a="keydl">Anahtar görüntüleri PNG olarak indir</button>
   <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
@@ -600,7 +627,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
   <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
   <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
-  <p class="menuhint">Pencere kısayolları (BT): 1 akciğer · 2 mediasten · 3 kemik · 4 beyin · 5 batın · 6 karaciğer</p>
+  <p class="menuhint">Pencere kısayolları (1–6): BT, CBCT, MR ve PET için otomatik değişir</p>
 </div>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
   <div class="grp wl">
@@ -608,7 +635,10 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <label>Genişlik <input id="wwR" type="range" min="1" max="4000" value="400"><input id="wwN" type="number" step="1"></label>
     <label>Merkez <input id="wlR" type="range" min="-1000" max="3000" value="40"><input id="wlN" type="number" step="1"></label>
     <label>Renk <select id="cmap"></select></label>
+    <button class="btn" id="profBtn" type="button" title="Renk paleti, kontrast eğrisi ve özel profil düzenleyici">Profil…</button>
+    <label>Eğri <select id="curveSel"></select></label>
     <label>Gama <input id="gamR" type="range" min="0.3" max="3" step="0.05" value="1"><output id="gamO">1,00</output></label>
+    <label>Netlik <input id="sharpR" type="range" min="0" max="100" step="5" value="0"><output id="sharpO">%0</output></label>
     <label class="chk"><input id="inv" type="checkbox"> Ters çevir</label>
     <label id="kgLbl" hidden>Kilo <input id="kgIn" type="number" min="1" max="400" step="0.1"> kg</label>
     <label title="Kalın kesit kalınlığı (mm). 0 ince kesittir">Kalın kesit <input id="slabT" type="number" min="0" max="300" step="1" value="0"> mm</label>

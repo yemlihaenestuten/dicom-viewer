@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,cmap:'gray',invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
+const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,curve:'linear',sharp:0,cmap:'gray',cmapRev:0,invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
   slab:0,slabMode:'avg',doseMode:'wash',refDose:0,ov:null,ovCmap:'fire',ovA:.55,ovLo:0,ovHi:1,ovOff:[0,0,0],offs:{},mode:'mpr',lastGrid:null,
   grid:{r:2,c:2,cells:[],sel:0,sync:true}};
 const VIEWS=[{id:'ax',name:'Aksiyel',hex:'#4cc2b0',d:2},{id:'co',name:'Koronal',hex:'#7aa2ff',d:1},{id:'sa',name:'Sagittal',hex:'#e58fc0',d:0}];
@@ -44,25 +44,25 @@ VIEWS.forEach(v=>{$('#mx-'+v.id).onclick=()=>{if(v.id===S.main)S.full=!S.full;el
 let raf=0;
 const requestRender=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;renderAll();});};
 function ensureLUT(vol){
-  const key=`${S.ww}|${S.wl}|${S.invert}|${S.gamma}|${S.cmap}`;if(vol.lutKey===key)return;
+  const key=`${S.ww}|${S.wl}|${S.invert}|${S.gamma}|${S.curve}|${S.cmap}|${S.cmapRev}`;if(vol.lutKey===key)return;
   const n=vol.max-vol.min+1;
   if(!vol.lutG||vol.lutG.length!==n){vol.lutG=new Uint8Array(n);vol.lut=new Uint32Array(n);}
-  const lo=S.wl-S.ww/2,inv=S.invert!==vol.mono1,gi=1/S.gamma,cm=CMAPS[S.cmap];
+  const lo=S.wl-S.ww/2,inv=S.invert!==vol.mono1,cm=getCmap(S.cmap),crv=S.curve||'linear',gm=S.gamma;
   for(let i=0;i<n;i++){
     let t=((i+vol.min)*vol.slope+vol.icpt-lo)/S.ww;t=t<0?0:t>1?1:t;
-    if(S.gamma!==1)t=Math.pow(t,gi);
+    if(crv!=='linear'||gm!==1)t=applyCurve(t,crv,gm);
     let g=Math.round(t*255);if(inv)g=255-g;
     vol.lutG[i]=g;vol.lut[i]=cm[g];
   }
   vol.lutKey=key;
 }
-const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}`:'';
+const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.cmapRev}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}`:'';
 function blendOverlay(v,vol,g,px){
   const O=S.ov.vol,M=S.ov.M;
   const {bi,ui,wi,bj,uj,wj,bk,uk,wk}=planeMap(v,vol);
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
-  const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=CMAPS[S.ovCmap],a0=S.ovA,sl=O.slope,ic=O.icpt;
+  const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=getCmap(S.ovCmap),a0=S.ovA,sl=O.slope,ic=O.icpt;
   /* S.doseQ (Gy): yalnızca bu doz ve üstünü alan bölge tek renkle, bu düzeyin izodoz çizgisiyle gösterilir */
   const dose=O.mod==='RTDOSE',dq=dose&&S.doseQ>0?S.doseQ:0,keep=dose&&(dq||S.doseMode!=='wash'),wash=!dose||dq||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
   const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
@@ -101,6 +101,7 @@ function renderSlice(v,vol,g){
   else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
+  if(S.sharp>0)applySharp(v.img.data,g.w,g.h,S.sharp);
   if(S.ov)blendOverlay(v,vol,g,px);
   v.octx.putImageData(v.img,0,0);
 }
@@ -123,7 +124,7 @@ function renderView(v){
   v.hits=[];v.shapes=[];
   if(v.id!=='ax'&&vol.nz<2){v.g=null;return;}
   const obl=oblOn()&&v.id!=='ax';
-  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${obl?S.c.join(',')+'|'+S.obl:''}`;
+  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${obl?S.c.join(',')+'|'+S.obl:''}`;
   if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
   const T=viewT(g.w,g.h,g.pw,g.ph,W,H,v.zoom,v.panx,v.pany,v.o),P=T.P;
   ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(g.pw,g.ph)<3;ctx.drawImage(v.off,0,0);ctx.restore();

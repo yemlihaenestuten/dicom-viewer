@@ -1534,10 +1534,13 @@ const TIPS=[
  ["[data-tool=\"mark\"]","İşaretle (M): tıkladığınız noktaya numaralı bir işaret koyar"],
  ["#alignBtn","Hizala (A): PET kaplamasını sürükleyerek BT ile elle hizalar"],
  ["#advBtn","Kontrast, renk, kaplama ve hizalama ayarlarını açar ya da kapatır"],
- ["#preset","Hazır pencere ayarını seçer (BT, MR ya da PET için)"],
+ ["#preset","Hazır pencere ayarını seçer (BT, CBCT, MR ya da PET için)"],
  ["#wwR","Pencere genişliği: büyüdükçe kontrast azalır, daha geniş yoğunluk aralığı görünür"],
  ["#wlR","Pencere merkezi: görüntünün hangi yoğunluk düzeyine odaklanıldığını belirler"],
- ["#cmap","Görüntünün renk haritasını seçer"],
+ ["#cmap","Görüntünün renk haritasını seçer (BT, CBCT, MR, PET)"],
+ ["#profBtn","Renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyiciyi açar"],
+ ["#curveSel","Kontrast eğrisi: Doğrusal (BT), Sigmoid (MR/PET net), S-Eğrisi Güçlü (CBCT), DICOM GSDF veya Logaritmik"],
+ ["#sharpR","Netlik: kenar keskinliğini artırır (ham DICOM değerlerini değiştirmez)"],
  ["#gamR","Gama: orta tonların parlaklığını değiştirir"],
  ["#inv","Siyah ile beyazı birbiriyle değiştirir"],
  ["#ovSel","PET gibi ikinci bir seriyi taban görüntünün üstüne bindirir"],
@@ -1701,5 +1704,7 @@ function applyLang(l,keepStore){
   /* ST_F p3b_ui.js içinde tanımlı; açılışta henüz yoksa (TDZ) atlanır */
   try{if(ST_F)setStatus(ST_F[0],ST_F[1]);}catch(_){}
   /* açık iç pencereler (profil, histogram, eğri, MIP) dile göre yeniden kurulur */
+  if(typeof populateCmapSelects==='function')try{populateCmapSelects(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
+  if(typeof populatePresetSelect==='function')try{populatePresetSelect(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
   document.querySelectorAll('.welcome').forEach(w=>{if(!w.hidden&&w._redraw)try{w._redraw();}catch(_){}});
 }

@@ -2,15 +2,66 @@
 const NAMES={0x00020010:'Transfer Syntax',0x00080005:'Karakter Seti',0x00080008:'Image Type',0x00080016:'SOP Class',0x00080020:'Study Date',0x00080060:'Modality',0x00080070:'Manufacturer',0x00080080:'Institution',0x00080090:'Referring Physician',0x0008103E:'Series Description',0x00100010:'Patient Name',0x00100020:'Patient ID',0x00100030:'Birth Date',0x00100040:'Sex',0x00180050:'Slice Thickness',0x00180060:'kVp',0x00180088:'Spacing Between Slices',0x00181164:'Imager Pixel Spacing',0x00200013:'Instance Number',0x00200032:'Image Position',0x00200037:'Image Orientation',0x00200052:'Frame of Reference',0x00201041:'Slice Location',0x00280002:'Samples/Pixel',0x00280004:'Photometric',0x00280010:'Rows',0x00280011:'Columns',0x00280030:'Pixel Spacing',0x00280100:'Bits Allocated',0x00280101:'Bits Stored',0x00280103:'Pixel Representation',0x00281050:'Window Center',0x00281051:'Window Width',0x00281052:'Rescale Intercept',0x00281053:'Rescale Slope',0x00541001:'Units (PET)'};
 const PRESET_GROUPS=[
  ['Otomatik',[['dicom','Dosyadaki pencere'],['p1_99','Otomatik %1–%99'],['p01_999','Kontrastı artır %0,1–%99,9'],['p5_95','Yüksek kontrast %5–%95'],['pet','PET sıcak nokta %0–%99,5'],['full','Tam aralık']]],
- ['BT',[['abd','Abdomen 400 / 50'],['soft','Yumuşak doku 400 / 40'],['medi','Mediasten 350 / 50'],['liver','Karaciğer 150 / 60'],['renal','Böbrek 500 / 100'],['fat','Yağ 250 / −80'],['lung','Akciğer 1500 / −600'],['lungn','Akciğer dar 800 / −600'],['bone','Kemik 2000 / 500'],['bonen','Kemik dar 1000 / 300'],['spine','Omurga yumuşak doku 250 / 50'],['brain','Beyin 80 / 40'],['stroke','İnme 40 / 40'],['subd','Subdural 250 / 80'],['pf','Posterior fossa 140 / 40'],['angio','Anjiyo 700 / 200']]],
+ ['BT',[['abd','Abdomen 400 / 50'],['soft','Yumuşak doku 400 / 40'],['medi','Mediasten 350 / 50'],['hn','Baş-Boyun 350 / 50'],['liver','Karaciğer 150 / 60'],['renal','Böbrek 500 / 100'],['fat','Yağ 250 / −80'],['lung','Akciğer 1500 / −600'],['lungn','Akciğer dar 800 / −600'],['bone','Kemik 2000 / 500'],['bonen','Kemik dar 1000 / 300'],['spine','Omurga yumuşak doku 250 / 50'],['brain','Beyin 80 / 40'],['stroke','İnme 40 / 40'],['subd','Subdural 250 / 80'],['pf','Posterior fossa 140 / 40'],['angio','Anjiyo 700 / 200']]],
+ ['CBCT (IGRT)',[['cbct_pelvis','CBCT Pelvis 300 / 45'],['cbct_soft','CBCT Yumuşak doku 320 / 40'],['cbct_hn','CBCT Baş-Boyun 350 / 50'],['cbct_lung','CBCT Akciğer 1100 / −350'],['cbct_bone','CBCT Kemik 1800 / 400'],['cbct_hi','CBCT Yüksek kontrast %2–%98']]],
+ ['MR',[['mr_std','MR Standart %1–%99'],['mr_t1','MR T1 / Beyin (%2–%98 · Sigmoid)'],['mr_t2','MR T2 / Ödem (%1–%99,5 · Sigmoid)'],['mr_flair','MR FLAIR Net (%3–%97 · Sigmoid)'],['mr_dwi','MR DWI / Difüzyon (%5–%99,8)'],['mr_pelvis','MR Pelvis / Prostat (%2–%96 · Sigmoid)']]],
+ ['PET',[['pet_s6','PET Onkoloji SUV 0–6'],['pet_s10','PET Standart SUV 0–10'],['pet_s15','PET Yüksek SUV 0–15'],['pet_s4','PET Hassas SUV 0–4'],['pet_s8','PET Beyin SUV 0–8']]],
  ['Elle',[['custom','Özel']]]];
-const PRE={abd:[400,50],soft:[400,40],medi:[350,50],liver:[150,60],renal:[500,100],fat:[250,-80],lung:[1500,-600],lungn:[800,-600],bone:[2000,500],bonen:[1000,300],spine:[250,50],brain:[80,40],stroke:[40,40],subd:[250,80],pf:[140,40],angio:[700,200]};
-const PCT={p1_99:[1,99],p01_999:[.1,99.9],p5_95:[5,95],pet:[0,99.5]};
+const PRE={abd:[400,50],soft:[400,40],medi:[350,50],hn:[350,50],liver:[150,60],renal:[500,100],fat:[250,-80],lung:[1500,-600],lungn:[800,-600],bone:[2000,500],bonen:[1000,300],spine:[250,50],brain:[80,40],stroke:[40,40],subd:[250,80],pf:[140,40],angio:[700,200],
+  cbct_pelvis:[300,45],cbct_soft:[320,40],cbct_hn:[350,50],cbct_lung:[1100,-350],cbct_bone:[1800,400]};
+const PCT={p1_99:[1,99],p01_999:[.1,99.9],p5_95:[5,95],pet:[0,99.5],cbct_hi:[2,98],mr_std:[1,99],mr_t1:[2,98],mr_t2:[1,99.5],mr_flair:[3,97],mr_dwi:[5,99.8],mr_pelvis:[2,96]};
+const PET_SUV={pet_s4:4,pet_s6:6,pet_s8:8,pet_s10:10,pet_s15:15};
+const PRESET_CURVE={mr_t1:'sigmoid',mr_t2:'sigmoid',mr_flair:'sigmoid',mr_pelvis:'sigmoid',cbct_hi:'sstrong'};
 const isPET=m=>m==='PT'||m==='NM',isAnat=m=>m==='CT'||m==='MR';
+function isCBCT(vol,ser){
+  if(!vol||vol.mod!=='CT')return false;
+  const rx=/cbct|cone[\s_-]*beam|kv[\s_-]*cbct|mvct|\bobi\b|\bxvi\b|\bigrt\b/i;
+  if(ser&&rx.test((ser.desc||'')+' '+(ser.name||'')))return true;
+  const t0=vol.sliceTags&&vol.sliceTags[0];
+  if(t0){
+    const imgT=t0.get(0x00080008),mdl=t0.get(0x00081090),desc=t0.get(0x0008103E);
+    const txt=[imgT&&imgT.v,mdl&&mdl.v,desc&&desc.v].flat().filter(Boolean).join(' ');
+    if(rx.test(txt))return true;
+  }
+  return false;
+}
+function modKind(vol,ser){
+  if(!vol)return 'CT';
+  if(isPET(vol.mod))return 'PET';
+  if(vol.mod==='MR')return 'MR';
+  if(isCBCT(vol,ser))return 'CBCT';
+  return 'CT';
+}
+function populatePresetSelect(customList){
+  const sel=$('#preset'),prev=sel.value;sel.innerHTML='';
+  PRESET_GROUPS.forEach(([n,items])=>{const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX(n):n;items.forEach(([v,t])=>g.appendChild(new Option(typeof TX==='function'?TX(t):t,v)));sel.appendChild(g);});
+  if(customList&&customList.length){
+    const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX('Kayıtlı profillerim'):'Kayıtlı profillerim';
+    customList.forEach(p=>g.appendChild(new Option('★ '+p.name,'uprof:'+p.id)));
+    sel.appendChild(g);
+  }
+  if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+function populateCmapSelects(customList){
+  [$('#cmap'),$('#ovCmap')].forEach(sel=>{
+    const prev=sel.value;sel.innerHTML='';
+    CMAP_GROUPS.forEach(([n,items])=>{
+      const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX(n):n;
+      items.forEach(([v,t])=>g.appendChild(new Option(typeof TX==='function'?TX(t):t,v)));
+      sel.appendChild(g);
+    });
+    if(customList&&customList.length){
+      const g=document.createElement('optgroup');g.label=typeof TX==='function'?TX('Özel renk profillerim'):'Özel renk profillerim';
+      customList.forEach(p=>{if(p.stops&&p.stops.length>=2)g.appendChild(new Option('★ '+p.name,'ucm:'+p.id));});
+      if(g.children.length)sel.appendChild(g);
+    }
+    if(prev&&[...sel.options].some(o=>o.value===prev))sel.value=prev;
+  });
+}
 {
-  const sel=$('#preset');
-  PRESET_GROUPS.forEach(([n,items])=>{const g=document.createElement('optgroup');g.label=n;items.forEach(([v,t])=>g.appendChild(new Option(t,v)));sel.appendChild(g);});
-  [$('#cmap'),$('#ovCmap')].forEach(s=>CMAP_LIST.forEach(([v,t])=>s.add(new Option(t,v))));
+  populatePresetSelect();
+  populateCmapSelects();
+  const cs=$('#curveSel');if(cs)CURVE_LIST.forEach(([v,t])=>cs.add(new Option(t,v)));
 }
 const fmt=x=>Math.abs(x)>=100?String(Math.round(x)):String(+x.toFixed(2));
 
@@ -19,20 +70,52 @@ function syncUI(){
   const vol=S.cur.vol,dims=dimsOf(vol);
   VIEWS.forEach(v=>{const r=$('#rg-'+v.id);r.max=dims[v.d]-1;r.value=S.c[v.d];r.disabled=dims[v.d]<2;$('#sl-'+v.id).textContent=`${S.c[v.d]+1} / ${dims[v.d]}`;});
   ['ww','wl'].forEach(k=>{$(`#${k}R`).value=S[k];$(`#${k}N`).value=fmt(S[k]);});
-  $('#inv').checked=S.invert;renderTags();
+  $('#inv').checked=S.invert;
+  if($('#curveSel'))$('#curveSel').value=S.curve||'linear';
+  if($('#sharpR')){$('#sharpR').value=Math.round((S.sharp||0)*100);$('#sharpO').textContent='%'+Math.round((S.sharp||0)*100);}
+  renderTags();
 }
 function setWL(ww,wl,custom=true){
   S.ww=Math.max(1e-6,ww);S.wl=wl;if(custom)$('#preset').value='custom';
   $('#wwR').value=S.ww;$('#wlR').value=S.wl;$('#wwN').value=fmt(S.ww);$('#wlN').value=fmt(S.wl);requestRender();
 }
 function presetWL(vol,val){
+  if(val&&val.startsWith('uprof:')&&typeof getUserProfile==='function'){
+    const p=getUserProfile(val.slice(6));
+    if(p){
+      if(p.wlMode==='fixed'&&p.ww>0)return [p.ww,p.wl];
+      if(p.wlMode==='pct'){const lo=pct(vol,p.pLo??1),hi=pct(vol,p.pHi??99);return [hi-lo||1,(hi+lo)/2];}
+      return [S.ww||vol.hmax-vol.hmin||1,S.wl??(vol.hmax+vol.hmin)/2];
+    }
+  }
   if(val==='dicom'&&vol.ww>0)return [vol.ww,vol.wc];
+  if(PET_SUV[val]!=null){
+    const hi=PET_SUV[val];
+    if(vol.suv||/suv/i.test(vol.units||''))return [hi,hi/2];
+    const p995=pct(vol,99.5),p0=Math.max(0,pct(vol,0)),sc=Math.max(1e-6,(p995-p0)*(hi/8));
+    return [sc,p0+sc/2];
+  }
   if(PCT[val]){const lo=pct(vol,PCT[val][0]),hi=pct(vol,PCT[val][1]);return [hi-lo||1,(hi+lo)/2];}
   if(PRE[val])return PRE[val];
   return [vol.hmax-vol.hmin||1,(vol.hmax+vol.hmin)/2];
 }
-function defaultPreset(vol){return vol.color?'full':vol.ww>0?'dicom':isPET(vol.mod)?'pet':vol.mod==='CT'?'soft':'p1_99';}
-function applyPreset(val){const [a,b]=presetWL(S.cur.vol,val);setWL(a,b,false);}
+function defaultPreset(vol,ser){
+  if(vol.color)return 'full';
+  if(vol.ww>0)return 'dicom';
+  if(isPET(vol.mod))return 'pet';
+  if(isCBCT(vol,ser))return 'cbct_soft';
+  if(vol.mod==='CT')return 'soft';
+  if(vol.mod==='MR')return 'mr_std';
+  return 'p1_99';
+}
+function applyPreset(val){
+  const vol=S.cur.vol;
+  if(val&&val.startsWith('uprof:')&&typeof applyUserProfile==='function'){applyUserProfile(val.slice(6));return;}
+  const [a,b]=presetWL(vol,val);
+  if(PRESET_CURVE[val]){S.curve=PRESET_CURVE[val];if($('#curveSel'))$('#curveSel').value=S.curve;}
+  else if(PRE[val]&&!val.startsWith('cbct_')){S.curve='linear';if($('#curveSel'))$('#curveSel').value='linear';}
+  setWL(a,b,false);
+}
 function configWLRange(vol){
   const range=Math.max(1e-6,vol.hmax-vol.hmin),stp=range>500?1:range/500;
   $('#wwR').min=stp;$('#wwR').max=range*1.5;$('#wwR').step=stp;$('#wlR').min=vol.hmin-range*.25;$('#wlR').max=vol.hmax+range*.25;$('#wlR').step=stp;
@@ -45,12 +128,14 @@ function setStatus(t,err){ST_F=typeof t==='function'?[t,err]:null;if(ST_F)t=t();
 function setSeries(s){
   const vol=ensureVol(s);
   s.rulers=s.rulers||[];
-  S.cur=s;S.ov=null;S.c=[vol.nx>>1,vol.ny>>1,vol.nz>>1];S.invert=false;S.gamma=1;S.cmap=isPET(vol.mod)?'igray':'gray';S.full=false;
+  S.cur=s;S.ov=null;S.c=[vol.nx>>1,vol.ny>>1,vol.nz>>1];S.invert=false;S.gamma=1;S.curve='linear';S.sharp=0;S.cmap=isPET(vol.mod)?'igray':'gray';S.full=false;
   VIEWS.forEach(v=>{v.zoom=1;v.panx=0;v.pany=0;v.key='';v.o=null;v.rtmp=null;v.lens=null;});S.obl=0;
   configWLRange(vol);
-  const pre=defaultPreset(vol);
+  const pre=defaultPreset(vol,s);
   $('#preset').value=pre;applyPreset(pre);
   $('#cmap').value=S.cmap;$('#gamR').value=1;$('#gamO').textContent='1,00';$('#cmap').disabled=vol.color;$('#gamR').disabled=vol.color;
+  if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
+  if($('#sharpR')){$('#sharpR').value=0;$('#sharpO').textContent='%0';}
   refreshOvSelect();updateOvUI();layout();renderMarks();renderRulers();syncUI();requestRender();markStudies();syncSeriesSel();updateKgUI();
   if(!vol.uniform)setStatus(`${s.name}. Uyarı: kesit aralığı düzensiz ya da kesitler aynı konumda, koronal ve sagittal görünümler bozuk olabilir.`);
 }
@@ -101,6 +186,9 @@ $('#ovHi').onchange=e=>{S.ovHi=+e.target.value;requestRender();};
 $('#ovAuto').onclick=ovAuto;
 $('#cmap').onchange=e=>{S.cmap=e.target.value;requestRender();};
 $('#gamR').oninput=e=>{S.gamma=+e.target.value;$('#gamO').textContent=S.gamma.toFixed(2).replace('.',',');requestRender();};
+if($('#curveSel'))$('#curveSel').onchange=e=>{S.curve=e.target.value;requestRender();};
+if($('#sharpR'))$('#sharpR').oninput=e=>{S.sharp=+e.target.value/100;$('#sharpO').textContent='%'+e.target.value;requestRender();};
+if($('#profBtn'))$('#profBtn').onclick=()=>{if(typeof colorProfWin==='function')colorProfWin();};
 
 /* --- değer okuma --- */
 function volAt(vol,c){

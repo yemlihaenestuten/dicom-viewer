@@ -24,15 +24,23 @@ function pickDialog(title,items){
 }
 function curSeries(){if(S.mode==='grid'){const c=S.grid.cells[S.grid.sel];return c&&c.vol?c.series:null;}return S.cur;}
 
-/* --- 1) pencere kısayolları (BT): 1 akciğer, 2 mediasten, 3 kemik, 4 beyin, 5 batın, 6 karaciğer --- */
-const WIN_KEYS={'1':'lung','2':'medi','3':'bone','4':'brain','5':'abd','6':'liver'};
+/* --- 1) pencere kısayolları (1–6): BT, CBCT, MR ve PET modalitesine göre otomatik --- */
+const WIN_KEYS_BY_MOD={
+  CT:{'1':'lung','2':'medi','3':'bone','4':'brain','5':'abd','6':'liver'},
+  CBCT:{'1':'cbct_lung','2':'cbct_pelvis','3':'cbct_bone','4':'cbct_hn','5':'cbct_soft','6':'cbct_hi'},
+  MR:{'1':'mr_std','2':'mr_t1','3':'mr_t2','4':'mr_flair','5':'mr_dwi','6':'mr_pelvis'},
+  PET:{'1':'pet_s6','2':'pet_s10','3':'pet_s15','4':'pet_s4','5':'pet_s8','6':'pet'}
+};
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey||!S.cur)return;
-  const p=WIN_KEYS[e.key];if(!p)return;
+  if(!'123456'.includes(e.key))return;
+  /* doz kaplaması açıkken rakamlar 'Doz … cGy' kutusuna gider (p3f_rt2.js) */
+  if(S.ov&&S.ov.vol&&S.ov.vol.mod==='RTDOSE')return;
   const s=curSeries();if(!s||!s.vol||s.vol.color)return;
-  if(s.vol.mod!=='CT'){setStatus('Pencere kısayolları BT için hazırlanmıştır.',true);return;}
+  const mk=modKind(s.vol,s),p=(WIN_KEYS_BY_MOD[mk]||WIN_KEYS_BY_MOD.CT)[e.key];
+  if(!p)return;
   $('#preset').value=p;applyPreset(p);
-  const o=$('#preset').selectedOptions[0];setStatus(TX('Pencere')+': '+(o?o.textContent:p));
+  const o=$('#preset').selectedOptions[0];setStatus(`${TX('Pencere')} (${mk}): ${o?o.textContent:p}`);
 });
 
 /* --- 2) çıkarma görüntüsü: ana seri − kaplama (füzyon eşlemesiyle, hizalama dahil) --- */
@@ -447,6 +455,6 @@ async function exportAnon(onlyBlob){
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close();});
-  const act={dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
+  const act={cprof:()=>colorProfWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
 })();
