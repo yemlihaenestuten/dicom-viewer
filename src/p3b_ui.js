@@ -669,7 +669,15 @@ addEventListener('drop',async e=>{
   loadFiles(e.dataTransfer.files);
 });
 
-/* --- karşılama penceresi: her açılışta görünür --- */
+/* --- yeni pencere: aynı programın boş kopyasını yeni sekmede açar (karşılama/yenilikler penceresi atlanır) --- */
+const _nwb=document.getElementById('newWinBtn');
+if(_nwb)_nwb.addEventListener('click',()=>{
+  const url=location.href.split('#')[0]+'#new';
+  const w=window.open(url,'_blank','noopener');
+  if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();}
+});
+
+/* --- karşılama penceresi: her açılışta görünür (Yeni pencere ile #new açılırsa atlanır) --- */
 (function(){
   const W=document.getElementById('welcome');
   const show=()=>{W.hidden=false;document.getElementById('wClose').focus();},hide=()=>{W.hidden=true;};
@@ -677,6 +685,7 @@ addEventListener('drop',async e=>{
   document.getElementById('helpBtn').addEventListener('click',show);
   W.addEventListener('click',e=>{if(e.target===W)hide();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden)hide();});
+  if(location.hash==='#new'){try{history.replaceState(null,'',location.href.split('#')[0]);}catch(_){}return;}
   /* Yenilikler: her sürümde, "Bir daha gösterme" işaretlenene kadar karşılamadan önce açılır */
   const N=document.getElementById('news'),KEY='dicomNewsHide';
   let seen='';try{seen=localStorage.getItem(KEY)||'';}catch(_){}

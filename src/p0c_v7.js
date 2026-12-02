@@ -426,4 +426,25 @@ const V93_N={
 "hi": "<b>V.9.3</b>: <b>CD / DVD</b> बटन और तुरंत <b>DICOMDIR</b> सीरीज़ चयनकर्ता जोड़ा गया: CD/DVD ड्राइव चुनने पर DICOMDIR तुरंत पढ़ा जाता है, सभी अध्ययन व सीरीज़ दिखती हैं, चुनी हुई सीरीज़ ही क्रम से खुलती हैं और अनावश्यक फ़ाइलें (.exe/.jpg आदि) छोड़ी जाती हैं। अपडेट बटन के पास <b>अपडेट न लें</b> बॉक्स भी जोड़ा गया; टिक होने पर प्रोग्राम GitHub नहीं जाँचता।"
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V93_N[l]||V93_N.en));
+/* V.9.4 */
+const V94_N={
+"tr": "<b>V.9.4</b>: ZIP ekle yanına <b>Yeni Sekme</b> düğmesi eklendi; mevcut hastayı kapatmadan programın boş bir kopyasını yeni sekmede açar.",
+"en": "<b>V.9.4</b>: added a <b>New Tab</b> button next to Add ZIP to open a blank copy of the program in a new tab without closing the current study.",
+"de": "<b>V.9.4</b>: Schaltfläche <b>Neuer Tab</b> neben ZIP hinzufügen ergänzt, um eine leere Kopie des Programms in einem neuen Tab zu öffnen, ohne die aktuelle Studie zu schließen.",
+"ko": "<b>V.9.4</b>: ZIP 추가 옆에 <b>새 탭</b> 버튼이 추가되어 현재 검사를 닫지 않고 새 탭에서 빈 프로그램을 열 수 있습니다.",
+"ja": "<b>V.9.4</b>: ZIP 追加の横に<b>新しいタブ</b>ボタンを追加しました。現在の検査を閉じずに新しいタブで空のプログラムを開けます。",
+"ru": "<b>V.9.4</b>: рядом с «Добавить ZIP» добавлена кнопка <b>Новая вкладка</b> — открывает пустую копию программы в новой вкладке, не закрывая текущее исследование.",
+"es": "<b>V.9.4</b>: se añadió el botón <b>Nueva pestaña</b> junto a Añadir ZIP para abrir una copia vacía del programa en una nueva pestaña sin cerrar el estudio actual.",
+"fr": "<b>V.9.4</b> : ajout du bouton <b>Nouvel onglet</b> à côté d'Ajouter ZIP pour ouvrir une copie vierge du programme dans un nouvel onglet sans fermer l'étude en cours.",
+"pt": "<b>V.9.4</b>: adicionado o botão <b>Novo separador</b> junto a Adicionar ZIP para abrir uma cópia vazia do programa num novo separador sem fechar o estudo atual.",
+"it": "<b>V.9.4</b>: aggiunto il pulsante <b>Nuova scheda</b> accanto ad Aggiungi ZIP per aprire una copia vuota del programma in una nuova scheda senza chiudere lo studio corrente.",
+"zh": "<b>V.9.4</b>：在「添加 ZIP」旁新增<b>新标签页</b>按钮，无需关闭当前检查即可在新标签页打开空白程序。",
+"ar": "<b>V.9.4</b>: أُضيف زر <b>تبويب جديد</b> بجانب إضافة ZIP لفتح نسخة فارغة من البرنامج في علامة تبويب جديدة دون إغلاق الدراسة الحالية.",
+"fa": "<b>V.9.4</b>: دکمهٔ <b>زبانهٔ جدید</b> کنار افزودن ZIP اضافه شد تا بدون بستن بررسی فعلی، یک نسخهٔ خالی از برنامه در زبانهٔ جدید باز شود.",
+"az": "<b>V.9.4</b>: ZIP əlavə et düyməsinin yanına <b>Yeni vərəq</b> əlavə edildi; mövcud müayinəni bağlamadan proqramın boş nüsxəsini yeni vərəqdə açır.",
+"uk": "<b>V.9.4</b>: поруч із «Додати ZIP» додано кнопку <b>Нова вкладка</b> — відкриває порожню копію програми в новій вкладці, не закриваючи поточне дослідження.",
+"pl": "<b>V.9.4</b>: obok przycisku Dodaj ZIP dodano <b>Nowa karta</b>, otwierający pustą kopię programu w nowej karcie bez zamykania bieżącego badania.",
+"hi": "<b>V.9.4</b>: ZIP जोड़ें के पास <b>नया टैब</b> बटन जोड़ा गया, जिससे मौजूदा अध्ययन बंद किए बिना नए टैब में खाली प्रोग्राम खुलता है।"
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V94_N[l]||V94_N.en));
 Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});

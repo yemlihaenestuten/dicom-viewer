@@ -12,6 +12,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Yeni Sekme", "New Tab", "Neuer Tab", "새 탭", "新しいタブ", "Новая вкладка"],
+ ["Programın boş bir kopyasını yeni sekmede açar", "Opens a blank copy of the program in a new tab", "Öffnet eine leere Kopie des Programms in einem neuen Tab", "새 탭에서 프로그램의 빈 복사본을 엽니다", "新しいタブでプログラムの空のコピーを開きます", "Открывает пустую копию программы в новой вкладке"],
  ["CD / DVD", "CD / DVD", "CD / DVD", "CD / DVD", "CD / DVD", "CD / DVD"],
  ["CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar", "Selects a CD or DVD drive. If DICOMDIR is present, lists series instantly and opens the chosen ones", "Wählt ein CD- oder DVD-Laufwerk. Ist DICOMDIR vorhanden, werden Serien sofort aufgelistet und die gewählten geöffnet", "CD 또는 DVD 드라이브를 선택합니다. DICOMDIR이 있으면 시리즈를 즉시 나열하고 선택한 것만 엽니다", "CD または DVD ドライブを選択します。DICOMDIR があればシリーズを即座に一覧表示し、選択したものだけ開きます", "Выбирает привод CD или DVD. При наличии DICOMDIR сразу показывает список серий и открывает выбранные"],
  ["CD / DVD içeriği", "CD / DVD contents", "CD-/DVD-Inhalt", "CD / DVD 내용", "CD / DVD の内容", "Содержимое CD / DVD"],
@@ -1520,6 +1522,7 @@ const TIPS=[
  ["#dcAdd","Seçili yapı için yeni doz kısıtı ekler"],
  ["#dcReset","Doz kısıtlarını varsayılan listeye döndürür"],
  ["#cdBtn","CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar"],
+ ["#newWinBtn","Programın boş bir kopyasını yeni sekmede açar"],
 ];
 
 const NUDGE=[['#nL','Sola'],['#nR','Sağa'],['#nU','Yukarı'],['#nD','Aşağı'],['#nZu','Kesit yönünde ileri'],['#nZd','Kesit yönünde geri']];
