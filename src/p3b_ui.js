@@ -373,6 +373,105 @@ function splitDupSeries(groups){
   }
 }
 const SKIP_EXT=/\.(exe|dll|msi|bat|cmd|sh|app|dmg|jpg|jpeg|png|gif|bmp|ico|webp|svg|pdf|htm|html|css|js|xml|txt|rtf|doc|docx|xls|xlsx|ppt|pptx|inf|ini|lnk|url|jar|class|mp4|avi|mov|wmv|mp3|wav|ttf|otf|woff2?|log|md|json|cfg|so|dylib)$/i;
+
+/* --- V.10.4: Çok çekirdekli Web Worker DICOM havuzu (izin yoksa ana iş parçacığına sorunsuz düşer) --- */
+window.__dcmWorkerStats={workers:0,workerParsed:0,mainParsed:0,fallback:false};
+const dcmPool=(()=>{
+  let workers=[],url='',disabled=false,nextId=1,idleT=0;
+  const q=[],inflight=new Map();
+  const clearIdle=()=>{if(idleT){clearTimeout(idleT);idleT=0;}};
+  const armIdle=()=>{clearIdle();if(workers.length)idleT=setTimeout(shutdown,30000);};
+  function shutdown(){
+    clearIdle();
+    workers.forEach(s=>{try{s.w.terminate();}catch(_){}});
+    workers=[];
+    if(url){try{URL.revokeObjectURL(url);}catch(_){}url='';}
+    window.__dcmWorkerStats.workers=0;
+  }
+  function failAll(){
+    disabled=true;window.__dcmWorkerStats.fallback=true;
+    const pending=[...inflight.values(),...q];
+    inflight.clear();q.length=0;
+    shutdown();
+    pending.forEach(t=>t.res({fallback:true}));
+  }
+  function pump(){
+    for(const s of workers){
+      if(s.busy||!q.length)continue;
+      const t=q.shift();
+      s.busy=true;s.curId=t.id;
+      inflight.set(t.id,t);
+      try{s.w.postMessage({id:t.id,buf:t.buf,lite:t.lite},[t.buf]);t.buf=null;}
+      catch(_){
+        s.busy=false;s.curId=0;inflight.delete(t.id);
+        t.res({fallback:true});
+        failAll();return;
+      }
+    }
+    if(!inflight.size&&!q.length)armIdle();
+  }
+  function ensure(){
+    if(disabled)return false;
+    if(workers.length)return true;
+    if(typeof Worker!=='function'||typeof Blob!=='function'||typeof URL==='undefined'||!URL.createObjectURL){disabled=true;window.__dcmWorkerStats.fallback=true;return false;}
+    const el=document.getElementById('dcmCore');
+    if(!el||!el.textContent){disabled=true;window.__dcmWorkerStats.fallback=true;return false;}
+    const cores=navigator.hardwareConcurrency||4;
+    const mob=typeof DESK!=='undefined'?!DESK.matches:matchMedia('(max-width:720px)').matches;
+    const n=Math.max(2,Math.min(mob?4:6,cores>2?cores-1:2));
+    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
+    try{
+      url=URL.createObjectURL(new Blob([el.textContent,boot],{type:'text/javascript'}));
+      for(let i=0;i<n;i++){
+        const w=new Worker(url);
+        const slot={w,busy:false,curId:0};
+        w.onmessage=ev=>{
+          const d=ev.data,t=inflight.get(d.id);
+          slot.busy=false;slot.curId=0;inflight.delete(d.id);
+          if(t)t.res(d);
+          pump();
+        };
+        w.onerror=ev=>{try{ev.preventDefault();}catch(_){}failAll();};
+        w.onmessageerror=()=>failAll();
+        workers.push(slot);
+      }
+      window.__dcmWorkerStats.workers=workers.length;
+      return true;
+    }catch(_){
+      failAll();return false;
+    }
+  }
+  async function parse(entry,liteOn,useWorker){
+    const buf=await entry.read();
+    if(useWorker&&ensure()){
+      clearIdle();
+      const id=nextId++;
+      const r=await new Promise(res=>{q.push({id,buf,lite:liteOn,res});pump();});
+      if(r&&r.ok){window.__dcmWorkerStats.workerParsed++;return {m:r.m,liteApplied:!!r.liteApplied};}
+      if(r&&r.needMain&&r.buf){
+        window.__dcmWorkerStats.mainParsed++;
+        const m=await parseDicom(r.buf);
+        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m));
+        return {m,liteApplied};
+      }
+      if(r&&r.fallback){
+        /* Worker güvenlik/CSP engeli: veriyi kaybetmeden ana iş parçacığında yeniden oku ve çöz */
+        const b2=await entry.read();
+        window.__dcmWorkerStats.mainParsed++;
+        const m=await parseDicom(b2);
+        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m));
+        return {m,liteApplied};
+      }
+      throw new Error((r&&r.err)||'DICOM dosyası okunamadı');
+    }
+    window.__dcmWorkerStats.mainParsed++;
+    const m=await parseDicom(buf);
+    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m));
+    return {m,liteApplied};
+  }
+  return {parse,count:()=>workers.length,canUse:()=>!disabled,shutdown};
+})();
+
 async function loadFiles(list,opts){
   const picked=[...list];if(!picked.length)return;
   const cdMode=!!(opts&&opts.cd);
@@ -415,22 +514,51 @@ async function loadFiles(list,opts){
   }
   const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
-  /* paralel okuma: diskte en çok 6 dosya; optik CD/DVD'de kafa zıplamasın diye sıralı (1) */
+  /* paralel okuma + çok çekirdekli Web Worker çözme; optik CD/DVD'de okuma sıralı (1) kalır */
+  const liteOn=!!$('#lite').checked;
+  const useW=files.length>=4&&dcmPool.canUse();
   let next=0,done=0;
-  const conc=cdMode?1:Math.min(6,files.length);
-  const one=async i=>{
-    try{if(/\.mcc$/i.test(files[i].name)){qaAdd(files[i].name,await files[i].read());nqa++;ok++;return;}
-      if(/\.tiff?$/i.test(files[i].name)){filmAdd(files[i].name,await files[i].read());nfilm++;ok++;return;}
-      const m=await parseDicom(await files[i].read());
-      if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
-      if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
-      if(m.portal){if(typeof portalAdd==='function'&&portalAdd(m.portal))nport++;ok++;return;}
-      if($('#lite').checked&&downsample2(m))lite++;m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;}
-    catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
+  const handleParsed=(m,liteApplied)=>{
+    if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
+    if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
+    if(m.portal){if(typeof portalAdd==='function'&&portalAdd(m.portal))nport++;ok++;return;}
+    if(liteApplied)lite++;
+    m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;
   };
-  const stepN=cdMode?4:8;
-  const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}}};
-  await Promise.all(Array.from({length:conc},worker));
+  const one=async i=>{
+    try{
+      if(/\.mcc$/i.test(files[i].name)){qaAdd(files[i].name,await files[i].read());nqa++;ok++;return;}
+      if(/\.tiff?$/i.test(files[i].name)){filmAdd(files[i].name,await files[i].read());nfilm++;ok++;return;}
+      const {m,liteApplied}=await dcmPool.parse(files[i],liteOn,useW);
+      handleParsed(m,liteApplied);
+    }catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
+  };
+  const stepN=cdMode?4:12;
+  if(cdMode){
+    /* optik sürücüde kafa zıplamasın diye okuma daima sıralı (1); Worker açıksa çözme arka planda örtüşür */
+    const inFlight=new Set();
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      if(/\.mcc$/i.test(f.name)||/\.tiff?$/i.test(f.name)){await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}continue;}
+      if(useW&&dcmPool.canUse()){
+        try{
+          const buf=await f.read();let used=false;
+          const p=dcmPool.parse({read:()=>used?f.read():(used=true,Promise.resolve(buf))},liteOn,true).then(({m,liteApplied})=>handleParsed(m,liteApplied),err=>{bad++;why.set(err.message,(why.get(err.message)||0)+1);}).finally(()=>{inFlight.delete(p);done++;if(done%stepN===0||done===files.length)setStatus(`${done} / ${files.length} dosya okundu`);});
+          inFlight.add(p);
+          if(inFlight.size>=4)await Promise.race(inFlight);
+        }catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);done++;}
+      }else{
+        await one(i);done++;
+        if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}
+      }
+    }
+    if(inFlight.size)await Promise.all(inFlight);
+    setStatus(`${done} / ${files.length} dosya okundu`);
+  }else{
+    const conc=Math.min(files.length,useW?Math.max(8,(navigator.hardwareConcurrency||4)*2):6);
+    const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}}};
+    await Promise.all(Array.from({length:conc},worker));
+  }
   void dicomdir;
   if(nport&&typeof portalRebuildPairs==='function')portalRebuildPairs();
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];

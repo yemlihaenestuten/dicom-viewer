@@ -129,11 +129,15 @@ function decodeRLE(b,n,bpp,spp){
   return out;
 }
 
-/* ---------- JPEG baseline (tarayıcı çözer) ---------- */
+/* ---------- JPEG baseline (tarayıcı çözer; Worker içinde OffscreenCanvas kullanır) ---------- */
 async function jpegDecode(bytes,color){
   const bmp=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));
-  const cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;
+  let cv;
+  if(typeof document!=='undefined'){cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;}
+  else if(typeof OffscreenCanvas!=='undefined'){cv=new OffscreenCanvas(bmp.width,bmp.height);}
+  else{try{bmp.close&&bmp.close();}catch(_){}throw new Error('__NEED_MAIN__');}
   const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0);
+  try{bmp.close&&bmp.close();}catch(_){}
   const d=x.getImageData(0,0,bmp.width,bmp.height).data,n=bmp.width*bmp.height;
   if(color){const o=new Uint8Array(n*3);for(let i=0;i<n;i++){o[3*i]=d[4*i];o[3*i+1]=d[4*i+1];o[3*i+2]=d[4*i+2];}return o;}
   const o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=d[4*i];return o;

@@ -10,7 +10,14 @@ o=root+'/'
 os.makedirs(o,exist_ok=True)
 parts=['p1_head.html','p0b_i18n_more.js','p0_i18n.js','p0c_v7.js','p0d_guide.js','p2a_dicom.js','p2c_jpx.js','p2d_codecs.js','p2e_libarchive.js','p2f_libarchive_wasm.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3f_rt2.js','p3g_rad.js','p3h_rad2.js','p3i_v7ek.js','p3j_dosesum.js','p3k_qa.js','p3l_film.js','p3m_4dct.js','p3n_portal.js','p3d_update.js','p4_tail.html']
 SIG='/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */\n'
-html=''.join((SIG if p.endswith('.js') else '')+open(d+p,encoding='utf-8').read() for p in parts)
+# p2a_dicom + p2c_jpx + p2d_codecs ayrı <script id="dcmCore"> bloğunda durur: ana iş parçacığında normal çalışır,
+# Web Worker havuzu da aynı kodu sıfır boyut artışı ile arka plan çekirdeklerinde çalıştırır.
+chunks=[]
+for p in parts:
+    if p=='p2a_dicom.js':chunks.append('\n</script>\n<script id="dcmCore">\n')
+    chunks.append((SIG if p.endswith('.js') else '')+open(d+p,encoding='utf-8').read())
+    if p=='p2d_codecs.js':chunks.append('\n</script>\n<script>\n')
+html=''.join(chunks)
 assert len(re.findall(r"const VER='[^']*';",html))==1
 html=re.sub(r"const VER='[^']*';","const VER='%s';"%ver,html)
 html=html.replace("const UPDATE_URL='';","const UPDATE_URL=%s;"%json.dumps(url))
