@@ -1,4 +1,21 @@
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
+const NO_UPD_KEY='dicomNoUpd';
+function isNoUpd(){try{return localStorage.getItem(NO_UPD_KEY)==='1';}catch(_){return false;}}
+function setNoUpd(v){try{if(v)localStorage.setItem(NO_UPD_KEY,'1');else localStorage.removeItem(NO_UPD_KEY);}catch(_){}}
+function bindUpdOff(btn,onToggle){
+  const lbl=document.getElementById('updOffLbl'),chk=document.getElementById('updOff');
+  if(!lbl||!chk)return;
+  lbl.hidden=false;chk.checked=isNoUpd();
+  chk.addEventListener('change',()=>{
+    setNoUpd(chk.checked);
+    if(chk.checked){
+      btn.classList.remove('ready');setUpdState('');
+      const ask=document.getElementById('updAsk');if(ask)ask.hidden=true;
+      setStatus(TX('Güncelleme kontrolü kapatıldı. Program GitHub\'a bakmaz.'));
+    }
+    if(onToggle)onToggle(chk.checked);
+  });
+}
 (function(){
   const btn=$('#updBtn');if(!btn)return;
   /* Tek dosya olarak (file://) açıldığında: yalnızca yayın adresi varsa düğme o adresi açar */
@@ -20,6 +37,7 @@
     setStatus('Yeni sürüm hazır: '+ver+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');
   }
   async function check(silent){
+    if(isNoUpd()){if(!silent)setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return;}
     if(!navigator.onLine){setNetOff(true);if(!silent)setStatus('Çevrimdışısınız. Güncelleme için internet gerekir. Program mevcut sürümle çalışmaya devam eder.',true);return;}
     if(!silent)setStatus('Sürüm kontrol ediliyor.');
     let j;
@@ -48,6 +66,7 @@
     setTimeout(go,waiting?4000:300);
   }
   btn.addEventListener('click',async()=>{
+    if(isNoUpd()){setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return;}
     if(busy)return;busy=true;btn.disabled=true;
     try{if(btn.classList.contains('ready'))apply();else await check(false);}
     finally{busy=false;btn.disabled=false;}
@@ -56,7 +75,7 @@
   navigator.serviceWorker.addEventListener('message',e=>{
     const d=e.data;if(!d||d.t!=='swnew')return;
     try{if(e.ports&&e.ports[0])e.ports[0].postMessage('ok');}catch(_){}
-    if(d.v===VER)return;
+    if(isNoUpd()||d.v===VER)return;
     const fresh=!S.series.length||S.series.every(s=>s.sample);
     if(fresh){setStatus('Yeni sürüm yükleniyor: '+d.v);setTimeout(()=>location.reload(),600);}
     else{btn.classList.add('ready');setUpdState('new');setStatus('Yeni sürüm hazır: '+d.v+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');}
@@ -64,9 +83,10 @@
   try{navigator.serviceWorker.startMessages();}catch(_){}
   navigator.serviceWorker.register('sw.js').then(r=>{
     reg=r;btn.hidden=false;
+    bindUpdOff(btn,off=>{if(!off&&navigator.onLine&&!busy)check(true);});
     head('link',{rel:'manifest',href:'manifest.webmanifest'});
     head('link',{rel:'apple-touch-icon',href:'icon-192.png'});
-    if(navigator.onLine)setTimeout(()=>check(true),2500);
+    if(!isNoUpd()&&navigator.onLine)setTimeout(()=>check(true),2500);
   }).catch(()=>{});
 })();
 
@@ -127,6 +147,7 @@ function fileUpdater(btn){
   const net=()=>setNetOff(!navigator.onLine);
   window.addEventListener('online',net);window.addEventListener('offline',net);net();
   async function check(silent){
+    if(isNoUpd()){if(!silent)setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return false;}
     if(!navigator.onLine){setNetOff(true);if(!silent)setStatus('Çevrimdışısınız. Güncelleme için internet gerekir. Program mevcut sürümle çalışmaya devam eder.',true);return false;}
     if(!silent)setStatus('Sürüm kontrol ediliyor.');
     let j;
@@ -140,7 +161,7 @@ function fileUpdater(btn){
   }
   function stopAuto(){autoDone=true;clearTimeout(timer);window.removeEventListener('online',onOnline);}
   async function auto(){
-    if(autoDone||busy)return;
+    if(autoDone||busy||isNoUpd())return;
     if(Date.now()-T0>WINDOW_MS){stopAuto();return;}
     busy=true;let ok=false;
     try{ok=await check(true);}finally{busy=false;}
@@ -149,10 +170,15 @@ function fileUpdater(btn){
     if(left<=0){stopAuto();return;}
     timer=setTimeout(auto,Math.min(RETRY_MS,left));
   }
-  function onOnline(){clearTimeout(timer);auto();}
+  function onOnline(){if(isNoUpd())return;clearTimeout(timer);auto();}
+  bindUpdOff(btn,off=>{
+    if(off){clearTimeout(timer);}
+    else if(navigator.onLine&&!busy){busy=true;check(true).finally(()=>{busy=false;});}
+  });
   window.addEventListener('online',onOnline);
-  setTimeout(auto,1500);
+  if(!isNoUpd())setTimeout(auto,1500);
   btn.addEventListener('click',async()=>{
+    if(isNoUpd()){setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return;}
     if(busy)return;
     if(file){save();return;}
     closeAsk();

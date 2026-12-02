@@ -12,6 +12,28 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["CD / DVD", "CD / DVD", "CD / DVD", "CD / DVD", "CD / DVD", "CD / DVD"],
+ ["CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar", "Selects a CD or DVD drive. If DICOMDIR is present, lists series instantly and opens the chosen ones", "Wählt ein CD- oder DVD-Laufwerk. Ist DICOMDIR vorhanden, werden Serien sofort aufgelistet und die gewählten geöffnet", "CD 또는 DVD 드라이브를 선택합니다. DICOMDIR이 있으면 시리즈를 즉시 나열하고 선택한 것만 엽니다", "CD または DVD ドライブを選択します。DICOMDIR があればシリーズを即座に一覧表示し、選択したものだけ開きます", "Выбирает привод CD или DVD. При наличии DICOMDIR сразу показывает список серий и открывает выбранные"],
+ ["CD / DVD içeriği", "CD / DVD contents", "CD-/DVD-Inhalt", "CD / DVD 내용", "CD / DVD の内容", "Содержимое CD / DVD"],
+ ["Tümünü seç", "Select all", "Alle wählen", "모두 선택", "すべて選択", "Выбрать все"],
+ ["Hiçbiri", "None", "Keine", "선택 해제", "なし", "Ничего"],
+ ["BT / MR / PET", "CT / MR / PET", "CT / MRT / PET", "CT / MR / PET", "CT / MR / PET", "КТ / МРТ / ПЭТ"],
+ ["Seçilenleri aç", "Open selected", "Ausgewählte öffnen", "선택 항목 열기", "選択したものを開く", "Открыть выбранные"],
+ ["tetkik", "study", "Studie", "검사", "検査", "исследование"],
+ ["İstediğiniz serileri seçip açın.", "Select the series you want to open.", "Wählen Sie die gewünschten Serien zum Öffnen.", "열고 싶은 시리즈를 선택하세요.", "開きたいシリーズを選択してください。", "Выберите нужные серии для открытия."],
+ ["Hafif mod önerilir", "Light mode recommended", "Leichtmodus empfohlen", "경량 모드 권장", "軽量モード推奨", "Рекомендуется лёгкий режим"],
+ ["CD dosyaları hazırlanıyor", "Preparing CD files", "CD-Dateien werden vorbereitet", "CD 파일 준비 중", "CD ファイルを準備中", "Подготовка файлов CD"],
+ ["CD içindeki seçili dosyalar okunamadı.", "Could not read the selected files on the CD.", "Die ausgewählten Dateien auf der CD konnten nicht gelesen werden.", "CD에서 선택한 파일을 읽을 수 없습니다.", "CD 上の選択ファイルを読み込めませんでした。", "Не удалось прочитать выбранные файлы на CD."],
+ ["DICOMDIR okunuyor", "Reading DICOMDIR", "DICOMDIR wird gelesen", "DICOMDIR 읽는 중", "DICOMDIR を読み込み中", "Чтение DICOMDIR"],
+ ["CD / DVD taranıyor", "Scanning CD / DVD", "CD / DVD wird durchsucht", "CD / DVD 스캔 중", "CD / DVD をスキャン中", "Сканирование CD / DVD"],
+ ["CD / DVD içeriği hazır. Açmak istediğiniz serileri seçin.", "CD / DVD contents ready. Select the series you want to open.", "CD-/DVD-Inhalt bereit. Wählen Sie die Serien zum Öffnen.", "CD / DVD 목록이 준비되었습니다. 열 시리즈를 선택하세요.", "CD / DVD の一覧が準備できました。開くシリーズを選択してください。", "Список CD / DVD готов. Выберите серии для открытия."],
+ ["CD / DVD içinde okunacak DICOM dosyası bulunamadı.", "No readable DICOM files found on the CD / DVD.", "Keine lesbaren DICOM-Dateien auf der CD / DVD gefunden.", "CD / DVD에서 읽을 수 있는 DICOM 파일을 찾지 못했습니다.", "CD / DVD 内に読み込める DICOM ファイルが見つかりませんでした。", "На CD / DVD не найдено читаемых файлов DICOM."],
+ ["CD / DVD okunamadı", "Could not read CD / DVD", "CD / DVD konnte nicht gelesen werden", "CD / DVD를 읽을 수 없습니다", "CD / DVD を読み込めませんでした", "Не удалось прочитать CD / DVD"],
+ ["DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.", "DICOMDIR cannot be opened alone; click CD / DVD and select the CD drive (or the DICOM folder).", "DICOMDIR kann nicht allein geöffnet werden; klicken Sie auf CD / DVD und wählen Sie das CD-Laufwerk (oder den DICOM-Ordner).", "DICOMDIR 파일만 단독으로 열 수 없습니다. CD / DVD 버튼을 눌러 CD 드라이브(또는 DICOM 폴더)를 선택하세요.", "DICOMDIR 単体では開けません。CD / DVD ボタンを押して CD ドライブ（または DICOM フォルダ）を選択してください。", "Файл DICOMDIR нельзя открыть отдельно; нажмите CD / DVD и выберите привод CD (или папку DICOM)."],
+ ["Güncelleme alma", "No updates", "Keine Updates", "업데이트 안 함", "更新しない", "Без обновлений"],
+ ["İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder", "When checked, the program does not contact GitHub for updates; when unchecked, it checks GitHub when online", "Wenn aktiviert, prüft das Programm GitHub nicht auf Updates; deaktiviert sucht es bei Internetverbindung auf GitHub", "선택하면 업데이트 확인을 위해 GitHub에 접속하지 않으며, 해제하면 인터넷 연결 시 GitHub를 확인합니다", "オンにすると更新確認のため GitHub に接続しません。オフにするとオンライン時に GitHub を確認します", "Если отмечено, программа не обращается к GitHub за обновлениями; если снято — проверяет GitHub при наличии интернета"],
+ ["Güncelleme kontrolü kapatıldı. Program GitHub'a bakmaz.", "Update checks turned off. The program will not contact GitHub.", "Update-Prüfung ausgeschaltet. Das Programm greift nicht auf GitHub zu.", "업데이트 확인을 껐습니다. 프로그램이 GitHub에 접속하지 않습니다.", "更新確認をオフにしました。プログラムは GitHub に接続しません。", "Проверка обновлений отключена. Программа не обращается к GitHub."],
+ ["Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.", "No updates is checked; GitHub is not being checked. Uncheck it to check for updates.", "Keine Updates ist aktiviert; GitHub wird nicht geprüft. Zum Prüfen Häkchen entfernen.", "업데이트 안 함이 선택되어 GitHub를 확인하지 않습니다. 확인하려면 체크를 해제하세요.", "「更新しない」がオンのため GitHub を確認しません。確認するにはチェックを外してください。", "Отмечено «Без обновлений»; GitHub не проверяется. Снимите флажок для проверки."],
  ["planda yazan", "in plan", "im Plan", "계획서 표기", "プラン記載", "в плане"],
  ["Yalnız referans dozun en az yarısını alan hedefler gösterilir; başka planların hedefleri listelenmez.", "Only targets receiving at least half of the reference dose are shown; targets of other plans are not listed.", "Es werden nur Zielvolumen gezeigt, die mindestens die Hälfte der Referenzdosis erhalten; Ziele anderer Pläne werden nicht aufgeführt.", "기준 선량의 절반 이상을 받는 표적만 표시하며 다른 계획의 표적은 나열하지 않습니다.", "基準線量の半分以上を受ける標的のみ表示し、他のプランの標的は表示しません。", "Показаны только мишени, получающие не менее половины опорной дозы; мишени других планов не выводятся."],
 
@@ -1392,17 +1414,21 @@ function setUpdState(v){
 let NET_OFF=false;
 function setNetOff(v){NET_OFF=!!v;const e=document.getElementById('offl');if(e)e.hidden=!NET_OFF;}
 function fillFooter(){
-  const f=FOOT[LANG],ub=$('#updBtn'),gt=$('#guideTop');
+  const f=FOOT[LANG],ub=$('#updBtn'),uo=$('#updOffLbl'),gt=$('#guideTop');
   $('#foot').innerHTML=`${esc(f[0])}\n  <span class="only-mouse">${esc(f[1])}</span>\n  <span class="only-touch">${esc(f[2])}</span>\n  <div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
-  if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);if(gt)ub.after(gt);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
+  if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=TX('Güncelleme alma');uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
+  if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);if(uo)ub.after(uo);if(gt)(uo||ub).after(gt);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
 }
 /* Güncelle düğmesi masaüstünde üst şeritte (dil seçiminin yanında), telefonda alt bilgide durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
-  const ub=document.getElementById('updBtn'),o=document.getElementById('offl');if(!ub)return;
+  const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),o=document.getElementById('offl');if(!ub)return;
   const dst=UPD_TOP.matches?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
-  if(ub.parentNode!==dst)dst.appendChild(ub);const gt=document.getElementById('guideTop');if(gt&&gt.previousElementSibling!==ub)ub.after(gt);if(o&&o.parentNode!==dst)dst.appendChild(o);
+  if(ub.parentNode!==dst)dst.appendChild(ub);
+  if(uo&&uo.previousElementSibling!==ub)ub.after(uo);
+  const gt=document.getElementById('guideTop'),ref=uo||ub;if(gt&&gt.previousElementSibling!==ref)ref.after(gt);
+  if(o&&o.parentNode!==dst)dst.appendChild(o);
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 
@@ -1493,6 +1519,7 @@ const TIPS=[
  ["#mtvMode","Küre içinde metabolik tümör hacmi (MTV) eşiği"],
  ["#dcAdd","Seçili yapı için yeni doz kısıtı ekler"],
  ["#dcReset","Doz kısıtlarını varsayılan listeye döndürür"],
+ ["#cdBtn","CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar"],
 ];
 
 const NUDGE=[['#nL','Sola'],['#nR','Sağa'],['#nU','Yukarı'],['#nD','Aşağı'],['#nZu','Kesit yönünde ileri'],['#nZd','Kesit yönünde geri']];

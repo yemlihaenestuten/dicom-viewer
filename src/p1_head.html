@@ -164,6 +164,9 @@ footer{display:flex;flex-direction:column;gap:6px}
 .upd[disabled]{opacity:.6;cursor:default}
 .offl{margin-left:8px;padding:1px 8px;border-radius:10px;border:1px solid var(--mark);color:var(--mark);font-size:11px;font-weight:600}
 .offl[hidden]{display:none}
+.updoff{display:inline-flex;align-items:center;gap:4px;margin-left:6px;font-size:11px;font-weight:500;color:var(--mute);cursor:pointer;white-space:nowrap;vertical-align:middle}
+.updoff[hidden]{display:none}
+.updoff input{accent-color:var(--accent);margin:0;width:13px;height:13px;cursor:pointer}
 .nhide{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);cursor:pointer}
 .nhide input{width:18px;height:18px;accent-color:var(--accent)}
 .wlang{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);font-weight:600}
@@ -297,6 +300,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 /* sağdan sola dillerde (ar, fa) kaydırıcı, sayı ve etiket kodları soldan sağa kalır */
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] #tagTbl td:first-child,[dir=rtl] .probe,[dir=rtl] .sl{direction:ltr}
 .brand .upd{font-size:12px;padding:3px 11px;margin-left:6px;align-self:center}
+.brand .updoff{font-size:12px;align-self:center}
 .brand .offl{align-self:center}
 #mkBtn .cnt:not(:empty){margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--mark);color:#241a05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
 #mkBtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent);background:#10211f}
@@ -364,12 +368,20 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .mipcv{position:static;inset:auto;width:auto;height:auto;display:block;max-width:100%;max-height:62vh;object-fit:contain;margin:0 auto;background:#fff;border-radius:6px;cursor:ew-resize;touch-action:none}
 .doseq{display:inline-flex;align-items:center;gap:6px;padding:0 4px;color:var(--text);font-size:13px}.doseq input{width:74px;padding:5px 7px;border-radius:8px;border:1px solid var(--accent);background:#0d1418;color:var(--text);font:inherit}.doseq .btn{padding:4px 8px}
 #rulerList .hist{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:2px 6px}#rulerList .hist:hover{color:var(--accent)}
+.cdbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.cdlist{display:flex;flex-direction:column;gap:4px}
+.cdst{font-size:12px;color:var(--accent);font-weight:600;padding:8px 4px 4px;border-top:1px solid var(--line);margin-top:4px}.cdst:first-child{border-top:0;margin-top:0;padding-top:2px}
+.cdrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#10171c;cursor:pointer;font-size:13px}
+.cdrow:hover{border-color:var(--accent)}.cdrow input{accent-color:var(--accent);width:16px;height:16px;flex:0 0 auto}
+.cdmod{display:inline-block;min-width:44px;text-align:center;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;background:#1a2630;color:var(--accent)}
+.cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <label class="btn" for="fileIn" title="DICOM dosyalarını ya da ZIP seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
+  <button class="btn" id="cdBtn" type="button" title="CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar">CD / DVD</button><input id="cdIn" type="file" webkitdirectory multiple hidden>
   <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
   <button class="btn" id="clearBtn" type="button" title="Yüklenen tüm görüntüleri ve işaretleri kaldırır. Yeni bir hastaya geçerken kullanın" hidden>Görüntüleri kaldır</button>
   <select id="seriesSel" aria-label="Seri seç"></select>
@@ -565,6 +577,21 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <div class="wfoot"><span></span><button class="btn go" id="pkClose" type="button">Kapat</button></div>
   </div>
 </div>
+<div class="welcome" id="cdWin" role="dialog" aria-modal="true" aria-labelledby="cdTitle" hidden>
+  <div class="wbox" style="width:min(680px,100%)">
+    <header><h2 id="cdTitle">CD / DVD içeriği</h2><p class="sub" id="cdSub"></p></header>
+    <div class="wbody">
+      <div class="cdbar">
+        <button class="btn" id="cdAll" type="button">Tümünü seç</button>
+        <button class="btn" id="cdNone" type="button">Hiçbiri</button>
+        <button class="btn" id="cdDiag" type="button">BT / MR / PET</button>
+        <label class="chk" style="margin-left:auto"><input id="cdLite" type="checkbox"> Hafif mod</label>
+      </div>
+      <div class="cdlist" id="cdList"></div>
+    </div>
+    <div class="wfoot"><span class="menuhint" id="cdSelInfo"></span><span style="display:flex;gap:8px"><button class="btn" id="cdClose" type="button">Kapat</button><button class="btn go" id="cdOpen" type="button">Seçilenleri aç</button></span></div>
+  </div>
+</div>
 <div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" hidden data-nt>
   <div class="wbox">
     <header>
@@ -619,5 +646,5 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     </div>
   </div>
 </div>
-<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button></footer>
+<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme alma</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button></footer>
 <script>

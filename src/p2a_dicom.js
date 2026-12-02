@@ -8,10 +8,10 @@ const US_TAGS=new Set([0x00280002,0x00280006,0x00280010,0x00280011,0x00280100,0x
 const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:0x00280006,nf:0x00280008,ps:0x00280030,bits:0x00280100,pr:0x00280103,
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
-/* örtük VR'de dizi olduğu bilinen etiketler (RT ve PET için gerekenler) */
-const SQ_TAGS=new Set([0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
+/* örtük VR'de dizi olduğu bilinen etiketler (RT, PET ve DICOMDIR için gerekenler) */
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00081030:'LO',0x0008103E:'LO',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -63,7 +63,8 @@ function readSeq(c,p,end,explicit){
     const tag=((dv.getUint16(p,le)<<16)|dv.getUint16(p+2,le))>>>0,len=dv.getUint32(p+4,le);
     if(tag===0xFFFEE0DD){p+=8;break;}
     if(tag!==0xFFFEE000)break;
-    p+=8;const m=new Map();
+    const itemPos=p;
+    p+=8;const m=new Map();m._off=itemPos;
     if(len===0xFFFFFFFF)p=readElements(c,p,end,explicit,m,undefined,true).pos;
     else{readElements(c,p,Math.min(end,p+len),explicit,m,undefined,true);p+=len;}
     items.push(m);
@@ -458,4 +459,72 @@ function zipEntries(buf){
     }});
   }
   return out;
+}
+
+/* ---------- DICOMDIR okuyucu (CD/DVD seri dizini) ---------- */
+function parseDicomDir(buf){
+  const u8=new Uint8Array(buf);if(u8.length<136)return null;
+  const hasM=u8[128]===68&&u8[129]===73&&u8[130]===67&&u8[131]===77;
+  if(!hasM)return null;
+  const c={dv:new DataView(buf),u8,le:true,dec:new TextDecoder('iso-8859-1')};
+  const tags=new Map();
+  let pos=readElements(c,132,u8.length,true,tags,0x0002).pos;
+  const ts=tags.get(T.ts)&&tags.get(T.ts).v?tags.get(T.ts).v[0]:TS.EXPL;
+  c.le=ts!==TS.BE;
+  readElements(c,pos,u8.length,ts!==TS.IMPL,tags);
+  const seq=tags.get(0x00041220);
+  if(!seq||!seq.items||!seq.items.length)return null;
+  const items=seq.items;
+  const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]).trim():d;};
+  const nv=(m,t)=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?Number(e.v[0]):0;};
+  const filePath=m=>{const e=m.get(0x00041500);if(!e||!e.v||!e.v.length)return '';return e.v.filter(Boolean).join('/').replace(/\\/g,'/');};
+  const fmtD=s=>/^\d{8}$/.test(s)?`${s.slice(6,8)}.${s.slice(4,6)}.${s.slice(0,4)}`:s;
+  const byOff=new Map();items.forEach(m=>{if(m._off!=null)byOff.set(m._off,m);});
+  const rootOff=nv(tags,0x00041200);
+  const studies=[];let totalFiles=0;
+  const addNode=(m,cur)=>{
+    const rt=sv(m,0x00041430,'').toUpperCase();
+    if(rt==='PATIENT'){cur.pat=sv(m,0x00100010,'').replace(/\^+/g,' ').trim();}
+    else if(rt==='STUDY'){
+      const st={patient:cur.pat||'',date:fmtD(sv(m,0x00080020,'')),desc:sv(m,0x00081030,''),uid:sv(m,0x0020000D,''),series:[]};
+      studies.push(st);cur.st=st;cur.ser=null;
+    }else if(rt==='SERIES'){
+      if(!cur.st){cur.st={patient:cur.pat||'',date:'',desc:'',uid:'',series:[]};studies.push(cur.st);}
+      const ser={mod:sv(m,0x00080060,'?').toUpperCase(),snum:parseInt(sv(m,0x00200011,'0'),10)||0,desc:sv(m,0x0008103E,''),uid:sv(m,0x0020000E,''),files:[]};
+      cur.st.series.push(ser);cur.ser=ser;
+    }else{
+      const fp=filePath(m);
+      if(fp){
+        if(!cur.st){cur.st={patient:cur.pat||'',date:'',desc:'',uid:'',series:[]};studies.push(cur.st);}
+        if(!cur.ser){cur.ser={mod:rt||'?',snum:0,desc:rt||'',uid:'',files:[]};cur.st.series.push(cur.ser);}
+        cur.ser.files.push(fp);totalFiles++;
+      }
+    }
+  };
+  if(rootOff&&byOff.has(rootOff)){
+    const seen=new Set();
+    const walk=(off,ctx)=>{
+      let p=off;
+      while(p&&byOff.has(p)&&!seen.has(p)){
+        seen.add(p);const m=byOff.get(p);
+        const inUse=m.has(0x00041410)?nv(m,0x00041410):1;
+        const nextCtx=Object.assign({},ctx);
+        if(inUse!==0){
+          addNode(m,nextCtx);
+          const child=nv(m,0x00041420);if(child)walk(child,nextCtx);
+        }
+        p=nv(m,0x00041400);
+      }
+    };
+    walk(rootOff,{pat:'',st:null,ser:null});
+  }else{
+    const cur={pat:'',st:null,ser:null};
+    for(const m of items){
+      const inUse=m.has(0x00041410)?nv(m,0x00041410):1;
+      if(inUse!==0)addNode(m,cur);
+    }
+  }
+  const clean=studies.map(st=>Object.assign({},st,{series:st.series.filter(s=>s.files.length)})).filter(st=>st.series.length);
+  if(!clean.length||!totalFiles)return null;
+  return {studies:clean,totalFiles};
 }
