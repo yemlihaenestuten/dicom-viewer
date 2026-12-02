@@ -223,9 +223,9 @@ function filmWin(){
   const cv=$q('#fmCv'),draw=()=>{const ff=O.list[O.cur];if(ff)filmDraw(cv,ff,O.res&&O.res.film===ff?O.res:null);else{const x=cv.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,cv.width,cv.height);}};
   $q('#fmFile').onchange=async e=>{const l=[...e.target.files];e.target.value='';for(const fl of l){try{filmAdd(fl.name,await readFileBuf(fl));}catch(err){setStatus(fl.name+': '+err.message,true);}}filmWin();};
   $q('#fmF').onchange=()=>{rd();const ff=O.list[O.cur];if(ff)O.test=ff.test;O.res=null;filmWin();};
-  $q('#fmT').onchange=()=>{rd();const ff=O.list[O.cur];if(ff)ff.test=O.test;O.res=null;vis();draw();$q('#fmOut').innerHTML='';};
+  $q('#fmT').onchange=()=>{rd();const ff=O.list[O.cur];if(ff)ff.test=O.test;O.res=null;$q('#fmRep').disabled=true;vis();draw();$q('#fmOut').innerHTML='';};
   $q('#fmMT').onclick=()=>{O.mode=O.mode==='t'?'':'t';vis();};$q('#fmMS').onclick=()=>{O.mode=O.mode==='s'?'':'s';vis();};
-  $q('#fmMC').onclick=()=>{const ff=O.list[O.cur];if(ff){ff.marks={t:[],s:[]};O.res=null;draw();}};
+  $q('#fmMC').onclick=()=>{const ff=O.list[O.cur];if(ff){ff.marks={t:[],s:[]};O.res=null;$q('#fmRep').disabled=true;$q('#fmOut').innerHTML='';draw();}};
   cv.onclick=e=>{const ff=O.list[O.cur],m=cv._map;if(!ff||!m||!O.mode)return;const r=cv.getBoundingClientRect(),X=(e.clientX-r.left)*cv.width/r.width,Y=(e.clientY-r.top)*cv.height/r.height;
     const p=filmSnap(ff,[(X-m.ox)/m.s*ff.px,(Y-m.oy)/m.s*ff.px]),arr=ff.marks[O.mode];if(arr.length>=2)arr.length=0;arr.push(p);if(arr.length===2)O.mode='';vis();draw();};
   cv.onmousemove=e=>{if(!O.mode)return;const r=cv.getBoundingClientRect();cv._hover=[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];draw();};

@@ -595,11 +595,11 @@ function loadSample(){
   if(typeof dvhHide!=='undefined')dvhHide.clear();
   if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
-  if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;}
+  if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;QAST.scale=1;QAST.autoFx=0;QAST.userScale=false;}
   if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}
   if(typeof FILM!=='undefined'){FILM.list=[];FILM.cur=-1;FILM.res=null;FILM.mode='';}
   if(typeof CT4D!=='undefined'){try{stop4DCine();}catch(_){}CT4D.groups=[];CT4D.gi=0;CT4D.phases=[];CT4D.pi=0;CT4D.P=null;CT4D.refP=null;CT4D.vols=[];const b4=$('#ct4dBtn');if(b4)b4.hidden=true;}
-  if(typeof PORTAL!=='undefined'){PORTAL.pred=[];PORTAL.meas=[];PORTAL.pairs=[];PORTAL.cur=0;PORTAL.res=null;PORTAL.batch=[];PORTAL.dx=0;PORTAL.dy=0;PORTAL.cx=0;PORTAL.cy=0;}
+  if(typeof PORTAL!=='undefined'){PORTAL.pred=[];PORTAL.meas=[];PORTAL.pairs=[];PORTAL.cur=0;PORTAL.dd=3;PORTAL.dta=2;PORTAL.thr=10;PORTAL.norm='global';PORTAL.passLim=95;PORTAL.relNorm=false;PORTAL.muOvr=0;PORTAL.res=null;PORTAL.batch=[];PORTAL.dx=0;PORTAL.dy=0;PORTAL.cx=0;PORTAL.cy=0;}
   if(typeof cdState!=='undefined')cdState=null;
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */

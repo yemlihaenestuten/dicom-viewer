@@ -282,6 +282,10 @@ async function ct4dWin(){
     CT4D.vols.push(ensureVol(s));
   }
   const V0=CT4D.vols[0];
+  if(CT4D.P){
+    const pv=ct4dP2V(V0,CT4D.P);
+    if(pv[0]<0||pv[0]>=V0.nx||pv[1]<0||pv[1]>=V0.ny||pv[2]<0||pv[2]>=V0.nz){CT4D.P=null;CT4D.refP=null;}
+  }
   if(!CT4D.P)CT4D.P=ct4dV2P(V0,V0.nx>>1,V0.ny>>1,V0.nz>>1);
 
   w.querySelector('#c4Sub').textContent=`${CT4D.phases.length} ${TX('faz')} · ${V0.nx}×${V0.ny}×${V0.nz} · ${TX('Fiziksel koordinatta eşleştirildi. Kesitlere tıklayın, sürükleyin ya da tekerlekle gezin.')}`;

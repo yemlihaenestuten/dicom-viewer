@@ -153,7 +153,7 @@ function portalGamma(pred,meas,opts){
   return {pred,meas,W,H,step,px:pxM*step,py:pyM*step,ox:posMx+dx,oy:posMy+dy,
     mSub,pSub,gMap,dMap,pMax,mMax,mu,autoMu:!!autoMu,evalN,passN,passRate,
     meanG:evalN?gSum/evalN:0,maxG:gMax,p95G:p95,ok:passRate>=(opts.passLim||95),
-    dd:ddPct,dta:dtaMm,thr:thrPct,norm:opts.norm,relNorm:!!opts.relNorm,dx,dy};
+    dd:ddPct,dta:dtaMm,thr:thrPct,norm:opts.norm,passLim:opts.passLim||95,relNorm:!!opts.relNorm,dx,dy};
 }
 
 /* hızlı otomatik hizalama: ölçülen ve hesaplanan arasındaki sub-mm EPID kaymasını bulur */
@@ -399,12 +399,22 @@ ${!O.pairs.length&&(O.pred.length||O.meas.length)?`<div class="cdbar" style="gap
     setStatus(TX('Portal gamma hesaplanıyor...'));await tick();
     try{
       const R=portalGamma(pr.pred,pr.meas,O);
-      O.cx=0;O.cy=0;showRes(R);
+      O.cx=0;O.cy=0;
+      if(O.batch.length){
+        const b0=O.batch[0].R;
+        const same=b0.dd===R.dd&&b0.dta===R.dta&&b0.thr===R.thr&&b0.norm===R.norm&&b0.relNorm===R.relNorm&&(b0.passLim||95)===(O.passLim||95);
+        if(!same)O.batch=[];
+        else if(O.batch[O.cur])O.batch[O.cur].R=R;
+        showBatch();
+      }
+      showRes(R);
       setStatus(`${TX('Portal QA tamam')}: ${R.passRate.toFixed(2)}% (${R.dd}%/${R.dta} mm)`);
     }catch(err){setStatus(TX('Portal QA hesaplanamadı')+': '+err.message,true);}
   };
   $q('#pqGo').onclick=runOne;
   $q('#pqPair').onchange=e=>{O.cur=+e.target.value||0;O.dx=0;O.dy=0;$q('#pqDx').value='0';$q('#pqDy').value='0';runOne();};
+  if($q('#pqPMan'))$q('#pqPMan').onchange=()=>{O.dx=0;O.dy=0;$q('#pqDx').value='0';$q('#pqDy').value='0';runOne();};
+  if($q('#pqMMan'))$q('#pqMMan').onchange=()=>{O.dx=0;O.dy=0;$q('#pqDx').value='0';$q('#pqDy').value='0';runOne();};
   $q('#pqAlign').onclick=async()=>{
     readOpts();const pr=curPair();if(!pr)return;
     setStatus(TX('Otomatik hizalanıyor...'));await tick();
@@ -414,6 +424,7 @@ ${!O.pairs.length&&(O.pred.length||O.meas.length)?`<div class="cdbar" style="gap
   };
   $q('#pqAll').onclick=async()=>{
     readOpts();if(!O.pairs.length)return;
+    O.dx=0;O.dy=0;$q('#pqDx').value='0';$q('#pqDy').value='0';
     O.batch=[];
     for(let i=0;i<O.pairs.length;i++){
       setStatus(`${TX('Portal QA')}: ${i+1} / ${O.pairs.length}`);await tick();

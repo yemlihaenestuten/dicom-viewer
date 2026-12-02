@@ -1,9 +1,20 @@
 /* ===== V.7 hasta QA: ölçüm (PTW VeriSoft .mcc) ile hesaplanan RTDOSE karşılaştırması, gamma 3B/2B ===== */
 /* Ölçüm düzlemi koronal kabul edilir: crossplane ekseni hasta x, inplane ekseni hasta z, düzlem derinliği hasta y.
    Otomatik eşleştirme ölçüm düzlemini doz hacminde arar (8 eksen yönü, kaba kafes + sürekli iyileştirme, kareler toplamı). */
-const QAST={dd:3,dta:3,thr:20,thrRef:'meas',norm:'local',gRef:'meas',gVal:'',gPt:'0, 0',pass:95,green:90,yellow:75,mode:'3d',scale:1,auto:true,
+const QAST={dd:3,dta:3,thr:20,thrRef:'meas',norm:'local',gRef:'meas',gVal:'',gPt:'0, 0',pass:95,green:90,yellow:75,mode:'3d',scale:1,autoFx:0,userScale:false,auto:true,
   p:null,fl:0,mi:0,di:-1,inst:'',phys:'',cmt:''};
 S.qa={meas:[],res:null};
+function qaDetectScale(m,dSer){
+  if(!m||!dSer)return {scale:1,fx:0,warn:false};
+  const D=ensureVol(dSer),ratio=m.max>0?D.hmax/m.max:1;
+  if(ratio<=2.5)return {scale:1,fx:0,warn:false};
+  const pls=(S.rt&&S.rt.plans)||[];
+  const pl=(dSer.refPlan&&pls.find(p=>p.sop===dSer.refPlan&&p.fx>=2))
+    ||(dSer.forUid&&pls.find(p=>p.forUid===dSer.forUid&&p.fx>=2))
+    ||(pls.length===1&&pls[0].fx>=2?pls[0]:null);
+  if(pl&&Math.abs(ratio/pl.fx-1)<0.6)return {scale:pl.fx,fx:pl.fx,warn:false};
+  return {scale:1,fx:0,warn:ratio>3.5};
+}
 
 /* --- .mcc ayrıştırıcı (CC-Export): her BEGIN_SCAN bir profil; crossplane profili inplane ofsetinde, inplane profili crossplane ofsetinde --- */
 function parseMCC(txt,name){
@@ -171,6 +182,13 @@ function qaWin(){
   const b=w.querySelector('.wbody'),ms=S.qa.meas,ds=qaDoses();
   if(QAST.di<0||!ds[QAST.di])QAST.di=ds.length?ds.length-1:-1;
   const O=QAST,opt=(v,t,cur)=>`<option value="${v}" ${String(cur)===String(v)?'selected':''}>${esc(TX(t))}</option>`;
+  let scaleHint='';
+  if(!O.userScale&&ms[O.mi]&&ds[O.di]){
+    const dsAuto=qaDetectScale(ms[O.mi],ds[O.di]);
+    O.scale=dsAuto.scale;O.autoFx=dsAuto.fx;
+    if(dsAuto.fx)scaleHint=`${TX('Otomatik fraksiyon çarpanı')}: ×${dsAuto.fx} (RTPLAN)`;
+    else if(dsAuto.warn)scaleHint=TX('Uyarı: Hesaplanan doz toplam plan dozu olabilir; ölçüm çarpanına fraksiyon sayısını girin.');
+  }
   const num=(id,v,st,wd)=>`<input id="${id}" type="number" step="${st}" value="${esc(String(v))}" style="width:${wd||64}px">`;
   b.innerHTML=`<div class="row"><label>${esc(TX('Ölçüm'))} <select id="qaM">${ms.length?ms.map((m,i)=>`<option value="${i}" ${i===O.mi?'selected':''}>${esc(m.name)} · ${esc(m.det||'')} · ${esc(m.date||'')}</option>`).join(''):`<option value="">${esc(TX('Ölçüm yok'))}</option>`}</select></label>
 <label class="btn" for="qaFile">${esc(TX('Ölçüm ekle (.mcc)'))}</label><input id="qaFile" type="file" accept=".mcc,.txt" multiple hidden>
@@ -183,7 +201,7 @@ function qaWin(){
 <div class="row"><label>${esc(TX('Normalizasyon'))} <select id="qaNorm">${opt('local','Yerel (her noktanın ölçülen dozu)',O.norm)}${opt('global','Global',O.norm)}</select></label>
 <label id="qaGL">${esc(TX('Global referans'))} <select id="qaGRef">${opt('meas','Ölçümün en yükseği',O.gRef)}${opt('calc','Hesaplanan hacmin en yükseği',O.gRef)}${opt('pt','Normalizasyon noktası',O.gRef)}${opt('val','Elle (Gy)',O.gRef)}</select>
 <input id="qaGPt" type="text" value="${esc(O.gPt)}" style="width:80px" title="${esc(TX('Normalizasyon noktası: ölçüm koordinatı crossplane, inplane (mm)'))}"> <input id="qaGVal" type="number" step="0.01" value="${esc(String(O.gVal))}" style="width:70px" title="Gy"></label>
-<label>${esc(TX('Ölçüm çarpanı'))} ${num('qaK',O.scale,.001,72)}</label></div>
+<label>${esc(TX('Ölçüm çarpanı'))} ${num('qaK',O.scale,.001,72)}</label>${scaleHint?` <span id="qaScaleInfo" class="menuhint" style="color:var(--accent)">${esc(scaleHint)}</span>`:''}</div>
 <div class="row"><label>${esc(TX('Geçme sınırı'))} ${num('qaPass',O.pass,.5,56)} %</label><label>${esc(TX('Yeşil'))} ≥ ${num('qaGr',O.green,1,52)} %</label><label>${esc(TX('Sarı'))} ≥ ${num('qaYe',O.yellow,1,52)} %</label></div></fieldset>
 <fieldset class="qafs"><legend>${esc(TX('Eşleştirme'))}</legend><div class="row">
 <label class="chk"><input type="checkbox" id="qaAuto" ${O.auto?'checked':''}> ${esc(TX('Otomatik eşleştir (ölçüm düzlemi doz hacminde aranır)'))}</label>
@@ -206,9 +224,10 @@ function qaWin(){
   gl();$q('#qaNorm').onchange=gl;$q('#qaGRef').onchange=gl;
   $q('#qaPre').onchange=e=>{const v=e.target.value,set=(dd,dta,thr,ref,norm)=>{$q('#qaDD').value=dd;$q('#qaDTA').value=dta;$q('#qaThr').value=thr;$q('#qaThrRef').value=ref;$q('#qaNorm').value=norm;$q('#qaMode').value='3d';gl();};
     if(v==='vs')set(3,3,20,'meas','local');else if(v==='g33')set(3,3,10,'meas','global');else if(v==='g32')set(3,2,10,'meas','global');else if(v==='g22')set(2,2,10,'meas','global');};
-  $q('#qaFile').onchange=async e=>{const l=[...e.target.files];e.target.value='';for(const f of l){try{qaAdd(f.name,await readFileBuf(f));}catch(err){setStatus(f.name+': '+err.message,true);}}rd();O.mi=S.qa.meas.length-1;O.p=null;qaWin();};
-  $q('#qaM').onchange=()=>{rd();O.p=null;S.qa.res=null;qaWin();};
-  $q('#qaD').onchange=()=>{rd();O.p=null;S.qa.res=null;qaWin();};
+  $q('#qaFile').onchange=async e=>{const l=[...e.target.files];e.target.value='';for(const f of l){try{qaAdd(f.name,await readFileBuf(f));}catch(err){setStatus(f.name+': '+err.message,true);}}rd();O.mi=S.qa.meas.length-1;O.p=null;O.userScale=false;qaWin();};
+  $q('#qaK').oninput=()=>{O.userScale=true;const si=$q('#qaScaleInfo');if(si)si.textContent='';};
+  $q('#qaM').onchange=()=>{rd();O.p=null;O.userScale=false;S.qa.res=null;qaWin();};
+  $q('#qaD').onchange=()=>{rd();O.p=null;O.userScale=false;S.qa.res=null;qaWin();};
   const ctx=()=>{rd();const m=S.qa.meas[O.mi],D=O.di>=0?ensureVol(qaDoses()[O.di]):null;if(!m){setStatus(TX('Önce ölçüm dosyası (.mcc) yükleyin.'),true);return null;}if(!D){setStatus(TX('Hesaplanan doz (RTDOSE) yükleyin.'),true);return null;}return {m,D};};
   const align=async()=>{const c=ctx();if(!c)return false;
     setStatus(TX('Ölçüm düzlemi doz hacminde aranıyor'));await tick();

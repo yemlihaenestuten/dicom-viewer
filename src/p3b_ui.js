@@ -417,12 +417,9 @@ async function loadFiles(list,opts){
   if(nport&&typeof portalRebuildPairs==='function')portalRebuildPairs();
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
   const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}`;
-  if(nqa)setTimeout(()=>{try{qaWin();}catch(_){}},300);
-  else if(nfilm)setTimeout(()=>{try{filmWin();}catch(_){}},300);
-  else if(nport&&!all.length)setTimeout(()=>{try{portalWin();}catch(_){}},300);
-  if(!all.length&&nfilm){setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
-  if(!all.length&&nqa){setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
-  if(!all.length&&nport){if(nrt||nplan)renderRT();setStatus(TX('Portal dozimetri dosyaları yüklendi. Portal QA penceresi açıldı.'));return;}
+  if(!all.length&&nfilm){setTimeout(()=>{try{filmWin();}catch(_){}},50);setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
+  if(!all.length&&nqa){setTimeout(()=>{try{qaWin();}catch(_){}},50);setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
+  if(!all.length&&nport){if(nrt||nplan)renderRT();setTimeout(()=>{try{portalWin();}catch(_){}},50);setStatus(TX('Portal dozimetri dosyaları yüklendi. Portal QA penceresi açıldı.'));return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
   if(nrt||nplan)renderRT();
@@ -457,6 +454,8 @@ async function loadFiles(list,opts){
       setStatus(()=>`${msg} ${TX(hasRS?'Doz BT üzerinde gösteriliyor.':'Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
     }
   }catch(_){}
+  if(nqa)try{qaWin();}catch(_){}
+  else if(nfilm)try{filmWin();}catch(_){}
 }
 /* --- CD / DVD açma ve DICOMDIR seri seçici --- */
 let cdState=null;

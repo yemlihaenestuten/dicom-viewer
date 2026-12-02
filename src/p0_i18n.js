@@ -1010,6 +1010,8 @@ const EXACT_ROWS=[
  ["Küre içinde metabolik tümör hacmi (MTV) eşiği", "Metabolic tumour volume (MTV) threshold inside the sphere", "Schwelle für das metabolische Tumorvolumen (MTV) in der Kugel", "구 안의 대사 종양 체적(MTV) 임계값", "球内の代謝腫瘍体積(MTV)の閾値", "Порог метаболического объёма опухоли (MTV) внутри сферы"],
  ["Seçili yapı için yeni doz kısıtı ekler", "Adds a new dose constraint for the selected structure", "Fügt eine neue Dosisvorgabe für die gewählte Struktur hinzu", "선택한 구조에 새 선량 제한을 추가합니다", "選択したストラクチャに新しい線量制約を追加します", "Добавляет новое дозовое ограничение для выбранной структуры"],
  ["Doz kısıtlarını varsayılan listeye döndürür", "Resets the dose constraints to the default list", "Setzt die Dosisvorgaben auf die Standardliste zurück", "선량 제한을 기본 목록으로 되돌립니다", "線量制約を既定のリストに戻します", "Возвращает дозовые ограничения к списку по умолчанию"],
+ ["Otomatik fraksiyon çarpanı", "Automatic fraction multiplier", "Automatischer Fraktionsfaktor", "자동 분할 배수", "自動分割係数", "Автомножитель фракций"],
+ ["Uyarı: Hesaplanan doz toplam plan dozu olabilir; ölçüm çarpanına fraksiyon sayısını girin.", "Warning: Calculated dose may be total plan dose; enter the fraction count as measurement multiplier.", "Warnung: Die berechnete Dosis könnte die Gesamtplandosis sein; geben Sie die Fraktionsanzahl als Messfaktor ein.", "경고: 계산 선량이 총 계획 선량일 수 있습니다. 측정 배수에 분할 횟수를 입력하세요.", "警告: 計算線量が総プラン線量の可能性があります。測定係数に分割回数を入力してください。", "Внимание: расчётная доза может быть суммарной дозой плана; введите число фракций в множитель измерения."],
 ];
 const EXACT={};LANGS.forEach(l=>{EXACT[l]={};});
 EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=i<5?r[i+1]:((I18N_MORE[l]&&I18N_MORE[l].ex[r[0]])||r[1]);}));
