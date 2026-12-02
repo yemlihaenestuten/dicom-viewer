@@ -592,6 +592,7 @@ function loadSample(){
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
+  if(typeof dvhHide!=='undefined')dvhHide.clear();
   if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;}

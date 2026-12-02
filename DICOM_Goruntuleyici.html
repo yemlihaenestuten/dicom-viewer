@@ -655,7 +655,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.9.4';
+const VER='V.9.4.1';
 const BUILD_DATE='02.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -9609,12 +9609,10 @@ addEventListener('drop',async e=>{
   loadFiles(e.dataTransfer.files);
 });
 
-/* --- yeni pencere: aynı programın boş kopyasını yeni sekmede açar (karşılama/yenilikler penceresi atlanır) --- */
+/* --- yeni sekme: aynı programın boş kopyasını tek bir yeni sekmede açar (karşılama/yenilikler penceresi atlanır) --- */
 const _nwb=document.getElementById('newWinBtn');
 if(_nwb)_nwb.addEventListener('click',()=>{
-  const url=location.href.split('#')[0]+'#new';
-  const w=window.open(url,'_blank','noopener');
-  if(!w){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();}
+  const a=document.createElement('a');a.href=location.href.split('#')[0]+'#new';a.target='_blank';a.rel='noopener';a.click();
 });
 
 /* --- karşılama penceresi: her açılışta görünür (Yeni pencere ile #new açılırsa atlanır) --- */
@@ -10235,6 +10233,7 @@ function loadSample(){
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
+  if(typeof dvhHide!=='undefined')dvhHide.clear();
   if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;}
@@ -11272,6 +11271,7 @@ function setHideNames(h,init){
   const c=$('#hidePHI');/* açılışta etiket kutusunun varsayılanı (işaretli) korunur; kullanıcı düğmeye basınca kutu düğmeyle eşlenir */
   if(c)c.checked=init?(S.hideNames||c.checked):S.hideNames;
   renderTags();requestRender();try{renderStudies();}catch(_){}
+  const cw=$('#cdWin');if(cw&&!cw.hidden&&cw._redraw)cw._redraw();
 }
 $('#phiBtn').onclick=()=>setHideNames(!S.hideNames);
 

@@ -540,6 +540,7 @@ function setHideNames(h,init){
   const c=$('#hidePHI');/* açılışta etiket kutusunun varsayılanı (işaretli) korunur; kullanıcı düğmeye basınca kutu düğmeyle eşlenir */
   if(c)c.checked=init?(S.hideNames||c.checked):S.hideNames;
   renderTags();requestRender();try{renderStudies();}catch(_){}
+  const cw=$('#cdWin');if(cw&&!cw.hidden&&cw._redraw)cw._redraw();
 }
 $('#phiBtn').onclick=()=>setHideNames(!S.hideNames);
 
