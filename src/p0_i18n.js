@@ -1012,6 +1012,7 @@ const EXACT_ROWS=[
  ["Doz kısıtlarını varsayılan listeye döndürür", "Resets the dose constraints to the default list", "Setzt die Dosisvorgaben auf die Standardliste zurück", "선량 제한을 기본 목록으로 되돌립니다", "線量制約を既定のリストに戻します", "Возвращает дозовые ограничения к списку по умолчанию"],
  ["Otomatik fraksiyon çarpanı", "Automatic fraction multiplier", "Automatischer Fraktionsfaktor", "자동 분할 배수", "自動分割係数", "Автомножитель фракций"],
  ["Uyarı: Hesaplanan doz toplam plan dozu olabilir; ölçüm çarpanına fraksiyon sayısını girin.", "Warning: Calculated dose may be total plan dose; enter the fraction count as measurement multiplier.", "Warnung: Die berechnete Dosis könnte die Gesamtplandosis sein; geben Sie die Fraktionsanzahl als Messfaktor ein.", "경고: 계산 선량이 총 계획 선량일 수 있습니다. 측정 배수에 분할 횟수를 입력하세요.", "警告: 計算線量が総プラン線量の可能性があります。測定係数に分割回数を入力してください。", "Внимание: расчётная доза может быть суммарной дозой плана; введите число фракций в множитель измерения."],
+ ["İşaretlenirse karşılama penceresi açılışta bir daha gösterilmez (Yardım düğmesinden her zaman açılabilir)", "If ticked, the welcome window is not shown on startup (can always be reopened from Help)", "Wenn aktiviert, wird das Willkommensfenster beim Start nicht mehr angezeigt (über Hilfe jederzeit wieder öffenbar)", "체크하면 시작 시 환영 창이 다시 표시되지 않습니다(도움말에서 언제든 다시 열 수 있음)", "チェックすると起動時にようこそ画面が再表示されなくなります（ヘルプからいつでも開けます）", "Если отмечено, окно приветствия больше не показывается при запуске (его всегда можно открыть через «Помощь»)"],
 ];
 const EXACT={};LANGS.forEach(l=>{EXACT[l]={};});
 EXACT_ROWS.forEach(r=>LANGS.forEach((l,i)=>{EXACT[l][r[0]]=i<5?r[i+1]:((I18N_MORE[l]&&I18N_MORE[l].ex[r[0]])||r[1]);}));
@@ -1468,6 +1469,7 @@ function fillNews(){
   document.getElementById('nSub').textContent=(BUILD_DATE?BUILD_DATE+' · ':'')+VER;
   document.getElementById('nBody').innerHTML='<ul>'+n.items.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
   document.getElementById('nHideTx').textContent=n.hide;
+  const wht=document.getElementById('wHideTx');if(wht)wht.textContent=n.hide;
   document.getElementById('nClose').textContent=n.btn;
 }
 /* yetenek listesine (ilk <ul>) V.7 maddeleri eklenir */
@@ -1519,6 +1521,7 @@ const TIPS=[
  ["#rtSumBtn","Aynı BT'deki planları doğrudan, farklı BT'deki planları otomatik rijit füzyonla toplar (fiziksel ya da EQD2)."],
  ["#doseQ","Yazdığınız dozu (cGy) ve üstünü alan bölgeyi gösterir, o dozun izodoz çizgisini çizer. Boş bırakınca tüm doz görünür. Doz gösterilirken görüntü üzerinde rakam tuşlarına basmak bu kutuya yazar. Gy için sonuna Gy yazın (ör. 28,5 Gy)."],
  ["#nHide","İşaretlenirse bu sürümün yenilikleri bir daha gösterilmez"],
+ ["#wHide","İşaretlenirse karşılama penceresi açılışta bir daha gösterilmez (Yardım düğmesinden her zaman açılabilir)"],
  ["#langSel","Arayüz dilini seçin"],
  ["#seriesSel","Görüntülenecek seriyi seçer"],
  ["#layoutSel","Ekranı 3 kesite ya da 1×1'den 6×6'ya kadar seri ızgarasına böler"],

@@ -679,23 +679,27 @@ if(_nwb)_nwb.addEventListener('click',()=>{
   const a=document.createElement('a');a.href=location.href.split('#')[0]+'#new';a.target='_blank';a.rel='noopener';a.click();
 });
 
-/* --- karşılama penceresi: her açılışta görünür (Yeni pencere ile #new açılırsa atlanır) --- */
+/* --- karşılama penceresi: "Bir daha gösterme" işaretli değilse açılışta görünür (#new açılırsa atlanır; Yardım'dan her zaman açılır) --- */
 (function(){
-  const W=document.getElementById('welcome');
-  const show=()=>{W.hidden=false;document.getElementById('wClose').focus();},hide=()=>{W.hidden=true;};
+  const W=document.getElementById('welcome'),WKEY='dicomWelHide',wHide=document.getElementById('wHide');
+  const isWHidden=()=>{try{return localStorage.getItem(WKEY)==='1';}catch(_){return false;}};
+  const saveWHide=()=>{if(!wHide)return;try{if(wHide.checked)localStorage.setItem(WKEY,'1');else localStorage.removeItem(WKEY);}catch(_){}};
+  if(wHide)wHide.addEventListener('change',saveWHide);
+  const show=(force)=>{if(!force&&isWHidden())return;if(wHide)wHide.checked=isWHidden();W.hidden=false;document.getElementById('wClose').focus();};
+  const hide=()=>{if(W.hidden)return;saveWHide();W.hidden=true;};
   document.getElementById('wClose').addEventListener('click',hide);
-  document.getElementById('helpBtn').addEventListener('click',show);
+  document.getElementById('helpBtn').addEventListener('click',()=>show(true));
   W.addEventListener('click',e=>{if(e.target===W)hide();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden)hide();});
   if(location.hash==='#new'){try{history.replaceState(null,'',location.href.split('#')[0]);}catch(_){}return;}
   /* Yenilikler: her sürümde, "Bir daha gösterme" işaretlenene kadar karşılamadan önce açılır */
   const N=document.getElementById('news'),KEY='dicomNewsHide';
   let seen='';try{seen=localStorage.getItem(KEY)||'';}catch(_){}
-  if(!N||seen===VER){show();return;}
+  if(!N||seen===VER){show(false);return;}
   const closeN=()=>{
     if(N.hidden)return;
     if(document.getElementById('nHide').checked){try{localStorage.setItem(KEY,VER);}catch(_){}}
-    N.hidden=true;show();
+    N.hidden=true;show(false);
   };
   document.getElementById('nClose').addEventListener('click',closeN);
   N.addEventListener('click',e=>{if(e.target===N)closeN();});
