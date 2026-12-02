@@ -182,6 +182,7 @@ footer{display:flex;flex-direction:column;gap:6px}
 .wbox h2{margin:0;font-size:20px;color:var(--accent)}
 .wbox .sub{margin:4px 0 0;color:var(--mute);font-size:13px}
 .wbody{padding:4px 18px 8px;overflow:auto;font-size:14px;line-height:1.55}
+.wbox canvas{position:static;inset:auto;display:block}
 .wbody h3{margin:14px 0 6px;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--mark)}
 .wbody ul,.wbody ol{margin:0;padding-left:20px}
 .wbody li{margin:3px 0}
@@ -788,7 +789,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.10.3';
+const VER='V.10.3.1';
 const BUILD_DATE='02.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
