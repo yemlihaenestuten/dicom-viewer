@@ -2,9 +2,9 @@
 const $=s=>document.querySelector(s);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
-const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,curve:'linear',sharp:0,cmap:'gray',cmapRev:0,invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
-  slab:0,slabMode:'avg',doseMode:'wash',refDose:0,ov:null,ovCmap:'fire',ovA:.55,ovLo:0,ovHi:1,ovOff:[0,0,0],offs:{},mode:'mpr',lastGrid:null,
-  grid:{r:2,c:2,cells:[],sel:0,sync:true}};
+const S={cur:null,series:[],c:[0,0,0],ww:400,wl:40,gamma:1,curve:'linear',sharp:0,filtMode:'none',colorbar:true,cmap:'gray',cmapRev:0,invert:false,tool:'cross',active:'ax',main:'ax',full:false,closed:[],angles:false,angDev:'varian',
+  slab:0,slabMode:'avg',doseMode:'wash',refDose:0,ov:null,ovCmap:'fire',ovA:.55,ovLo:0,ovHi:1,ovOff:[0,0,0],fusMode:'blend',curtainX:.5,chkSize:32,offs:{},mode:'mpr',lastGrid:null,
+  grid:{r:2,c:2,cells:[],sel:0,sync:true,sameScale:false}};
 const VIEWS=[{id:'ax',name:'Aksiyel',hex:'#4cc2b0',d:2},{id:'co',name:'Koronal',hex:'#7aa2ff',d:1},{id:'sa',name:'Sagittal',hex:'#e58fc0',d:0}];
 const HEX={ax:'#4cc2b0',co:'#7aa2ff',sa:'#e58fc0'},MARK='#f2b84b';
 const CROSS={ax:[HEX.sa,HEX.co],co:[HEX.sa,HEX.ax],sa:[HEX.co,HEX.ax]}; /* [dikey çizgi, yatay çizgi] */
@@ -56,13 +56,16 @@ function ensureLUT(vol){
   }
   vol.lutKey=key;
 }
-const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.cmapRev}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}`:'';
+const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.cmapRev}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}|${S.fusMode}|${S.curtainX}|${S.chkSize}`:'';
 function blendOverlay(v,vol,g,px){
   const O=S.ov.vol,M=S.ov.M;
   const {bi,ui,wi,bj,uj,wj,bk,uk,wk}=planeMap(v,vol);
   const co=r=>[M[r][0]*ui+M[r][1]*uj+M[r][2]*uk,M[r][0]*wi+M[r][1]*wj+M[r][2]*wk,M[r][0]*bi+M[r][1]*bj+M[r][2]*bk+M[r][3]];
   const [xu,xw,xb]=co(0),[yu,yw,yb]=co(1),[zu,zw,zb]=co(2);
   const lo=S.ovLo,rng=Math.max(1e-9,S.ovHi-S.ovLo),cm=getCmap(S.ovCmap),a0=S.ovA,sl=O.slope,ic=O.icpt;
+  const fMode=S.fusMode||'blend',cutU=Math.round((S.curtainX??.5)*g.w),chkN=Math.max(4,S.chkSize||32);
+  const ovGray=isAnat(O.mod)&&fMode!=='blend';
+  const gCm=ovGray?getCmap('gray'):cm;
   /* S.doseQ (Gy): yalnızca bu doz ve üstünü alan bölge tek renkle, bu düzeyin izodoz çizgisiyle gösterilir */
   const dose=O.mod==='RTDOSE',dq=dose&&S.doseQ>0?S.doseQ:0,keep=dose&&(dq||S.doseMode!=='wash'),wash=!dose||dq||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
   const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
@@ -71,10 +74,21 @@ function blendOverlay(v,vol,g,px){
     if(val!==val)continue;
     if(vals)vals[w*g.w+u]=val*sl+ic;
     if(!wash)continue;
+    if(fMode==='curtain'&&u<cutU)continue;
+    if(fMode==='checker'&&((((u/chkN)|0)+((w/chkN)|0))&1)===0)continue;
     const ph=val*sl+ic;if(diff&&Math.abs(ph)<S.diffThr)continue;
     if(dq){if(ph<dq)continue;const o=w*g.w+u,b=px[o],a=a0*.8,br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
       px[o]=0xFF000000|(((bb+(48-bb)*a)|0)<<16)|(((bg+(48-bg)*a)|0)<<8)|((br+(255-br)*a)|0);continue;}
-    let t=(ph-lo)/rng;if(diff){t=t<0?0:t>1?1:t;}else{if(t<=0)continue;if(t>1)t=1;}
+    let t=(ph-lo)/rng;
+    if(fMode!=='blend'){
+      t=t<0?0:t>1?1:t;
+      const c=gCm[Math.round(t*255)];
+      if(ovGray){px[w*g.w+u]=c;continue;}
+      const a=Math.max(a0,.88),o=w*g.w+u,b=px[o],br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
+      px[o]=0xFF000000|(((bb+(((c>>16)&255)-bb)*a)|0)<<16)|(((bg+(((c>>8)&255)-bg)*a)|0)<<8)|((br+((c&255)-br)*a)|0);
+      continue;
+    }
+    if(diff){t=t<0?0:t>1?1:t;}else{if(t<=0)continue;if(t>1)t=1;}
     const c=cm[Math.round(t*255)],a=diff?a0:a0*(t<.25?t*4:1),o=w*g.w+u,b=px[o];
     const br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
     px[o]=0xFF000000|(((bb+(((c>>16)&255)-bb)*a)|0)<<16)|(((bg+(((c>>8)&255)-bg)*a)|0)<<8)|((br+((c&255)-br)*a)|0);
@@ -101,6 +115,7 @@ function renderSlice(v,vol,g){
   else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
+  if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(v.img.data,g.w,g.h,S.filtMode);
   if(S.sharp>0)applySharp(v.img.data,g.w,g.h,S.sharp);
   if(S.ov)blendOverlay(v,vol,g,px);
   v.octx.putImageData(v.img,0,0);
@@ -124,7 +139,7 @@ function renderView(v){
   v.hits=[];v.shapes=[];
   if(v.id!=='ax'&&vol.nz<2){v.g=null;return;}
   const obl=oblOn()&&v.id!=='ax';
-  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${obl?S.c.join(',')+'|'+S.obl:''}`;
+  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${S.filtMode||'none'}|${obl?S.c.join(',')+'|'+S.obl:''}`;
   if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
   const T=viewT(g.w,g.h,g.pw,g.ph,W,H,v.zoom,v.panx,v.pany,v.o),P=T.P;
   ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(g.pw,g.ph)<3;ctx.drawImage(v.off,0,0);ctx.restore();
@@ -171,6 +186,7 @@ function renderView(v){
   }
   ctx.textAlign='left';ctx.globalAlpha=1;
   drawAngles(ctx,W,H,dpr,T);
+  if(typeof drawViewPlus==='function')drawViewPlus(v,ctx,vol,W,H,dpr,T,g);
   if(v.lens)drawLens(ctx,v.off,T,v.lens,dpr);
 }
 /* --- gantri açı skalası: görüntünün kenarında 0-360° (açı düğmesi açıkken) --- */

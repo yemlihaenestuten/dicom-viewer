@@ -511,4 +511,42 @@ if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Profil kaydedildi':'Profile saved','Profil uygulandı':'Profile applied',
   'Pencere kısayolları (1–6): BT, CBCT, MR ve PET için otomatik değişir':'Window shortcuts (1–6): adapt automatically to CT, CBCT, MR & PET'
 });
-Object.keys(V8NEWS).forEach(l=>{if(NEWS[l])NEWS[l].items=V8NEWS[l];});
+/* V.11 — Yenilikler listesi sıfırlandı: artık yalnız yeni sürümde (V.11) eklenenler gösterilir */
+const V11_NEWS={
+tr:[
+  "<b>Görüntüleme &amp; Füzyon</b>: Canlı <b>Renk Ölçeği (Colorbar)</b> (HU/SUV/Gy), imleç altında tüm yüklü serilerin aynı fiziksel noktadaki değer okuması, ızgarada <b>Aynı Ölçek (mm = mm)</b>, <b>Perde (Split-Curtain)</b> ve <b>Dama Tahtası</b> füzyon modları, <b>Plan A | B Yan Yana</b> senkron doz kıyaslama, kayıtlı <b>Ekran Düzenleri (Hanging Protocols)</b>, ekran katmanı <b>Gauss / Medyan</b> filtresi ve 0 kütüphaneli <b>Hareketli GIF</b> dışa aktarma eklendi.",
+  "<b>Format, Hizalama &amp; Kontur</b>: <b>NIfTI-1</b> (<code>.nii</code> / <code>.nii.gz</code>) hacim ve maske okuma, standart <b>DICOM RTSTRUCT (<code>.dcm</code>) dışa aktarma</b>, 3–4 noktalı <b>3B Landmark Rijit Hizalama</b> (Kabsch/SVD + FRE mm), canlı <b>Eşikleme</b> (BT/PET ikili eşik + tek tıkla <b>BODY</b> vücut konturu), <b>3B Marj</b> (CTV → PTV), <b>Boolean</b> (<code>A∪B</code>, <code>A∩B</code>, <code>A−B</code>) ve <b>DSC / Jaccard / HD95 / MSD</b> kontur karşılaştırma eklendi.",
+  "<b>Radyoterapi Plan Değerlendirme</b>: DVH penceresine fraksiyona duyarlı <b>OAR kısıt şablonları</b> (QUANTEC / AAPM TG-101 / HyTEC / Timmerman 1–3–5–8 fx + <code>CV</code> korunan hacim) ve tek tıkla <b>🎯 Dmax / ❄ Coldspot (&lt;%95 Rx)</b> 3B voksele sıçrama eklendi. <b>BEV (Beam's Eye View) &amp; dinamik MLC yaprak oynatıcı</b> ile <b>Tedavi Arası (Gap) Telafi</b> ve <b>Re-RT OAR EQD2 Bütçe</b> hesaplayıcıları eklendi.",
+  "<b>Nükleer Tıp &amp; Fizik QC</b>: <b>PERCIST 1.0</b> (CMR/PMR/SMD/PMD) ve <b>Toplam MTV / TLG</b>, <b>Dinamik PET Patlak</b> (<code>Ki</code>, <code>V0</code>, <code>R²</code>) ile <b>İzotop Bozunma / Teff</b> hesaplayıcı, <b>SIRT Y-90 LDM</b> partisyon dozimetrisi + 3B <b>RTDOSE (Gy)</b> üretimi ve <b>Fantom &amp; Görüntü QC</b> (NEMA IEC, 2B FFT Radyal <b>NPS</b>, AAPM TG-220 <b>CT SSDE</b> ve kütle yoğunluğu haritası) eklendi."
+],
+en:[
+  "<b>Viewing &amp; Fusion</b>: Added live <b>Colorbar</b> (HU/SUV/Gy), multi-series physical crosshair value probe, <b>Same Physical Scale (mm = mm)</b> in grid, <b>Split-Curtain</b> &amp; <b>Checkerboard</b> fusion modes, synchronized <b>Plan A | B Side-by-Side</b> dose viewer, saved <b>Hanging Protocols</b>, display-layer <b>Gaussian / Median</b> filters, and pure-JS <b>Animated GIF</b> export.",
+  "<b>Formats, Registration &amp; Contours</b>: Added <b>NIfTI-1</b> (<code>.nii</code> / <code>.nii.gz</code>) volume &amp; mask reader, standards-compliant <b>DICOM RTSTRUCT (<code>.dcm</code>) export</b>, 3–4 point <b>3D Landmark Rigid Registration</b> (Kabsch/SVD + FRE mm), live <b>Thresholding</b> (dual CT/PET threshold + one-click <b>BODY</b> contour), <b>3D Euclidean Margin</b> (CTV → PTV), <b>Boolean</b> (<code>A∪B</code>, <code>A∩B</code>, <code>A−B</code>), and <b>DSC / Jaccard / HD95 / MSD</b> contour comparison.",
+  "<b>Radiotherapy Plan Evaluation</b>: Added fraction-aware <b>OAR constraint templates</b> (QUANTEC / AAPM TG-101 / HyTEC / Timmerman 1–3–5–8 fx + <code>CV</code> critical spared volume) and one-click <b>🎯 Dmax / ❄ Coldspot (&lt;95% Rx)</b> 3D voxel jump inside DVH. Added <b>BEV (Beam's Eye View) &amp; dynamic MLC leaf player</b> plus <b>Treatment Gap Compensation</b> and <b>Re-RT OAR EQD2 Budget</b> calculators.",
+  "<b>Nuclear Medicine &amp; Physics QC</b>: Added <b>PERCIST 1.0</b> (CMR/PMR/SMD/PMD) &amp; <b>Total MTV / TLG</b>, <b>Dynamic PET Patlak</b> (<code>Ki</code>, <code>V0</code>, <code>R²</code>) &amp; <b>Isotope Decay / Teff</b> calculator, <b>SIRT Y-90 LDM</b> partition dosimetry + 3D <b>RTDOSE (Gy)</b> generator, and <b>Phantom &amp; Image QC</b> (NEMA IEC, 2D FFT Radial <b>NPS</b>, AAPM TG-220 <b>CT SSDE</b> &amp; mass density map)."
+]
+};
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'Filtre':'Filter','Yok':'None','Medyan':'Median','Renk ölçeği':'Colorbar','Aynı ölçek (mm)':'Same scale (mm)',
+  'Füzyon modu':'Fusion mode','Bindirme':'Blend','Perde (Split)':'Curtain (Split)','Dama tahtası':'Checkerboard','Perde':'Curtain','Kare':'Tile',
+  'Ekran düzenleri (Hanging)':'Hanging protocols','Hareketli GIF indir':'Export animated GIF',
+  '3B Landmark hizalama':'3D Landmark registration','Hesaplayıcılar (Gap / Re-RT / Klinik)':'Calculators (Gap / Re-RT / Clinical)',
+  'Plan A | B yan yana doz kıyaslama':'Plan A | B side-by-side dose comparison','Plan A | B yan yana':'Plan A | B side-by-side',
+  'BEV & MLC yaprak oynatıcı':'BEV & MLC leaf player','Canlı eşikleme / Vücut konturu':'Live threshold / Body contour',
+  'Eşikleme / BODY':'Threshold / BODY','Kontur 3B marj / Boolean / DSC':'Contour 3D margin / Boolean / DSC',
+  'Marj / Boolean / DSC':'Margin / Boolean / DSC','DICOM RTSTRUCT indir':'Export DICOM RTSTRUCT','RTSTRUCT indir':'Export RTSTRUCT',
+  'PERCIST 1.0 & Toplam MTV':'PERCIST 1.0 & Total MTV','Dinamik PET / Patlak / Bozunma':'Dynamic PET / Patlak / Decay',
+  'SIRT Y-90 dozimetri (LDM)':'SIRT Y-90 dosimetry (LDM)','Fantom & Görüntü QC (NEMA / NPS / SSDE)':'Phantom & Image QC (NEMA / NPS / SSDE)',
+  'Kayıtlı Ekran Düzenleri (Hanging Protocols)':'Saved Hanging Protocols','Mevcut düzeni kaydet':'Save current layout',
+  'Uygula':'Apply','Hareketli GIF Dışa Aktarma':'Animated GIF Export','GIF oluştur ve indir':'Create & download GIF',
+  '3B Landmark Rijit Hizalama (Kabsch / SVD)':'3D Landmark Rigid Registration (Kabsch / SVD)',
+  'Canlı Eşikleme & Otomatik Vücut Konturu':'Live Thresholding & Auto Body Contour',
+  'Kontur 3B Marj · Boolean · DSC / HD95':'Contour 3D Margin · Boolean · DSC / HD95',
+  'BEV (Beam\'s Eye View) & Dinamik MLC Oynatıcı':'BEV (Beam\'s Eye View) & Dynamic MLC Player',
+  'PERCIST 1.0 & Toplam MTV / TLG':'PERCIST 1.0 & Total MTV / TLG',
+  'Dinamik PET (Patlak Ki) & İzotop Bozunma / Teff':'Dynamic PET (Patlak Ki) & Isotope Decay / Teff',
+  'SIRT Y-90 Dozimetri (LDM / Partisyon) & 3B RTDOSE':'SIRT Y-90 Dosimetry (LDM / Partition) & 3D RTDOSE',
+  'Fantom & Görüntü Fizik QC (NEMA IEC · 2B NPS · CT SSDE)':'Phantom & Image Physics QC (NEMA IEC · 2D NPS · CT SSDE)',
+  'Kısıt Şablonu':'Constraint Template','Şablonu uygula':'Apply template'
+});
+Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_NEWS[l]||V11_NEWS.en;});

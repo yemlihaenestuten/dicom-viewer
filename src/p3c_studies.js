@@ -244,6 +244,12 @@ $('#refChk').onchange=e=>{S.refLines=e.target.checked;requestRender();};
 function renderGrid(){
   const G=S.grid,sc=G.cells[G.sel];
   if(sc&&sc.vol){sc.ww=S.ww;sc.wl=S.wl;sc.gamma=S.gamma;sc.curve=S.curve;sc.sharp=S.sharp;sc.cmap=S.cmap;sc.invert=S.invert;sc.preset=$('#preset').value;}
+  G._sharedPxMm=0;
+  if(G.sameScale){
+    let m=Infinity;
+    G.cells.forEach(c=>{if(!c.vol||!c.el)return;const s=Math.min(c.el.cv.width/(c.vol.nx*c.vol.sx),c.el.cv.height/(c.vol.ny*c.vol.sy));if(s>0&&s<m)m=s;});
+    if(Number.isFinite(m))G._sharedPxMm=m;
+  }
   G.cells.forEach(renderTile);
 }
 function renderTile(c){
@@ -256,16 +262,22 @@ function renderTile(c){
   }
   const vol=c.vol,nx=vol.nx,ny=vol.ny,nxy=nx*ny;
   cellLUT(c);
-  const key=`${vol.id}|${c.k}|${c.lutKey}|${c.sharp||0}`;
+  const key=`${vol.id}|${c.k}|${c.lutKey}|${c.sharp||0}|${S.filtMode||'none'}`;
   if(key!==el.key){
     if(el.off.width!==nx||el.off.height!==ny){el.off.width=nx;el.off.height=ny;el.img=el.octx.createImageData(nx,ny);}
     const px=new Uint32Array(el.img.data.buffer),d=vol.data,lut=c.lut,lg=c.lutG,mn=vol.min,b=c.k*nxy;
     if(vol.color){for(let n=0;n<nxy;n++){const q=3*(b+n);px[n]=0xFF000000|(lg[d[q+2]-mn]<<16)|(lg[d[q+1]-mn]<<8)|lg[d[q]-mn];}}
     else for(let n=0;n<nxy;n++)px[n]=lut[d[b+n]-mn];
+    if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(el.img.data,nx,ny,S.filtMode);
     if((c.sharp||0)>0)applySharp(el.img.data,nx,ny,c.sharp);
     el.octx.putImageData(el.img,0,0);el.key=key;
   }
-  const T=viewT(nx,ny,vol.sx,vol.sy,W,H,c.zoom,c.panx,c.pany,c.o),P=T.P;
+  let effZ=c.zoom;
+  if(S.grid.sameScale&&S.grid._sharedPxMm>0){
+    const baseFit=Math.min(W/(nx*vol.sx),H/(ny*vol.sy));
+    if(baseFit>0)effZ=c.zoom*(S.grid._sharedPxMm/baseFit);
+  }
+  const T=viewT(nx,ny,vol.sx,vol.sy,W,H,effZ,c.panx,c.pany,c.o),P=T.P;
   ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(vol.sx,vol.sy)<3;ctx.drawImage(el.off,0,0);ctx.restore();
   c.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:nx,h:ny,T};
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
@@ -607,10 +619,10 @@ function loadSample(){
   if(typeof CT4D!=='undefined'){try{stop4DCine();}catch(_){}CT4D.groups=[];CT4D.gi=0;CT4D.phases=[];CT4D.pi=0;CT4D.P=null;CT4D.refP=null;CT4D.vols=[];const b4=$('#ct4dBtn');if(b4)b4.hidden=true;}
   if(typeof PORTAL!=='undefined'){PORTAL.pred=[];PORTAL.meas=[];PORTAL.pairs=[];PORTAL.cur=0;PORTAL.dd=3;PORTAL.dta=2;PORTAL.thr=10;PORTAL.norm='global';PORTAL.passLim=95;PORTAL.relNorm=false;PORTAL.muOvr=0;PORTAL.res=null;PORTAL.batch=[];PORTAL.dx=0;PORTAL.dy=0;PORTAL.cx=0;PORTAL.cy=0;}
   if(typeof cdState!=='undefined')cdState=null;
-  S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
+  S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';S._jumpMark=null;
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}

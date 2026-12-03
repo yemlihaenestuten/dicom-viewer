@@ -347,7 +347,8 @@ VIEWS.forEach(v=>{
     const p=pick(v,e);
     if(!p){$('#probe').textContent='';return;}
     const ov=ovValueAt(p.c);
-    $('#probe').textContent=`${v.name}  ·  x ${p.c[0]}  y ${p.c[1]}  kesit ${p.c[2]+1}  ·  ${S.cur.vol.color?'parlaklık':'değer'} ${fmt(volAt(S.cur.vol,p.c))}${unitOf(S.cur.vol)}${ov==null?'':'  ·  bindirme '+fmt(ov)+unitOf(S.ov.vol)}`;
+    const extra=typeof multiProbeText==='function'?multiProbeText(p.c):'';
+    $('#probe').textContent=`${v.name}  ·  x ${p.c[0]}  y ${p.c[1]}  kesit ${p.c[2]+1}  ·  ${S.cur.vol.color?'parlaklık':'değer'} ${fmt(volAt(S.cur.vol,p.c))}${unitOf(S.cur.vol)}${ov==null?'':'  ·  bindirme '+fmt(ov)+unitOf(S.ov.vol)}${extra}`;
   });
   const up=e=>{
     if(drag&&drag.mode==='ruler'&&v.tmp){
@@ -589,6 +590,8 @@ async function loadFiles(list,opts){
         if(es.length&&es[0].encSkipped)zipErr=`${f.name}: ${TX('Şifreli dosyalar atlandı.')}`;
         if(!n&&!zipErr)zipErr=`${f.name}: ${TX('Arşivde okunacak dosya bulunamadı.')}`;}
       catch(err){zipErr=`${f.name}: ${TX(err.message)}`;}
+    }else if(/\.nii(\.gz)?$/i.test(f.name)){
+      files.push({name:f.name,read:()=>readFileBuf(f),isNifti:true});
     }else if(/\.gz$/i.test(f.name)){
       /* tek dosya .gz (ör. .dcm.gz): önce libarchive (tar.gz olabilir), olmazsa tarayıcının gzip çözücüsü */
       try{const buf=await readFileBuf(f);let es=[];try{es=await laEntries(buf);}catch(_){}
@@ -602,7 +605,7 @@ async function loadFiles(list,opts){
     if(dicomdir&&!zipErr){setStatus(TX('DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.'),true);return;}
     setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;
   }
-  const all=[],why=new Map();let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0;
+  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   /* paralel okuma + çok çekirdekli Web Worker çözme; optik CD/DVD'de okuma sıralı (1) kalır */
   const liteOn=!!$('#lite').checked;
@@ -617,6 +620,7 @@ async function loadFiles(list,opts){
   };
   const one=async i=>{
     try{
+      if(files[i].isNifti||/\.nii(\.gz)?$/i.test(files[i].name)){niftis.push(await parseNifti(await files[i].read(),files[i].name));ok++;return;}
       if(/\.mcc$/i.test(files[i].name)){qaAdd(files[i].name,await files[i].read());nqa++;ok++;return;}
       if(/\.tiff?$/i.test(files[i].name)){filmAdd(files[i].name,await files[i].read());nfilm++;ok++;return;}
       const {m,liteApplied}=await dcmPool.parse(files[i],liteOn,useW);
@@ -650,6 +654,21 @@ async function loadFiles(list,opts){
     await Promise.all(Array.from({length:conc},worker));
   }
   void dicomdir;
+  if(niftis.length){
+    if(S.series.length&&S.series.every(s=>s.sample))S.series=[];
+    let maskRois=0;
+    niftis.forEach(ns=>{
+      S.series.push(ns);
+      if(ns.niftiLabels&&ns.niftiLabels.length&&typeof niftiMaskToRT==='function')maskRois+=niftiMaskToRT(ns);
+    });
+    if(!all.length){
+      refreshSeriesList();
+      if(S.series.length)goMPR(niftis[0]);
+      if(maskRois)renderRT();
+      setStatus(`${niftis.length} NIfTI ${TX('yüklendi')}${maskRois?` · ${maskRois} ${TX('RT yapısı çıkarıldı')}`:''}.`);
+      return;
+    }
+  }
   if(nport&&typeof portalRebuildPairs==='function')portalRebuildPairs();
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
   const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}`;

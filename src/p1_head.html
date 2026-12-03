@@ -346,7 +346,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 }
 
 /* ---- Diğer menüsü, anahtar görüntüler, hesaplayıcı, histogram ---- */
-.menu{position:fixed;z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:260px;max-width:min(360px,calc(100vw - 16px));box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.menu{position:fixed;z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:260px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 24px);overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .menu[hidden]{display:none!important}
 .menu button{font:inherit;color:var(--text);background:transparent;border:0;border-radius:6px;padding:8px 10px;text-align:start;cursor:pointer;min-height:36px}
 .menu button:hover,.menu button:focus-visible{background:#1a2229}
@@ -637,17 +637,29 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 </nav>
 <div class="menu" id="moreMenu" role="menu" hidden>
   <button type="button" role="menuitem" data-a="cprof">Renk &amp; kontrast profili</button>
+  <button type="button" role="menuitem" data-a="hp">Ekran düzenleri (Hanging)</button>
+  <button type="button" role="menuitem" data-a="gif">Hareketli GIF indir</button>
   <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
   <button type="button" role="menuitem" data-a="keydl">Anahtar görüntüleri PNG olarak indir</button>
   <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
   <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
+  <button type="button" role="menuitem" data-a="lmreg">3B Landmark hizalama</button>
   <button type="button" role="menuitem" data-a="sub">Çıkarma görüntüsü (ana − kaplama)</button>
   <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
-  <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar</button>
+  <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar (Gap / Re-RT / Klinik)</button>
   <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
   <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
+  <button type="button" role="menuitem" data-a="plancmp">Plan A | B yan yana doz kıyaslama</button>
+  <button type="button" role="menuitem" data-a="bev">BEV &amp; MLC yaprak oynatıcı</button>
+  <button type="button" role="menuitem" data-a="thresh">Canlı eşikleme / Vücut konturu</button>
+  <button type="button" role="menuitem" data-a="roiops">Kontur 3B marj / Boolean / DSC</button>
+  <button type="button" role="menuitem" data-a="rtsexp">DICOM RTSTRUCT indir</button>
   <button type="button" role="menuitem" data-a="dsum">Doz toplama (plan toplamı, füzyon)</button>
   <button type="button" role="menuitem" data-a="ct4d">4D-CT (solunum fazları)</button>
+  <button type="button" role="menuitem" data-a="percist">PERCIST 1.0 &amp; Toplam MTV</button>
+  <button type="button" role="menuitem" data-a="dynpet">Dinamik PET / Patlak / Bozunma</button>
+  <button type="button" role="menuitem" data-a="sirt">SIRT Y-90 dozimetri (LDM)</button>
+  <button type="button" role="menuitem" data-a="imgqc">Fantom &amp; Görüntü QC (NEMA / NPS / SSDE)</button>
   <button type="button" role="menuitem" data-a="qa">Hasta QA (gamma analizi)</button>
   <button type="button" role="menuitem" data-a="portal">Portal QA (EPID gamma)</button>
   <button type="button" role="menuitem" data-a="film">Film QA (Tomoterapi)</button>
@@ -672,11 +684,17 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <label title="Hacim aracı PET'te SUVmaks'ın bu yüzdesinin üstündeki bağlantılı bölgeyi alır">PET eşiği <input id="growPct" type="number" min="1" max="99" step="1" value="40"> %</label>
     <label title="Hacim aracı BT ve MR'de tıklanan noktanın değeri ± bu kadar aralıktaki bağlantılı bölgeyi alır. Boşsa pencere genişliğinin %10'u">Hacim toleransı ± <input id="growTol" type="number" min="0" step="1" placeholder="oto"></label>
     <label>Gösterim <select id="slabMode"><option value="avg">Ortalama</option><option value="mip">MIP</option><option value="minip">MinIP</option></select></label>
+    <label>Filtre <select id="filtSel"><option value="none">Yok</option><option value="gauss">Gauss</option><option value="median">Medyan</option></select></label>
+    <label class="chk" title="Renk haritası / doz / SUV ölçek çubuğunu gösterir"><input id="cbChk" type="checkbox" checked> Renk ölçeği</label>
     <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
+    <label class="chk" title="Izgaradaki tüm kutuları aynı fiziksel ölçekte (mm = mm) gösterir"><input id="sameScaleChk" type="checkbox"> Aynı ölçek (mm)</label>
     <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
   </div>
   <div class="grp wl fus">
     <label>Kaplama <select id="ovSel"><option value="">Yok</option></select></label>
+    <label>Füzyon modu <select id="fusMode"><option value="blend">Bindirme</option><option value="curtain">Perde (Split)</option><option value="checker">Dama tahtası</option></select></label>
+    <label id="curtWrap" hidden>Perde <input id="curtR" type="range" min="5" max="95" value="50"></label>
+    <label id="chkWrap" hidden>Kare <select id="chkSz"><option value="16">16 px</option><option value="32" selected>32 px</option><option value="48">48 px</option><option value="64">64 px</option></select></label>
     <label>Renk <select id="ovCmap"></select></label>
     <label>Saydamlık <input id="ovA" type="range" min="0" max="100" value="55"></label>
     <label>Alt <input id="ovLo" type="number"></label>
@@ -739,10 +757,11 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
       <h3 class="sub"><span>Kontur çizimi</span></h3>
       <div class="row"><input id="newStName" type="text" placeholder="Yapı adı" aria-label="Yapı adı" style="flex:1"><button class="btn" id="newStBtn" type="button">Yeni yapı</button></div>
       <div class="row"><button class="btn" id="interpBtn" type="button">Ara kesitleri doldur</button><button class="btn" id="delSliceBtn" type="button">Kesitteki konturu sil</button><button class="btn" id="undoPenBtn" type="button">Geri al</button><button class="btn" id="delStBtn" type="button">Yapıyı sil</button></div>
+      <div class="row"><button class="btn" id="rtThreshBtn" type="button">Eşikleme / BODY</button><button class="btn" id="rtRoiOpsBtn" type="button">Marj / Boolean / DSC</button><button class="btn" id="rtExpRtsBtn" type="button">RTSTRUCT indir</button></div>
       <p class="hint">Kalem aracıyla (D) aksiyel kesitte kapalı bir çizgi çizin. Çizim seçili yapıya eklenir. Birkaç kesitte çizdikten sonra Ara kesitleri doldur düğmesine basın.</p>
       <h3 class="sub"><span>Plan</span></h3>
       <div id="planBox"></div>
-      <label class="chk" id="beamLbl" hidden><input id="beamChk" type="checkbox" checked> Alanları göster</label>
+      <div class="row" style="margin-top:4px"><label class="chk" id="beamLbl" hidden><input id="beamChk" type="checkbox" checked> Alanları göster</label><button class="btn" id="rtBevBtn" type="button">BEV &amp; MLC</button></div>
       <h3 class="sub"><span>Doz</span></h3>
       <div class="rtdose">
         <label>Doz serisi <select id="rtDoseSel"></select></label>
@@ -750,6 +769,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
         <label>Gösterim <select id="doseMode"><option value="wash">Renkli doz</option><option value="iso">İzodoz çizgileri</option><option value="both">Renkli ve izodoz</option></select></label>
         <label>Referans doz <input id="refDose" type="number" min="0" step="0.1"> Gy</label>
         <label>Karşılaştır <select id="rtDose2"></select></label>
+        <button class="btn" id="rtPlanCmpBtn" type="button">Plan A | B yan yana</button>
         <button class="btn" id="rtDiffBtn" type="button">Fark haritası (A−B)</button>
         <button class="btn" id="rtSumBtn" type="button">Doz toplama</button>
         <button class="btn" id="rt4dBtn" type="button">4D-CT</button>
@@ -822,7 +842,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
       <div class="tagwrap"><table id="dcTbl" class="dvhtbl"></table></div>
       <div class="row dcadd">
         <select id="dcRoi" aria-label="Yapı"></select>
-        <select id="dcM" aria-label="Ölçüt"><option value="Dmax">Dmax</option><option value="Dmean">Dort</option><option value="Dmin">Dmin</option><option value="D">D (% hacim)</option><option value="Dcc">D (cm³)</option><option value="V">V (Gy)</option><option value="Vrx">V (% reçete)</option></select>
+        <select id="dcM" aria-label="Ölçüt"><option value="Dmax">Dmax</option><option value="Dmean">Dort</option><option value="Dmin">Dmin</option><option value="D">D (% hacim)</option><option value="Dcc">D (cm³)</option><option value="V">V (Gy)</option><option value="Vrx">V (% reçete)</option><option value="CV">CV (&lt;x Gy cm³)</option></select>
         <input id="dcX" type="number" step="any" placeholder="x" aria-label="x" disabled>
         <select id="dcOp" aria-label="Koşul"><option value="<">&lt;</option><option value="<=">≤</option><option value=">">&gt;</option><option value=">=">≥</option></select>
         <input id="dcV" type="number" step="any" placeholder="Sınır" aria-label="Sınır">

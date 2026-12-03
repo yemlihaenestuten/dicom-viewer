@@ -441,9 +441,30 @@ function parseRTPlan(tags){
     const isoE=cps.map(c=>c.get(0x300A012C)).find(e=>e&&e.v&&e.v.length>=3);
     let dir='NONE';for(const c of cps){const v=sv(c,0x300A011F,'');if(v){dir=v;break;}}
     const num=sv(b,0x300A00C0);
+    /* BEV + MLC: yaprak sınırları (300A,00B6 -> 300A,00BE) ve kontrol noktası çene/MLC konumları */
+    let mlcBounds=null,mlcType='';
+    sq(b,0x300A00B6).forEach(d=>{
+      const tp=sv(d,0x300A00B8,'');
+      if(/MLC/i.test(tp)){const be=d.get(0x300A00BE);if(be&&be.v&&be.v.length>=2){mlcBounds=be.v.map(Number);mlcType=tp;}}
+    });
+    const cpList=[];
+    let curG=first(0x300A011E),curC=first(0x300A0120)||0,curX=null,curY=null,curM=null;
+    cps.forEach(c=>{
+      const g=nv(c,0x300A011E);if(g!=null)curG=g;
+      const cl=nv(c,0x300A0120);if(cl!=null)curC=cl;
+      sq(c,0x300A011A).forEach(p=>{
+        const tp=sv(p,0x300A00B8,''),pe=p.get(0x300A011C);
+        if(!pe||!pe.v||!pe.v.length)return;
+        const arr=pe.v.map(Number);
+        if(/^ASYMX$|^X$/i.test(tp)&&arr.length>=2)curX=[arr[0],arr[1]];
+        else if(/^ASYMY$|^Y$/i.test(tp)&&arr.length>=2)curY=[arr[0],arr[1]];
+        else if(/MLC/i.test(tp)&&arr.length>=4)curM=arr;
+      });
+      cpList.push({g:curG,c:curC,x:curX?curX.slice():null,y:curY?curY.slice():null,mlc:curM?curM.slice():null});
+    });
     plan.beams.push({num,name:sv(b,0x300A00C2,'')||('#'+num),type:sv(b,0x300A00C6,''),machine:sv(b,0x300A00B2,''),treat:sv(b,0x300A00CE,''),
       energy:first(0x300A0114),gantry:first(0x300A011E),gantryEnd:last(0x300A011E),dir,coll:first(0x300A0120),couch:first(0x300A0122),
-      iso:isoE?isoE.v.slice(0,3).map(Number):null,mu:mu.has(num)?mu.get(num):null});
+      iso:isoE?isoE.v.slice(0,3).map(Number):null,mu:mu.has(num)?mu.get(num):null,mlcBounds,mlcType,cps:cpList});
   });
   return plan;
 }

@@ -94,6 +94,7 @@ function drawPenTmp(v,ctx,T,dpr){
   ctx.stroke();ctx.restore();
 }
 function vox2pat(vol,i,j,k){const G=vol.geom;return [0,1,2].map(a=>G.O[a]+G.r[a]*vol.sx*i+G.c[a]*vol.sy*j+G.n[a]*vol.sz*k);}
+function pat2vox(vol,p){const G=vol.geom,dx=p[0]-G.O[0],dy=p[1]-G.O[1],dz=p[2]-G.O[2];return [(dx*G.r[0]+dy*G.r[1]+dz*G.r[2])/vol.sx,(dx*G.c[0]+dy*G.c[1]+dz*G.c[2])/vol.sy,(dx*G.n[0]+dy*G.n[1]+dz*G.n[2])/vol.sz];}
 function finishPen(v){
   const pts=v.tmpP;v.tmpP=null;
   const r=S.rt.active,vol=S.cur.vol;
@@ -440,6 +441,7 @@ function dcText(c){
     case 'Dmax':return `Dmax ${op} ${val}`;case 'Dmean':return `${TX('Dort')} ${op} ${val}`;case 'Dmin':return `Dmin ${op} ${val}`;
     case 'D':return `D${fmt(c.x)}% ${op} ${val}`;case 'Dcc':return `D${fmt(c.x)}cm³ ${op} ${val}`;
     case 'V':return `V${fmt(c.x)}Gy ${op} ${val}`;case 'Vrx':return `V${fmt(c.x)}%${TX('reçete')} ${op} ${val}`;
+    case 'CV':return `CV(<${fmt(c.x)}Gy) ${op} ${val}`;
   }
   return c.m;
 }
@@ -450,6 +452,7 @@ function dcEval(c,x,ref){
     case 'Dmax':val=x.max;break;case 'Dmean':val=x.mean;break;case 'Dmin':val=x.min;break;
     case 'D':val=x.Dx(c.x);break;case 'Dcc':val=x.cc>0?x.Dx(Math.min(100,c.x/x.cc*100)):null;break;
     case 'V':val=c.u==='cm³'?x.Vd(c.x)*x.cc/100:x.Vd(c.x);break;case 'Vrx':val=x.Vd(ref*c.x/100);break;
+    case 'CV':val=Math.max(0,x.cc*(1-x.Vd(c.x)/100));break;
   }
   if(val==null)return {val:null,ok:null,why:''};
   let lim=c.v;if(c.u==='%Rx')lim=ref*c.v/100;
@@ -487,7 +490,7 @@ $('#dcAdd').onclick=()=>{
   saveDC();renderConstraints();
 };
 $('#dcReset').onclick=()=>{DC=DC_DEFAULT.map(c=>Object.assign({},c));saveDC();renderConstraints();};
-$('#dcM').onchange=()=>{const m=$('#dcM').value;$('#dcX').disabled=!(m==='D'||m==='Dcc'||m==='V'||m==='Vrx');const u=$('#dcU');
+$('#dcM').onchange=()=>{const m=$('#dcM').value;$('#dcX').disabled=!(m==='D'||m==='Dcc'||m==='V'||m==='Vrx'||m==='CV');const u=$('#dcU');
   [...u.options].forEach(o=>{o.disabled=(m==='V'||m==='Vrx')?!(o.value==='%'||o.value==='cm³'):!(o.value==='Gy'||o.value==='%Rx');});if(u.selectedOptions[0].disabled)u.value=(m==='V'||m==='Vrx')?'%':'Gy';};
 
 /* --- PET: küre içinde PERCIST SUVpeak (1 cm³, r = 6,2 mm), MTV ve TLG --- */
