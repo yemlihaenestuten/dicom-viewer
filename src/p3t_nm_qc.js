@@ -15,14 +15,14 @@ function collectPetVois(ser){
   return {n:items.length,tmtv,ttlg,maxPeak,maxSuv,items};
 }
 function evalPercist(p0,p1,t0,t1,newLesion,cmr){
-  if(cmr)return {cls:'CMR',col:'#4fd18b',desc:'Tam Metabolik Yanıt (CMR): hedef lezyonlar arka plan düzeyine indi.'};
-  if(newLesion)return {cls:'PMD',col:'#ff6b6b',desc:'Progresif Metabolik Hastalık (PMD): yeni FDG-avid lezyon.'};
-  if(!(p0>0))return {cls:'–',col:'var(--mute)',desc:'Başlangıç SUVpeak değeri girin.'};
+  if(cmr)return {cls:'CMR',col:'#4fd18b',desc:TX('Tam Metabolik Yanıt (CMR): hedef lezyonlar arka plan düzeyine indi.')};
+  if(newLesion)return {cls:'PMD',col:'#ff6b6b',desc:TX('Progresif Metabolik Hastalık (PMD): yeni FDG-avid lezyon.')};
+  if(!(p0>0))return {cls:'–',col:'var(--mute)',desc:TX('Başlangıç SUVpeak değeri girin.')};
   const d=p1-p0,pctChg=d/p0*100;
   const mtvPct=t0>0?(t1-t0)/t0*100:null;
-  if(pctChg<=-30&&Math.abs(d)>=0.8)return {cls:'PMR',col:'#4fd18b',pct:pctChg,mtvPct,desc:`Kısmi Metabolik Yanıt (PMR): SUVpeak ${pctChg.toFixed(1)}% (${d.toFixed(2)} azalma, ≥%30 ve ≥0,8).`};
-  if(pctChg>=30&&d>=0.8)return {cls:'PMD',col:'#ff6b6b',pct:pctChg,mtvPct,desc:`Progresif Metabolik Hastalık (PMD): SUVpeak +${pctChg.toFixed(1)}% (+${d.toFixed(2)} artış, ≥%30 ve ≥0,8).`};
-  return {cls:'SMD',col:'#f2b84b',pct:pctChg,mtvPct,desc:`Stabil Metabolik Hastalık (SMD): SUVpeak ${pctChg>=0?'+':''}${pctChg.toFixed(1)}% (PMR/PMD eşikleri dışında).`};
+  if(pctChg<=-30&&Math.abs(d)>=0.8)return {cls:'PMR',col:'#4fd18b',pct:pctChg,mtvPct,desc:`${TX('Kısmi Metabolik Yanıt (PMR)')}: SUVpeak ${pctChg.toFixed(1)}% (${d.toFixed(2)} ${TX('azalma')}, ≥30% & ≥0.8).`};
+  if(pctChg>=30&&d>=0.8)return {cls:'PMD',col:'#ff6b6b',pct:pctChg,mtvPct,desc:`${TX('Progresif Metabolik Hastalık (PMD)')}: SUVpeak +${pctChg.toFixed(1)}% (+${d.toFixed(2)} ${TX('artış')}, ≥30% & ≥0.8).`};
+  return {cls:'SMD',col:'#f2b84b',pct:pctChg,mtvPct,desc:`${TX('Stabil Metabolik Hastalık (SMD)')}: SUVpeak ${pctChg>=0?'+':''}${pctChg.toFixed(1)}% (${TX('PMR/PMD eşikleri dışında')}).`};
 }
 function percistWin(){
   const w=mkWin('percistWin','Boylamsal PERCIST 1.0 & Toplam MTV (TMTV)',780);
@@ -140,10 +140,10 @@ function dynPetWin(){
     <div class="cp-sec">
       <h3>${T_('Radyoaktif Bozunma & Etkin Yarı Ömür')}</h3>
       <div class="cp-ctrl">
-        <label>${T_('İzotop')} <select id="dcIso">${ISOTOPES.map(([k,lb])=>`<option value="${k}">${lb}</option>`).join('')}</select></label>
+        <label>${T_('İzotop')} <select id="dcIso">${ISOTOPES.map(([k,lb])=>`<option value="${k}">${esc(lb.replace(/\bdk\b/g,TX('dk')).replace(/\bsa\b/g,TX('sa')).replace(/\bgün\b/g,TX('gün')))}</option>`).join('')}</select></label>
         <label>A₀ (MBq) <input id="dcA0" type="number" step="0.1" value="370"></label>
-        <label>Δt (dk) <input id="dcDt" type="number" step="1" value="60"></label>
-        <label>T_bio (dk, ${T_('isteğe bağlı')}) <input id="dcTb" type="number" step="1" placeholder="—"></label>
+        <label>Δt (${T_('dk')}) <input id="dcDt" type="number" step="1" value="60"></label>
+        <label>T_bio (${T_('dk')}, ${T_('isteğe bağlı')}) <input id="dcTb" type="number" step="1" placeholder="—"></label>
         <button class="btn go" id="dcGo" type="button">${T_('Hesapla')}</button>
       </div>
       <div id="dcOut" class="calcres" style="margin-top:6px"></div>
@@ -152,7 +152,7 @@ function dynPetWin(){
     const rows=b.querySelector('#pkData').value.trim().split(/\n+/).map(l=>l.split(/[\s,;]+/).map(Number)).filter(r=>r.length>=3&&r.every(Number.isFinite));
     const tStar=+b.querySelector('#pkT0').value||0,res=computePatlak(rows,tStar);
     if(!res){b.querySelector('#pkOut').innerHTML=`<p>${T_('En az 3 geçerli satır girin (t, Cp, Ct).')}</p>`;return;}
-    b.querySelector('#pkOut').innerHTML=`<p><b>Ki = ${res.Ki.toFixed(5)} dk⁻¹</b> · V₀ = ${res.V0.toFixed(3)} · R² = ${res.r2.toFixed(4)} (${res.nFit} ${T_('nokta')})</p>`;
+    b.querySelector('#pkOut').innerHTML=`<p><b>Ki = ${res.Ki.toFixed(5)} ${T_('dk')}⁻¹</b> · V₀ = ${res.V0.toFixed(3)} · R² = ${res.r2.toFixed(4)} (${res.nFit} ${T_('nokta')})</p>`;
     const cv=b.querySelector('#pkCv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height,P=34;
     ctx.fillStyle='#080c10';ctx.fillRect(0,0,W,H);
     const xm=Math.max(...res.xy.map(p=>p.x))*1.1||1,ym=Math.max(...res.xy.map(p=>p.y))*1.15||1;
@@ -160,7 +160,7 @@ function dynPetWin(){
     ctx.strokeStyle='#2a3540';line(ctx,P,12,P,H-P);line(ctx,P,H-P,W-10,H-P);
     ctx.strokeStyle='#4cc2b0';ctx.lineWidth=2;line(ctx,px(0),py(res.V0),px(xm*.95),py(res.Ki*xm*.95+res.V0));
     res.xy.forEach(p=>{ctx.fillStyle=p.t>=tStar?'#ffd54a':'#6b7b8c';ctx.beginPath();ctx.arc(px(p.x),py(p.y),4,0,6.2832);ctx.fill();});
-    ctx.fillStyle='#9fb0c0';ctx.font='10px monospace';ctx.fillText('∫Cp/Cp (dk)',W-78,H-6);ctx.fillText('Ct/Cp',6,14);
+    ctx.fillStyle='#9fb0c0';ctx.font='10px monospace';ctx.fillText(`∫Cp/Cp (${TX('dk')})`,W-84,H-6);ctx.fillText('Ct/Cp',6,14);
   };
   const runDecay=()=>{
     const iso=ISOTOPES.find(x=>x[0]===b.querySelector('#dcIso').value)||ISOTOPES[0];
@@ -169,7 +169,7 @@ function dynPetWin(){
     const teff=tb>0?(T12*tb)/(T12+tb):null;
     b.querySelector('#dcOut').innerHTML=`
       <p><b>A(t) = ${At.toFixed(2)} MBq</b> (${(At/37).toFixed(2)} mCi) · ${T_('Bozunma çarpanı')}: ${fac.toFixed(4)}</p>
-      <p>${T_('Geri düzeltilmiş (t=0)')}: ${Aback.toFixed(2)} MBq${teff!=null?` · <b>T_eff = ${teff.toFixed(2)} dk</b> (${(teff/60).toFixed(2)} sa)`:''}</p>`;
+      <p>${T_('Geri düzeltilmiş (t=0)')}: ${Aback.toFixed(2)} MBq${teff!=null?` · <b>T_eff = ${teff.toFixed(2)} ${T_('dk')}</b> (${(teff/60).toFixed(2)} ${T_('sa')})`:''}</p>`;
   };
   b.querySelector('#pkGo').onclick=runPatlak;b.querySelector('#dcGo').onclick=runDecay;
   runPatlak();runDecay();
@@ -322,7 +322,7 @@ function imgQcWin(){
     b.innerHTML=`
       <div class="cp-tabs">
         <button class="btn${tab==='nps'?' on':''}" type="button" data-qct="nps">NPS (2D FFT)</button>
-        <button class="btn${tab==='ssde'?' on':''}" type="button" data-qct="ssde">BT SSDE &amp; ${T_('Yoğunluk')}</button>
+        <button class="btn${tab==='ssde'?' on':''}" type="button" data-qct="ssde">${T_('BT')} SSDE &amp; ${T_('Yoğunluk')}</button>
         <button class="btn${tab==='nema'?' on':''}" type="button" data-qct="nema">NEMA IEC</button>
       </div>
       <div id="qcPane"></div>`;
@@ -348,7 +348,7 @@ function imgQcWin(){
         ctx.strokeStyle='#2a3540';line(ctx,P,12,P,H-P);line(ctx,P,H-P,W-12,H-P);
         ctx.strokeStyle='#4cc2b0';ctx.lineWidth=2;ctx.beginPath();
         r.freq.forEach((f,i)=>{i?ctx.lineTo(px(f),py(r.nps[i])):ctx.moveTo(px(f),py(r.nps[i]));});ctx.stroke();
-        ctx.fillStyle='#9fb0c0';ctx.font='11px monospace';ctx.fillText('Frekans (lp/mm)',W-120,H-8);ctx.fillText('NPS',8,16);
+        ctx.fillStyle='#9fb0c0';ctx.font='11px monospace';ctx.fillText(TX('Frekans (lp/mm)'),W-120,H-8);ctx.fillText('NPS',8,16);
       };
       p.querySelector('#npsGo').onclick=run;run();
     }else if(tab==='ssde'){
@@ -379,7 +379,7 @@ function imgQcWin(){
         }
         const hist=new Uint32Array(65535);for(let i=0;i<n;i++)hist[data[i]]++;
         const nv=Object.assign({},vol,{id:++volCounter,data,min:0,max:65534,slope,icpt:0,hist,hmin:0,hmax:3,mod:'OT',units:'g/cm³',lut:null,lutKey:''});
-        const ns={key:'rho_'+nv.id,name:`OT · ${TX('Yoğunluk')} (g/cm³) · ${vol.nz} kesit`,desc:TX('Yoğunluk (g/cm³)'),snum:0,n:vol.nz,entries:null,vol:nv,markers:[],mod:'OT',color:false,forUid:vol.forUid||''};
+        const ns={key:'rho_'+nv.id,name:`OT · ${TX('Yoğunluk')} (g/cm³) · ${vol.nz} ${TX('kesit')}`,desc:TX('Yoğunluk (g/cm³)'),snum:0,n:vol.nz,entries:null,vol:nv,markers:[],mod:'OT',color:false,forUid:vol.forUid||''};
         S.series.push(ns);refreshSeriesList();goMPR(ns);w.hidden=true;
         setStatus(TX('Kütle yoğunluğu haritası (g/cm³) oluşturuldu.'));
       };

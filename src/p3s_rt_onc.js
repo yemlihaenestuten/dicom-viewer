@@ -114,7 +114,7 @@ function jumpToDosePoint(roi,mode){
   if(!ex){setStatus(TX(mode==='cold'?'%95 reçete altında soğuk nokta bulunamadı.':'Nokta bulunamadı.'),true);return;}
   const base=S.cur.vol,v=pat2vox(base,ex.pt);
   S.c=[clamp(Math.round(v[0]),0,base.nx-1),clamp(Math.round(v[1]),0,base.ny-1),clamp(Math.round(v[2]),0,base.nz-1)];
-  S._jumpMark={c:S.c.slice(),txt:`${roi.name} ${mode==='hot'?'Dmax':'Soğuk'} ${ex.dose.toFixed(2)} Gy`,t:Date.now()};
+  S._jumpMark={c:S.c.slice(),txt:`${roi.name} ${mode==='hot'?'Dmax':TX('Soğuk')} ${ex.dose.toFixed(2)} Gy`,t:Date.now()};
   $('#dvhWin').hidden=true;
   syncUI();requestRender();
   setStatus(`${roi.name} · ${mode==='hot'?'Dmax':TX('Soğuk nokta (<%95)')}: ${ex.dose.toFixed(2)} Gy · ${TX('kesit')} ${S.c[2]+1}`);

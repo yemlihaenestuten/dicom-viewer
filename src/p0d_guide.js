@@ -295,7 +295,7 @@ GUIDE.hi={note:'',toc:'अध्याय',s:[
 function guideWin(sec){
   const g=GUIDE[LANG]||GUIDE.en,w=mkWin('guideWin',GUIDE_BTN[LANG]||GUIDE_BTN.en,860);w.setAttribute('data-nt','');
   w.querySelector('h2').textContent=GUIDE_BTN[LANG]||GUIDE_BTN.en;
-  w.querySelector('.sub').textContent=(GUIDE[LANG]?'':'English · ')+'DICOM GÖRÜNTÜLEYİCİ · '+VER;
+  w.querySelector('.sub').textContent=(GUIDE[LANG]?'':'English · ')+TX('DICOM Görüntüleyici')+' · '+VER;
   const b=w.querySelector('.wbody');
   b.innerHTML=`<nav class="gtoc" aria-label="${esc(g.toc)}">${g.s.map((x,i)=>`<button class="btn" type="button" data-g="${i}">${esc(x[0])}</button>`).join('')}</nav><div class="gsec">${g.s.map((x,i)=>`<section id="gsec${i}"><h3>${esc(x[0])}</h3>${x[1]}</section>`).join('')}</div>`;
   b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const t=b.querySelector('#gsec'+x.dataset.g);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});

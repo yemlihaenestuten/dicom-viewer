@@ -5,7 +5,7 @@ async function niftiGunzip(buf){
   const u8=new Uint8Array(buf);
   if(u8.length>=2&&u8[0]===0x1F&&u8[1]===0x8B){
     if(typeof gunzipBuf==='function')return await gunzipBuf(buf);
-    if(typeof DecompressionStream!=='function')throw new Error('Tarayıcı gzip açmayı desteklemiyor');
+    if(typeof DecompressionStream!=='function')throw new Error(TX('Tarayıcı gzip açmayı desteklemiyor'));
     const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();
     w.write(u8);w.close();
     return await new Response(ds.readable).arrayBuffer();
@@ -14,13 +14,13 @@ async function niftiGunzip(buf){
 }
 async function parseNifti(buf,name){
   const raw=await niftiGunzip(buf);
-  if(raw.byteLength<352)throw new Error('Geçersiz NIfTI dosyası');
+  if(raw.byteLength<352)throw new Error(TX('Geçersiz NIfTI dosyası'));
   const dv=new DataView(raw);
   const szLE=dv.getInt32(0,true),szBE=dv.getInt32(0,false);
   const le=szLE===348?true:szBE===348?false:null;
-  if(le===null)throw new Error('NIfTI-1 başlığı bulunamadı (348 bayt değil)');
+  if(le===null)throw new Error(TX('NIfTI-1 başlığı bulunamadı (348 bayt değil)'));
   const nx=dv.getInt16(42,le),ny=dv.getInt16(44,le),nz=Math.max(1,dv.getInt16(46,le));
-  if(nx<2||ny<2||nx>4096||ny>4096||nz>4096)throw new Error('Geçersiz NIfTI boyutları');
+  if(nx<2||ny<2||nx>4096||ny>4096||nz>4096)throw new Error(TX('Geçersiz NIfTI boyutları'));
   const dtype=dv.getInt16(70,le);
   const sx=Math.abs(dv.getFloat32(80,le))||1,sy=Math.abs(dv.getFloat32(84,le))||1,sz=Math.abs(dv.getFloat32(88,le))||1;
   const voxOff=Math.max(352,Math.round(dv.getFloat32(108,le))||352);
@@ -388,7 +388,7 @@ function threshSegWin(){
       <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start">
         <canvas id="thCv" width="360" height="360" style="border:1px solid var(--line);border-radius:8px;max-width:100%"></canvas>
         <div style="flex:1;min-width:210px;display:flex;flex-direction:column;gap:8px">
-          <input id="thName" type="text" value="${isPET(vol.mod)?'PET_Eşik':'Eşik_Yapı'}" placeholder="${T_('Yapı adı')}">
+          <input id="thName" type="text" value="${isPET(vol.mod)?T_('PET_Eşik'):T_('Eşik_Yapı')}" placeholder="${T_('Yapı adı')}">
           <button class="btn go" id="thMake" type="button">${T_('3B RT Yapısı Oluştur')}</button>
           ${vol.mod==='CT'?`<button class="btn" id="thBody" type="button">${T_('Otomatik Vücut Konturu (BODY)')}</button>`:''}
           <p id="thInfo" class="menuhint"></p>
@@ -429,7 +429,7 @@ function threshSegWin(){
       b.querySelector('#thHi2').onchange=e=>{hi2=+e.target.value;preview();};
     }
     b.querySelector('#thMake').onclick=async()=>{
-      const nm=(b.querySelector('#thName').value||'').trim()||'Eşik_Yapı';
+      const nm=(b.querySelector('#thName').value||'').trim()||TX('Eşik_Yapı');
       const r=newUserRoi(nm),W=vol.nx,H=vol.ny,nxy=W*H;
       for(let k=0;k<vol.nz;k++){
         const f=new Float32Array(nxy);let has=0,base=k*nxy;

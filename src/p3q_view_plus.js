@@ -118,7 +118,7 @@ function planCmpWin(){
     slK=clamp(slK,0,nSl-1);
     b.innerHTML=`
       <div class="cdbar" style="gap:8px">
-        <label>BT <select id="pcCt">${cts.map((s,i)=>`<option value="${i}"${i===ctI?' selected':''}>${esc(s.desc||s.name)}</option>`).join('')}</select></label>
+        <label>${T_('BT')} <select id="pcCt">${cts.map((s,i)=>`<option value="${i}"${i===ctI?' selected':''}>${esc(s.desc||s.name)}</option>`).join('')}</select></label>
         <label>Plan A <select id="pcA">${doses.map((s,i)=>`<option value="${i}"${i===aI?' selected':''}>${esc(s.desc||s.name)}</option>`).join('')}</select></label>
         <label>Plan B <select id="pcB">${doses.map((s,i)=>`<option value="${i}"${i===bI?' selected':''}>${esc(s.desc||s.name)}</option>`).join('')}</select></label>
         <label>${T_('Düzlem')} <select id="pcPl"><option value="ax"${plane==='ax'?' selected':''}>${T_('Aksiyel')}</option><option value="co"${plane==='co'?' selected':''}>${T_('Koronal')}</option><option value="sa"${plane==='sa'?' selected':''}>${T_('Sagittal')}</option></select></label>
@@ -332,8 +332,8 @@ async function exportGifWin(){
     <div class="cp-ctrl">
       <label>${T_('Kaynak')} <select id="gifSrc"><option value="cine">${T_('Aktif seri (Sine)')}</option>${has4d?`<option value="4dct">4D-CT (${CT4D.groups[0].phases.length} ${T_('faz')})</option>`:''}</select></label>
       <label>${T_('Boyut')} <select id="gifSz"><option value="256">256 px</option><option value="320" selected>320 px</option><option value="400">400 px</option></select></label>
-      <label>${T_('Hız')} <select id="gifFps"><option value="5">5 kare/sn</option><option value="8" selected>8 kare/sn</option><option value="12">12 kare/sn</option></select></label>
-      <label>${T_('Adım')} <select id="gifStep"><option value="1">1 kesit</option><option value="2" selected>2 kesit</option><option value="4">4 kesit</option><option value="8">8 kesit</option></select></label>
+      <label>${T_('Hız')} <select id="gifFps"><option value="5">5 ${T_('kare/sn')}</option><option value="8" selected>8 ${T_('kare/sn')}</option><option value="12">12 ${T_('kare/sn')}</option></select></label>
+      <label>${T_('Adım')} <select id="gifStep"><option value="1">1 ${T_('kesit')}</option><option value="2" selected>2 ${T_('kesit')}</option><option value="4">4 ${T_('kesit')}</option><option value="8">8 ${T_('kesit')}</option></select></label>
       <button class="btn go" id="gifGo" type="button">${T_('GIF oluştur ve indir')}</button>
     </div>
     <p id="gifMsg" class="menuhint" style="margin-top:8px"></p>

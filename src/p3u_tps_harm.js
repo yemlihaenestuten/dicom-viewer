@@ -77,19 +77,19 @@ function auditSeriesForTPS(s){
   const hasTilt=s.mod==='CT'&&Number.isFinite(tilt)&&Math.abs(tilt)>0.01;
   const missMR=s.mod==='MR'&&(!gv(0x00180020)||!gv(0x00180021)||!gv(0x00180023));
 
-  if(s.fromEnhanced)issues.push({k:'enh',lvl:'warn',txt:'Enhanced Multi-Frame → tek dilime bölündü'});
-  if(compressed)issues.push({k:'comp',lvl:'warn',txt:`Sıkıştırılmış (${TSNAME[ts]||ts}) → açılacak`});
-  else if(implicit)issues.push({k:'impl',lvl:'info',txt:'Örtük VR → Explicit VR LE'});
-  if(s.mixedOrient)issues.push({k:'ori',lvl:'warn',txt:'Karışık yönelim → alt seriye ayrıldı'});
-  if(!uniform&&nz>2)issues.push({k:'unif',lvl:'warn',txt:'Düzensiz kesit aralığı'});
-  if(bpRaw&&!bp.valid)issues.push({k:'bp',lvl:'warn',txt:`Geçersiz (0018,0015): "${bpRaw}" → kaldırılacak`});
+  if(s.fromEnhanced)issues.push({k:'enh',lvl:'warn',txt:TX('Enhanced Multi-Frame → tek dilime bölündü')});
+  if(compressed)issues.push({k:'comp',lvl:'warn',txt:`${TX('Sıkıştırılmış')} (${TSNAME[ts]||ts}) → ${TX('açılacak')}`});
+  else if(implicit)issues.push({k:'impl',lvl:'info',txt:TX('Örtük VR → Explicit VR LE')});
+  if(s.mixedOrient)issues.push({k:'ori',lvl:'warn',txt:TX('Karışık yönelim → alt seriye ayrıldı')});
+  if(!uniform&&nz>2)issues.push({k:'unif',lvl:'warn',txt:TX('Düzensiz kesit aralığı')});
+  if(bpRaw&&!bp.valid)issues.push({k:'bp',lvl:'warn',txt:`${TX('Geçersiz')} (0018,0015): "${bpRaw}" → ${TX('kaldırılacak')}`});
   else if(bpRaw&&bp.changed)issues.push({k:'bp',lvl:'info',txt:`(0018,0015): "${bpRaw}" → ${bp.norm}`});
-  if(!patName||!patId)issues.push({k:'pat',lvl:'warn',txt:'Boş Hasta Adı/ID'});
-  if(hasTilt)issues.push({k:'tilt',lvl:'warn',txt:`BT Gantri eğimi (${tilt}°) → 0°`});
-  if(missMR)issues.push({k:'mr',lvl:'info',txt:'Eksik MR Tip 1 (Monaco) → doldurulacak'});
-  if(hasPrivate)issues.push({k:'priv',lvl:'info',txt:'Private etiketler temizlenecek'});
-  if(s.eofRecovered)issues.push({k:'eof',lvl:'warn',txt:'Siemens EOF kurtarıldı'});
-  if(isScout)issues.push({k:'scout',lvl:'mute',txt:'Lokalizer / Scout / Rapor'});
+  if(!patName||!patId)issues.push({k:'pat',lvl:'warn',txt:TX('Boş Hasta Adı/ID')});
+  if(hasTilt)issues.push({k:'tilt',lvl:'warn',txt:`${TX('BT Gantri eğimi')} (${tilt}°) → 0°`});
+  if(missMR)issues.push({k:'mr',lvl:'info',txt:TX('Eksik MR Tip 1 (Monaco) → doldurulacak')});
+  if(hasPrivate)issues.push({k:'priv',lvl:'info',txt:TX('Private etiketler temizlenecek')});
+  if(s.eofRecovered)issues.push({k:'eof',lvl:'warn',txt:TX('Siemens EOF kurtarıldı')});
+  if(isScout)issues.push({k:'scout',lvl:'mute',txt:TX('Lokalizer / Scout / Rapor')});
 
   const estMB=(nx*ny*nz*(color?3:2)+nz*4096)/(1024*1024);
   return {nx,ny,nz,estMB,issues,isScout,patName,patId,bp,ts,compressed,hasPrivate};

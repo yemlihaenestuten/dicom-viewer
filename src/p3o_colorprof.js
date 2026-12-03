@@ -179,7 +179,7 @@ function colorProfWin(forceOpen){
     const preSec=isOv?'':`
       <div class="cp-sec">
         <h3>${T_('Modaliteye göre hazır kontrast profilleri (BT · CBCT · MR · PET)')}</h3>
-        <div class="cp-tabs">${preTabs.map(m=>`<button class="btn${CPST.tab===m?' on':''}" type="button" data-mtab="${m}">${m==='CT'?'BT':m}</button>`).join('')}</div>
+        <div class="cp-tabs">${preTabs.map(m=>`<button class="btn${CPST.tab===m?' on':''}" type="button" data-mtab="${m}">${m==='CT'?T_('BT'):m}</button>`).join('')}</div>
         <div class="cp-pre">${(modPreMap[CPST.tab]||modPreMap.CT).map(([k,lb])=>`<button class="btn" type="button" data-mpre="${k}">${T_(lb)}</button>`).join('')}</div>
       </div>
     `;
