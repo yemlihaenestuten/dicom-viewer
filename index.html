@@ -648,6 +648,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
   <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar (Gap / Re-RT / Klinik)</button>
   <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
+  <button type="button" role="menuitem" data-a="tpsharm">TPS İçin Hazırla (Eclipse / Monaco)</button>
   <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
   <button type="button" role="menuitem" data-a="plancmp">Plan A | B yan yana doz kıyaslama</button>
   <button type="button" role="menuitem" data-a="bev">BEV &amp; MLC yaprak oynatıcı</button>
@@ -757,7 +758,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
       <h3 class="sub"><span>Kontur çizimi</span></h3>
       <div class="row"><input id="newStName" type="text" placeholder="Yapı adı" aria-label="Yapı adı" style="flex:1"><button class="btn" id="newStBtn" type="button">Yeni yapı</button></div>
       <div class="row"><button class="btn" id="interpBtn" type="button">Ara kesitleri doldur</button><button class="btn" id="delSliceBtn" type="button">Kesitteki konturu sil</button><button class="btn" id="undoPenBtn" type="button">Geri al</button><button class="btn" id="delStBtn" type="button">Yapıyı sil</button></div>
-      <div class="row"><button class="btn" id="rtThreshBtn" type="button">Eşikleme / BODY</button><button class="btn" id="rtRoiOpsBtn" type="button">Marj / Boolean / DSC</button><button class="btn" id="rtExpRtsBtn" type="button">RTSTRUCT indir</button></div>
+      <div class="row"><button class="btn" id="rtThreshBtn" type="button">Eşikleme / BODY</button><button class="btn" id="rtRoiOpsBtn" type="button">Marj / Boolean / DSC</button><button class="btn" id="rtExpRtsBtn" type="button">RTSTRUCT indir</button><button class="btn" id="rtTpsHarmBtn" type="button">TPS İçin Hazırla</button></div>
       <p class="hint">Kalem aracıyla (D) aksiyel kesitte kapalı bir çizgi çizin. Çizim seçili yapıya eklenir. Birkaç kesitte çizdikten sonra Ara kesitleri doldur düğmesine basın.</p>
       <h3 class="sub"><span>Plan</span></h3>
       <div id="planBox"></div>
@@ -871,7 +872,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11';
+const VER='V.11.1';
 const BUILD_DATE='03.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2445,6 +2446,7 @@ const TIPS=[
  ["#rtRoiOpsBtn","Konturlara 3B Öklidyen marj, Boolean (birleştir/kesiştir/çıkar) ve DSC/HD95 karşılaştırma uygular"],
  ["#rtThreshBtn","Canlı HU/SUV eşikleme, BT+PET ikili eşikleme veya tek tıkla otomatik BODY konturu üretir"],
  ["#rtExpRtsBtn","Yüklü ve çizili yapıları standart DICOM RTSTRUCT (.dcm) olarak indirir"],
+ ["#rtTpsHarmBtn","Varian Eclipse ve Elekta Monaco için sıkıştırılmamış 16-bit Explicit VR LE temiz DICOM dışa aktarımı (Enhanced açma, karışık yönelim ayırma, eksik/geçersiz etiket düzeltme)"],
  ["#tbRT","RT yapıları, doz ve DVH"],
  ["#rtDoseOv","Doz dağılımını BT üzerinde renkli gösterir"],
  ["#doseMode","Doz gösterimi: renkli, izodoz çizgileri ya da ikisi"],
@@ -3142,7 +3144,37 @@ if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Fantom & Görüntü Fizik QC (NEMA IEC · 2B NPS · CT SSDE)':'Phantom & Image Physics QC (NEMA IEC · 2D NPS · CT SSDE)',
   'Kısıt Şablonu':'Constraint Template','Şablonu uygula':'Apply template'
 });
-Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_NEWS[l]||V11_NEWS.en;});
+/* V.11.1 — Yenilikler listesi yalnız bu yeni sürümde (V.11.1) eklenenleri gösterir */
+const V11_1_NEWS={
+tr:[
+  "<b>Enhanced Multi-Frame DICOM &amp; Karışık Yönelim Ayırma</b>: <code>5200,9229</code> / <code>5200,9230</code> fonksiyonel gruplu Enhanced CT/MR/PET dosyaları otomatik olarak kare başına geometri (<code>IPP/IOP/PixelSpacing/Rescale</code>) ile klasik tek dilimlere açılır. Aynı seride karışık aksiyel/eğik yönelim (<code>IOP</code>) veya çoklu <code>StackID</code> varsa temiz alt serilere bölünür.",
+  "<b>TPS İçin Hazırla (Varian Eclipse &amp; Elekta Monaco)</b>: Sıkıştırılmış/örtük VR/Enhanced serileri sıkıştırılmamış <b>16-bit Explicit VR Little Endian</b> dilimlere dönüştürür; private etiketleri ve geçersiz <code>(0018,0015) BodyPartExamined</code> değerlerini (DICOM PS3.16 Ek L izin listesiyle) temizler, Monaco/Eclipse zorunlu MR Tip 1 ve BT eğim (=0°) etiketlerini doldurur, <code>SliceLocation</code>'ı yeniden hesaplar ve ilişkili <code>RTSTRUCT</code>'ı yeni UID'lere otomatik bağlar.",
+  "<b>Kurumsal Bilgisayarlar İçin Düşük RAM Dışa Aktarma &amp; Ön Denetim</b>: Seri bazlı TPS sorun rozetleri (Enhanced, sıkıştırılmış, düzensiz kesit, scout/doz raporu tek tıkla hariç tutma), 300 MB+ RAM uyarısı, <b>Her Seriyi Ayrı ZIP İndir</b> ve destekleyen tarayıcılarda sıfır RAM şişmeli <b>Doğrudan Klasöre Yaz</b> (<code>Hasta/Seri/slice_XXXX.dcm</code>) eklendi.",
+  "<b>Siemens EOF Otomatik Kurtarma</b>: Piksel dizisi son sınırlayıcısı (<code>FFFE,E0DD</code>) eksik veya son parçası kesilmiş Siemens DICOM dosyaları hata vermeden kurtarılıp okunur."
+],
+en:[
+  "<b>Enhanced Multi-Frame DICOM &amp; Mixed Orientation Splitting</b>: Enhanced CT/MR/PET files with <code>5200,9229</code> / <code>5200,9230</code> functional groups are automatically unpacked into classic per-slice geometry (<code>IPP/IOP/PixelSpacing/Rescale</code>). Mixed orientations (<code>IOP</code>) or multiple <code>StackID</code>s inside one series are split into clean sub-series.",
+  "<b>Prepare for TPS (Varian Eclipse &amp; Elekta Monaco)</b>: Converts compressed/implicit/Enhanced series into uncompressed <b>16-bit Explicit VR Little Endian</b> classic slices; strips private tags and sanitizes <code>(0018,0015) BodyPartExamined</code> against the DICOM PS3.16 Annex L allow-list; fills mandatory Monaco/Eclipse MR Type 1 &amp; zero-tilt CT tags; recalculates <code>SliceLocation</code>; and relinks associated <code>RTSTRUCT</code>s to the new UIDs.",
+  "<b>Low-RAM Export &amp; Pre-Scan for Hospital Workstations</b>: Per-series TPS issue badges (auto-unchecks localizers/scouts/dose reports), 300 MB+ RAM guard, <b>Download Separate ZIP per Series</b>, and zero-RAM streaming <b>Write Directly to Folder</b> (<code>Patient/Series/slice_XXXX.dcm</code>) on supported browsers.",
+  "<b>Siemens EOF Recovery</b>: Truncated DICOM files missing the pixel sequence end delimiter (<code>FFFE,E0DD</code>) are automatically recovered and read on the fly."
+]
+};
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'TPS İçin Hazırla (Eclipse / Monaco)':'Prepare for TPS (Eclipse / Monaco)',
+  'TPS İçin Hazırla':'Prepare for TPS',
+  'TPS İçin Hazırla (Varian Eclipse & Elekta Monaco)':'Prepare for TPS (Varian Eclipse & Elekta Monaco)',
+  'Scout / Raporları çıkar':'Exclude Scouts / Reports',
+  'Klasöre Yaz (0 RAM · Önerilen)':'Write to Folder (0 RAM · Recommended)',
+  'Her Seriyi Ayrı ZIP İndir (Düşük RAM)':'Separate ZIP per Series (Low RAM)',
+  'Seçilenleri Tek ZIP İndir':'Single ZIP Download',
+  'Private etiketleri & geçersiz (0018,0015)\'i temizle':'Strip private tags & sanitize (0018,0015)',
+  'Eksik Tip 1 / Monaco MR & BT (eğim=0) etiketlerini doldur':'Fill missing Type 1 / Monaco MR & CT (tilt=0) tags',
+  'Temiz UID üret (Study/Series/SOP/FoR)':'Generate clean UIDs (Study/Series/SOP/FoR)',
+  'İlişkili RTSTRUCT\'ı yeni UID\'lere bağla':'Relink associated RTSTRUCT to new UIDs',
+  'Hasta bilgilerini anonimleştir':'Anonymize patient info',
+  'TPS uyumlu görünüyor':'Looks TPS-ready'
+});
+Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_1_NEWS[l]||V11_1_NEWS.en;});
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Kullanım kılavuzu (bölüm bölüm, 17 dil; V.8.1). Yeni özellik eklenince TR ve EN ile birlikte diğer 15 dil de güncellenir. ---------- */
 const GUIDE_BTN={tr:'Kullanım kılavuzu',en:'User guide',de:'Benutzerhandbuch',ko:'사용 설명서',ja:'使用説明書',ru:'Руководство',es:'Guía de uso',fr:"Guide d'utilisation",pt:'Guia de utilização',it:"Guida all'uso",zh:'使用指南',ar:'دليل الاستخدام',fa:'راهنمای استفاده',az:'İstifadə təlimatı',uk:'Посібник користувача',pl:'Instrukcja obsługi',hi:'उपयोग मार्गदर्शिका'};
@@ -3475,10 +3507,10 @@ const US_TAGS=new Set([0x00280002,0x00280006,0x00280010,0x00280011,0x00280100,0x
 const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:0x00280006,nf:0x00280008,ps:0x00280030,bits:0x00280100,pr:0x00280103,
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
-/* örtük VR'de dizi olduğu bilinen etiketler (RT, PET ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
+/* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -3501,15 +3533,21 @@ function decodeVal(c,vr,p,len){
 }
 
 function readFragments(c,p,end){
-  const {dv,le}=c;const frags=[],bot=[];let first=true;
+  const {dv,le}=c;const frags=[],bot=[];let first=true,sawDelim=false;
   while(p+8<=end){
     const tag=((dv.getUint16(p,le)<<16)|dv.getUint16(p+2,le))>>>0,len=dv.getUint32(p+4,le);
     p+=8;
-    if(tag!==0xFFFEE000)break;
-    if(first){for(let i=0;i+4<=len&&p+i+4<=end;i+=4)bot.push(dv.getUint32(p+i,true));}
-    else frags.push({start:p,len:Math.min(len,end-p),item:p-8});
-    first=false;p+=len;
+    if(tag===0xFFFEE0DD){sawDelim=true;break;}
+    if(tag!==0xFFFEE000){c.eofRecovered=true;break;}
+    const avail=end-p;
+    if(len>avail){c.eofRecovered=true;}
+    const useLen=Math.min(len,avail);
+    if(first){for(let i=0;i+4<=useLen;i+=4)bot.push(dv.getUint32(p+i,true));}
+    else if(useLen>0)frags.push({start:p,len:useLen,item:p-8});
+    first=false;p+=useLen;
   }
+  /* Siemens EOF kurtarma: piksel dizisi FFFE,E0DD olmadan kesildiyse yine de okunur */
+  if(!sawDelim&&frags.length>0)c.eofRecovered=true;
   c.bot=bot;
   return {frags,pos:p};
 }
@@ -3551,7 +3589,8 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     }else{vr=US_TAGS.has(tag)?'US':(IMPL_VR[tag]||'UN');len=dv.getUint32(p+4,le);hdr=8;}
     const vs=p+hdr;
     if(tag===T.pix&&!nested){
-      if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;else c.pixel={start:vs,len:Math.min(len,end-vs)};
+      if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;
+      else{if(len>end-vs)c.eofRecovered=true;c.pixel={start:vs,len:Math.min(len,end-vs)};}
       return {pos:end};
     }
     if(len===0xFFFFFFFF){
@@ -3825,14 +3864,55 @@ async function parseDicom(buf){
         patient:str(0x00100010,'').replace(/\^+/g,' ').trim(),patId:str(0x00100020,'')},tags,mod:'RTIMAGE'};
     }
   }
-  const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010),ps=psTag||[1,1];
+  /* Enhanced Multi-Frame (5200,9229 Shared + 5200,9230 PerFrame Functional Groups) çıkarımı */
+  const shSeq=tags.get(0x52009229),pfSeq=tags.get(0x52009230);
+  const shIt=shSeq&&shSeq.items&&shSeq.items[0]?shSeq.items[0]:null;
+  const pfItems=pfSeq&&pfSeq.items?pfSeq.items:null;
+  const isEnh=!!(pfItems&&pfItems.length)||!!shIt||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.(2\.1|4\.1|130)$/.test(sop);
+  let perFrame=null;
+  if(isEnh){
+    const fgRaw=(fg,sTag,lTag)=>{const s=fg&&fg.get(sTag),it=s&&s.items&&s.items[0];return it&&it.get(lTag)||null;};
+    const fgGet=(pf,sTag,lTag)=>fgRaw(pf,sTag,lTag)||fgRaw(shIt,sTag,lTag);
+    const fgNums=(pf,sTag,lTag)=>{const e=fgGet(pf,sTag,lTag);if(!e||!e.v||!e.v.length)return null;const a=e.v.map(Number);return a.every(Number.isFinite)?a:null;};
+    const fgNum=(pf,sTag,lTag,d=null)=>{const a=fgNums(pf,sTag,lTag);return a&&a.length?a[0]:d;};
+    const fgStr=(pf,sTag,lTag,d='')=>{const e=fgGet(pf,sTag,lTag);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+    perFrame=[];
+    const nF=frames.length;
+    for(let fi=0;fi<nF;fi++){
+      const pf=pfItems&&pfItems[fi]?pfItems[fi]:null;
+      const fPs=fgNums(pf,0x00289110,0x00280030);
+      const fIpp=fgNums(pf,0x00209113,0x00200032);
+      const fIop=fgNums(pf,0x00209116,0x00200037);
+      const fThick=fgNum(pf,0x00289110,0x00180088,null)??fgNum(pf,0x00289110,0x00180050,null);
+      const fSlope=fgNum(pf,0x00289145,0x00281053,null);
+      const fIcpt=fgNum(pf,0x00289145,0x00281052,null);
+      const fWc=fgNum(pf,0x00289132,0x00281050,null);
+      const fWw=fgNum(pf,0x00289132,0x00281051,null);
+      const stackId=fgStr(pf,0x00209111,0x00209056,'');
+      const inStackPos=fgNum(pf,0x00209111,0x00209057,null);
+      const tempPos=fgNum(pf,0x00209111,0x00209128,null);
+      const bval=fgNum(pf,0x00189117,0x00189087,null);
+      const echo=fgNum(pf,0x00189114,0x00189082,null);
+      const fType=fgStr(pf,0x00189226,0x00089007,'')||fgStr(pf,0x00189227,0x00089007,'')||fgStr(pf,0x00209111,0x00089007,'');
+      perFrame.push({
+        ipp:fIpp&&fIpp.length>=3?fIpp.slice(0,3):null,
+        iop:fIop&&fIop.length>=6?fIop.slice(0,6):null,
+        ps:fPs&&fPs.length>=1?[fPs[0],fPs[1]??fPs[0]]:null,
+        thick:fThick,slope:fSlope,icpt:fIcpt,wc:fWc,ww:fWw,
+        stackId,inStackPos,tempPos,bval,echo,frameType:fType
+      });
+    }
+  }
+  const pf0=perFrame&&perFrame[0]?perFrame[0]:null;
+  const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010)||(pf0&&pf0.ps),ps=psTag||[1,1];
   const vec=(t,n)=>{const a=nums(t);return a&&a.length>=n?a:null;};
   /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
   const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
-  return {frames,info,tags,ts,slope:dgs||num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
-    thick:gthick||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
-    wc:num(T.wc,0,null),ww:num(T.ww,0,null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
+  return {frames,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
+    thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
+    wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
+    enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,
     refPlan:mod0==='RTDOSE'?(()=>{const e=tags.get(0x300C0002),it=e&&e.items&&e.items[0],u=it&&it.get(0x00081155);return u&&u.v?String(u.v[0]):'';})():''};
 }
 
@@ -9933,15 +10013,70 @@ async function readFileBuf(f){
 /* aynı seride aynı konumda birden fazla kesit varsa (difüzyon b değerleri, dinamik zaman noktaları, ekolar, Dixon türleri)
    seri, tekrarı gideren ilk etikete göre alt serilere ayrılır */
 const SPLIT_KEYS=[
-  ['b',e=>{const t=e.m.tags;for(const k of [0x00189087,0x0019100C,0x00431039]){const x=t&&t.get(k);if(x&&x.v&&x.v.length)return String(parseFloat(x.v[0]));}return '';},v=>'b='+v],
-  ['t',e=>{const x=e.m.tags&&e.m.tags.get(0x00200100);return x&&x.v?String(x.v[0]):'';},v=>'t'+v],
+  ['stack',e=>e.m.stackId!=null&&e.m.stackId!==''?String(e.m.stackId):'',v=>'Stack '+v],
+  ['b',e=>{if(e.m.bval!=null)return String(e.m.bval);const t=e.m.tags;for(const k of [0x00189087,0x0019100C,0x00431039]){const x=t&&t.get(k);if(x&&x.v&&x.v.length)return String(parseFloat(x.v[0]));}return '';},v=>'b='+v],
+  ['t',e=>{if(e.m.tempPos!=null)return String(e.m.tempPos);const x=e.m.tags&&e.m.tags.get(0x00200100);return x&&x.v?String(x.v[0]):'';},v=>'t'+v],
   ['acq',e=>{const x=e.m.tags&&e.m.tags.get(0x00200012);return x&&x.v?String(x.v[0]):'';},v=>'#'+v],
   ['echo',e=>{const x=e.m.tags&&e.m.tags.get(0x00180086);return x&&x.v?String(x.v[0]):'';},v=>'E'+v],
-  ['te',e=>{const x=e.m.tags&&e.m.tags.get(0x00180081);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TE '+v],
-  ['type',e=>{const x=e.m.tags&&e.m.tags.get(0x00080008);return x&&x.v?x.v.slice(2).join('\\'):'';},v=>v],
+  ['te',e=>{if(e.m.echo!=null)return String(e.m.echo);const x=e.m.tags&&e.m.tags.get(0x00180081);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TE '+v],
+  ['type',e=>{if(e.m.frameType)return e.m.frameType;const x=e.m.tags&&e.m.tags.get(0x00080008);return x&&x.v?x.v.slice(2).join('\\'):'';},v=>v],
   ['tt',e=>{const x=e.m.tags&&e.m.tags.get(0x00181060);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TT '+v],
   ['ti',e=>{const x=e.m.tags&&e.m.tags.get(0x00180082);return x&&x.v?String(parseFloat(x.v[0])):'';},v=>'TI '+v]];
+function orientTag(iop){
+  if(!iop||iop.length<6)return '';
+  const r=iop.slice(0,3),c=iop.slice(3,6),n=[r[1]*c[2]-r[2]*c[1],r[2]*c[0]-r[0]*c[2],r[0]*c[1]-r[1]*c[0]];
+  const ax=Math.abs(n[0]),ay=Math.abs(n[1]),az=Math.abs(n[2]);
+  if(az>0.92)return 'Ax';if(ay>0.92)return 'Cor';if(ax>0.92)return 'Sag';
+  return 'Obl';
+}
 function splitDupSeries(groups){
+  /* 1) Geometrik olarak karışık yönelimli (IOP > ~1.1° farklı) veya çoklu StackID'li serileri ayır */
+  for(const [key,es] of [...groups.entries()]){
+    if(es.length<2)continue;
+    const clusters=[];
+    for(const e of es){
+      const iop=e.m.iop;
+      let hit=null;
+      if(iop&&iop.length>=6){
+        for(const cl of clusters){
+          if(!cl.iop)continue;
+          const d1=iop[0]*cl.iop[0]+iop[1]*cl.iop[1]+iop[2]*cl.iop[2];
+          const d2=iop[3]*cl.iop[3]+iop[4]*cl.iop[4]+iop[5]*cl.iop[5];
+          if(d1>=0.9998&&d2>=0.9998){hit=cl;break;}
+        }
+        if(!hit){hit={iop,es:[]};clusters.push(hit);}
+      }else{
+        hit=clusters.find(cl=>!cl.iop);
+        if(!hit){hit={iop:null,es:[]};clusters.push(hit);}
+      }
+      hit.es.push(e);
+    }
+    if(clusters.length>1){
+      groups.delete(key);
+      clusters.sort((a,b)=>b.es.length-a.es.length);
+      clusters.forEach((cl,i)=>{
+        const g=cl.es;
+        g.subLabel=`${orientTag(cl.iop)||'Yön'} #${i+1}`;
+        g.subOrder=i+1;g.mixedOrient=true;
+        groups.set(key+'|ori='+i,g);
+      });
+    }
+  }
+  /* 2) Aynı seride farklı StackID'ler varsa ayır */
+  for(const [key,es] of [...groups.entries()]){
+    const by=new Map();
+    for(const e of es){const v=e.m.stackId!=null&&e.m.stackId!==''?String(e.m.stackId):'';if(!by.has(v))by.set(v,[]);by.get(v).push(e);}
+    if(by.size>1&&!(by.size===2&&by.has('')&&by.get('').length===es.length)){
+      groups.delete(key);
+      let idx=0;
+      for(const [v,g] of by.entries()){
+        idx++;g.subLabel=(es.subLabel?es.subLabel+' · ':'')+(v?'Stack '+v:'Stack ?');
+        g.subOrder=(es.subOrder||0)*10+idx;if(es.mixedOrient)g.mixedOrient=true;
+        groups.set(key+'|stk='+v,g);
+      }
+    }
+  }
+  /* 3) Aynı konumda yinelenen kesitleri (b değeri, zaman fazı, eko, Dixon) ayır */
   const posKey=e=>e.m.ipp?e.m.ipp.map(x=>Math.round(x*100)).join(',')+'|'+(e.m.frames&&e.m.frames.length>1?e.fi:0):null;
   const dups=es=>{const seen=new Set();let d=0;for(const e of es){const k=posKey(e);if(k==null)return 0;if(seen.has(k))d++;else seen.add(k);}return d;};
   for(const [key,es] of [...groups.entries()]){
@@ -9957,7 +10092,7 @@ function splitDupSeries(groups){
     if(!best)continue;
     groups.delete(key);
     const vals=[...best.by.keys()].sort((a,b)=>{const x=parseFloat(a),y=parseFloat(b);return isFinite(x)&&isFinite(y)?x-y:String(a).localeCompare(String(b));});
-    vals.forEach((v,i)=>{const g=best.by.get(v);g.subLabel=v===''?'?':best.lab(v);g.subOrder=i+1;groups.set(key+'|'+best.id+'='+v,g);});
+    vals.forEach((v,i)=>{const g=best.by.get(v);const lb=v===''?'?':best.lab(v);g.subLabel=es.subLabel?es.subLabel+' · '+lb:lb;g.subOrder=(es.subOrder||0)*100+i+1;if(es.mixedOrient)g.mixedOrient=true;groups.set(key+'|'+best.id+'='+v,g);});
   }
 }
 const SKIP_EXT=/\.(exe|dll|msi|bat|cmd|sh|app|dmg|jpg|jpeg|png|gif|bmp|ico|webp|svg|pdf|htm|html|css|js|xml|txt|rtf|doc|docx|xls|xlsx|ppt|pptx|inf|ini|lnk|url|jar|class|mp4|avi|mov|wmv|mp3|wav|ttf|otf|woff2?|log|md|json|cfg|so|dylib)$/i;
@@ -10113,6 +10248,38 @@ async function loadFiles(list,opts){
     if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
     if(m.portal){if(typeof portalAdd==='function'&&portalAdd(m.portal))nport++;ok++;return;}
     if(liteApplied)lite++;
+    /* Enhanced Multi-Frame: kare başına geometri/ölçek/pencerelemeyi klasik tek-kareli dilim kayıtlarına aç */
+    if(m.enhanced&&m.perFrame&&m.frames.length>=1&&m.mod!=='RTDOSE'){
+      const baseInfo=Object.assign({},m.info,{nf:1});
+      m.frames.forEach((d,fi)=>{
+        const pf=m.perFrame[fi]||{};
+        const ft=new Map(m.tags);
+        ft.delete(0x52009229);ft.delete(0x52009230);ft.delete(0x00280008);
+        if(pf.ipp)ft.set(0x00200032,{vr:'DS',v:pf.ipp.map(String)});
+        if(pf.iop)ft.set(0x00200037,{vr:'DS',v:pf.iop.map(String)});
+        if(pf.ps)ft.set(0x00280030,{vr:'DS',v:pf.ps.map(String)});
+        if(pf.thick!=null)ft.set(0x00180050,{vr:'DS',v:[String(pf.thick)]});
+        if(pf.slope!=null)ft.set(0x00281053,{vr:'DS',v:[String(pf.slope)]});
+        if(pf.icpt!=null)ft.set(0x00281052,{vr:'DS',v:[String(pf.icpt)]});
+        if(pf.wc!=null)ft.set(0x00281050,{vr:'DS',v:[String(pf.wc)]});
+        if(pf.ww!=null)ft.set(0x00281051,{vr:'DS',v:[String(pf.ww)]});
+        if(pf.bval!=null)ft.set(0x00189087,{vr:'FD',v:[pf.bval]});
+        if(pf.echo!=null)ft.set(0x00180081,{vr:'DS',v:[String(pf.echo)]});
+        ft.set(0x00200013,{vr:'IS',v:[String(pf.inStackPos!=null?pf.inStackPos:fi+1)]});
+        const fm=Object.assign({},m,{
+          frames:[d],info:baseInfo,tags:ft,
+          ipp:pf.ipp||m.ipp,iop:pf.iop||m.iop,ps:pf.ps||m.ps,psKnown:!!(pf.ps||m.psKnown),
+          thick:pf.thick!=null?pf.thick:m.thick,
+          slope:pf.slope!=null?pf.slope:m.slope,icpt:pf.icpt!=null?pf.icpt:m.icpt,
+          wc:pf.wc!=null?pf.wc:m.wc,ww:pf.ww!=null?pf.ww:m.ww,
+          inst:pf.inStackPos!=null?pf.inStackPos:fi+1,
+          stackId:pf.stackId||'',tempPos:pf.tempPos,bval:pf.bval,echo:pf.echo,frameType:pf.frameType||'',
+          fromEnhanced:true,perFrame:null
+        });
+        all.push({data:d,m:fm,fi:0});
+      });
+      ok++;return;
+    }
     m.frames.forEach((d,fi)=>all.push({data:d,m,fi}));ok++;
   };
   const one=async i=>{
@@ -10181,7 +10348,10 @@ async function loadFiles(list,opts){
   /* RTDOSE: bağlı olduğu planın adı seri adına eklenir (hepsi 'Eclipse Doses' olabilir) */
   const planOf=m=>m.refPlan?S.rt.plans.find(p=>p.sop===m.refPlan):null;
   const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m,pl=m.mod==='RTDOSE'?planOf(m):null,lab=(es.subLabel?' · '+es.subLabel:'')+(pl?' · '+pl.label:'');
-    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||''};})
+    const fromEnhanced=es.some(e=>e.m.fromEnhanced||e.m.enhanced);
+    const eofRecovered=es.some(e=>e.m.eofRecovered);
+    const srcTS=m.ts||'';
+    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||'',srcTS,fromEnhanced,mixedOrient:!!es.mixedOrient,eofRecovered};})
     .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||(a.key.split('|')[0]===b.key.split('|')[0]?a.sub-b.sub:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
   const old=S.series.filter(s=>!s.sample),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
@@ -11083,7 +11253,7 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';S._jumpMark=null;
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
@@ -13064,9 +13234,9 @@ async function exportAnon(onlyBlob){
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close();});
-  const act={cprof:()=>colorProfWin(),hp:()=>hpWin(),gif:()=>exportGifWin(),plancmp:()=>planCmpWin(),lmreg:()=>landmarkRegWin(),thresh:()=>threshSegWin(),roiops:()=>roiOpsWin(),rtsexp:()=>exportRTStruct(),bev:()=>bevWin(),percist:()=>percistWin(),dynpet:()=>dynPetWin(),sirt:()=>sirtWin(),imgqc:()=>imgQcWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
+  const act={cprof:()=>colorProfWin(),hp:()=>hpWin(),gif:()=>exportGifWin(),plancmp:()=>planCmpWin(),lmreg:()=>landmarkRegWin(),thresh:()=>threshSegWin(),roiops:()=>roiOpsWin(),rtsexp:()=>exportRTStruct(),tpsharm:()=>tpsHarmWin(),bev:()=>bevWin(),percist:()=>percistWin(),dynpet:()=>dynPetWin(),sirt:()=>sirtWin(),imgqc:()=>imgQcWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
-  const rtBtns={rtPlanCmpBtn:()=>planCmpWin(),rtBevBtn:()=>bevWin(),rtRoiOpsBtn:()=>roiOpsWin(),rtThreshBtn:()=>threshSegWin(),rtExpRtsBtn:()=>exportRTStruct()};
+  const rtBtns={rtPlanCmpBtn:()=>planCmpWin(),rtBevBtn:()=>bevWin(),rtRoiOpsBtn:()=>roiOpsWin(),rtThreshBtn:()=>threshSegWin(),rtExpRtsBtn:()=>exportRTStruct(),rtTpsHarmBtn:()=>tpsHarmWin()};
   Object.keys(rtBtns).forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>{try{const r=rtBtns[id]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}};});
 })();
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
@@ -17633,6 +17803,556 @@ function imgQcWin(){
     }
   };
   w._redraw=draw;draw();w.hidden=false;
+}
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
+/* ===== V.11.1 Modül: TPS Harmonizer (Varian Eclipse & Elekta Monaco İçin DICOM Hazırlama) ===== */
+
+/* --- 1) DICOM PS3.16 Ek L (BodyPartExamined 0018,0015) izin listesi + normalize edici --- */
+const BODY_PART_ANNEX_L=new Set((
+  'ABDOMEN ABDOMENPELVIS ADRENAL ANKLE AORTA ARM AXILLA BACK BLADDER BRAIN BREAST BRONCHUS BUTTOCK '+
+  'CALCANEUS CALF CAROTID CEREBELLUM CEREBRUM CERVIX CHEEK CHEST CHESTABDOMEN CHESTABDPELVIS CIRCLEOFWILLIS '+
+  'CLAVICLE COCCYX COLON CORNEA CORONARYARTERY CSPINE CTCSPINE CTLSPINE CTTSPINE '+
+  'EAR ELBOW ESOPHAGUS EXTREMITY EYE EYELID FACE FEMUR FIBULA FINGER FOOT GALLBLADDER '+
+  'HAND HEAD HEADNECK HEART HIP HUMERUS IAC ILIUM JAW JEJUNUM KIDNEY KNEE '+
+  'LARYNX LEG LIVER LSPINE LUNG MANDIBLE MAXILLA MEDIASTINUM MOUTH NECK NECKCHEST NECKCHESTABDOMEN NECKCHESTABDPELV NOSE '+
+  'ORBIT OVARY PANCREAS PAROTID PATELLA PELVIS PENIS PHARYNX PROSTATE PULMONARYARTERY RADIUS RECTUM RIB '+
+  'SACRUM SCALP SCAPULA SCLERA SCROTUM SHOULDER SINUS SKULL SPINE SPLEEN SSPINE STERNUM STOMACH SUBMANDIBULAR '+
+  'TESTIS THIGH THORAX THUMB THYMUS THYROID TIBIA TMJ TOE TONGUE TRACHEA TSPINE '+
+  'ULNA URETER URETHRA UTERUS VAGINA VULVA WHOLEBODY WRIST ZYGOMA '+
+  'ACJOINT ANTERIORCHEST AORTICARCH APPENDIX ASCENDINGCOLON BASALGANGLIA BILIARYTRACT BONE BRACHIALPLEXUS '+
+  'CAROTIDARTERY CARPAL CEPHALIC CERVICALSPINE CERVICOTHORACIC CHESTWALL CHOROIDPLEXUS CLAVICULAR COCHLEA '+
+  'DESCENDINGCOLON DIAPHRAGM DUODENUM ENDOMETRIUM EPIGLOTTIS ETHMOIDSINUS EXTERNALAUDITORY '+
+  'FACIALBONES FALLOPIANTUBE FEMORALHEAD FEMORALNECK FOREARM FRONTALLOBE FRONTALSINUS '+
+  'GASTROINTESTINAL GENITOURINARY GLOTTIS GREATVESSELS HANDWRIST HEPATIC HILAR HYPOPHARYNX '+
+  'ILIACARTERY ILIACBONE ILEUM INFERIORVENACAVA INGUINAL INNERAIRWAY INTERNALCAROTID INTERVERTEBRALDISC INTRACRANIAL ISCHIUM '+
+  'JOINT KIDNEYS KNEEJOINT LABIA LACRIMALGLAND LARGEBOWEL LATERALVENTRICLE LEFTATRIUM LEFTVENTRICLE LENS LIGAMENT '+
+  'LOWEREXTREMITY LOWERLEG LOWERLIMB LUMBARSPINE LUMBOSACRAL LUNGBASE LUNGAPEX LYMPHNODE '+
+  'MALLEOLUS MASTOID MAXILLARYSINUS MENISCUS MESENTERY METACARPAL METATARSAL MIDBRAIN MIDDLEEAR MITRALVALVE MUSCLE MYOCARDIUM '+
+  'NASALCAVITY NASOPHARYNX NECKSOFTISSUE NERVE OCCIPITALLOBE OMENTUM OPTICCHIASM OPTICNERVE ORALCAVITY OROPHARYNX OSSEOUS '+
+  'PALATE PARANASALSINUS PARATHYROID PARIETALLOBE PELVICFLOOR PELVISLOWEREXT PERICARDIUM PERINEUM PERITONEUM PETROUSBONE '+
+  'PHALANX PINEALGLAND PITUITARY PLEURA PONS POPLITEAL PORTALVEIN POSTERIORFOSSA PUBICSYMPHYSIS PULMONARYVEIN '+
+  'RENALARTERY RENALPELVIS RETROPERITONEUM RIGHTATRIUM RIGHTVENTRICLE ROTATORCUFF '+
+  'SACROILIACJOINT SALIVARYGLAND SELLA SEMINALVESICLE SEPTUM SIGMOIDCOLON SMALLBOWEL SOFTISSUE SPHENOIDSINUS SPINALCANAL SPINALCORD '+
+  'STERNOCLAVICULAR SUBCLAVIAN SUBCUTANEOUS SUPERIORVENACAVA SUPRAGLOTTIS SUPRARENAL SYNOVIUM '+
+  'TALUS TARSAL TEMPORALBONE TEMPORALLOBE TENDON THALAMUS THORACICAORTA THORACICINLET THORACICSPINE THORACOABDOMINAL THORACOLUMBAR '+
+  'TIBIAFIBULA TONSIL TRANSVERSECOLON TRICUSPIDVALVE UPPERARM UPPEREXTREMITY UPPERLIMB UTERINECERVIX VENA_CAVA VERTEBRA VOCALCORD'
+).split(/\s+/));
+
+const BODY_PART_ALIASES={
+  'CSPINE':'CSPINE','C-SPINE':'CSPINE','CERVICAL':'CSPINE','CERVICALSPINE':'CSPINE','BOYUN':'NECK',
+  'TSPINE':'TSPINE','T-SPINE':'TSPINE','THORACIC':'TSPINE','THORACICSPINE':'TSPINE','TORAKS':'CHEST','THORAX':'CHEST','GOGUS':'CHEST',
+  'LSPINE':'LSPINE','L-SPINE':'LSPINE','LUMBAR':'LSPINE','LUMBARSPINE':'LSPINE','LUMBOSACRAL':'LSPINE',
+  'SSPINE':'SSPINE','S-SPINE':'SSPINE','SACRAL':'SACRUM',
+  'HEADANDNECK':'HEADNECK','HEAD-NECK':'HEADNECK','HN':'HEADNECK','BASBOYUN':'HEADNECK',
+  'ABDOMENANDPELVIS':'ABDOMENPELVIS','ABDPELVIS':'ABDOMENPELVIS','ABDOMEN-PELVIS':'ABDOMENPELVIS','BATIN':'ABDOMEN',
+  'CHESTABDOMENPELVIS':'CHESTABDPELVIS','CAP':'CHESTABDPELVIS','TAP':'CHESTABDPELVIS',
+  'BRAIN':'BRAIN','BEYIN':'BRAIN','CRANIUM':'SKULL','KRANYUM':'SKULL','PELVIS':'PELVIS','PROSTAT':'PROSTATE',
+  'MEME':'BREAST','AKCIGER':'LUNG','KARACIGER':'LIVER','OMURGA':'SPINE','TUMVUCUT':'WHOLEBODY','WB':'WHOLEBODY'
+};
+
+function normalizeBodyPart(raw){
+  if(raw==null)return {valid:true,norm:'',changed:false};
+  const orig=String(raw).trim();
+  if(!orig)return {valid:true,norm:'',changed:false};
+  const ascii=orig.replace(/[İIı]/g,'I').replace(/[Şş]/g,'S').replace(/[Ğğ]/g,'G').replace(/[Üü]/g,'U').replace(/[Öö]/g,'O').replace(/[Çç]/g,'C').toUpperCase();
+  const compact=ascii.replace(/[^A-Z0-9]+/g,'');
+  const mapped=BODY_PART_ALIASES[compact]||BODY_PART_ALIASES[ascii.replace(/\s+/g,'')]||compact;
+  if(BODY_PART_ANNEX_L.has(mapped))return {valid:true,norm:mapped,changed:mapped!==orig};
+  return {valid:false,norm:'',changed:true};
+}
+
+/* --- 2) TPS Uyumluluk Ön Denetimi (Pre-Scan) --- */
+function auditSeriesForTPS(s){
+  const issues=[];
+  let nx=0,ny=0,nz=s.n||0,t0=null,uniform=true,color=!!s.color;
+  if(s.vol){
+    nx=s.vol.nx;ny=s.vol.ny;nz=s.vol.nz;t0=s.vol.sliceTags&&s.vol.sliceTags[0];uniform=s.vol.uniform!==false;color=!!s.vol.color;
+  }else if(s.entries&&s.entries.length){
+    const m0=s.entries[0].m;nx=m0.info.cols;ny=m0.info.rows;nz=s.entries.length;t0=m0.tags;color=!!m0.info.color;
+  }
+  const gv=tag=>{const e=t0&&t0.get(tag);return e&&e.v&&e.v.length?e.v.join('\\').trim():'';};
+  const ts=s.srcTS||gv(0x00020010)||'';
+  const compressed=!!(ts&&ts!=='1.2.840.10008.1.2'&&ts!=='1.2.840.10008.1.2.1'&&ts!=='1.2.840.10008.1.2.2');
+  const implicit=ts==='1.2.840.10008.1.2';
+  const bpRaw=gv(0x00180015),bp=normalizeBodyPart(bpRaw);
+  const patName=gv(0x00100010),patId=gv(0x00100020);
+  const imgType=gv(0x00080008).toUpperCase(),desc=(s.desc||gv(0x0008103E)||'').toUpperCase();
+  const isScout=/LOCALIZER|SCOUT|TOPOGRAM|SURVIEW|DOSE\s*REPORT|PROTOCOL|SCREEN\s*SAVE|SECONDARY/.test(imgType+' '+desc)||s.mod==='SR'||s.mod==='SC'||(nz<=3&&isAnat(s.mod));
+  let hasPrivate=false;
+  if(t0){for(const tag of t0.keys()){if(((tag>>>16)&1)===1){hasPrivate=true;break;}}}
+  const tilt=parseFloat(gv(0x00181120));
+  const hasTilt=s.mod==='CT'&&Number.isFinite(tilt)&&Math.abs(tilt)>0.01;
+  const missMR=s.mod==='MR'&&(!gv(0x00180020)||!gv(0x00180021)||!gv(0x00180023));
+
+  if(s.fromEnhanced)issues.push({k:'enh',lvl:'warn',txt:'Enhanced Multi-Frame → tek dilime bölündü'});
+  if(compressed)issues.push({k:'comp',lvl:'warn',txt:`Sıkıştırılmış (${TSNAME[ts]||ts}) → açılacak`});
+  else if(implicit)issues.push({k:'impl',lvl:'info',txt:'Örtük VR → Explicit VR LE'});
+  if(s.mixedOrient)issues.push({k:'ori',lvl:'warn',txt:'Karışık yönelim → alt seriye ayrıldı'});
+  if(!uniform&&nz>2)issues.push({k:'unif',lvl:'warn',txt:'Düzensiz kesit aralığı'});
+  if(bpRaw&&!bp.valid)issues.push({k:'bp',lvl:'warn',txt:`Geçersiz (0018,0015): "${bpRaw}" → kaldırılacak`});
+  else if(bpRaw&&bp.changed)issues.push({k:'bp',lvl:'info',txt:`(0018,0015): "${bpRaw}" → ${bp.norm}`});
+  if(!patName||!patId)issues.push({k:'pat',lvl:'warn',txt:'Boş Hasta Adı/ID'});
+  if(hasTilt)issues.push({k:'tilt',lvl:'warn',txt:`BT Gantri eğimi (${tilt}°) → 0°`});
+  if(missMR)issues.push({k:'mr',lvl:'info',txt:'Eksik MR Tip 1 (Monaco) → doldurulacak'});
+  if(hasPrivate)issues.push({k:'priv',lvl:'info',txt:'Private etiketler temizlenecek'});
+  if(s.eofRecovered)issues.push({k:'eof',lvl:'warn',txt:'Siemens EOF kurtarıldı'});
+  if(isScout)issues.push({k:'scout',lvl:'mute',txt:'Lokalizer / Scout / Rapor'});
+
+  const estMB=(nx*ny*nz*(color?3:2)+nz*4096)/(1024*1024);
+  return {nx,ny,nz,estMB,issues,isScout,patName,patId,bp,ts,compressed,hasPrivate};
+}
+
+/* --- 3) TPS Uyumlu Sıkıştırılmamış 16-bit Explicit VR Little Endian Dilim Yazıcı --- */
+const TPS_COPY_TAGS=[
+  [0x00080008,'CS'],[0x00080020,'DA'],[0x00080021,'DA'],[0x00080022,'DA'],[0x00080023,'DA'],
+  [0x00080030,'TM'],[0x00080031,'TM'],[0x00080032,'TM'],[0x00080033,'TM'],
+  [0x00080050,'SH'],[0x00080060,'CS'],[0x00080070,'LO'],[0x00080080,'LO'],[0x00080090,'PN'],
+  [0x00081030,'LO'],[0x00081090,'LO'],
+  [0x00100030,'DA'],[0x00100040,'CS'],[0x00101010,'AS'],[0x00101020,'DS'],[0x00101030,'DS'],
+  [0x00180020,'CS'],[0x00180021,'CS'],[0x00180022,'CS'],[0x00180023,'CS'],
+  [0x00180050,'DS'],[0x00180060,'DS'],[0x00180080,'DS'],[0x00180081,'DS'],[0x00180082,'DS'],
+  [0x00180086,'IS'],[0x00180087,'DS'],[0x00180088,'DS'],[0x00180091,'IS'],
+  [0x00181130,'DS'],[0x00181150,'IS'],[0x00181151,'IS'],[0x00181152,'IS'],[0x00181242,'IS'],
+  [0x00185100,'CS'],[0x00200010,'SH'],[0x00200011,'IS'],[0x00200012,'IS'],[0x00200100,'IS'],
+  [0x00281050,'DS'],[0x00281051,'DS'],[0x00281054,'LO'],
+  [0x00541001,'CS'],[0x00541002,'CS'],[0x00541102,'CS'],[0x00541300,'DS']
+];
+
+function tpsDicomSlice(s,vol,k,opts,uids){
+  const t=vol.sliceTags[k]||vol.sliceTags[0],nxy=vol.nx*vol.ny,el=[];
+  const seen=new Set();
+  const put=(tag,bytes)=>{if(!seen.has(tag)){seen.add(tag);el.push({tag,b:bytes});}};
+  const putStr=(tag,vr,val)=>{if(val!==undefined&&val!==null)put(tag,dStr(tag,vr,String(val)));};
+  const putNum=(tag,vr,arr)=>put(tag,dNum(tag,vr,arr));
+  const gv=tag=>{const v=tval(t,tag);return v&&v.join('').trim()!==''?v.join('\\').trim():'';};
+
+  const mod=vol.mod||s.mod||'OT';
+  const sopClass=SOP_BY_MOD[mod]||'1.2.840.10008.5.1.4.1.1.7';
+  const sopUid=opts.cleanUids?uidNew():(gv(0x00080018)||uidNew());
+  const mapUid=(tag,fb)=>{
+    const orig=gv(tag)||fb;
+    if(!opts.cleanUids)return orig;
+    if(!uids.has(orig))uids.set(orig,uidNew());
+    return uids.get(orig);
+  };
+  const studyUid=mapUid(0x0020000D,'st_'+opts.seed);
+  const serKey=(gv(0x0020000E)||'ser')+'|'+s.key;
+  if(opts.cleanUids&&!uids.has(serKey))uids.set(serKey,uidNew());
+  const seriesUid=opts.cleanUids?uids.get(serKey):(gv(0x0020000E)||uidNew());
+  const forUid=mapUid(0x00200052,'for_'+opts.seed);
+
+  /* Karakter kümesi: UTF-8 (ISO_IR 192) */
+  putStr(0x00080005,'CS','ISO_IR 192');
+  putStr(0x00080016,'UI',sopClass);
+  putStr(0x00080018,'UI',sopUid);
+  putStr(0x00080060,'CS',mod);
+
+  /* Standart etiketleri kopyala (private + Enhanced kapsayıcılar otomatik dışlanır) */
+  const skipInAnon=new Set([0x00080050,0x00080080,0x00080090,0x00100030]);
+  TPS_COPY_TAGS.forEach(([tag,vr])=>{
+    if(seen.has(tag))return;
+    if(opts.anon&&skipInAnon.has(tag))return;
+    const v=gv(tag);
+    if(v!=='')putStr(tag,vr,v);
+  });
+
+  /* Seri açıklaması */
+  const desc=(s.desc||gv(0x0008103E)||'TPS_Series').slice(0,64);
+  putStr(0x0008103E,'LO',desc);
+
+  /* (0018,0015) BodyPartExamined doğrulama & temizleme */
+  const bpRaw=gv(0x00180015);
+  if(bpRaw){
+    if(opts.cleanTags){const r=normalizeBodyPart(bpRaw);if(r.valid&&r.norm)putStr(0x00180015,'CS',r.norm);}
+    else putStr(0x00180015,'CS',bpRaw);
+  }
+
+  /* Hasta kimliği: koru, boşsa doldur veya anonimleştir */
+  if(opts.anon){
+    putStr(0x00100010,'PN','ANONIM');
+    putStr(0x00100020,'LO',opts.anonPid);
+    putStr(0x00100030,'DA','');
+    putStr(0x00120062,'CS','YES');
+    putStr(0x00120063,'LO','DICOM GORUNTULEYICI TPS Harmonizer');
+  }else{
+    const pn=gv(0x00100010)||opts.fixPatName||'PATIENT^TPS';
+    const pid=gv(0x00100020)||opts.fixPatId||('TPS'+opts.seed.slice(-6));
+    putStr(0x00100010,'PN',pn);
+    putStr(0x00100020,'LO',pid);
+  }
+  if(vol.suvKg&&!seen.has(0x00101030))putStr(0x00101030,'DS',DS(vol.suvKg));
+
+  /* Zorunlu Tip 1 / Varian Eclipse & Elekta Monaco etiket doldurma */
+  if(opts.fillReq){
+    const now=new Date(),da=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+    const tm=`${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`;
+    if(!seen.has(0x00080008))putStr(0x00080008,'CS','ORIGINAL\\PRIMARY\\AXIAL');
+    if(!seen.has(0x00080020))putStr(0x00080020,'DA',da);
+    if(!seen.has(0x00080030))putStr(0x00080030,'TM',tm);
+    if(!seen.has(0x00100040))putStr(0x00100040,'CS','O');
+    if(!seen.has(0x00185100))putStr(0x00185100,'CS','HFS');
+    if(!seen.has(0x00200011))putStr(0x00200011,'IS',String(s.snum||1));
+    if(mod==='CT'){
+      putStr(0x00181120,'DS','0'); /* GantryDetectorTilt = 0 (Monaco/Eclipse) */
+      if(!seen.has(0x00180060))putStr(0x00180060,'DS','120');
+      if(!seen.has(0x00281054))putStr(0x00281054,'LO','HU');
+    }else if(mod==='MR'){
+      if(!seen.has(0x00180020))putStr(0x00180020,'CS','GR');
+      if(!seen.has(0x00180021))putStr(0x00180021,'CS','NONE');
+      if(!seen.has(0x00180022))putStr(0x00180022,'CS','OTHER');
+      if(!seen.has(0x00180023))putStr(0x00180023,'CS','2D');
+      if(!seen.has(0x00180080))putStr(0x00180080,'DS','500');
+      if(!seen.has(0x00180081))putStr(0x00180081,'DS','10');
+      if(!seen.has(0x00180087))putStr(0x00180087,'DS','1.5');
+      if(!seen.has(0x00180091))putStr(0x00180091,'IS','1');
+    }
+  }
+
+  /* Geometri, SliceLocation, kalınlık & UID'ler */
+  putStr(0x0020000D,'UI',studyUid);
+  putStr(0x0020000E,'UI',seriesUid);
+  putStr(0x00200013,'IS',String(k+1));
+  if(!seen.has(0x00180050))putStr(0x00180050,'DS',DS(vol.sz));
+  if(!seen.has(0x00180088))putStr(0x00180088,'DS',DS(vol.sz));
+
+  const G=vol.geom,distinct=k===0||vol.sliceTags[k]!==vol.sliceTags[k-1];
+  const ipp=distinct&&tval(t,0x00200032)?tval(t,0x00200032).map(Number):[0,1,2].map(a=>G.O[a]+G.n[a]*vol.sz*k);
+  const slLoc=ipp[0]*G.n[0]+ipp[1]*G.n[1]+ipp[2]*G.n[2];
+  if(G.hasPos){
+    putStr(0x00200032,'DS',DSa(ipp));
+    putStr(0x00200037,'DS',DSa([...G.r,...G.c]));
+    putStr(0x00200052,'UI',forUid);
+    putStr(0x00201041,'DS',DS(slLoc));
+  }
+  {const bv=tval(t,0x00189087)||tval(t,0x0019100C);if(bv&&isFinite(parseFloat(bv[0])))putNum(0x00189087,'FD',[parseFloat(bv[0])]);}
+
+  /* PET radyofarmasötik dizisi (SUV için korunur) */
+  const rp=t&&t.get(0x00540016);
+  if(rp&&rp.items&&rp.items.length){
+    const it=rp.items[0],parts=[];
+    RP_TAGS.forEach(([tag,vr])=>{const e=it.get&&it.get(tag);if(e&&e.v&&e.v.length)parts.push(dStr(tag,vr,e.v.join('\\')));});
+    if(parts.length)put(0x00540016,dSeq(0x00540016,[parts]));
+  }
+
+  /* Piksel verisi: TPS için sıkıştırılmamış 16-bit (gri) zorlanır */
+  const data=vol.data,col=vol.color,st=col?3:1,sub=data.subarray(k*nxy*st,(k+1)*nxy*st);
+  let pxBytes,isSigned=false,bits=16;
+  if(col){
+    bits=8;
+    pxBytes=new Uint8Array(sub.buffer.slice(sub.byteOffset,sub.byteOffset+sub.byteLength));
+  }else if(sub instanceof Uint8Array){
+    /* 8-bit gri -> 16-bit'e yükselt (TPS 16-bit uyumluluğu) */
+    const u16=new Uint16Array(nxy);for(let i=0;i<nxy;i++)u16[i]=sub[i];
+    pxBytes=new Uint8Array(u16.buffer);
+  }else{
+    isSigned=sub instanceof Int16Array;
+    pxBytes=new Uint8Array(sub.buffer.slice(sub.byteOffset,sub.byteOffset+sub.byteLength));
+  }
+  if(pxBytes.length&1){const p=new Uint8Array(pxBytes.length+1);p.set(pxBytes);pxBytes=p;}
+
+  putNum(0x00280002,'US',[col?3:1]);
+  putStr(0x00280004,'CS',col?'RGB':vol.mono1?'MONOCHROME1':'MONOCHROME2');
+  if(col)putNum(0x00280006,'US',[0]);
+  putNum(0x00280010,'US',[vol.ny]);
+  putNum(0x00280011,'US',[vol.nx]);
+  putStr(0x00280030,'DS',DSa([vol.sy,vol.sx]));
+  putNum(0x00280100,'US',[bits]);
+  putNum(0x00280101,'US',[bits]);
+  putNum(0x00280102,'US',[bits-1]);
+  putNum(0x00280103,'US',[isSigned?1:0]);
+  if(!col){
+    const f=vol.suvF||1;
+    putStr(0x00281052,'DS',DS(vol.icpt/f));
+    putStr(0x00281053,'DS',DS(vol.slope/f));
+    if(!seen.has(0x00281050)&&vol.wc!=null)putStr(0x00281050,'DS',DS(vol.wc/f));
+    if(!seen.has(0x00281051)&&vol.ww!=null)putStr(0x00281051,'DS',DS(vol.ww/f));
+  }
+  put(0x7FE00010,dElem(0x7FE00010,bits===8?'OB':'OW',pxBytes));
+
+  el.sort((a,b)=>a.tag-b.tag);
+  const body=cat(el.map(x=>x.b));
+  const ts='1.2.840.10008.1.2.1';
+  const meta=cat([
+    dElem(0x00020001,'OB',new Uint8Array([0,1])),
+    dStr(0x00020002,'UI',sopClass),
+    dStr(0x00020003,'UI',sopUid),
+    dStr(0x00020010,'UI',ts),
+    dStr(0x00020012,'UI','2.25.1987052411235813213455'),
+    dStr(0x00020013,'SH','DICOM_TPS_HARM')
+  ]);
+  const gl=dNum(0x00020000,'UL',[meta.length]),pre=new Uint8Array(132);pre.set(enc8.encode('DICM'),128);
+  return {bytes:cat([pre,gl,meta,body]),sopUid,sopClass,studyUid,seriesUid,forUid,slLoc};
+}
+
+/* --- 4) İlişkili RTSTRUCT'ı Yeni Harmonize Edilmiş UID'lere Bağlayıp Yaz --- */
+function buildHarmonizedRTStruct(set,sliceRecs,metaInfo){
+  const rois=(set.rois||[]).filter(r=>r.contours&&r.contours.length);
+  if(!rois.length||!sliceRecs.length)return null;
+  const te=new TextEncoder();
+  const concat=arrs=>{let n=0;arrs.forEach(a=>n+=a.length);const o=new Uint8Array(n);let p=0;arrs.forEach(a=>{o.set(a,p);p+=a.length;});return o;};
+  const u16=v=>{const b=new Uint8Array(2);new DataView(b.buffer).setUint16(0,v,true);return b;};
+  const u32=v=>{const b=new Uint8Array(4);new DataView(b.buffer).setUint32(0,v,true);return b;};
+  const LONG=new Set(['OB','OW','OF','SQ','UC','UN','UR','UT']);
+  const elem=(tag,vr,bytes)=>{
+    const pad=(bytes.length&1)?concat([bytes,new Uint8Array([vr==='UI'?0:32])]):bytes;
+    const g=tag>>>16,e=tag&0xFFFF;
+    if(LONG.has(vr))return concat([u16(g),u16(e),te.encode(vr),u16(0),u32(pad.length),pad]);
+    return concat([u16(g),u16(e),te.encode(vr),u16(pad.length),pad]);
+  };
+  const strEl=(tag,vr,s)=>elem(tag,vr,te.encode(String(s||'')));
+  const item=parts=>{const body=concat(parts);return concat([u16(0xFFFE),u16(0xE000),u32(body.length),body]);};
+  const seqEl=(tag,items)=>elem(tag,'SQ',concat(items));
+  const parseCssRgb=css=>{
+    const m=/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(css||'');if(m)return `${m[1]}\\${m[2]}\\${m[3]}`;
+    const h=/^#([0-9a-f]{6})$/i.exec(css||'');if(h){const v=parseInt(h[1],16);return `${(v>>16)&255}\\${(v>>8)&255}\\${v&255}`;}
+    return '76\\194\\176';
+  };
+  const sopUid=uidNew(),seriesUid=uidNew();
+  const now=new Date(),ds=`${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
+  const ts=`${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`;
+  const metaBody=concat([
+    elem(0x00020001,'OB',new Uint8Array([0,1])),
+    strEl(0x00020002,'UI','1.2.840.10008.5.1.4.1.1.481.3'),
+    strEl(0x00020003,'UI',sopUid),
+    strEl(0x00020010,'UI','1.2.840.10008.1.2.1'),
+    strEl(0x00020012,'UI','2.25.1987052411235813213455'),
+    strEl(0x00020013,'SH','DICOM_TPS_HARM')
+  ]);
+  const meta=concat([new Uint8Array(128),te.encode('DICM'),elem(0x00020000,'UL',u32(metaBody.length)),metaBody]);
+
+  /* Referenced Frame of Reference Sequence -> Study -> Series -> Contour Image Sequence */
+  const imgItems=sliceRecs.map(sr=>item([strEl(0x00081150,'UI',sr.sopClass),strEl(0x00081155,'UI',sr.sopUid)]));
+  const refForSeq=seqEl(0x30060010,[item([
+    strEl(0x00200052,'UI',metaInfo.forUid),
+    seqEl(0x30060012,[item([
+      strEl(0x00081150,'UI','1.2.840.10008.3.1.2.3.1'),
+      strEl(0x00081155,'UI',metaInfo.studyUid),
+      seqEl(0x30060014,[item([
+        strEl(0x0020000E,'UI',metaInfo.seriesUid),
+        seqEl(0x30060016,imgItems)
+      ])])
+    ])])
+  ])]);
+
+  const nearestRec=pt=>{
+    if(!pt||!metaInfo.nrm)return sliceRecs[0];
+    const z=pt[0]*metaInfo.nrm[0]+pt[1]*metaInfo.nrm[1]+pt[2]*metaInfo.nrm[2];
+    let best=sliceRecs[0],bd=Math.abs(best.slLoc-z);
+    for(let i=1;i<sliceRecs.length;i++){const d=Math.abs(sliceRecs[i].slLoc-z);if(d<bd){bd=d;best=sliceRecs[i];}}
+    return best;
+  };
+  const ssRoiItems=[],contRoiItems=[],obsItems=[];
+  rois.forEach((r,idx)=>{
+    const num=String(idx+1);
+    ssRoiItems.push(item([strEl(0x30060022,'IS',num),strEl(0x30060024,'UI',metaInfo.forUid),strEl(0x30060026,'LO',r.name||('ROI_'+num)),strEl(0x30060036,'CS','MANUAL')]));
+    const cItems=[];
+    r.contours.forEach(c=>{
+      if(!c.pts||c.pts.length<3)return;
+      const nr=nearestRec(c.pts[0]);
+      const flat=c.pts.map(p=>`${(+p[0]).toFixed(2)}\\${(+p[1]).toFixed(2)}\\${(+p[2]).toFixed(2)}`).join('\\');
+      cItems.push(item([
+        seqEl(0x30060016,[item([strEl(0x00081150,'UI',nr.sopClass),strEl(0x00081155,'UI',nr.sopUid)])]),
+        strEl(0x30060042,'CS',c.type||'CLOSED_PLANAR'),
+        strEl(0x30060046,'IS',String(c.pts.length)),
+        strEl(0x30060050,'DS',flat)
+      ]));
+    });
+    contRoiItems.push(item([strEl(0x3006002A,'IS',parseCssRgb(r.css)),seqEl(0x30060040,cItems),strEl(0x30060084,'IS',num)]));
+    obsItems.push(item([strEl(0x30060082,'IS',num),strEl(0x30060084,'IS',num),strEl(0x300600A4,'CS',/ptv|ctv|gtv|target/i.test(r.name||'')?'PTV':'ORGAN')]));
+  });
+  const dsElems=concat([
+    strEl(0x00080005,'CS','ISO_IR 192'),
+    strEl(0x00080016,'UI','1.2.840.10008.5.1.4.1.1.481.3'),
+    strEl(0x00080018,'UI',sopUid),
+    strEl(0x00080020,'DA',ds),strEl(0x00080030,'TM',ts),
+    strEl(0x00080060,'CS','RTSTRUCT'),
+    strEl(0x00080070,'LO','DICOM Viewer TPS Harmonizer'),
+    strEl(0x0008103E,'LO','Harmonized RTSTRUCT'),
+    strEl(0x00100010,'PN',metaInfo.patName),
+    strEl(0x00100020,'LO',metaInfo.patId),
+    strEl(0x0020000D,'UI',metaInfo.studyUid),
+    strEl(0x0020000E,'UI',seriesUid),
+    strEl(0x00200052,'UI',metaInfo.forUid),
+    strEl(0x30060002,'SH','RTSTRUCT'),
+    strEl(0x30060004,'LO','TPS Harmonized RTSTRUCT'),
+    strEl(0x30060008,'DA',ds),strEl(0x30060009,'TM',ts),
+    refForSeq,
+    seqEl(0x30060020,ssRoiItems),
+    seqEl(0x30060039,contRoiItems),
+    seqEl(0x30060080,obsItems)
+  ]);
+  return concat([meta,dsElems]);
+}
+
+/* --- 5) TPS Harmonizer Penceresi (Ön Tarama, RAM Korumalı Dışa Aktarma & Klasöre Akış) --- */
+function tpsHarmWin(){
+  const list=S.series.filter(s=>!s.sample&&!s.derived&&s.mod!=='DOSEDIFF'&&s.mod!=='RTDOSE'&&(s.vol||s.entries));
+  if(!list.length){setStatus(TX('TPS hazırlama için önce en az bir BT / MR / PET serisi yükleyin.'),true);return;}
+  const w=mkWin('tpsHarmWin','TPS İçin Hazırla (Varian Eclipse & Elekta Monaco)',880);
+  const T_=t=>esc(TX(t));
+  w.querySelector('h2').textContent=TX('TPS İçin Hazırla (Varian Eclipse & Elekta Monaco)');
+  w.querySelector('.sub').textContent=TX('Enhanced Multi-Frame, sıkıştırılmış/örtük VR, karışık yönelim ve eksik/geçersiz etiketleri düzeltip TPS uyumlu klasik 16-bit Explicit VR LE dilimlere dönüştürür.');
+  w.querySelector('.wfoot .go').textContent=TX('Kapat');
+  const b=w.querySelector('.wbody');
+
+  const audits=list.map(s=>({s,a:auditSeriesForTPS(s),sel:!auditSeriesForTPS(s).isScout}));
+  const canDir=typeof window.showDirectoryPicker==='function';
+  const hasRt=!!(S.rt&&S.rt.sets&&S.rt.sets.some(st=>st.rois&&st.rois.some(r=>r.contours&&r.contours.length)));
+  const cleanName=s=>String(s||'Seri').replace(/[\\/:*?"<>|^]+/g,'_').replace(/\s+/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,42)||'Seri';
+
+  function render(){
+    const selList=audits.filter(x=>x.sel);
+    const totMB=selList.reduce((acc,x)=>acc+x.a.estMB,0);
+    const ramWarn=totMB>=300;
+    const badge=(iss)=>{
+      const col=iss.lvl==='warn'?'#f2b84b':iss.lvl==='info'?'#4cc2b0':'#8b9bb0';
+      return `<span style="display:inline-block;padding:1px 6px;border-radius:99px;border:1px solid ${col};color:${col};font-size:10.5px;margin:2px 4px 0 0">${esc(TX(iss.txt))}</span>`;
+    };
+    b.innerHTML=`
+      <div class="cdbar" style="gap:6px;margin-bottom:6px">
+        <button class="btn" id="thAll" type="button">${T_('Tümünü seç')}</button>
+        <button class="btn" id="thNoScout" type="button">${T_('Scout / Raporları çıkar')}</button>
+        <button class="btn" id="thNone" type="button">${T_('Hiçbiri')}</button>
+        <span style="margin-left:auto;font-family:var(--mono);font-size:12px;color:${ramWarn?'#f2b84b':'var(--accent)'}">
+          ${selList.length}/${audits.length} ${T_('seri')} · ~${totMB.toFixed(1)} MB
+        </span>
+      </div>
+      ${ramWarn?`<p class="menuhint" style="color:#f2b84b;margin:0 0 6px">⚠ ${T_('Seçili toplam boyut 300 MB üstünde. Eski kurumsal bilgisayarlarda bellek dolmaması için "Her Seriyi Ayrı ZIP İndir" veya "Klasöre Yaz (0 RAM)" seçeneğini kullanın.')}</p>`:''}
+      <div class="cdlist" style="max-height:240px;overflow:auto;margin-bottom:8px">
+        ${audits.map((x,i)=>`
+          <label class="cdrow" style="align-items:flex-start;gap:8px;cursor:pointer">
+            <input type="checkbox" data-tsi="${i}"${x.sel?' checked':''} style="margin-top:3px">
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;gap:8px">
+                <b>${esc(x.s.mod||'?')} · ${esc(x.s.desc||x.s.name)}</b>
+                <span class="cdcnt">${x.a.nz} ${T_('kesit')} · ${x.a.nx}×${x.a.ny} · ~${x.a.estMB.toFixed(1)} MB</span>
+              </div>
+              <div>${x.a.issues.length?x.a.issues.map(badge).join(''):`<span style="color:#4fd18b;font-size:11px">✓ ${T_('TPS uyumlu görünüyor')}</span>`}</div>
+            </div>
+          </label>`).join('')}
+      </div>
+      <div class="cp-sec" style="margin-top:4px;padding-top:6px">
+        <div class="cp-ctrl" style="gap:8px 14px">
+          <label class="chk"><input id="thClean" type="checkbox" checked> ${T_('Private etiketleri & geçersiz (0018,0015)\'i temizle')}</label>
+          <label class="chk"><input id="thFill" type="checkbox" checked> ${T_('Eksik Tip 1 / Monaco MR & BT (eğim=0) etiketlerini doldur')}</label>
+          <label class="chk"><input id="thUids" type="checkbox" checked> ${T_('Temiz UID üret (Study/Series/SOP/FoR)')}</label>
+          ${hasRt?`<label class="chk"><input id="thRt" type="checkbox" checked> ${T_('İlişkili RTSTRUCT\'ı yeni UID\'lere bağla')}</label>`:''}
+          <label class="chk"><input id="thAnon" type="checkbox"> ${T_('Hasta bilgilerini anonimleştir')}</label>
+        </div>
+        <div class="cp-ctrl" style="margin-top:6px">
+          <label>${T_('Boş Hasta Adı yedeği')} <input id="thPn" type="text" value="PATIENT^TPS" style="width:130px"></label>
+          <label>${T_('Boş Hasta ID yedeği')} <input id="thPid" type="text" value="TPS001" style="width:100px"></label>
+        </div>
+      </div>
+      <div class="cp-ctrl" style="margin-top:10px;gap:8px">
+        ${canDir?`<button class="btn go" id="thDir" type="button">${T_('Klasöre Yaz (0 RAM · Önerilen)')}</button>`:''}
+        <button class="btn${canDir?'':' go'}" id="thSepZip" type="button">${T_('Her Seriyi Ayrı ZIP İndir (Düşük RAM)')}</button>
+        <button class="btn" id="thOneZip" type="button">${T_('Seçilenleri Tek ZIP İndir')}</button>
+      </div>
+      <p id="thMsg" class="menuhint" style="margin-top:6px"></p>
+      <p class="menuhint" style="margin-top:4px">${T_('Not: Veri hazırlama aracıdır; TPS\'e aktardıktan sonra görüntü yönü, kesit aralığı ve HU/ölçek değerlerini doğrulayın.')}</p>`;
+
+    b.querySelectorAll('[data-tsi]').forEach(ch=>ch.onchange=()=>{audits[+ch.dataset.tsi].sel=ch.checked;render();});
+    b.querySelector('#thAll').onclick=()=>{audits.forEach(x=>x.sel=true);render();};
+    b.querySelector('#thNoScout').onclick=()=>{audits.forEach(x=>x.sel=!x.a.isScout);render();};
+    b.querySelector('#thNone').onclick=()=>{audits.forEach(x=>x.sel=false);render();};
+
+    const getOpts=()=>({
+      cleanTags:b.querySelector('#thClean').checked,
+      fillReq:b.querySelector('#thFill').checked,
+      cleanUids:b.querySelector('#thUids').checked,
+      withRt:!!(b.querySelector('#thRt')&&b.querySelector('#thRt').checked),
+      anon:b.querySelector('#thAnon').checked,
+      anonPid:'ANON'+Math.random().toString(36).slice(2,8).toUpperCase(),
+      fixPatName:(b.querySelector('#thPn').value||'PATIENT^TPS').trim(),
+      fixPatId:(b.querySelector('#thPid').value||'TPS001').trim(),
+      seed:String(Date.now())
+    });
+
+    const runExport=async(mode)=>{
+      const chosen=audits.filter(x=>x.sel);
+      if(!chosen.length){b.querySelector('#thMsg').textContent=TX('En az bir seri seçin.');return;}
+      const opts=getOpts(),uids=new Map(),msg=b.querySelector('#thMsg');
+      let rootDir=null;
+      if(mode==='dir'){
+        try{rootDir=await window.showDirectoryPicker({mode:'readwrite'});}
+        catch(err){if(err&&err.name==='AbortError')return;msg.textContent=TX('Klasör açılamadı')+': '+err.message;return;}
+      }
+      const allZipFiles=[];
+      let totalFiles=0;
+      for(let si=0;si<chosen.length;si++){
+        const {s,a}=chosen[si];
+        msg.textContent=`${TX('Hazırlanıyor')} (${si+1}/${chosen.length}): ${shortName(s)}…`;await tick();
+        const vol=ensureVol(s);
+        const patFolder=opts.anon?opts.anonPid:cleanName((a.patName||opts.fixPatName)+'_'+(a.patId||opts.fixPatId));
+        const serFolder=`S${String(si+1).padStart(2,'0')}_${cleanName(vol.mod||'OT')}_${cleanName(s.desc||'Seri')}`;
+        const perSerFiles=[],sliceRecs=[];
+        let serDir=null;
+        if(rootDir){
+          const pDir=await rootDir.getDirectoryHandle(patFolder,{create:true});
+          serDir=await pDir.getDirectoryHandle(serFolder,{create:true});
+        }
+        for(let k=0;k<vol.nz;k++){
+          const rec=tpsDicomSlice(s,vol,k,opts,uids);
+          sliceRecs.push(rec);
+          const fn=`slice_${String(k+1).padStart(4,'0')}.dcm`;
+          if(serDir){
+            const fh=await serDir.getFileHandle(fn,{create:true});
+            const wr=await fh.createWritable();await wr.write(rec.bytes);await wr.close();
+          }else{
+            const path=`${patFolder}/${serFolder}/${fn}`;
+            if(mode==='sep')perSerFiles.push({name:path,data:rec.bytes});
+            else allZipFiles.push({name:path,data:rec.bytes});
+          }
+          totalFiles++;
+          if(k%40===39){msg.textContent=`${shortName(s)}: ${k+1}/${vol.nz}…`;await tick();}
+        }
+        /* İlişkili RTSTRUCT varsa yeni harmonize UID'lere bağlayıp yaz */
+        if(opts.withRt&&S.rt&&S.rt.sets&&sliceRecs.length){
+          const matching=S.rt.sets.filter(st=>st.rois&&st.rois.some(r=>r.contours&&r.contours.length)&&(!st.forUid||!vol.forUid||st.forUid===vol.forUid));
+          for(let ri=0;ri<matching.length;ri++){
+            const r0=sliceRecs[0];
+            const rtsBytes=buildHarmonizedRTStruct(matching[ri],sliceRecs,{
+              studyUid:r0.studyUid,seriesUid:r0.seriesUid,forUid:r0.forUid,nrm:vol.geom&&vol.geom.n,
+              patName:opts.anon?'ANONIM':(a.patName||opts.fixPatName),
+              patId:opts.anon?opts.anonPid:(a.patId||opts.fixPatId)
+            });
+            if(!rtsBytes)continue;
+            const rfn=`RTSTRUCT_${ri+1}.dcm`;
+            if(serDir){
+              const fh=await serDir.getFileHandle(rfn,{create:true});
+              const wr=await fh.createWritable();await wr.write(rtsBytes);await wr.close();
+            }else{
+              const path=`${patFolder}/${serFolder}/${rfn}`;
+              if(mode==='sep')perSerFiles.push({name:path,data:rtsBytes});
+              else allZipFiles.push({name:path,data:rtsBytes});
+            }
+            totalFiles++;
+          }
+        }
+        if(mode==='sep'&&perSerFiles.length){
+          const blob=zipStore(perSerFiles);
+          download(URL.createObjectURL(blob),`TPS_${serFolder}_${stamp()}.zip`);
+          perSerFiles.length=0; /* belleği hemen serbest bırak */
+          await new Promise(r=>setTimeout(r,250));
+        }
+      }
+      if(mode==='one'&&allZipFiles.length){
+        msg.textContent=TX('ZIP paketleniyor…');await tick();
+        const blob=zipStore(allZipFiles);
+        download(URL.createObjectURL(blob),`TPS_Harmonized_${stamp()}.zip`);
+        allZipFiles.length=0;
+      }
+      const doneTx=`${TX('TPS dışa aktarımı tamamlandı')}: ${chosen.length} ${TX('seri')}, ${totalFiles} ${TX('dosya')} (Explicit VR LE, 16-bit).`;
+      msg.textContent=doneTx;setStatus(doneTx);
+    };
+
+    if(b.querySelector('#thDir'))b.querySelector('#thDir').onclick=()=>runExport('dir');
+    b.querySelector('#thSepZip').onclick=()=>runExport('sep');
+    b.querySelector('#thOneZip').onclick=()=>runExport('one');
+  }
+
+  w._redraw=render;render();w.hidden=false;
 }
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */

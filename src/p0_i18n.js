@@ -1574,6 +1574,7 @@ const TIPS=[
  ["#rtRoiOpsBtn","Konturlara 3B Öklidyen marj, Boolean (birleştir/kesiştir/çıkar) ve DSC/HD95 karşılaştırma uygular"],
  ["#rtThreshBtn","Canlı HU/SUV eşikleme, BT+PET ikili eşikleme veya tek tıkla otomatik BODY konturu üretir"],
  ["#rtExpRtsBtn","Yüklü ve çizili yapıları standart DICOM RTSTRUCT (.dcm) olarak indirir"],
+ ["#rtTpsHarmBtn","Varian Eclipse ve Elekta Monaco için sıkıştırılmamış 16-bit Explicit VR LE temiz DICOM dışa aktarımı (Enhanced açma, karışık yönelim ayırma, eksik/geçersiz etiket düzeltme)"],
  ["#tbRT","RT yapıları, doz ve DVH"],
  ["#rtDoseOv","Doz dağılımını BT üzerinde renkli gösterir"],
  ["#doseMode","Doz gösterimi: renkli, izodoz çizgileri ya da ikisi"],

@@ -8,10 +8,10 @@ const US_TAGS=new Set([0x00280002,0x00280006,0x00280010,0x00280011,0x00280100,0x
 const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:0x00280006,nf:0x00280008,ps:0x00280030,bits:0x00280100,pr:0x00280103,
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
-/* örtük VR'de dizi olduğu bilinen etiketler (RT, PET ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300C0004,0x300A0111,0x300A0180]);
+/* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -34,15 +34,21 @@ function decodeVal(c,vr,p,len){
 }
 
 function readFragments(c,p,end){
-  const {dv,le}=c;const frags=[],bot=[];let first=true;
+  const {dv,le}=c;const frags=[],bot=[];let first=true,sawDelim=false;
   while(p+8<=end){
     const tag=((dv.getUint16(p,le)<<16)|dv.getUint16(p+2,le))>>>0,len=dv.getUint32(p+4,le);
     p+=8;
-    if(tag!==0xFFFEE000)break;
-    if(first){for(let i=0;i+4<=len&&p+i+4<=end;i+=4)bot.push(dv.getUint32(p+i,true));}
-    else frags.push({start:p,len:Math.min(len,end-p),item:p-8});
-    first=false;p+=len;
+    if(tag===0xFFFEE0DD){sawDelim=true;break;}
+    if(tag!==0xFFFEE000){c.eofRecovered=true;break;}
+    const avail=end-p;
+    if(len>avail){c.eofRecovered=true;}
+    const useLen=Math.min(len,avail);
+    if(first){for(let i=0;i+4<=useLen;i+=4)bot.push(dv.getUint32(p+i,true));}
+    else if(useLen>0)frags.push({start:p,len:useLen,item:p-8});
+    first=false;p+=useLen;
   }
+  /* Siemens EOF kurtarma: piksel dizisi FFFE,E0DD olmadan kesildiyse yine de okunur */
+  if(!sawDelim&&frags.length>0)c.eofRecovered=true;
   c.bot=bot;
   return {frags,pos:p};
 }
@@ -84,7 +90,8 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     }else{vr=US_TAGS.has(tag)?'US':(IMPL_VR[tag]||'UN');len=dv.getUint32(p+4,le);hdr=8;}
     const vs=p+hdr;
     if(tag===T.pix&&!nested){
-      if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;else c.pixel={start:vs,len:Math.min(len,end-vs)};
+      if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;
+      else{if(len>end-vs)c.eofRecovered=true;c.pixel={start:vs,len:Math.min(len,end-vs)};}
       return {pos:end};
     }
     if(len===0xFFFFFFFF){
@@ -358,14 +365,55 @@ async function parseDicom(buf){
         patient:str(0x00100010,'').replace(/\^+/g,' ').trim(),patId:str(0x00100020,'')},tags,mod:'RTIMAGE'};
     }
   }
-  const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010),ps=psTag||[1,1];
+  /* Enhanced Multi-Frame (5200,9229 Shared + 5200,9230 PerFrame Functional Groups) çıkarımı */
+  const shSeq=tags.get(0x52009229),pfSeq=tags.get(0x52009230);
+  const shIt=shSeq&&shSeq.items&&shSeq.items[0]?shSeq.items[0]:null;
+  const pfItems=pfSeq&&pfSeq.items?pfSeq.items:null;
+  const isEnh=!!(pfItems&&pfItems.length)||!!shIt||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.(2\.1|4\.1|130)$/.test(sop);
+  let perFrame=null;
+  if(isEnh){
+    const fgRaw=(fg,sTag,lTag)=>{const s=fg&&fg.get(sTag),it=s&&s.items&&s.items[0];return it&&it.get(lTag)||null;};
+    const fgGet=(pf,sTag,lTag)=>fgRaw(pf,sTag,lTag)||fgRaw(shIt,sTag,lTag);
+    const fgNums=(pf,sTag,lTag)=>{const e=fgGet(pf,sTag,lTag);if(!e||!e.v||!e.v.length)return null;const a=e.v.map(Number);return a.every(Number.isFinite)?a:null;};
+    const fgNum=(pf,sTag,lTag,d=null)=>{const a=fgNums(pf,sTag,lTag);return a&&a.length?a[0]:d;};
+    const fgStr=(pf,sTag,lTag,d='')=>{const e=fgGet(pf,sTag,lTag);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+    perFrame=[];
+    const nF=frames.length;
+    for(let fi=0;fi<nF;fi++){
+      const pf=pfItems&&pfItems[fi]?pfItems[fi]:null;
+      const fPs=fgNums(pf,0x00289110,0x00280030);
+      const fIpp=fgNums(pf,0x00209113,0x00200032);
+      const fIop=fgNums(pf,0x00209116,0x00200037);
+      const fThick=fgNum(pf,0x00289110,0x00180088,null)??fgNum(pf,0x00289110,0x00180050,null);
+      const fSlope=fgNum(pf,0x00289145,0x00281053,null);
+      const fIcpt=fgNum(pf,0x00289145,0x00281052,null);
+      const fWc=fgNum(pf,0x00289132,0x00281050,null);
+      const fWw=fgNum(pf,0x00289132,0x00281051,null);
+      const stackId=fgStr(pf,0x00209111,0x00209056,'');
+      const inStackPos=fgNum(pf,0x00209111,0x00209057,null);
+      const tempPos=fgNum(pf,0x00209111,0x00209128,null);
+      const bval=fgNum(pf,0x00189117,0x00189087,null);
+      const echo=fgNum(pf,0x00189114,0x00189082,null);
+      const fType=fgStr(pf,0x00189226,0x00089007,'')||fgStr(pf,0x00189227,0x00089007,'')||fgStr(pf,0x00209111,0x00089007,'');
+      perFrame.push({
+        ipp:fIpp&&fIpp.length>=3?fIpp.slice(0,3):null,
+        iop:fIop&&fIop.length>=6?fIop.slice(0,6):null,
+        ps:fPs&&fPs.length>=1?[fPs[0],fPs[1]??fPs[0]]:null,
+        thick:fThick,slope:fSlope,icpt:fIcpt,wc:fWc,ww:fWw,
+        stackId,inStackPos,tempPos,bval,echo,frameType:fType
+      });
+    }
+  }
+  const pf0=perFrame&&perFrame[0]?perFrame[0]:null;
+  const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010)||(pf0&&pf0.ps),ps=psTag||[1,1];
   const vec=(t,n)=>{const a=nums(t);return a&&a.length>=n?a:null;};
   /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
   const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
-  return {frames,info,tags,ts,slope:dgs||num(T.slope,0,1)||1,icpt:num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
-    thick:gthick||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3),iop:vec(T.iop,6),inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
-    wc:num(T.wc,0,null),ww:num(T.ww,0,null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
+  return {frames,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
+    thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
+    wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
+    enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,
     refPlan:mod0==='RTDOSE'?(()=>{const e=tags.get(0x300C0002),it=e&&e.items&&e.items[0],u=it&&it.get(0x00081155);return u&&u.v?String(u.v[0]):'';})():''};
 }
 

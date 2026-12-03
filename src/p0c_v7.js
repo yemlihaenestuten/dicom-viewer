@@ -549,4 +549,34 @@ if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Fantom & Görüntü Fizik QC (NEMA IEC · 2B NPS · CT SSDE)':'Phantom & Image Physics QC (NEMA IEC · 2D NPS · CT SSDE)',
   'Kısıt Şablonu':'Constraint Template','Şablonu uygula':'Apply template'
 });
-Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_NEWS[l]||V11_NEWS.en;});
+/* V.11.1 — Yenilikler listesi yalnız bu yeni sürümde (V.11.1) eklenenleri gösterir */
+const V11_1_NEWS={
+tr:[
+  "<b>Enhanced Multi-Frame DICOM &amp; Karışık Yönelim Ayırma</b>: <code>5200,9229</code> / <code>5200,9230</code> fonksiyonel gruplu Enhanced CT/MR/PET dosyaları otomatik olarak kare başına geometri (<code>IPP/IOP/PixelSpacing/Rescale</code>) ile klasik tek dilimlere açılır. Aynı seride karışık aksiyel/eğik yönelim (<code>IOP</code>) veya çoklu <code>StackID</code> varsa temiz alt serilere bölünür.",
+  "<b>TPS İçin Hazırla (Varian Eclipse &amp; Elekta Monaco)</b>: Sıkıştırılmış/örtük VR/Enhanced serileri sıkıştırılmamış <b>16-bit Explicit VR Little Endian</b> dilimlere dönüştürür; private etiketleri ve geçersiz <code>(0018,0015) BodyPartExamined</code> değerlerini (DICOM PS3.16 Ek L izin listesiyle) temizler, Monaco/Eclipse zorunlu MR Tip 1 ve BT eğim (=0°) etiketlerini doldurur, <code>SliceLocation</code>'ı yeniden hesaplar ve ilişkili <code>RTSTRUCT</code>'ı yeni UID'lere otomatik bağlar.",
+  "<b>Kurumsal Bilgisayarlar İçin Düşük RAM Dışa Aktarma &amp; Ön Denetim</b>: Seri bazlı TPS sorun rozetleri (Enhanced, sıkıştırılmış, düzensiz kesit, scout/doz raporu tek tıkla hariç tutma), 300 MB+ RAM uyarısı, <b>Her Seriyi Ayrı ZIP İndir</b> ve destekleyen tarayıcılarda sıfır RAM şişmeli <b>Doğrudan Klasöre Yaz</b> (<code>Hasta/Seri/slice_XXXX.dcm</code>) eklendi.",
+  "<b>Siemens EOF Otomatik Kurtarma</b>: Piksel dizisi son sınırlayıcısı (<code>FFFE,E0DD</code>) eksik veya son parçası kesilmiş Siemens DICOM dosyaları hata vermeden kurtarılıp okunur."
+],
+en:[
+  "<b>Enhanced Multi-Frame DICOM &amp; Mixed Orientation Splitting</b>: Enhanced CT/MR/PET files with <code>5200,9229</code> / <code>5200,9230</code> functional groups are automatically unpacked into classic per-slice geometry (<code>IPP/IOP/PixelSpacing/Rescale</code>). Mixed orientations (<code>IOP</code>) or multiple <code>StackID</code>s inside one series are split into clean sub-series.",
+  "<b>Prepare for TPS (Varian Eclipse &amp; Elekta Monaco)</b>: Converts compressed/implicit/Enhanced series into uncompressed <b>16-bit Explicit VR Little Endian</b> classic slices; strips private tags and sanitizes <code>(0018,0015) BodyPartExamined</code> against the DICOM PS3.16 Annex L allow-list; fills mandatory Monaco/Eclipse MR Type 1 &amp; zero-tilt CT tags; recalculates <code>SliceLocation</code>; and relinks associated <code>RTSTRUCT</code>s to the new UIDs.",
+  "<b>Low-RAM Export &amp; Pre-Scan for Hospital Workstations</b>: Per-series TPS issue badges (auto-unchecks localizers/scouts/dose reports), 300 MB+ RAM guard, <b>Download Separate ZIP per Series</b>, and zero-RAM streaming <b>Write Directly to Folder</b> (<code>Patient/Series/slice_XXXX.dcm</code>) on supported browsers.",
+  "<b>Siemens EOF Recovery</b>: Truncated DICOM files missing the pixel sequence end delimiter (<code>FFFE,E0DD</code>) are automatically recovered and read on the fly."
+]
+};
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'TPS İçin Hazırla (Eclipse / Monaco)':'Prepare for TPS (Eclipse / Monaco)',
+  'TPS İçin Hazırla':'Prepare for TPS',
+  'TPS İçin Hazırla (Varian Eclipse & Elekta Monaco)':'Prepare for TPS (Varian Eclipse & Elekta Monaco)',
+  'Scout / Raporları çıkar':'Exclude Scouts / Reports',
+  'Klasöre Yaz (0 RAM · Önerilen)':'Write to Folder (0 RAM · Recommended)',
+  'Her Seriyi Ayrı ZIP İndir (Düşük RAM)':'Separate ZIP per Series (Low RAM)',
+  'Seçilenleri Tek ZIP İndir':'Single ZIP Download',
+  'Private etiketleri & geçersiz (0018,0015)\'i temizle':'Strip private tags & sanitize (0018,0015)',
+  'Eksik Tip 1 / Monaco MR & BT (eğim=0) etiketlerini doldur':'Fill missing Type 1 / Monaco MR & CT (tilt=0) tags',
+  'Temiz UID üret (Study/Series/SOP/FoR)':'Generate clean UIDs (Study/Series/SOP/FoR)',
+  'İlişkili RTSTRUCT\'ı yeni UID\'lere bağla':'Relink associated RTSTRUCT to new UIDs',
+  'Hasta bilgilerini anonimleştir':'Anonymize patient info',
+  'TPS uyumlu görünüyor':'Looks TPS-ready'
+});
+Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_1_NEWS[l]||V11_1_NEWS.en;});

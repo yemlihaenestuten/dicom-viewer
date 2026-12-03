@@ -8,7 +8,7 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d=root+'/src/'
 o=root+'/'
 os.makedirs(o,exist_ok=True)
-parts=['p1_head.html','p0b_i18n_more.js','p0_i18n.js','p0c_v7.js','p0d_guide.js','p2a_dicom.js','p2c_jpx.js','p2d_codecs.js','p2e_libarchive.js','p2f_libarchive_wasm.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3f_rt2.js','p3g_rad.js','p3h_rad2.js','p3i_v7ek.js','p3j_dosesum.js','p3k_qa.js','p3l_film.js','p3m_4dct.js','p3n_portal.js','p3o_colorprof.js','p3p_tags.js','p3q_view_plus.js','p3r_io_reg.js','p3s_rt_onc.js','p3t_nm_qc.js','p3d_update.js','p4_tail.html']
+parts=['p1_head.html','p0b_i18n_more.js','p0_i18n.js','p0c_v7.js','p0d_guide.js','p2a_dicom.js','p2c_jpx.js','p2d_codecs.js','p2e_libarchive.js','p2f_libarchive_wasm.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3f_rt2.js','p3g_rad.js','p3h_rad2.js','p3i_v7ek.js','p3j_dosesum.js','p3k_qa.js','p3l_film.js','p3m_4dct.js','p3n_portal.js','p3o_colorprof.js','p3p_tags.js','p3q_view_plus.js','p3r_io_reg.js','p3s_rt_onc.js','p3t_nm_qc.js','p3u_tps_harm.js','p3d_update.js','p4_tail.html']
 SIG='/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */\n'
 # p2a_dicom + p2c_jpx + p2d_codecs ayrı <script id="dcmCore"> bloğunda durur: ana iş parçacığında normal çalışır,
 # Web Worker havuzu da aynı kodu sıfır boyut artışı ile arka plan çekirdeklerinde çalıştırır.
