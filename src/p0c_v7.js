@@ -579,4 +579,13 @@ if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Hasta bilgilerini anonimleştir':'Anonymize patient info',
   'TPS uyumlu görünüyor':'Looks TPS-ready'
 });
-Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_1_NEWS[l]||V11_1_NEWS.en;});
+/* V.11.2 — Yenilikler listesi yalnız bu yeni sürümde (V.11.2) eklenenleri gösterir */
+const V11_2_NEWS={
+tr:[
+  "<b>Gerçekçi 3B Anatomik Açılış Fantomu (BT + FDG-PET)</b>: Açılıştaki basit blok fantom yerine <b>192×192×96</b> yüksek çözünürlüklü 3B <b>Toraks–Üst Batın BT</b> (deri, subkutan yağ, kas katmanları, kortikal/trabeküler omurga ve spinal kanal, ince eğimli kaburgalar, sternum, skapulalar, trakea/karina/ana bronşlar, bronkovasküler akciğer dokusu, kalp odacıkları, aort yayı ve inen aort, diyafram, karaciğer, dalak, hava-sıvı seviyeli mide, böbrekler, BT masası ve spiküle akciğer nodülü) ile eşleşik <b>128×128×48 FDG-PET</b> (fizyolojik miyokard, karaciğer, üriner ve hipermetabolik tümör/lenf nodu tutulumları) eklendi."
+],
+en:[
+  "<b>Realistic 3D Anatomical Startup Phantom (CT + FDG-PET)</b>: Replaced the blocky startup phantom with a high-resolution <b>192×192×96 3D Thorax–Upper Abdomen CT</b> (skin, subcutaneous fat, muscle layers, cortical/trabecular spine & spinal canal, angled ribs, sternum, scapulae, trachea/carina/main bronchi, bronchovascular lung markings, contrast heart chambers & aorta, dome diaphragm, liver, spleen, air-fluid stomach, kidneys, CT couch, and a spiculated lung nodule) paired with an anatomically matched <b>128×128×48 FDG-PET</b> (physiological myocardium, liver, renal uptake, and hypermetabolic lung/nodal/hepatic foci)."
+]
+};
+Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_2_NEWS[l]||V11_2_NEWS.en;});
