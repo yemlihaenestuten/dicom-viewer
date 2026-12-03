@@ -579,13 +579,15 @@ if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Hasta bilgilerini anonimleştir':'Anonymize patient info',
   'TPS uyumlu görünüyor':'Looks TPS-ready'
 });
-/* V.11.2 — Yenilikler listesi yalnız bu yeni sürümde (V.11.2) eklenenleri gösterir */
+/* V.11.2.1 — Yenilikler listesi */
 const V11_2_NEWS={
 tr:[
-  "<b>Gerçekçi 3B Anatomik Açılış Fantomu (BT + FDG-PET)</b>: Açılıştaki basit blok fantom yerine <b>192×192×96</b> yüksek çözünürlüklü 3B <b>Toraks–Üst Batın BT</b> (deri, subkutan yağ, kas katmanları, kortikal/trabeküler omurga ve spinal kanal, ince eğimli kaburgalar, sternum, skapulalar, trakea/karina/ana bronşlar, bronkovasküler akciğer dokusu, kalp odacıkları, aort yayı ve inen aort, diyafram, karaciğer, dalak, hava-sıvı seviyeli mide, böbrekler, BT masası ve spiküle akciğer nodülü) ile eşleşik <b>128×128×48 FDG-PET</b> (fizyolojik miyokard, karaciğer, üriner ve hipermetabolik tümör/lenf nodu tutulumları) eklendi."
+  "<b>Gerçekçi 3B Anatomik Açılış Fantomu (BT + FDG-PET)</b>: Açılıştaki basit blok fantom yerine <b>192×192×96</b> yüksek çözünürlüklü 3B <b>Toraks–Üst Batın BT</b> (deri, subkutan yağ, kas katmanları, kortikal/trabeküler omurga ve spinal kanal, ince eğimli kaburgalar, sternum, skapulalar, trakea/karina/ana bronşlar, bronkovasküler akciğer dokusu, kalp odacıkları, aort yayı ve inen aort, diyafram, karaciğer, dalak, hava-sıvı seviyeli mide, böbrekler, BT masası ve spiküle akciğer nodülü) ile eşleşik <b>128×128×48 FDG-PET</b> (fizyolojik miyokard, karaciğer, üriner ve hipermetabolik tümör/lenf nodu tutulumları) eklendi.",
+  "<b>Gerçek Eclipse VMAT MLC Düzeltmesi (V.11.2.1)</b>: Örtük VR (Implicit VR) RTPLAN dosyalarında <code>300A,00B8</code> / <code>300A,00BE</code> / <code>300A,011C</code> etiketleri tanındı; 180 kontrol noktalı gerçek Varian Millennium <b>60 çift (120 yaprak) MLC</b> verisi artık eksiksiz okunur ve <b>BEV &amp; MLC Oynatıcı</b> setup alanları yerine doğrudan tedavi/VMAT alanıyla açılır."
 ],
 en:[
-  "<b>Realistic 3D Anatomical Startup Phantom (CT + FDG-PET)</b>: Replaced the blocky startup phantom with a high-resolution <b>192×192×96 3D Thorax–Upper Abdomen CT</b> (skin, subcutaneous fat, muscle layers, cortical/trabecular spine & spinal canal, angled ribs, sternum, scapulae, trachea/carina/main bronchi, bronchovascular lung markings, contrast heart chambers & aorta, dome diaphragm, liver, spleen, air-fluid stomach, kidneys, CT couch, and a spiculated lung nodule) paired with an anatomically matched <b>128×128×48 FDG-PET</b> (physiological myocardium, liver, renal uptake, and hypermetabolic lung/nodal/hepatic foci)."
+  "<b>Realistic 3D Anatomical Startup Phantom (CT + FDG-PET)</b>: Replaced the blocky startup phantom with a high-resolution <b>192×192×96 3D Thorax–Upper Abdomen CT</b> paired with an anatomically matched <b>128×128×48 FDG-PET</b>.",
+  "<b>Real Eclipse VMAT MLC Fix (V.11.2.1)</b>: Added Implicit VR decoding for <code>300A,00B8</code> / <code>300A,00BE</code> / <code>300A,011C</code> so real Varian Eclipse VMAT RTPLANs now parse all <b>60 pairs (120 leaves)</b> across 180 control points, and the <b>BEV &amp; MLC Player</b> auto-selects the primary treatment/VMAT beam over setup fields."
 ]
 };
 Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_2_NEWS[l]||V11_2_NEWS.en;});

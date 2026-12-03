@@ -220,7 +220,16 @@ function bevWin(){
   w.querySelector('.wfoot .go').textContent=TX('Kapat');
   const b=w.querySelector('.wbody');
 
-  let pi=0,bi=0,cpi=0,playing=false,tm=0;
+  const bestBeamIdx=pl=>{
+    if(!pl||!pl.beams||!pl.beams.length)return 0;
+    const i1=pl.beams.findIndex(bm=>bm.cps&&bm.cps.length>2&&bm.cps.some(c=>c.mlc&&c.mlc.length));
+    if(i1>=0)return i1;
+    const i2=pl.beams.findIndex(bm=>bm.cps&&bm.cps.some(c=>c.mlc&&c.mlc.length));
+    if(i2>=0)return i2;
+    const i3=pl.beams.findIndex(bm=>bm.cps&&bm.cps.length>2);
+    return i3>=0?i3:0;
+  };
+  let pi=0,bi=bestBeamIdx(plans[0]),cpi=0,playing=false,tm=0;
   const stop=()=>{playing=false;if(tm){clearInterval(tm);tm=0;}const pb=b.querySelector('#bevPlay');if(pb)pb.textContent='▶ '+TX('Oynat');};
   w._onclose=stop;
 
@@ -297,7 +306,7 @@ function bevWin(){
             ctx.fillRect(cx+bv*sc,py,(fov-bv)*sc,ph);ctx.strokeRect(cx+bv*sc,py,(fov-bv)*sc,ph);
           }else{
             const px=cx+y0*sc,pw=Math.max(1,(y1-y0)*sc);
-            ctx.fillRect(px,cy-a*sc,pw,(fov+a)*sc);ctx.fillRect(px,cy-fov*sc,pw,(fov-bv)*sc);
+            ctx.fillRect(px,cy-a*sc,pw,(fov+a)*sc);ctx.strokeRect(px,cy-a*sc,pw,(fov+a)*sc);ctx.fillRect(px,cy-fov*sc,pw,(fov-bv)*sc);ctx.strokeRect(px,cy-fov*sc,pw,(fov-bv)*sc);
           }
         }
       }
@@ -307,7 +316,7 @@ function bevWin(){
       b.querySelector('#bevSl').value=cpi;
     };
     drawFrame();
-    b.querySelector('#bevP').onchange=e=>{pi=+e.target.value;bi=0;cpi=0;drawUI();};
+    b.querySelector('#bevP').onchange=e=>{pi=+e.target.value;bi=bestBeamIdx(plans[pi]);cpi=0;drawUI();};
     b.querySelector('#bevB').onchange=e=>{bi=+e.target.value;cpi=0;drawUI();};
     b.querySelector('#bevSl').oninput=e=>{cpi=+e.target.value;drawFrame();};
     b.querySelector('#bevPlay').onclick=()=>{

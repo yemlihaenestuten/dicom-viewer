@@ -872,7 +872,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.2';
+const VER='V.11.2.1';
 const BUILD_DATE='03.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -3174,13 +3174,15 @@ if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Hasta bilgilerini anonimleştir':'Anonymize patient info',
   'TPS uyumlu görünüyor':'Looks TPS-ready'
 });
-/* V.11.2 — Yenilikler listesi yalnız bu yeni sürümde (V.11.2) eklenenleri gösterir */
+/* V.11.2.1 — Yenilikler listesi */
 const V11_2_NEWS={
 tr:[
-  "<b>Gerçekçi 3B Anatomik Açılış Fantomu (BT + FDG-PET)</b>: Açılıştaki basit blok fantom yerine <b>192×192×96</b> yüksek çözünürlüklü 3B <b>Toraks–Üst Batın BT</b> (deri, subkutan yağ, kas katmanları, kortikal/trabeküler omurga ve spinal kanal, ince eğimli kaburgalar, sternum, skapulalar, trakea/karina/ana bronşlar, bronkovasküler akciğer dokusu, kalp odacıkları, aort yayı ve inen aort, diyafram, karaciğer, dalak, hava-sıvı seviyeli mide, böbrekler, BT masası ve spiküle akciğer nodülü) ile eşleşik <b>128×128×48 FDG-PET</b> (fizyolojik miyokard, karaciğer, üriner ve hipermetabolik tümör/lenf nodu tutulumları) eklendi."
+  "<b>Gerçekçi 3B Anatomik Açılış Fantomu (BT + FDG-PET)</b>: Açılıştaki basit blok fantom yerine <b>192×192×96</b> yüksek çözünürlüklü 3B <b>Toraks–Üst Batın BT</b> (deri, subkutan yağ, kas katmanları, kortikal/trabeküler omurga ve spinal kanal, ince eğimli kaburgalar, sternum, skapulalar, trakea/karina/ana bronşlar, bronkovasküler akciğer dokusu, kalp odacıkları, aort yayı ve inen aort, diyafram, karaciğer, dalak, hava-sıvı seviyeli mide, böbrekler, BT masası ve spiküle akciğer nodülü) ile eşleşik <b>128×128×48 FDG-PET</b> (fizyolojik miyokard, karaciğer, üriner ve hipermetabolik tümör/lenf nodu tutulumları) eklendi.",
+  "<b>Gerçek Eclipse VMAT MLC Düzeltmesi (V.11.2.1)</b>: Örtük VR (Implicit VR) RTPLAN dosyalarında <code>300A,00B8</code> / <code>300A,00BE</code> / <code>300A,011C</code> etiketleri tanındı; 180 kontrol noktalı gerçek Varian Millennium <b>60 çift (120 yaprak) MLC</b> verisi artık eksiksiz okunur ve <b>BEV &amp; MLC Oynatıcı</b> setup alanları yerine doğrudan tedavi/VMAT alanıyla açılır."
 ],
 en:[
-  "<b>Realistic 3D Anatomical Startup Phantom (CT + FDG-PET)</b>: Replaced the blocky startup phantom with a high-resolution <b>192×192×96 3D Thorax–Upper Abdomen CT</b> (skin, subcutaneous fat, muscle layers, cortical/trabecular spine & spinal canal, angled ribs, sternum, scapulae, trachea/carina/main bronchi, bronchovascular lung markings, contrast heart chambers & aorta, dome diaphragm, liver, spleen, air-fluid stomach, kidneys, CT couch, and a spiculated lung nodule) paired with an anatomically matched <b>128×128×48 FDG-PET</b> (physiological myocardium, liver, renal uptake, and hypermetabolic lung/nodal/hepatic foci)."
+  "<b>Realistic 3D Anatomical Startup Phantom (CT + FDG-PET)</b>: Replaced the blocky startup phantom with a high-resolution <b>192×192×96 3D Thorax–Upper Abdomen CT</b> paired with an anatomically matched <b>128×128×48 FDG-PET</b>.",
+  "<b>Real Eclipse VMAT MLC Fix (V.11.2.1)</b>: Added Implicit VR decoding for <code>300A,00B8</code> / <code>300A,00BE</code> / <code>300A,011C</code> so real Varian Eclipse VMAT RTPLANs now parse all <b>60 pairs (120 leaves)</b> across 180 control points, and the <b>BEV &amp; MLC Player</b> auto-selects the primary treatment/VMAT beam over setup fields."
 ]
 };
 Object.keys(NEWS).forEach(l=>{NEWS[l].items=V11_2_NEWS[l]||V11_2_NEWS.en;});
@@ -3519,7 +3521,7 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
 const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227]);
 /* örtük VR'de uzun olabilecek metin değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -17541,7 +17543,16 @@ function bevWin(){
   w.querySelector('.wfoot .go').textContent=TX('Kapat');
   const b=w.querySelector('.wbody');
 
-  let pi=0,bi=0,cpi=0,playing=false,tm=0;
+  const bestBeamIdx=pl=>{
+    if(!pl||!pl.beams||!pl.beams.length)return 0;
+    const i1=pl.beams.findIndex(bm=>bm.cps&&bm.cps.length>2&&bm.cps.some(c=>c.mlc&&c.mlc.length));
+    if(i1>=0)return i1;
+    const i2=pl.beams.findIndex(bm=>bm.cps&&bm.cps.some(c=>c.mlc&&c.mlc.length));
+    if(i2>=0)return i2;
+    const i3=pl.beams.findIndex(bm=>bm.cps&&bm.cps.length>2);
+    return i3>=0?i3:0;
+  };
+  let pi=0,bi=bestBeamIdx(plans[0]),cpi=0,playing=false,tm=0;
   const stop=()=>{playing=false;if(tm){clearInterval(tm);tm=0;}const pb=b.querySelector('#bevPlay');if(pb)pb.textContent='▶ '+TX('Oynat');};
   w._onclose=stop;
 
@@ -17618,7 +17629,7 @@ function bevWin(){
             ctx.fillRect(cx+bv*sc,py,(fov-bv)*sc,ph);ctx.strokeRect(cx+bv*sc,py,(fov-bv)*sc,ph);
           }else{
             const px=cx+y0*sc,pw=Math.max(1,(y1-y0)*sc);
-            ctx.fillRect(px,cy-a*sc,pw,(fov+a)*sc);ctx.fillRect(px,cy-fov*sc,pw,(fov-bv)*sc);
+            ctx.fillRect(px,cy-a*sc,pw,(fov+a)*sc);ctx.strokeRect(px,cy-a*sc,pw,(fov+a)*sc);ctx.fillRect(px,cy-fov*sc,pw,(fov-bv)*sc);ctx.strokeRect(px,cy-fov*sc,pw,(fov-bv)*sc);
           }
         }
       }
@@ -17628,7 +17639,7 @@ function bevWin(){
       b.querySelector('#bevSl').value=cpi;
     };
     drawFrame();
-    b.querySelector('#bevP').onchange=e=>{pi=+e.target.value;bi=0;cpi=0;drawUI();};
+    b.querySelector('#bevP').onchange=e=>{pi=+e.target.value;bi=bestBeamIdx(plans[pi]);cpi=0;drawUI();};
     b.querySelector('#bevB').onchange=e=>{bi=+e.target.value;cpi=0;drawUI();};
     b.querySelector('#bevSl').oninput=e=>{cpi=+e.target.value;drawFrame();};
     b.querySelector('#bevPlay').onclick=()=>{
