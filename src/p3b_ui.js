@@ -137,6 +137,7 @@ function setSeries(s){
   if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
   if($('#sharpR')){$('#sharpR').value=0;$('#sharpO').textContent='%0';}
   refreshOvSelect();updateOvUI();layout();renderMarks();renderRulers();syncUI();requestRender();markStudies();syncSeriesSel();updateKgUI();
+  if(typeof refreshColorProf==='function')refreshColorProf();
   if(!vol.uniform)setStatus(`${s.name}. Uyarı: kesit aralığı düzensiz ya da kesitler aynı konumda, koronal ve sagittal görünümler bozuk olabilir.`);
 }
 

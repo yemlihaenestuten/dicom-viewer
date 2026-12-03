@@ -10,7 +10,7 @@
 
 <sub>BT · CBCT · MR · Röntgen · PET/BT · 4D-CT · RT (RTSTRUCT / RTDOSE / RTPLAN) · 22 Tıbbi LUT & Özel Profil · Doz Toplama · Portal QA (EPID) · Hasta QA (Gamma 3B) · Film QA (TG-148)</sub>
 
-[![Download](https://img.shields.io/badge/Download-V.10.5.1%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.10.5.1-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
+[![Download](https://img.shields.io/badge/Download-V.10.6%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.10.6-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
 
 ![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -34,7 +34,7 @@
 
 Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.
 
-**[⬇️ İndir (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ İndir (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Desteklenen platformlar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge ve Firefox.
 
@@ -73,7 +73,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 #### Radyoterapi ve Medikal Fizik QA
 
-- **V.10 · 4D-CT, Portal Dozimetri QA (EPID), Web Worker ve Evrensel Renk/Kontrast Profili (V.10.5.1)**: Solunum fazlı **4D-CT** 3 düzlem oynatma, RTSTRUCT bindirme, 3B hareket ölçümü ve **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dozimetri Hasta QA** (AAPM TG-218 2B gamma, sub-mm hizalama, toplu alan raporu); **CD/DVD DICOMDIR** seçici ve **Yeni Sekme**; çok çekirdekli **Web Worker** arka plan yükleme (otomatik yedekli); iPhone/Samsung Galaxy mobil optimizasyonu; ana araç çubuğunda canlı renk önizlemeli **Renk / Profil** stüdyosu (**22 tıbbi LUT**: Turbo, Inferno, Magma, Hot Iron, PET 20-Adım, Altın vb., **5 VOI eğrisi**: Sigmoid/GSDF/Log, **Netlik**, **BT/CBCT/MR/PET 1–6 kısayolları** ve kalıcı manuel özel profil oluşturucu).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Canlı Renk/Profil Çekmecesi, PERCIST SUVpeak & Tam DICOM QC (V.10.6)**: Solunum fazlı **4D-CT** (3 düzlem + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dozimetri QA** (AAPM TG-218 2B gamma); **CD/DVD DICOMDIR** seçici & **Yeni Sekme**; çok çekirdekli **Web Worker** (otomatik yedekli); iPhone/Samsung Galaxy mobil arayüzü; görüntüyü kapatmayan canlı yan/alt **Renk / Profil** çekmecesi (**22 tıbbi LUT**, **5 VOI eğrisi**, **Netlik**, **BT/CBCT/MR/PET 1–6 kısayolları**, özel profil); PET kürede PERCIST **1 cm³ SUVpeak** (`< 1 cm³` küçük lezyon notuyla); iç içe `SQ` & private etiketli **Tam DICOM Dökümü**, özelleştirilebilir **QC etiket grupları** (PET/EARL, BT/CBCT, MR + özel) ve **Boylamsal QC Etiket Karşılaştırması**.
 - **V.9 · Film QA (Tomoterapi)**: TG-148 film testleri TIFF taramasından analiz edilir: ışın düzlemi ve çene dönmesi (Beam Planarity / Jaw Twist), alan merkezi ve çene ayarı (Field Center vs Jaw Setting), MLC dönmesi ve dönme merkezi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser). TG-148 toleranslarıyla geçti/kaldı, film üzerinde işaret tıklama (işarete yapıştırma ve büyüteçle), RIT benzeri rapor. RIT ile karşılaştırmada fark ışın düzleminde ±0,1 mm, MLC ve alan merkezinde 0,03-0,06 mm.
 - **V.8 radyoterapi:** hasta QA gamma analizi (PTW VeriSoft .mcc ölçümü ↔ RTDOSE, otomatik eşleştirme, ayarlanabilir kriterler, VeriSoft benzeri rapor), doz toplama (aynı ve farklı BT, otomatik rijit füzyon, EQD2), DVH düğmesi ve eğriye tıklayınca yapının doz/hacim değeri, VMAT arkları, yazılan dozu gösterme, bölüm bölüm kullanım kılavuzu
 - RT yapı (RTSTRUCT) konturları, RT doz (RTDOSE) renkli ya da izodoz çizgileriyle, RT plan (RTPLAN) bilgisi ve alan yönleri
@@ -141,7 +141,7 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.
 
-**[⬇️ Download (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Download (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Supported platforms:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge and Firefox.
 
@@ -180,7 +180,7 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 
 #### Radiotherapy & Medical Physics QA
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · Film QA (TomoTherapy)**: TG-148 film tests are analysed from a TIFF scan: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser. Pass/fail against TG-148 tolerances, clicking marks on the film (with snapping and a magnifier), RIT-like report. Compared with RIT the difference is ±0.1 mm for beam planarity and 0.03-0.06 mm for MLC and field centre.
 - **V.8 radiotherapy:** patient QA gamma analysis (PTW VeriSoft .mcc measurement ↔ RTDOSE, automatic alignment, adjustable criteria, VeriSoft-like report), dose summation (same and different CTs, automatic rigid registration, EQD2), DVH button and structure dose/volume on curve click, VMAT arcs, show a typed dose level, section-by-section user guide
 - RT structure (RTSTRUCT) contours, RT dose (RTDOSE) as a colour wash or isodose lines, RT plan (RTPLAN) details and beam directions
@@ -253,7 +253,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
-**[⬇️ 下载 (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ 下载 (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。
 
@@ -287,7 +287,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 #### 放射治疗
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · 胶片 QA（螺旋断层）**：从 TIFF 扫描分析 TG-148 胶片测试：射束平面度与准直器扭转（Beam Planarity / Jaw Twist）、射野中心与准直器设置（Field Center vs Jaw Setting）、MLC 扭转与旋转中心（MLC Twist / Center of Rotation）、顶部激光（Overhead Laser）。按 TG-148 容差判定通过/未通过，在胶片上点击标记（自动吸附和放大镜），类似 RIT 的报告。与 RIT 相比，射束平面度差 ±0.1 mm，MLC 与射野中心差 0.03-0.06 mm。
 - **V.8 放疗：**患者 QA gamma 分析（PTW VeriSoft .mcc 测量 ↔ RTDOSE，自动对齐，标准可调，类似 VeriSoft 的报告）、剂量叠加（同一及不同 CT，自动刚性配准，EQD2）、DVH 按钮及点击曲线显示结构剂量/体积、VMAT 弧、显示输入的剂量水平、分章节使用指南
 - RT 结构（RTSTRUCT）轮廓，RT 剂量（RTDOSE）以彩色或等剂量线显示，RT 计划（RTPLAN）信息及射野方向
@@ -345,7 +345,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
-**[⬇️ डाउनलोड (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ डाउनलोड (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।
 
@@ -379,7 +379,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 #### रेडियोथेरेपी
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · फ़िल्म QA (टोमोथेरेपी)**: TIFF स्कैन से TG-148 फ़िल्म परीक्षणों का विश्लेषण: बीम समतलता और जॉ ट्विस्ट (Beam Planarity / Jaw Twist), फ़ील्ड केंद्र बनाम जॉ सेटिंग (Field Center vs Jaw Setting), MLC ट्विस्ट और घूर्णन केंद्र (MLC Twist / Center of Rotation), ओवरहेड लेज़र (Overhead Laser)। TG-148 सहनशीलता से उत्तीर्ण/अनुत्तीर्ण, फ़िल्म पर क्लिक से चिह्न (स्नैप और आवर्धक के साथ), RIT जैसी रिपोर्ट। RIT से अंतर: बीम समतलता में ±0.1 mm, MLC और फ़ील्ड केंद्र में 0.03-0.06 mm।
 - **V.8 रेडियोथेरेपी:** रोगी QA गामा विश्लेषण (PTW VeriSoft .mcc माप ↔ RTDOSE, स्वचालित संरेखण, समायोज्य मानदंड, VeriSoft जैसी रिपोर्ट), खुराक योग (समान और अलग CT, स्वचालित रिजिड पंजीकरण, EQD2), DVH बटन और वक्र पर क्लिक से संरचना खुराक/आयतन, VMAT आर्क, लिखी गई खुराक दिखाना, अध्याय-वार उपयोग मार्गदर्शिका
 - RT संरचना (RTSTRUCT) कंटूर, RT डोज़ (RTDOSE) रंगीन या आइसोडोज़ रेखाओं के रूप में, RT प्लान (RTPLAN) विवरण और बीम दिशाएँ
@@ -437,7 +437,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
-**[⬇️ Descargar (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Descargar (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.
 
@@ -471,7 +471,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 #### Radioterapia
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA con película (TomoTherapy)**: se analizan las pruebas TG-148 a partir de un escaneo TIFF: planaridad del haz y giro de mandíbulas (Beam Planarity / Jaw Twist), centro de campo frente a ajuste de mandíbulas (Field Center vs Jaw Setting), giro del MLC y centro de rotación (MLC Twist / Center of Rotation), láser cenital (Overhead Laser). Apto/no apto según TG-148, marcas con clic en la película (con ajuste y lupa), informe tipo RIT. Diferencia con RIT: ±0,1 mm en planaridad, 0,03-0,06 mm en MLC y centro de campo.
 - **V.8 radioterapia:** análisis gamma de QA del paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alineación automática, criterios ajustables, informe tipo VeriSoft), suma de dosis (misma y distinta TC, registro rígido automático, EQD2), botón DVH y dosis/volumen de la estructura al hacer clic en la curva, arcos VMAT, mostrar un nivel de dosis escrito, guía de uso por secciones
 - Contornos de estructuras de RT (RTSTRUCT), dosis de RT (RTDOSE) en color o con isodosis, datos del plan de RT (RTPLAN) y direcciones de los haces
@@ -531,7 +531,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
-**[⬇️ تنزيل (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ تنزيل (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.
 
@@ -565,7 +565,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 #### العلاج الإشعاعي
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · ضمان الجودة بالفيلم (TomoTherapy)**: تُحلل اختبارات TG-148 من مسح TIFF: استواء الحزمة والتواء الفكين (Beam Planarity / Jaw Twist)، مركز الحقل مقابل ضبط الفكين (Field Center vs Jaw Setting)، التواء MLC ومركز الدوران (MLC Twist / Center of Rotation)، الليزر العلوي (Overhead Laser). نجاح/رسوب وفق تفاوت TG-148، والعلامات بالنقر على الفيلم (مع الالتصاق والعدسة)، وتقرير مشابه لـ RIT. الفرق عن RIT: ±0.1 مم في الاستواء و0.03-0.06 مم في MLC ومركز الحقل.
 - **العلاج الإشعاعي V.8:** تحليل غاما لضمان جودة المريض (قياس PTW VeriSoft .mcc ↔ RTDOSE، مطابقة تلقائية، معايير قابلة للضبط، تقرير مشابه لـ VeriSoft)، جمع الجرعات (نفس التصوير ومختلفه، تسجيل صلب تلقائي، EQD2)، زر DVH وجرعة/حجم البنية بالنقر على المنحنى، أقواس VMAT، عرض جرعة مكتوبة، دليل استخدام مقسم إلى أقسام
 - محيطات بنى العلاج الإشعاعي (RTSTRUCT)، جرعة العلاج الإشعاعي (RTDOSE) ملونة أو بخطوط تساوي الجرعة، بيانات خطة العلاج (RTPLAN) واتجاهات الحزم
@@ -629,7 +629,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
-**[⬇️ Télécharger (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Télécharger (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.
 
@@ -663,7 +663,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 #### Radiothérapie
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · CQ film (TomoTherapy)** : les tests TG-148 sont analysés à partir d'une numérisation TIFF : planéité du faisceau et torsion des mâchoires (Beam Planarity / Jaw Twist), centre de champ vs réglage des mâchoires (Field Center vs Jaw Setting), torsion du MLC et centre de rotation (MLC Twist / Center of Rotation), laser du plafond (Overhead Laser). Conforme/non conforme selon TG-148, repères par clic sur le film (avec aimantation et loupe), rapport de type RIT. Écart avec RIT : ±0,1 mm pour la planéité, 0,03-0,06 mm pour le MLC et le centre de champ.
 - **V.8 radiothérapie :** analyse gamma du CQ patient (mesure PTW VeriSoft .mcc ↔ RTDOSE, alignement automatique, critères réglables, rapport de type VeriSoft), sommation de dose (même scanner et scanners différents, recalage rigide automatique, EQD2), bouton DVH et dose/volume de la structure au clic sur la courbe, arcs VMAT, affichage d'un niveau de dose saisi, guide d'utilisation par sections
 - Contours des structures de RT (RTSTRUCT), dose de RT (RTDOSE) en couleur ou en isodoses, données du plan de RT (RTPLAN) et directions des faisceaux
@@ -721,7 +721,7 @@ Contact et commentaires : yemlihaenestutenwork@gmail.com
 
 Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
-**[⬇️ Baixar (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Baixar (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -755,7 +755,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 #### Radioterapia
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA com filme (TomoTherapy)**: os testes TG-148 são analisados a partir de uma digitalização TIFF: planaridade do feixe e torção das mandíbulas (Beam Planarity / Jaw Twist), centro do campo vs ajuste das mandíbulas (Field Center vs Jaw Setting), torção do MLC e centro de rotação (MLC Twist / Center of Rotation), laser do teto (Overhead Laser). Aprovado/reprovado segundo TG-148, marcas por clique no filme (com ajuste e lupa), relatório tipo RIT. Diferença do RIT: ±0,1 mm na planaridade, 0,03-0,06 mm no MLC e centro do campo.
 - **V.8 radioterapia:** análise gama de QA do paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alinhamento automático, critérios ajustáveis, relatório tipo VeriSoft), soma de doses (mesma e diferente TC, registo rígido automático, EQD2), botão DVH e dose/volume da estrutura ao clicar na curva, arcos VMAT, mostrar um nível de dose escrito, guia de utilização por secções
 - Contornos de estruturas de RT (RTSTRUCT), dose de RT (RTDOSE) em cores ou isodoses, dados do plano de RT (RTPLAN) e direções dos campos
@@ -813,7 +813,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
-**[⬇️ Скачать (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Скачать (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.
 
@@ -847,7 +847,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 #### Лучевая терапия
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA плёнки (томотерапия)**: тесты TG-148 анализируются по скану TIFF: планарность пучка и поворот шторок (Beam Planarity / Jaw Twist), центр поля и установка шторок (Field Center vs Jaw Setting), поворот MLC и центр вращения (MLC Twist / Center of Rotation), потолочный лазер (Overhead Laser). Прошло/не прошло по допускам TG-148, метки щелчком по плёнке (с привязкой и лупой), отчёт как в RIT. Отличие от RIT: ±0,1 мм для планарности, 0,03-0,06 мм для MLC и центра поля.
 - **Лучевая терапия V.8:** гамма-анализ QA пациента (измерение PTW VeriSoft .mcc ↔ RTDOSE, автосовмещение, настраиваемые критерии, отчёт как в VeriSoft), суммирование доз (та же и разные КТ, автоматическая жёсткая регистрация, EQD2), кнопка DVH и доза/объём структуры по щелчку на кривой, VMAT-арки, показ введённого уровня дозы, руководство по разделам
 - Контуры RT-структур (RTSTRUCT), доза (RTDOSE) в цвете или изодозами, данные RT-плана (RTPLAN) и направления пучков
@@ -905,7 +905,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
-**[⬇️ Herunterladen (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Herunterladen (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.
 
@@ -939,7 +939,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 #### Strahlentherapie
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · Film-QA (TomoTherapy)**: TG-148-Filmtests werden aus einem TIFF-Scan ausgewertet: Strahlebenheit und Blendenverdrehung (Beam Planarity / Jaw Twist), Feldmitte vs. Blendeneinstellung (Field Center vs Jaw Setting), MLC-Verdrehung und Rotationszentrum (MLC Twist / Center of Rotation), Deckenlaser (Overhead Laser). Bestanden/nicht bestanden nach TG-148, Markierungen per Klick auf den Film (mit Einrasten und Lupe), RIT-ähnlicher Bericht. Abweichung zu RIT: ±0,1 mm bei der Strahlebenheit, 0,03-0,06 mm bei MLC und Feldmitte.
 - **V.8 Strahlentherapie:** Gamma-Analyse für Patienten-QA (PTW-VeriSoft-.mcc-Messung ↔ RTDOSE, automatische Ausrichtung, einstellbare Kriterien, VeriSoft-ähnlicher Bericht), Dosissummation (gleiches und verschiedene CTs, automatische rigide Registrierung, EQD2), DVH-Schaltfläche und Dosis/Volumen der Struktur per Klick auf die Kurve, VMAT-Bögen, Anzeige einer eingegebenen Dosisstufe, Benutzerhandbuch nach Abschnitten
 - Konturen von RT-Strukturen (RTSTRUCT), RT-Dosis (RTDOSE) farbig oder als Isodosen, Angaben zum RT-Plan (RTPLAN) und Feldrichtungen
@@ -997,7 +997,7 @@ Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com
 
 CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
-**[⬇️ ダウンロード (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ ダウンロード (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。
 
@@ -1031,7 +1031,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 #### 放射線治療
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · フィルム QA（トモセラピー）**: TIFF スキャンから TG-148 フィルムテストを解析します: ビーム平面性とジョーのねじれ（Beam Planarity / Jaw Twist）、ジョー設定と照射野中心（Field Center vs Jaw Setting）、MLC のねじれと回転中心（MLC Twist / Center of Rotation）、天井レーザー（Overhead Laser）。TG-148 許容値で合否判定、フィルム上のマーククリック（吸着とルーペ付き）、RIT に似たレポート。RIT との差はビーム平面性 ±0.1 mm、MLC と照射野中心 0.03-0.06 mm。
 - **V.8 放射線治療:** 患者 QA ガンマ解析（PTW VeriSoft .mcc 測定 ↔ RTDOSE、自動位置合わせ、調整可能な基準、VeriSoft に似たレポート）、線量合算（同一・異なる CT、自動剛体レジストレーション、EQD2）、DVH ボタンと曲線クリックで構造の線量/体積、VMAT アーク、入力した線量レベルの表示、章ごとの使用説明書
 - RT 構造（RTSTRUCT）の輪郭、RT 線量（RTDOSE）のカラー表示または等線量曲線、RT プラン（RTPLAN）の情報とビーム方向
@@ -1091,7 +1091,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
-**[⬇️ دانلود (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ دانلود (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.
 
@@ -1125,7 +1125,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 #### پرتودرمانی
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA فیلم (توموتراپی)**: آزمون‌های فیلم TG-148 از اسکن TIFF تحلیل می‌شوند: مسطح بودن پرتو و چرخش فک (Beam Planarity / Jaw Twist)، مرکز میدان در برابر تنظیم فک (Field Center vs Jaw Setting)، چرخش MLC و مرکز دوران (MLC Twist / Center of Rotation)، لیزر سقفی (Overhead Laser). قبول/رد با رواداری TG-148، کلیک نشانه روی فیلم (با چسبیدن خودکار و ذره‌بین)، گزارش شبیه RIT. اختلاف با RIT: ±0٫1 میلی‌متر در مسطح بودن پرتو و 0٫03-0٫06 میلی‌متر در MLC و مرکز میدان.
 - **پرتودرمانی V.8:** تحلیل گامای QA بیمار (اندازه‌گیری PTW VeriSoft .mcc ↔ RTDOSE، تطبیق خودکار، معیارهای قابل تنظیم، گزارش شبیه VeriSoft)، جمع دوز (CT یکسان و متفاوت، ثبت صلب خودکار، EQD2)، دکمهٔ DVH و دوز/حجم ساختار با کلیک روی منحنی، کمان‌های VMAT، نمایش سطح دوز نوشته‌شده، راهنمای استفادهٔ بخش به بخش
 - کانتورهای ساختارهای پرتودرمانی (RTSTRUCT)، دوز پرتودرمانی (RTDOSE) به‌صورت رنگی یا خطوط هم‌دوز، اطلاعات طرح درمان (RTPLAN) و جهت میدان‌ها
@@ -1189,7 +1189,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
-**[⬇️ 다운로드 (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ 다운로드 (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.
 
@@ -1223,7 +1223,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 #### 방사선치료
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · 필름 QA (토모테라피)**: TIFF 스캔으로 TG-148 필름 테스트를 분석합니다: 빔 평면성과 조 비틀림(Beam Planarity / Jaw Twist), 조 설정별 조사야 중심(Field Center vs Jaw Setting), MLC 비틀림과 회전 중심(MLC Twist / Center of Rotation), 천장 레이저(Overhead Laser). TG-148 허용 오차로 통과/불합격, 필름 위 표시 클릭(자동 맞춤과 돋보기), RIT와 비슷한 보고서. RIT 대비 차이는 빔 평면성 ±0.1 mm, MLC와 조사야 중심 0.03-0.06 mm.
 - **V.8 방사선치료:** 환자 QA 감마 분석(PTW VeriSoft .mcc 측정 ↔ RTDOSE, 자동 정렬, 조정 가능한 기준, VeriSoft와 비슷한 보고서), 선량 합산(같은/다른 CT, 자동 강체 정합, EQD2), DVH 버튼과 곡선 클릭 시 구조물 선량/체적, VMAT 아크, 입력한 선량 수준 표시, 장별 사용 설명서
 - RT 구조(RTSTRUCT) 윤곽, 컬러 또는 등선량선으로 표시되는 RT 선량(RTDOSE), RT 계획(RTPLAN) 정보와 빔 방향
@@ -1281,7 +1281,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
-**[⬇️ Scarica (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Scarica (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -1315,7 +1315,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 #### Radioterapia
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA con pellicola (TomoTherapy)**: i test TG-148 vengono analizzati da una scansione TIFF: planarità del fascio e torsione delle ganasce (Beam Planarity / Jaw Twist), centro del campo vs impostazione ganasce (Field Center vs Jaw Setting), torsione MLC e centro di rotazione (MLC Twist / Center of Rotation), laser a soffitto (Overhead Laser). Superato/non superato secondo TG-148, segni con clic sulla pellicola (con aggancio e lente), report simile a RIT. Differenza da RIT: ±0,1 mm per la planarità, 0,03-0,06 mm per MLC e centro del campo.
 - **V.8 radioterapia:** analisi gamma della QA paziente (misura PTW VeriSoft .mcc ↔ RTDOSE, allineamento automatico, criteri regolabili, report simile a VeriSoft), somma di dose (stessa TC e TC diverse, registrazione rigida automatica, EQD2), pulsante DVH e dose/volume della struttura con clic sulla curva, archi VMAT, visualizzazione di un livello di dose digitato, guida all'uso per sezioni
 - Contorni delle strutture RT (RTSTRUCT), dose RT (RTDOSE) a colori o con isodosi, dati del piano RT (RTPLAN) e direzioni dei fasci
@@ -1373,7 +1373,7 @@ Contatti e segnalazioni: yemlihaenestutenwork@gmail.com
 
 Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
-**[⬇️ Pobierz (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Pobierz (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.
 
@@ -1407,7 +1407,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 #### Radioterapia
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA filmowe (TomoTherapy)**: testy filmowe TG-148 są analizowane ze skanu TIFF: płaskość wiązki i skręt szczęk (Beam Planarity / Jaw Twist), środek pola a ustawienie szczęk (Field Center vs Jaw Setting), skręt MLC i środek obrotu (MLC Twist / Center of Rotation), laser sufitowy (Overhead Laser). Zaliczone/niezaliczone wg tolerancji TG-148, znaczniki klikane na filmie (z przyciąganiem i lupą), raport podobny do RIT. Różnica względem RIT: ±0,1 mm dla płaskości, 0,03-0,06 mm dla MLC i środka pola.
 - **V.8 radioterapia:** analiza gamma QA pacjenta (pomiar PTW VeriSoft .mcc ↔ RTDOSE, automatyczne dopasowanie, ustawiane kryteria, raport podobny do VeriSoft), sumowanie dawek (ta sama i różne TK, automatyczna rejestracja sztywna, EQD2), przycisk DVH i dawka/objętość struktury po kliknięciu krzywej, łuki VMAT, pokazanie wpisanego poziomu dawki, instrukcja obsługi w rozdziałach
 - Kontury struktur RT (RTSTRUCT), dawka RT (RTDOSE) w kolorze lub jako izodozy, dane planu RT (RTPLAN) i kierunki wiązek
@@ -1465,7 +1465,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
-**[⬇️ Завантажити (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Завантажити (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.
 
@@ -1499,7 +1499,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 #### Променева терапія
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · QA плівки (томотерапія)**: тести TG-148 аналізуються зі скану TIFF: площинність пучка та поворот шторок (Beam Planarity / Jaw Twist), центр поля та встановлення шторок (Field Center vs Jaw Setting), поворот MLC та центр обертання (MLC Twist / Center of Rotation), стельовий лазер (Overhead Laser). Пройдено/не пройдено за допусками TG-148, мітки клацанням по плівці (з прив'язкою та лупою), звіт як у RIT. Відмінність від RIT: ±0,1 мм для площинності, 0,03-0,06 мм для MLC і центру поля.
 - **Променева терапія V.8:** гамма-аналіз QA пацієнта (вимірювання PTW VeriSoft .mcc ↔ RTDOSE, автосуміщення, налаштовувані критерії, звіт як у VeriSoft), сумування доз (та сама й різні КТ, автоматична жорстка реєстрація, EQD2), кнопка DVH і доза/об'єм структури клацанням на кривій, VMAT-дуги, показ введеного рівня дози, посібник за розділами
 - Контури RT-структур (RTSTRUCT), доза (RTDOSE) кольором або ізодозами, дані RT-плану (RTPLAN) і напрямки пучків
@@ -1557,7 +1557,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
-**[⬇️ Endir (V.10.5.1 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Endir (V.10.6 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.
 
@@ -1591,7 +1591,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 #### Radioterapiya
 
-- **V.10 · 4D-CT, Portal Dosimetry QA (EPID), Web Worker & Universal Color/Contrast Studio (V.10.5.1)**: respiratory-phase **4D-CT** 3-plane cine, RTSTRUCT overlay, 3D motion tracking & **4D-MIP / AIP / MinIP**; Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma, sub-mm auto-align, batch PDF report); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with zero-loss main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; always-visible **Color / Profile** studio on the main toolbar (**22 medical LUTs** incl. Turbo, Inferno, Magma, Hot Iron, PET 20-Step, Gold; **5 VOI tone curves** incl. Sigmoid & DICOM GSDF; display-layer **Clarity**; **CT/CBCT/MR/PET 1–6 shortcuts** & persistent custom palette editor).
+- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC (V.10.6)**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
 - **V.9 · Film QA (Tomoterapiya)**: TG-148 film testləri TIFF skanından təhlil olunur: şüa müstəviliyi və çənə burulması (Beam Planarity / Jaw Twist), sahə mərkəzi və çənə ayarı (Field Center vs Jaw Setting), MLC burulması və fırlanma mərkəzi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser). TG-148 tolerantlığı ilə keçdi/keçmədi, filmə klikləməklə işarə (yapışdırma və böyüdücü ilə), RIT-ə bənzər hesabat. RIT ilə fərq: şüa müstəviliyində ±0,1 mm, MLC və sahə mərkəzində 0,03-0,06 mm.
 - **V.8 radioterapiya:** xəstə QA qamma analizi (PTW VeriSoft .mcc ölçməsi ↔ RTDOSE, avtomatik uyğunlaşdırma, tənzimlənən meyarlar, VeriSoft-a bənzər hesabat), doza toplama (eyni və fərqli KT, avtomatik rigid füzyon, EQD2), DVH düyməsi və əyriyə kliklə strukturun doza/həcmi, VMAT qövsləri, yazılan doza səviyyəsini göstərmə, bölmə-bölmə istifadə təlimatı
 - RT struktur (RTSTRUCT) konturları, RT doza (RTDOSE) rəngli və ya izodoza xətləri ilə, RT plan (RTPLAN) məlumatları və sahə istiqamətləri

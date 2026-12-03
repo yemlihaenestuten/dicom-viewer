@@ -80,7 +80,20 @@ function curveSvgPath(curve,gamma,invert){
   return pts.join(' ');
 }
 
-function colorProfWin(){
+function closeColorProf(){
+  const w=document.getElementById('cprofWin');
+  if(w)w.hidden=true;
+  document.body.classList.remove('cpOpen');
+  if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
+}
+function refreshColorProf(){
+  const w=document.getElementById('cprofWin');
+  if(w&&!w.hidden)colorProfWin(true);
+}
+
+function colorProfWin(forceOpen){
+  let w=document.getElementById('cprofWin');
+  if(!forceOpen&&w&&!w.hidden){closeColorProf();return;}
   const s=typeof curSeries==='function'?curSeries():S.cur;
   if(!s||!s.vol){setStatus(TX('Önce bir görüntü yükleyin.'),true);return;}
   const vol=s.vol;
@@ -92,13 +105,26 @@ function colorProfWin(){
   if(CMAP_STOPS[curId])CPST.stops=CMAP_STOPS[curId].map(([p,c])=>[p,c.slice()]);
   else CPST.stops=[[0,[0,0,0]],[.5,[128,128,128]],[1,[255,255,255]]];
 
-  const w=mkWin('cprofWin','Renk ve kontrast profili',860);
-  const T_=t=>esc(TX(t));
-  w.querySelector('h2').textContent=TX('Renk ve kontrast profili');
-  w.querySelector('.sub').textContent=`${s.desc||s.name} · ${CPST.tab} · ${TX('BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi, netlik ve özel profil düzenleyici.')}`;
-  w.querySelector('.wfoot .go').textContent=TX('Kapat');
+  /* mobilde başka alt çekmecelerle çakışmasın; masaüstünde yan panelle çakışmasın */
+  if($('#adv')&&$('#adv').classList.contains('open')){$('#adv').classList.remove('open');if($('#advBtn'))$('#advBtn').setAttribute('aria-expanded','false');}
+  if($('#moreMenu')&&!$('#moreMenu').hidden){$('#moreMenu').hidden=true;if($('#moreBtn'))$('#moreBtn').setAttribute('aria-expanded','false');}
+  if(document.body.classList.contains('sideOpen')){document.body.classList.remove('sideOpen');if($('#mkBtn'))$('#mkBtn').setAttribute('aria-expanded','false');}
 
-  const b=w.querySelector('.wbody');
+  if(!w){
+    w=document.createElement('aside');w.id='cprofWin';w.className='cp-drawer';w.setAttribute('role','dialog');w.setAttribute('aria-label','Renk ve kontrast profili');w.hidden=true;
+    w.innerHTML='<div class="cp-hd"><h2 id="cpTitle"></h2><span class="cdmod" id="cpModTag"></span><button class="btn sideX" id="cpX" type="button" aria-label="Kapat">×</button></div><div class="cp-bd"></div><div class="cp-ft"><span id="cpHint"></span><button class="btn go" id="cpClose" type="button"></button></div>';
+    document.body.appendChild(w);
+    w.querySelector('#cpX').onclick=closeColorProf;
+    w.querySelector('#cpClose').onclick=closeColorProf;
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!w.hidden)closeColorProf();});
+  }
+  const T_=t=>esc(TX(t));
+  w.querySelector('#cpTitle').textContent=TX('Renk ve kontrast profili');
+  w.querySelector('#cpModTag').textContent=CPST.tab;
+  w.querySelector('#cpHint').textContent=TX('Görüntü canlı güncellenir');
+  w.querySelector('#cpClose').textContent=TX('Kapat');
+
+  const b=w.querySelector('.cp-bd');
   const modPreMap={
     CT:[['lung','Akciğer'],['medi','Mediasten'],['soft','Yumuşak doku'],['hn','Baş-Boyun'],['abd','Abdomen'],['liver','Karaciğer'],['bone','Kemik'],['brain','Beyin'],['stroke','İnme'],['angio','Anjiyo'],['dicom','Dosyadaki']],
     CBCT:[['cbct_pelvis','CBCT Pelvis'],['cbct_soft','CBCT Yumuşak doku'],['cbct_hn','CBCT Baş-Boyun'],['cbct_lung','CBCT Akciğer'],['cbct_bone','CBCT Kemik'],['cbct_hi','CBCT Yüksek kontrast'],['dicom','Dosyadaki']],
@@ -350,6 +376,9 @@ function colorProfWin(){
   w._redraw=renderModal;
   renderModal();
   w.hidden=false;
+  document.body.classList.add('cpOpen');
+  if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','true');
+  requestRender();
 }
 function updateTopCprofIco(){
   const el=$('#cpTopIco');if(!el||typeof S==='undefined')return;

@@ -490,31 +490,61 @@ $('#dcReset').onclick=()=>{DC=DC_DEFAULT.map(c=>Object.assign({},c));saveDC();re
 $('#dcM').onchange=()=>{const m=$('#dcM').value;$('#dcX').disabled=!(m==='D'||m==='Dcc'||m==='V'||m==='Vrx');const u=$('#dcU');
   [...u.options].forEach(o=>{o.disabled=(m==='V'||m==='Vrx')?!(o.value==='%'||o.value==='cm³'):!(o.value==='Gy'||o.value==='%Rx');});if(u.selectedOptions[0].disabled)u.value=(m==='V'||m==='Vrx')?'%':'Gy';};
 
-/* --- PET: küre içinde MTV ve TLG --- */
+/* --- PET: küre içinde PERCIST SUVpeak (1 cm³, r = 6,2 mm), MTV ve TLG --- */
 function petSphere(sp,vol){
   let P=null,M=null;
   if(isPET(vol.mod))P=vol;else if(S.ov&&isPET(S.ov.vol.mod)){P=S.ov.vol;M=S.ov.M;}
   if(!P)return null;
   const c=sp.c,pc=M?[0,1,2].map(r=>M[r][0]*c[0]+M[r][1]*c[1]+M[r][2]*c[2]+M[r][3]):c.slice();
-  const di=Math.ceil(sp.r/P.sx)+1,dj=Math.ceil(sp.r/P.sy)+1,dk=Math.ceil(sp.r/P.sz)+1,vals=[];
+  const di=Math.ceil(sp.r/P.sx)+1,dj=Math.ceil(sp.r/P.sy)+1,dk=Math.ceil(sp.r/P.sz)+1,pts=[];
+  const nxy=P.nx*P.ny,sl=P.slope,ic=P.icpt,pd=P.data;
   for(let k=Math.max(0,Math.floor(pc[2]-dk));k<=Math.min(P.nz-1,Math.ceil(pc[2]+dk));k++)
     for(let j=Math.max(0,Math.floor(pc[1]-dj));j<=Math.min(P.ny-1,Math.ceil(pc[1]+dj));j++)
       for(let i=Math.max(0,Math.floor(pc[0]-di));i<=Math.min(P.nx-1,Math.ceil(pc[0]+di));i++){
         const x=(i-pc[0])*P.sx,y=(j-pc[1])*P.sy,z=(k-pc[2])*P.sz;if(x*x+y*y+z*z>sp.r*sp.r)continue;
-        vals.push(P.data[k*P.nx*P.ny+j*P.nx+i]*P.slope+P.icpt);
+        pts.push([i,j,k,pd[k*nxy+j*P.nx+i]*sl+ic]);
       }
-  if(!vals.length)return null;
-  let mx=-Infinity;vals.forEach(v=>{if(v>mx)mx=v;});
-  const suv=P.units==='SUVbw',thr=S.mtvMode==='s25'?2.5:mx*(S.mtvMode==='p50'?.5:.4);
-  if(S.mtvMode==='s25'&&!suv)return {max:mx,suv,mtv:null,mean:null,tlg:null,thr,mode:S.mtvMode};
-  if(S.mtvMode!=='s25'&&!(mx>0))return {max:mx,suv,mtv:0,mean:0,tlg:suv?0:null,thr,mode:S.mtvMode};
-  let n=0,sum=0;vals.forEach(v=>{if(v>=thr){n++;sum+=v;}});
+  if(!pts.length)return null;
+  let mx=-Infinity;pts.forEach(p=>{if(p[3]>mx)mx=p[3];});
+  /* PERCIST 1 cm³ sabit küre (r = 6,2035 mm), merkez noktasıyla (kısmi hacim ağırlıksız), en sıcak voksellerde aranır */
+  const R_PEAK=6.203504908994001,R2=R_PEAK*R_PEAK;
+  const pi=Math.floor(R_PEAK/P.sx),pj=Math.floor(R_PEAK/P.sy),pk=Math.floor(R_PEAK/P.sz),kern=[];
+  for(let ok=-pk;ok<=pk;ok++)for(let oj=-pj;oj<=pj;oj++)for(let oi=-pi;oi<=pi;oi++){
+    const dx=oi*P.sx,dy=oj*P.sy,dz=ok*P.sz;if(dx*dx+dy*dy+dz*dz<=R2)kern.push([oi,oj,ok]);
+  }
+  if(!kern.length)kern.push([0,0,0]);
+  const sorted=pts.slice().sort((a,b)=>b[3]-a[3]);
+  const hotCut=mx*0.85;
+  let cands=sorted.filter(p=>p[3]>=hotCut);
+  if(cands.length<Math.min(32,sorted.length))cands=sorted.slice(0,32);
+  if(cands.length>256)cands=cands.slice(0,256);
+  let peak=-Infinity,peakN=0;
+  for(const [ci,cj,ck] of cands){
+    let s=0,cnt=0;
+    for(const [oi,oj,ok] of kern){
+      const xi=ci+oi,yj=cj+oj,zk=ck+ok;
+      if(xi<0||xi>=P.nx||yj<0||yj>=P.ny||zk<0||zk>=P.nz)continue;
+      s+=pd[zk*nxy+yj*P.nx+xi]*sl+ic;cnt++;
+    }
+    if(cnt){const m=s/cnt;if(m>peak){peak=m;peakN=cnt;}}
+  }
+  const suv=P.units==='SUVbw'||/suv/i.test(P.units||'');
+  const thr=S.mtvMode==='s25'?2.5:mx*(S.mtvMode==='p50'?.5:.4);
+  const voiVol=(4/3)*Math.PI*sp.r*sp.r*sp.r/1000;
+  if(S.mtvMode==='s25'&&!suv)return {max:mx,peak:peak>-1e8?peak:null,peakN,suv,mtv:null,mean:null,tlg:null,thr,mode:S.mtvMode,small:voiVol<1};
+  if(S.mtvMode!=='s25'&&!(mx>0))return {max:mx,peak:peak>-1e8?peak:null,peakN,suv,mtv:0,mean:0,tlg:suv?0:null,thr,mode:S.mtvMode,small:true};
+  let n=0,sum=0;pts.forEach(p=>{if(p[3]>=thr){n++;sum+=p[3];}});
   const vv=P.sx*P.sy*P.sz/1000,mtv=n*vv,mean=n?sum/n:0;
-  return {max:mx,suv,mtv,mean,tlg:suv?mtv*mean:null,thr,mode:S.mtvMode};
+  const small=(mtv<1)||(voiVol<1);
+  return {max:mx,peak:peak>-1e8?peak:null,peakN,suv,mtv,mean,tlg:suv?mtv*mean:null,thr,mode:S.mtvMode,small};
 }
 function petText(p){
-  if(!p||p.mtv==null)return '';
-  return ` · MTV ${p.mtv.toFixed(2)} cm³ (${p.mode==='s25'?'SUV ≥ 2,5':(p.mode==='p50'?'%50':'%40')+' SUVmax'})${p.tlg!=null?' · TLG '+p.tlg.toFixed(1):''}`;
+  if(!p)return '';
+  const parts=[];
+  if(p.peak!=null)parts.push(`${p.suv?'SUVpeak':'Peak (1 cm³)'} ${p.peak.toFixed(2)}${p.small?' (<1 cm³)':''}`);
+  if(p.mtv!=null)parts.push(`MTV ${p.mtv.toFixed(2)} cm³ (${p.mode==='s25'?'SUV ≥ 2,5':(p.mode==='p50'?'%50':'%40')+' SUVmax'})`);
+  if(p.tlg!=null)parts.push(`TLG ${p.tlg.toFixed(1)}`);
+  return parts.length?' · '+parts.join(' · '):'';
 }
 $('#mtvMode').onchange=e=>{S.mtvMode=e.target.value;if(S.cur)renderRulers();requestRender();};
 

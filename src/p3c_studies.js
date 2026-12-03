@@ -164,6 +164,7 @@ function adoptCell(c){
   if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
   if($('#sharpR')){$('#sharpR').value=Math.round(S.sharp*100);$('#sharpO').textContent='%'+Math.round(S.sharp*100);}
   refreshOvSelect();renderTags();updateKgUI();
+  if(typeof refreshColorProf==='function')refreshColorProf();
 }
 function selectCell(i){
   const G=S.grid;G.sel=i;
@@ -609,7 +610,8 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
@@ -707,7 +709,7 @@ fitHeights();
 /* --- masaüstünde İşaretler / Etiketler yan paneli --- */
 (function(){
   const btn=$('#mkBtn'),side=$('#side'),all=$('#allMk'),home=all&&all.parentNode,after=all&&all.nextSibling;if(!btn||!side)return;
-  const set=o=>{document.body.classList.toggle('sideOpen',o);btn.setAttribute('aria-expanded',o);};
+  const set=o=>{if(o&&typeof closeColorProf==='function')closeColorProf();document.body.classList.toggle('sideOpen',o);btn.setAttribute('aria-expanded',o);};
   btn.addEventListener('click',()=>set(!document.body.classList.contains('sideOpen')));
   $('#sideX').addEventListener('click',()=>set(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sideOpen')&&[...document.querySelectorAll('.welcome')].every(w=>w.hidden))set(false);});

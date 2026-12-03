@@ -1560,7 +1560,7 @@ const TIPS=[
  ["#mkCopy","İşaretleri ve ölçümleri CSV olarak panoya kopyalar"],
  ["#mkClear","Bu seriye ait tüm işaret ve ölçümleri siler"],
  ["[data-tool=\"ell\"]","Elips (E): sürükleyerek elips çizer. Alan, ortalama, standart sapma, en düşük ve en yüksek değeri yazar. PET'te SUV verir"],
- ["[data-tool=\"sph\"]","Küre (K): merkeze tıklayıp yarıçapı sürükleyin. Küre içindeki 3B ortalama, en yüksek değer (SUVmaks) ve hacim hesaplanır"],
+ ["[data-tool=\"sph\"]","Küre (K): merkeze tıklayıp yarıçapı sürükleyin. 3B ortalama, SUVmaks, PERCIST SUVpeak (1 cm³, r = 6,2 mm), MTV, TLG ve hacim hesaplanır. < 1 cm³ lezyonlarda SUVpeak ve SUVmaks birlikte değerlendirilmelidir"],
  ["#cineBtn","Etkin görünümde kesitleri otomatik oynatır ya da durdurur. Kısayol: Boşluk"],
  ["#fps","Oynatma hızı (kare/sn)"],
  ["#slabT","Kalın kesit kalınlığı (mm). 0 ince kesittir"],
@@ -1707,5 +1707,6 @@ function applyLang(l,keepStore){
   /* açık iç pencereler (profil, histogram, eğri, MIP) dile göre yeniden kurulur */
   if(typeof populateCmapSelects==='function')try{populateCmapSelects(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
   if(typeof populatePresetSelect==='function')try{populatePresetSelect(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
-  document.querySelectorAll('.welcome').forEach(w=>{if(!w.hidden&&w._redraw)try{w._redraw();}catch(_){}});
+  if(typeof populateTagGroupSelect==='function')try{populateTagGroupSelect();}catch(_){}
+  document.querySelectorAll('.welcome,.cp-drawer').forEach(w=>{if(!w.hidden&&w._redraw)try{w._redraw();}catch(_){}});
 }

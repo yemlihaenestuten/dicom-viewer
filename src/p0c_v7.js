@@ -474,6 +474,26 @@ const V105_N={
 "en": "<b>V.10.5: Universal Color & Contrast Profile Studio (CT · CBCT · MR · PET)</b>: added 13 clinical and perceptually uniform medical LUTs (<b>Turbo, Inferno, Magma, Plasma, Cividis, Hot Iron, PET 20-Step, GE Color, Gold, Cyan/Ice, Sepia, NIH, Perfusion</b>), 5 VOI LUT tone curves (<b>Linear, Sigmoid, Strong S-Curve, DICOM GSDF, Logarithmic</b>), display-layer <b>Clarity / Sharpening</b>, dedicated CT/CBCT/MR/PET presets & <b>1–6</b> shortcuts, and a live <b>custom color profile editor</b> saved locally."
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V105_N[l]||V105_N.en));
+/* V.10.6 */
+const V106_N={
+"tr": "<b>V.10.6: Canlı Yan/Alt Renk Profili Çekmecesi, PERCIST SUVpeak, Tam DICOM Dökümü & Boylamsal QC Etiket Karşılaştırma</b>: <b>Renk / Profil</b> paneli artık görüntüyü kapatmayan canlı yan çekmece (masaüstü) / alt yarım çekmece (mobil) olarak açılır; ayar yaparken BT, CBCT, MR ve PET görüntüsü anlık görünür. PET küre ölçümüne PERCIST <b>1 cm³ SUVpeak</b> (r = 6,2 mm, merkez noktasıyla) ve <code>&lt; 1 cm³</code> küçük lezyon notu eklendi. <b>Etiketler</b> sekmesine iç içe dizileri (<code>SQ</code>) ve private etiketleri eksiksiz açan <b>Tam DICOM Dökümü</b>, <b>özelleştirilebilir QC etiket grupları</b> (PET/EARL, BT/CBCT, MR + kullanıcı grupları) ve iki taramayı yan yana kıyaslayan <b>Boylamsal QC Karşılaştırma</b> eklendi.",
+"en": "<b>V.10.6: Live Side/Bottom Color Profile Drawer, PERCIST SUVpeak, Full DICOM Dump & Longitudinal QC Tag Compare</b>: the <b>Color / Profile</b> studio now opens as a non-blocking live side drawer (desktop) / bottom half-sheet (mobile) so CT, CBCT, MR, and PET images stay visible while adjusting. PET sphere measurements now compute PERCIST-style <b>1 cm³ SUVpeak</b> (r = 6.2 mm, voxel-center inclusion) alongside SUVmax with a clinical note for <code>&lt; 1 cm³</code> lesions. The <b>Tags</b> tab now provides a <b>Full DICOM Dump</b> (recursive nested <code>SQ</code> sequences & private tags, no row truncation), <b>customizable QC tag groups</b> (PET/EARL, CT/CBCT, MR + user-saved groups), and a side-by-side <b>Longitudinal QC Comparison</b> table."
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V106_N[l]||V106_N.en));
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'Görüntü canlı güncellenir':'Live image preview','Grup…':'Groups…','Karşılaştır':'Compare',
+  'Dizileri (SQ) aç':'Expand sequences (SQ)','Tümü (Tam döküm)':'All (Full dump)',
+  'Özel DICOM etiket grupları (QC)':'Custom DICOM tag groups (QC)',
+  'Boylamsal takip ve QC için yalnız görmek istediğiniz DICOM etiketlerini gruplayıp kaydedin.':'Group and save the exact DICOM tags you want to inspect for longitudinal QC.',
+  'Kayıtlı özel gruplar':'Saved custom groups','Yeni / Düzenle QC Etiket Grubu':'New / Edit QC Tag Group',
+  'Grubu kaydet':'Save group','Düzenle':'Edit','Seç':'Select','etiket':'tags',
+  'Boylamsal QC Etiket Karşılaştırması':'Longitudinal QC Tag Comparison',
+  'İki taramanın (ör. başlangıç ve takip) DICOM etiketlerini seçili QC grubuna göre yan yana karşılaştırır; farkları vurgular.':'Compare DICOM tags of two scans (e.g. baseline vs follow-up) side by side using the selected QC group and highlight differences.',
+  'Seri A':'Series A','Seri B':'Series B','QC Grubu':'QC Group','Yalnız farkları göster':'Show differences only',
+  'Aynı':'Match','Farklı':'Diff','aynı':'matching','farklı':'different','Durum':'Status','Ad':'Name','Toplam':'Total',
+  'Etiket grubu kaydedildi':'Tag group saved','Karşılaştırma CSV olarak panoya kopyalandı.':'Comparison copied to clipboard as CSV.',
+  'Not (< 1 cm³): Sabit 1 cm³ SUVpeak küresi çevre arka planı da içerdiğinden SUVpeak düşer; SUVmaks ise tek voksel gürültüsüne daha duyarlıdır. İkisini birlikte değerlendirin.':'Note (< 1 cm³): Fixed 1 cm³ SUVpeak sphere includes surrounding background so SUVpeak drops, while SUVmax has higher single-voxel noise. Interpret both together.'
+});
 if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Profil…':'Profiles…','Renk / Profil':'Color / Profile','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
   'Renk ve kontrast profili':'Color & contrast profiles','Ana görüntü':'Main image','Füzyon kaplaması':'Fusion overlay',

@@ -87,10 +87,20 @@ function renderRoiList(ul){
     const li=document.createElement('li');
     li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
     li.querySelector('.del').insertAdjacentHTML('beforebegin','<button class="hist" type="button" title="Histogram" aria-label="Histogram">▥</button>');li.querySelector('.hist').onclick=()=>showHist('sph',sp,()=>`${TX('Küre')} ${i+1}`);
-    li.querySelector('.go').textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol)+petText(sp.st.pet):''}`;
-    li.querySelector('.go').onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
+    const go=li.querySelector('.go');
+    go.textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol)+petText(sp.st.pet):''}`;
+    if(sp.st&&sp.st.pet&&sp.st.pet.peak!=null){
+      go.title=TX('PERCIST SUVpeak: 1 cm³ sabit küre (r = 6,2 mm, voksel merkeziyle, kısmi hacim ağırlıksız). < 1 cm³ lezyonlarda çevre arka plan dahil olduğundan SUVpeak düşer; SUVmaks ise tek voksel gürültüsüne duyarlıdır — ikisini birlikte değerlendirin.');
+    }
+    go.onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
     li.querySelector('.del').onclick=()=>{s.vois.splice(i,1);renderRulers();requestRender();};
     li.setAttribute('data-nt','');ul.appendChild(li);
+    if(sp.st&&sp.st.pet&&sp.st.pet.small){
+      const note=document.createElement('li');
+      note.style.cssText='border:0;padding:2px 6px 4px;font-size:11px;color:#f2b84b;line-height:1.35';
+      note.textContent=TX('Not (< 1 cm³): Sabit 1 cm³ SUVpeak küresi çevre arka planı da içerdiğinden SUVpeak düşer; SUVmaks ise tek voksel gürültüsüne daha duyarlıdır. İkisini birlikte değerlendirin.');
+      ul.appendChild(note);
+    }
   });
   n+=renderRadList(ul);
   $('#rlN').textContent=n;

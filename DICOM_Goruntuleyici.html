@@ -85,6 +85,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor
 .row{display:flex;gap:6px;flex-wrap:wrap}
 #csvBox{width:100%;height:90px;font:11px var(--mono)}
 .tagwrap{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tagsq td:first-child{color:#8fb8ff}.tagpriv td:first-child{color:#f2b84b}
+.tcmp-diff td{background:rgba(242,184,75,.12)}.tcmp-diff td.tcmp-st{color:#f2b84b;font-weight:600}
+.tcmp-ok td.tcmp-st{color:#4fd18b}
 #tagTbl{border-collapse:collapse;width:100%;font:11px var(--mono)}
 #tagTbl td{padding:3px 6px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-word}
 #tagTbl td:first-child{color:var(--mute);white-space:nowrap}
@@ -377,34 +380,54 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .cdmod{display:inline-block;min-width:44px;text-align:center;font-size:11px;font-weight:600;padding:2px 6px;border-radius:5px;background:#1a2630;color:var(--accent)}
 .cdcnt{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
 .fbar{display:contents}
-/* ---- V.10.5: Renk ve kontrast profili stüdyosu ---- */
+/* ---- V.10.5 / V.10.6: Renk ve kontrast profili stüdyosu (canlı yan/alt çekmece — görüntü engellenmez) ---- */
 .cp-ico{display:inline-block;width:18px;height:10px;border-radius:3px;border:1px solid rgba(255,255,255,.35);background:linear-gradient(90deg,#000,#fff);vertical-align:middle;flex:none}
 #cprofTopBtn{display:inline-flex;align-items:center;gap:6px}
-.cp-top{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:stretch;margin-bottom:10px}
+#cprofTopBtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:#10211f}
+.cp-drawer{position:fixed;top:10px;right:10px;bottom:10px;width:min(410px,38vw);z-index:75;background:rgba(18,23,29,.97);border:1px solid rgba(76,194,176,.34);border-radius:14px;box-shadow:-12px 0 36px rgba(0,0,0,.62);display:flex;flex-direction:column;overflow:hidden}
+.cp-drawer[hidden]{display:none!important}
+.cp-drawer .cp-hd{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid var(--line);background:#131920;flex:none}
+.cp-drawer .cp-hd h2{margin:0;font-size:15px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-drawer .cp-bd{flex:1;min-height:0;overflow:auto;padding:10px 12px;-webkit-overflow-scrolling:touch}
+.cp-drawer .cp-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line);background:#131920;flex:none;font-size:11.5px;color:var(--mute)}
+.cp-drawer canvas{position:static!important;inset:auto!important;display:block}
+@media(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px){
+  body.cpOpen .shell{padding-right:min(420px,39vw)}
+}
+.cp-top{display:grid;grid-template-columns:1fr 112px;gap:8px;align-items:stretch;margin-bottom:8px}
 .cp-barwrap{display:flex;flex-direction:column;gap:4px}
-.cp-grad{width:100%;height:32px;border-radius:8px;border:1px solid var(--line);display:block;position:static!important;inset:auto!important}
-.cp-curve{width:128px;height:66px;border-radius:8px;border:1px solid var(--line);background:#0c1116;display:block}
-.cp-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cp-grad{width:100%;height:26px;border-radius:7px;border:1px solid var(--line)}
+.cp-curve{width:112px;height:56px;border-radius:7px;border:1px solid var(--line);background:#0c1116;display:block}
+.cp-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.cp-tabs .btn{padding:4px 9px;min-height:30px;font-size:12px}
 .cp-tabs .btn.on{border-color:var(--accent);color:var(--accent);background:rgba(76,194,176,.12)}
-.cp-sec{margin:10px 0;padding-top:8px;border-top:1px solid var(--line)}
-.cp-sec h3{margin:0 0 6px;font-size:12.5px;color:var(--accent);font-weight:600}
-.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:6px}
-.cp-sw{display:flex;flex-direction:column;gap:4px;padding:6px 7px;border:1px solid var(--line);border-radius:8px;background:#10171c;cursor:pointer;text-align:left;color:var(--text);font:inherit;font-size:12px;position:relative}
+.cp-sec{margin:8px 0;padding-top:8px;border-top:1px solid var(--line)}
+.cp-sec h3{margin:0 0 6px;font-size:12px;color:var(--accent);font-weight:600}
+.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.cp-sw{display:flex;flex-direction:column;gap:3px;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:#10171c;cursor:pointer;text-align:left;color:var(--text);font:inherit;font-size:11.5px;position:relative;min-width:0}
+.cp-sw span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp-sw:hover,.cp-sw.on{border-color:var(--accent);background:#152028}
-.cp-sw canvas{width:100%;height:14px;border-radius:4px;display:block;position:static!important;inset:auto!important}
-.cp-sw .cp-del{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.65);border:0;color:#ff8686;border-radius:4px;width:20px;height:20px;line-height:18px;padding:0;cursor:pointer;font-size:14px}
-.cp-pre{display:flex;flex-wrap:wrap;gap:5px}
-.cp-pre .btn{font-size:12px;padding:4px 9px;min-height:30px}
-.cp-ctrl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.cp-ctrl label{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text)}
-.cp-ctrl input[type=number]{width:78px}
-.cp-ctrl input[type=range]{width:110px;accent-color:var(--accent)}
-.cp-stops{display:flex;flex-direction:column;gap:6px;margin:8px 0}
-.cp-stop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#10171c;font-size:12px}
-.cp-stop input[type=color]{width:36px;height:28px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0;cursor:pointer}
-.cp-stop input[type=range]{flex:1;min-width:90px;accent-color:var(--accent)}
-.cp-stop input[type=number]{width:62px}
-@media(max-width:720px){.cp-top{grid-template-columns:1fr}.cp-curve{width:100%;height:54px}.cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cp-sw canvas{width:100%;height:12px;border-radius:4px}
+.cp-sw .cp-del{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.7);border:0;color:#ff8686;border-radius:4px;width:19px;height:19px;line-height:17px;padding:0;cursor:pointer;font-size:13px}
+.cp-pre{display:flex;flex-wrap:wrap;gap:4px}
+.cp-pre .btn{font-size:11.5px;padding:3px 8px;min-height:28px}
+.cp-ctrl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.cp-ctrl label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text)}
+.cp-ctrl input[type=number]{width:70px;min-height:28px;padding:3px 6px}
+.cp-ctrl input[type=range]{width:92px;accent-color:var(--accent)}
+.cp-ctrl select{min-height:28px;padding:3px 6px;font-size:12px}
+.cp-stops{display:flex;flex-direction:column;gap:5px;margin:6px 0}
+.cp-stop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:#10171c;font-size:12px}
+.cp-stop input[type=color]{width:32px;height:26px;border:1px solid var(--line);border-radius:6px;background:transparent;padding:0;cursor:pointer}
+.cp-stop input[type=range]{flex:1;min-width:70px;accent-color:var(--accent)}
+.cp-stop input[type=number]{width:56px;min-height:26px;padding:2px 5px}
+@media(max-width:720px),(pointer:coarse) and (max-height:520px){
+  .cp-drawer{top:auto;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));width:auto;max-height:44dvh;border-radius:16px;box-shadow:0 -12px 34px rgba(0,0,0,.72)}
+  .cp-drawer::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:7px auto 2px;flex:none}
+  .cp-top{grid-template-columns:1fr 96px}
+  .cp-curve{width:96px;height:48px}
+  html.mob-samsung .cp-drawer,html.mob-android .cp-drawer{bottom:calc(74px + env(safe-area-inset-bottom));border-radius:22px}
+}
 
 /* ---- V.10.3: Mobil tarayıcı optimizasyonu (ortak + iPhone / iOS Safari + Samsung Galaxy / One UI) ---- */
 @media(max-width:720px),(pointer:coarse) and (max-height:520px){
@@ -699,8 +722,13 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
       <textarea id="csvBox" readonly hidden aria-label="CSV"></textarea>
     </div>
     <div id="tabTags" hidden>
-      <div class="row"><input id="tagQ" style="flex:1" type="search" placeholder="Etiket ara" aria-label="Etiket ara"><button class="btn" id="tagCopy" type="button">Kopyala</button></div>
-      <label class="chk" style="margin:6px 0"><input id="hidePHI" type="checkbox" checked> Hasta bilgilerini gizle</label>
+      <div class="row"><select id="tagGrp" style="flex:1;min-width:0" aria-label="Etiket grubu"></select><button class="btn" id="tagGrpEdit" type="button" title="Özel QC etiket grubu oluştur veya düzenle">Grup…</button><button class="btn" id="tagCmpBtn" type="button" title="İki serinin DICOM etiketlerini boylamsal QC için yan yana karşılaştır">Karşılaştır</button></div>
+      <div class="row" style="margin-top:6px"><input id="tagQ" style="flex:1" type="search" placeholder="Etiket ara (kod, ad veya değer)" aria-label="Etiket ara"><button class="btn" id="tagCopy" type="button">Kopyala</button></div>
+      <div class="row" style="margin:6px 0;justify-content:space-between">
+        <label class="chk"><input id="hidePHI" type="checkbox" checked> Hasta bilgilerini gizle</label>
+        <label class="chk"><input id="tagSeq" type="checkbox" checked> Dizileri (SQ) aç</label>
+        <span id="tagCnt" style="font-size:11px;color:var(--mute)"></span>
+      </div>
       <div class="tagwrap"><table id="tagTbl"></table></div>
     </div>
     <div id="tabRT" hidden>
@@ -823,8 +851,8 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.10.5.1';
-const BUILD_DATE='02.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const VER='V.10.6';
+const BUILD_DATE='03.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
@@ -2383,7 +2411,7 @@ const TIPS=[
  ["#mkCopy","İşaretleri ve ölçümleri CSV olarak panoya kopyalar"],
  ["#mkClear","Bu seriye ait tüm işaret ve ölçümleri siler"],
  ["[data-tool=\"ell\"]","Elips (E): sürükleyerek elips çizer. Alan, ortalama, standart sapma, en düşük ve en yüksek değeri yazar. PET'te SUV verir"],
- ["[data-tool=\"sph\"]","Küre (K): merkeze tıklayıp yarıçapı sürükleyin. Küre içindeki 3B ortalama, en yüksek değer (SUVmaks) ve hacim hesaplanır"],
+ ["[data-tool=\"sph\"]","Küre (K): merkeze tıklayıp yarıçapı sürükleyin. 3B ortalama, SUVmaks, PERCIST SUVpeak (1 cm³, r = 6,2 mm), MTV, TLG ve hacim hesaplanır. < 1 cm³ lezyonlarda SUVpeak ve SUVmaks birlikte değerlendirilmelidir"],
  ["#cineBtn","Etkin görünümde kesitleri otomatik oynatır ya da durdurur. Kısayol: Boşluk"],
  ["#fps","Oynatma hızı (kare/sn)"],
  ["#slabT","Kalın kesit kalınlığı (mm). 0 ince kesittir"],
@@ -2530,7 +2558,8 @@ function applyLang(l,keepStore){
   /* açık iç pencereler (profil, histogram, eğri, MIP) dile göre yeniden kurulur */
   if(typeof populateCmapSelects==='function')try{populateCmapSelects(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
   if(typeof populatePresetSelect==='function')try{populatePresetSelect(typeof USER_PROFS!=='undefined'?USER_PROFS:[]);}catch(_){}
-  document.querySelectorAll('.welcome').forEach(w=>{if(!w.hidden&&w._redraw)try{w._redraw();}catch(_){}});
+  if(typeof populateTagGroupSelect==='function')try{populateTagGroupSelect();}catch(_){}
+  document.querySelectorAll('.welcome,.cp-drawer').forEach(w=>{if(!w.hidden&&w._redraw)try{w._redraw();}catch(_){}});
 }
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- V.7 yenilikler listesi (17 dil). İlk 8 madde karşılama penceresindeki "Neler yapabilir" listesine de eklenir. Son madde V.2-V.6 özetidir. ---------- */
@@ -3009,6 +3038,26 @@ const V105_N={
 "en": "<b>V.10.5: Universal Color & Contrast Profile Studio (CT · CBCT · MR · PET)</b>: added 13 clinical and perceptually uniform medical LUTs (<b>Turbo, Inferno, Magma, Plasma, Cividis, Hot Iron, PET 20-Step, GE Color, Gold, Cyan/Ice, Sepia, NIH, Perfusion</b>), 5 VOI LUT tone curves (<b>Linear, Sigmoid, Strong S-Curve, DICOM GSDF, Logarithmic</b>), display-layer <b>Clarity / Sharpening</b>, dedicated CT/CBCT/MR/PET presets & <b>1–6</b> shortcuts, and a live <b>custom color profile editor</b> saved locally."
 };
 Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V105_N[l]||V105_N.en));
+/* V.10.6 */
+const V106_N={
+"tr": "<b>V.10.6: Canlı Yan/Alt Renk Profili Çekmecesi, PERCIST SUVpeak, Tam DICOM Dökümü & Boylamsal QC Etiket Karşılaştırma</b>: <b>Renk / Profil</b> paneli artık görüntüyü kapatmayan canlı yan çekmece (masaüstü) / alt yarım çekmece (mobil) olarak açılır; ayar yaparken BT, CBCT, MR ve PET görüntüsü anlık görünür. PET küre ölçümüne PERCIST <b>1 cm³ SUVpeak</b> (r = 6,2 mm, merkez noktasıyla) ve <code>&lt; 1 cm³</code> küçük lezyon notu eklendi. <b>Etiketler</b> sekmesine iç içe dizileri (<code>SQ</code>) ve private etiketleri eksiksiz açan <b>Tam DICOM Dökümü</b>, <b>özelleştirilebilir QC etiket grupları</b> (PET/EARL, BT/CBCT, MR + kullanıcı grupları) ve iki taramayı yan yana kıyaslayan <b>Boylamsal QC Karşılaştırma</b> eklendi.",
+"en": "<b>V.10.6: Live Side/Bottom Color Profile Drawer, PERCIST SUVpeak, Full DICOM Dump & Longitudinal QC Tag Compare</b>: the <b>Color / Profile</b> studio now opens as a non-blocking live side drawer (desktop) / bottom half-sheet (mobile) so CT, CBCT, MR, and PET images stay visible while adjusting. PET sphere measurements now compute PERCIST-style <b>1 cm³ SUVpeak</b> (r = 6.2 mm, voxel-center inclusion) alongside SUVmax with a clinical note for <code>&lt; 1 cm³</code> lesions. The <b>Tags</b> tab now provides a <b>Full DICOM Dump</b> (recursive nested <code>SQ</code> sequences & private tags, no row truncation), <b>customizable QC tag groups</b> (PET/EARL, CT/CBCT, MR + user-saved groups), and a side-by-side <b>Longitudinal QC Comparison</b> table."
+};
+Object.keys(V8NEWS).forEach(l=>V8NEWS[l].unshift(V106_N[l]||V106_N.en));
+if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
+  'Görüntü canlı güncellenir':'Live image preview','Grup…':'Groups…','Karşılaştır':'Compare',
+  'Dizileri (SQ) aç':'Expand sequences (SQ)','Tümü (Tam döküm)':'All (Full dump)',
+  'Özel DICOM etiket grupları (QC)':'Custom DICOM tag groups (QC)',
+  'Boylamsal takip ve QC için yalnız görmek istediğiniz DICOM etiketlerini gruplayıp kaydedin.':'Group and save the exact DICOM tags you want to inspect for longitudinal QC.',
+  'Kayıtlı özel gruplar':'Saved custom groups','Yeni / Düzenle QC Etiket Grubu':'New / Edit QC Tag Group',
+  'Grubu kaydet':'Save group','Düzenle':'Edit','Seç':'Select','etiket':'tags',
+  'Boylamsal QC Etiket Karşılaştırması':'Longitudinal QC Tag Comparison',
+  'İki taramanın (ör. başlangıç ve takip) DICOM etiketlerini seçili QC grubuna göre yan yana karşılaştırır; farkları vurgular.':'Compare DICOM tags of two scans (e.g. baseline vs follow-up) side by side using the selected QC group and highlight differences.',
+  'Seri A':'Series A','Seri B':'Series B','QC Grubu':'QC Group','Yalnız farkları göster':'Show differences only',
+  'Aynı':'Match','Farklı':'Diff','aynı':'matching','farklı':'different','Durum':'Status','Ad':'Name','Toplam':'Total',
+  'Etiket grubu kaydedildi':'Tag group saved','Karşılaştırma CSV olarak panoya kopyalandı.':'Comparison copied to clipboard as CSV.',
+  'Not (< 1 cm³): Sabit 1 cm³ SUVpeak küresi çevre arka planı da içerdiğinden SUVpeak düşer; SUVmaks ise tek voksel gürültüsüne daha duyarlıdır. İkisini birlikte değerlendirin.':'Note (< 1 cm³): Fixed 1 cm³ SUVpeak sphere includes surrounding background so SUVpeak drops, while SUVmax has higher single-voxel noise. Interpret both together.'
+});
 if(typeof EXACT!=='undefined'&&EXACT.en)Object.assign(EXACT.en,{
   'Profil…':'Profiles…','Renk / Profil':'Color / Profile','Eğri':'Curve','Netlik':'Clarity','Renk & kontrast profili':'Color & contrast profiles',
   'Renk ve kontrast profili':'Color & contrast profiles','Ana görüntü':'Main image','Füzyon kaplaması':'Fusion overlay',
@@ -9481,6 +9530,7 @@ function setSeries(s){
   if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
   if($('#sharpR')){$('#sharpR').value=0;$('#sharpO').textContent='%0';}
   refreshOvSelect();updateOvUI();layout();renderMarks();renderRulers();syncUI();requestRender();markStudies();syncSeriesSel();updateKgUI();
+  if(typeof refreshColorProf==='function')refreshColorProf();
   if(!vol.uniform)setStatus(`${s.name}. Uyarı: kesit aralığı düzensiz ya da kesitler aynı konumda, koronal ve sagittal görünümler bozuk olabilir.`);
 }
 
@@ -10452,6 +10502,7 @@ function adoptCell(c){
   if($('#curveSel')){$('#curveSel').value=S.curve;$('#curveSel').disabled=vol.color;}
   if($('#sharpR')){$('#sharpR').value=Math.round(S.sharp*100);$('#sharpO').textContent='%'+Math.round(S.sharp*100);}
   refreshOvSelect();renderTags();updateKgUI();
+  if(typeof refreshColorProf==='function')refreshColorProf();
 }
 function selectCell(i){
   const G=S.grid;G.sel=i;
@@ -10897,7 +10948,8 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
@@ -10995,7 +11047,7 @@ fitHeights();
 /* --- masaüstünde İşaretler / Etiketler yan paneli --- */
 (function(){
   const btn=$('#mkBtn'),side=$('#side'),all=$('#allMk'),home=all&&all.parentNode,after=all&&all.nextSibling;if(!btn||!side)return;
-  const set=o=>{document.body.classList.toggle('sideOpen',o);btn.setAttribute('aria-expanded',o);};
+  const set=o=>{if(o&&typeof closeColorProf==='function')closeColorProf();document.body.classList.toggle('sideOpen',o);btn.setAttribute('aria-expanded',o);};
   btn.addEventListener('click',()=>set(!document.body.classList.contains('sideOpen')));
   $('#sideX').addEventListener('click',()=>set(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sideOpen')&&[...document.querySelectorAll('.welcome')].every(w=>w.hidden))set(false);});
@@ -11110,10 +11162,20 @@ function renderRoiList(ul){
     const li=document.createElement('li');
     li.innerHTML='<button class="go"></button><button class="del" aria-label="Ölçümü sil">×</button>';
     li.querySelector('.del').insertAdjacentHTML('beforebegin','<button class="hist" type="button" title="Histogram" aria-label="Histogram">▥</button>');li.querySelector('.hist').onclick=()=>showHist('sph',sp,()=>`${TX('Küre')} ${i+1}`);
-    li.querySelector('.go').textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol)+petText(sp.st.pet):''}`;
-    li.querySelector('.go').onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
+    const go=li.querySelector('.go');
+    go.textContent=`${TX('Küre')} ${i+1} · r ${sp.r.toFixed(1)} mm · ${sp.st?sp.st.vol.toFixed(2)+' cm³ · '+statText(sp.st,vol)+petText(sp.st.pet):''}`;
+    if(sp.st&&sp.st.pet&&sp.st.pet.peak!=null){
+      go.title=TX('PERCIST SUVpeak: 1 cm³ sabit küre (r = 6,2 mm, voksel merkeziyle, kısmi hacim ağırlıksız). < 1 cm³ lezyonlarda çevre arka plan dahil olduğundan SUVpeak düşer; SUVmaks ise tek voksel gürültüsüne duyarlıdır — ikisini birlikte değerlendirin.');
+    }
+    go.onclick=()=>{S.c=[...sp.c];syncUI();requestRender();};
     li.querySelector('.del').onclick=()=>{s.vois.splice(i,1);renderRulers();requestRender();};
     li.setAttribute('data-nt','');ul.appendChild(li);
+    if(sp.st&&sp.st.pet&&sp.st.pet.small){
+      const note=document.createElement('li');
+      note.style.cssText='border:0;padding:2px 6px 4px;font-size:11px;color:#f2b84b;line-height:1.35';
+      note.textContent=TX('Not (< 1 cm³): Sabit 1 cm³ SUVpeak küresi çevre arka planı da içerdiğinden SUVpeak düşer; SUVmaks ise tek voksel gürültüsüne daha duyarlıdır. İkisini birlikte değerlendirin.');
+      ul.appendChild(note);
+    }
   });
   n+=renderRadList(ul);
   $('#rlN').textContent=n;
@@ -11875,31 +11937,61 @@ $('#dcReset').onclick=()=>{DC=DC_DEFAULT.map(c=>Object.assign({},c));saveDC();re
 $('#dcM').onchange=()=>{const m=$('#dcM').value;$('#dcX').disabled=!(m==='D'||m==='Dcc'||m==='V'||m==='Vrx');const u=$('#dcU');
   [...u.options].forEach(o=>{o.disabled=(m==='V'||m==='Vrx')?!(o.value==='%'||o.value==='cm³'):!(o.value==='Gy'||o.value==='%Rx');});if(u.selectedOptions[0].disabled)u.value=(m==='V'||m==='Vrx')?'%':'Gy';};
 
-/* --- PET: küre içinde MTV ve TLG --- */
+/* --- PET: küre içinde PERCIST SUVpeak (1 cm³, r = 6,2 mm), MTV ve TLG --- */
 function petSphere(sp,vol){
   let P=null,M=null;
   if(isPET(vol.mod))P=vol;else if(S.ov&&isPET(S.ov.vol.mod)){P=S.ov.vol;M=S.ov.M;}
   if(!P)return null;
   const c=sp.c,pc=M?[0,1,2].map(r=>M[r][0]*c[0]+M[r][1]*c[1]+M[r][2]*c[2]+M[r][3]):c.slice();
-  const di=Math.ceil(sp.r/P.sx)+1,dj=Math.ceil(sp.r/P.sy)+1,dk=Math.ceil(sp.r/P.sz)+1,vals=[];
+  const di=Math.ceil(sp.r/P.sx)+1,dj=Math.ceil(sp.r/P.sy)+1,dk=Math.ceil(sp.r/P.sz)+1,pts=[];
+  const nxy=P.nx*P.ny,sl=P.slope,ic=P.icpt,pd=P.data;
   for(let k=Math.max(0,Math.floor(pc[2]-dk));k<=Math.min(P.nz-1,Math.ceil(pc[2]+dk));k++)
     for(let j=Math.max(0,Math.floor(pc[1]-dj));j<=Math.min(P.ny-1,Math.ceil(pc[1]+dj));j++)
       for(let i=Math.max(0,Math.floor(pc[0]-di));i<=Math.min(P.nx-1,Math.ceil(pc[0]+di));i++){
         const x=(i-pc[0])*P.sx,y=(j-pc[1])*P.sy,z=(k-pc[2])*P.sz;if(x*x+y*y+z*z>sp.r*sp.r)continue;
-        vals.push(P.data[k*P.nx*P.ny+j*P.nx+i]*P.slope+P.icpt);
+        pts.push([i,j,k,pd[k*nxy+j*P.nx+i]*sl+ic]);
       }
-  if(!vals.length)return null;
-  let mx=-Infinity;vals.forEach(v=>{if(v>mx)mx=v;});
-  const suv=P.units==='SUVbw',thr=S.mtvMode==='s25'?2.5:mx*(S.mtvMode==='p50'?.5:.4);
-  if(S.mtvMode==='s25'&&!suv)return {max:mx,suv,mtv:null,mean:null,tlg:null,thr,mode:S.mtvMode};
-  if(S.mtvMode!=='s25'&&!(mx>0))return {max:mx,suv,mtv:0,mean:0,tlg:suv?0:null,thr,mode:S.mtvMode};
-  let n=0,sum=0;vals.forEach(v=>{if(v>=thr){n++;sum+=v;}});
+  if(!pts.length)return null;
+  let mx=-Infinity;pts.forEach(p=>{if(p[3]>mx)mx=p[3];});
+  /* PERCIST 1 cm³ sabit küre (r = 6,2035 mm), merkez noktasıyla (kısmi hacim ağırlıksız), en sıcak voksellerde aranır */
+  const R_PEAK=6.203504908994001,R2=R_PEAK*R_PEAK;
+  const pi=Math.floor(R_PEAK/P.sx),pj=Math.floor(R_PEAK/P.sy),pk=Math.floor(R_PEAK/P.sz),kern=[];
+  for(let ok=-pk;ok<=pk;ok++)for(let oj=-pj;oj<=pj;oj++)for(let oi=-pi;oi<=pi;oi++){
+    const dx=oi*P.sx,dy=oj*P.sy,dz=ok*P.sz;if(dx*dx+dy*dy+dz*dz<=R2)kern.push([oi,oj,ok]);
+  }
+  if(!kern.length)kern.push([0,0,0]);
+  const sorted=pts.slice().sort((a,b)=>b[3]-a[3]);
+  const hotCut=mx*0.85;
+  let cands=sorted.filter(p=>p[3]>=hotCut);
+  if(cands.length<Math.min(32,sorted.length))cands=sorted.slice(0,32);
+  if(cands.length>256)cands=cands.slice(0,256);
+  let peak=-Infinity,peakN=0;
+  for(const [ci,cj,ck] of cands){
+    let s=0,cnt=0;
+    for(const [oi,oj,ok] of kern){
+      const xi=ci+oi,yj=cj+oj,zk=ck+ok;
+      if(xi<0||xi>=P.nx||yj<0||yj>=P.ny||zk<0||zk>=P.nz)continue;
+      s+=pd[zk*nxy+yj*P.nx+xi]*sl+ic;cnt++;
+    }
+    if(cnt){const m=s/cnt;if(m>peak){peak=m;peakN=cnt;}}
+  }
+  const suv=P.units==='SUVbw'||/suv/i.test(P.units||'');
+  const thr=S.mtvMode==='s25'?2.5:mx*(S.mtvMode==='p50'?.5:.4);
+  const voiVol=(4/3)*Math.PI*sp.r*sp.r*sp.r/1000;
+  if(S.mtvMode==='s25'&&!suv)return {max:mx,peak:peak>-1e8?peak:null,peakN,suv,mtv:null,mean:null,tlg:null,thr,mode:S.mtvMode,small:voiVol<1};
+  if(S.mtvMode!=='s25'&&!(mx>0))return {max:mx,peak:peak>-1e8?peak:null,peakN,suv,mtv:0,mean:0,tlg:suv?0:null,thr,mode:S.mtvMode,small:true};
+  let n=0,sum=0;pts.forEach(p=>{if(p[3]>=thr){n++;sum+=p[3];}});
   const vv=P.sx*P.sy*P.sz/1000,mtv=n*vv,mean=n?sum/n:0;
-  return {max:mx,suv,mtv,mean,tlg:suv?mtv*mean:null,thr,mode:S.mtvMode};
+  const small=(mtv<1)||(voiVol<1);
+  return {max:mx,peak:peak>-1e8?peak:null,peakN,suv,mtv,mean,tlg:suv?mtv*mean:null,thr,mode:S.mtvMode,small};
 }
 function petText(p){
-  if(!p||p.mtv==null)return '';
-  return ` · MTV ${p.mtv.toFixed(2)} cm³ (${p.mode==='s25'?'SUV ≥ 2,5':(p.mode==='p50'?'%50':'%40')+' SUVmax'})${p.tlg!=null?' · TLG '+p.tlg.toFixed(1):''}`;
+  if(!p)return '';
+  const parts=[];
+  if(p.peak!=null)parts.push(`${p.suv?'SUVpeak':'Peak (1 cm³)'} ${p.peak.toFixed(2)}${p.small?' (<1 cm³)':''}`);
+  if(p.mtv!=null)parts.push(`MTV ${p.mtv.toFixed(2)} cm³ (${p.mode==='s25'?'SUV ≥ 2,5':(p.mode==='p50'?'%50':'%40')+' SUVmax'})`);
+  if(p.tlg!=null)parts.push(`TLG ${p.tlg.toFixed(1)}`);
+  return parts.length?' · '+parts.join(' · '):'';
 }
 $('#mtvMode').onchange=e=>{S.mtvMode=e.target.value;if(S.cur)renderRulers();requestRender();};
 
@@ -15027,7 +15119,20 @@ function curveSvgPath(curve,gamma,invert){
   return pts.join(' ');
 }
 
-function colorProfWin(){
+function closeColorProf(){
+  const w=document.getElementById('cprofWin');
+  if(w)w.hidden=true;
+  document.body.classList.remove('cpOpen');
+  if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
+}
+function refreshColorProf(){
+  const w=document.getElementById('cprofWin');
+  if(w&&!w.hidden)colorProfWin(true);
+}
+
+function colorProfWin(forceOpen){
+  let w=document.getElementById('cprofWin');
+  if(!forceOpen&&w&&!w.hidden){closeColorProf();return;}
   const s=typeof curSeries==='function'?curSeries():S.cur;
   if(!s||!s.vol){setStatus(TX('Önce bir görüntü yükleyin.'),true);return;}
   const vol=s.vol;
@@ -15039,13 +15144,26 @@ function colorProfWin(){
   if(CMAP_STOPS[curId])CPST.stops=CMAP_STOPS[curId].map(([p,c])=>[p,c.slice()]);
   else CPST.stops=[[0,[0,0,0]],[.5,[128,128,128]],[1,[255,255,255]]];
 
-  const w=mkWin('cprofWin','Renk ve kontrast profili',860);
-  const T_=t=>esc(TX(t));
-  w.querySelector('h2').textContent=TX('Renk ve kontrast profili');
-  w.querySelector('.sub').textContent=`${s.desc||s.name} · ${CPST.tab} · ${TX('BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi, netlik ve özel profil düzenleyici.')}`;
-  w.querySelector('.wfoot .go').textContent=TX('Kapat');
+  /* mobilde başka alt çekmecelerle çakışmasın; masaüstünde yan panelle çakışmasın */
+  if($('#adv')&&$('#adv').classList.contains('open')){$('#adv').classList.remove('open');if($('#advBtn'))$('#advBtn').setAttribute('aria-expanded','false');}
+  if($('#moreMenu')&&!$('#moreMenu').hidden){$('#moreMenu').hidden=true;if($('#moreBtn'))$('#moreBtn').setAttribute('aria-expanded','false');}
+  if(document.body.classList.contains('sideOpen')){document.body.classList.remove('sideOpen');if($('#mkBtn'))$('#mkBtn').setAttribute('aria-expanded','false');}
 
-  const b=w.querySelector('.wbody');
+  if(!w){
+    w=document.createElement('aside');w.id='cprofWin';w.className='cp-drawer';w.setAttribute('role','dialog');w.setAttribute('aria-label','Renk ve kontrast profili');w.hidden=true;
+    w.innerHTML='<div class="cp-hd"><h2 id="cpTitle"></h2><span class="cdmod" id="cpModTag"></span><button class="btn sideX" id="cpX" type="button" aria-label="Kapat">×</button></div><div class="cp-bd"></div><div class="cp-ft"><span id="cpHint"></span><button class="btn go" id="cpClose" type="button"></button></div>';
+    document.body.appendChild(w);
+    w.querySelector('#cpX').onclick=closeColorProf;
+    w.querySelector('#cpClose').onclick=closeColorProf;
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!w.hidden)closeColorProf();});
+  }
+  const T_=t=>esc(TX(t));
+  w.querySelector('#cpTitle').textContent=TX('Renk ve kontrast profili');
+  w.querySelector('#cpModTag').textContent=CPST.tab;
+  w.querySelector('#cpHint').textContent=TX('Görüntü canlı güncellenir');
+  w.querySelector('#cpClose').textContent=TX('Kapat');
+
+  const b=w.querySelector('.cp-bd');
   const modPreMap={
     CT:[['lung','Akciğer'],['medi','Mediasten'],['soft','Yumuşak doku'],['hn','Baş-Boyun'],['abd','Abdomen'],['liver','Karaciğer'],['bone','Kemik'],['brain','Beyin'],['stroke','İnme'],['angio','Anjiyo'],['dicom','Dosyadaki']],
     CBCT:[['cbct_pelvis','CBCT Pelvis'],['cbct_soft','CBCT Yumuşak doku'],['cbct_hn','CBCT Baş-Boyun'],['cbct_lung','CBCT Akciğer'],['cbct_bone','CBCT Kemik'],['cbct_hi','CBCT Yüksek kontrast'],['dicom','Dosyadaki']],
@@ -15297,6 +15415,9 @@ function colorProfWin(){
   w._redraw=renderModal;
   renderModal();
   w.hidden=false;
+  document.body.classList.add('cpOpen');
+  if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','true');
+  requestRender();
 }
 function updateTopCprofIco(){
   const el=$('#cpTopIco');if(!el||typeof S==='undefined')return;
@@ -15306,6 +15427,312 @@ function updateTopCprofIco(){
 }
 loadUserProfiles();
 updateTopCprofIco();
+/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
+/* ===== V.10.6: Tam DICOM Dökümü (iç içe SQ + özel etiketler), Özelleştirilebilir QC Etiket Grupları ve Boylamsal QC Karşılaştırma ===== */
+const TAG_GRP_KEY='dicomTagGroupsV1';
+let USER_TAG_GRPS=[];
+
+/* Klinik PET/EARL, BT/CBCT, MR ve RT etiket sözlüğü (NAMES üzerine eklenir) */
+Object.assign(NAMES,{
+  0x00020002:'Media Storage SOP Class',0x00020003:'Media Storage SOP Instance',0x00020012:'Implementation Class UID',0x00020013:'Implementation Version',
+  0x00080018:'SOP Instance UID',0x00080021:'Series Date',0x00080022:'Acquisition Date',0x00080023:'Content Date',
+  0x00080030:'Study Time',0x00080031:'Series Time',0x00080032:'Acquisition Time',0x00080033:'Content Time',
+  0x00081030:'Study Description',0x00081090:'Manufacturer Model Name',
+  0x00101010:'Patient Age',0x00101020:'Patient Size (m)',0x00101030:'Patient Weight (kg)',
+  0x00180015:'Body Part Examined',0x00180020:'Scanning Sequence',0x00180021:'Sequence Variant',0x00180022:'Scan Options',0x00180023:'MR Acquisition Type',
+  0x00180031:'Radiopharmaceutical',0x00180080:'Repetition Time (TR)',0x00180081:'Echo Time (TE)',0x00180082:'Inversion Time (TI)',
+  0x00180086:'Echo Numbers',0x00180087:'Magnetic Field Strength (T)',0x00180091:'Echo Train Length',
+  0x00181020:'Software Versions',0x00181030:'Protocol Name',
+  0x00181071:'Radiopharmaceutical Volume',0x00181072:'Radiopharmaceutical Start Time',0x00181074:'Radionuclide Total Dose (Bq)',
+  0x00181075:'Radionuclide Half Life (s)',0x00181076:'Radionuclide Positron Fraction',0x00181078:'Radiopharmaceutical Start DateTime',
+  0x00181100:'Reconstruction Diameter',0x00181120:'Gantry/Detector Tilt',0x00181150:'Exposure Time (ms)',
+  0x00181151:'X-Ray Tube Current (mA)',0x00181152:'Exposure (mAs)',0x00181210:'Convolution Kernel',
+  0x00181314:'Flip Angle',0x00185100:'Patient Position',0x00189087:'Diffusion b-value',
+  0x0020000D:'Study Instance UID',0x0020000E:'Series Instance UID',0x00200010:'Study ID',0x00200011:'Series Number',0x00200012:'Acquisition Number',
+  0x00280008:'Number of Frames',0x00281054:'Rescale Type',0x00281056:'VOI LUT Function',
+  0x00540016:'Radiopharmaceutical Info Seq',0x00540081:'Number of Slices',0x00541000:'Series Type',
+  0x00541002:'Counts Source',0x00541100:'Randoms Correction Method',0x00541101:'Attenuation Correction Method',
+  0x00541102:'Decay Correction',0x00541103:'Reconstruction Method',0x00541104:'Detector Lines of Response',
+  0x00541105:'Scatter Correction Method',0x00541300:'Frame Reference Time',0x00541321:'Decay Factor',0x00541322:'Dose Calibration Factor',
+  0x30040002:'Dose Units',0x30040004:'Dose Type',0x3004000A:'Dose Summation Type',0x3004000E:'Dose Grid Scaling'
+});
+
+const BUILTIN_TAG_GRPS=[
+  {id:'all',name:'Tümü (Tam döküm)',tags:null},
+  {id:'pet_qc',name:'PET / EARL QC',tags:[
+    0x00080020,0x00080021,0x00080031,0x00080032,0x00080060,0x00080070,0x00081090,0x0008103E,
+    0x00101030,0x00181020,0x00180050,0x00280010,0x00280011,0x00280030,0x00281052,0x00281053,
+    0x00540016,0x00180031,0x00181072,0x00181074,0x00181075,0x00181078,
+    0x00541000,0x00541001,0x00541002,0x00541100,0x00541101,0x00541102,0x00541103,0x00541105,0x00541300,0x00541321,0x00541322
+  ]},
+  {id:'ct_qc',name:'BT / CBCT QC',tags:[
+    0x00080020,0x00080021,0x00080060,0x00080070,0x00081090,0x0008103E,0x00181020,0x00181030,
+    0x00180050,0x00180060,0x00180088,0x00181100,0x00181150,0x00181151,0x00181152,0x00181210,0x00185100,
+    0x00280010,0x00280011,0x00280030,0x00281050,0x00281051,0x00281052,0x00281053
+  ]},
+  {id:'mr_qc',name:'MR QC',tags:[
+    0x00080020,0x00080021,0x00080060,0x00080070,0x00081090,0x0008103E,0x00181020,0x00181030,
+    0x00180020,0x00180021,0x00180023,0x00180050,0x00180080,0x00180081,0x00180082,0x00180087,0x00180088,0x00180091,0x00181314,0x00189087,
+    0x00280010,0x00280011,0x00280030
+  ]}
+];
+
+function parseTagCodes(s){
+  const out=new Set(),rx=/\(?([0-9a-f]{4})\s*[,:-]?\s*([0-9a-f]{4})\)?/gi;
+  let m;while((m=rx.exec(String(s||'')))!==null){out.add(((parseInt(m[1],16)<<16)|parseInt(m[2],16))>>>0);}
+  return out;
+}
+function fmtTagKey(t){return `(${hex4(t>>>16)},${hex4(t&0xFFFF)})`;}
+
+function loadUserTagGroups(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(TAG_GRP_KEY)||'[]');
+    USER_TAG_GRPS=Array.isArray(arr)?arr.filter(g=>g&&g.id&&g.name&&Array.isArray(g.tags)):[];
+  }catch(_){USER_TAG_GRPS=[];}
+  populateTagGroupSelect();
+}
+function saveUserTagGroups(){
+  try{localStorage.setItem(TAG_GRP_KEY,JSON.stringify(USER_TAG_GRPS));}catch(_){}
+  populateTagGroupSelect();
+}
+function allTagGroups(){return [...BUILTIN_TAG_GRPS,...USER_TAG_GRPS.map(g=>({id:'u:'+g.id,name:'★ '+g.name,tags:g.tags,uid:g.id}))];}
+function getTagGroup(id){return allTagGroups().find(g=>g.id===id)||BUILTIN_TAG_GRPS[0];}
+
+function populateTagGroupSelect(){
+  const sel=$('#tagGrp');if(!sel)return;
+  const prev=sel.value||'all';sel.innerHTML='';
+  allTagGroups().forEach(g=>sel.add(new Option(typeof TX==='function'&&!g.uid?TX(g.name):g.name,g.id)));
+  if([...sel.options].some(o=>o.value===prev))sel.value=prev;
+}
+
+/* Özyinelemeli tam DICOM dökümü: dosya meta, tüm standart etiketler, private etiketler ve iç içe SQ dizileri */
+function flattenTags(tagMap,opts){
+  const hide=!!(opts&&opts.hidePHI),expandSeq=opts&&opts.expandSeq!==undefined?!!opts.expandSeq:true;
+  const filterSet=opts&&opts.tagSet?opts.tagSet:null;
+  const out=[];
+  function walk(mp,depth,prefix){
+    if(!mp||depth>8)return;
+    [...mp.entries()].sort((a,b)=>a[0]-b[0]).forEach(([t,e])=>{
+      const g=t>>>16,priv=(g&1)===1,key=fmtTagKey(t),vr=e.vr||'';
+      const nm=NAMES[t]||(priv?'Private':'');
+      const path=prefix?`${prefix}/${key}`:key;
+      const isSq=!!(e.items&&Array.isArray(e.items));
+      const matched=!filterSet||filterSet.has(t);
+      if(isSq){
+        const childStart=out.length;
+        if(matched)out.push({tag:t,key,vr:'SQ',name:nm,val:`(${TX('dizi')}, ${e.items.length} ${TX('öğe')})`,depth,path,isSq:true,priv});
+        if(expandSeq){
+          e.items.forEach((it,idx)=>{
+            const before=out.length;
+            walk(it,depth+1,`${path}[${idx+1}]`);
+            if(!matched&&out.length>before&&!out.slice(childStart,before).some(r=>r.path===path)){
+              /* alt öğede eşleşen etiket varsa üst dizi başlığını bağlam olarak ekle */
+              out.splice(childStart,0,{tag:t,key,vr:'SQ',name:nm,val:`(${TX('dizi')}, ${e.items.length} ${TX('öğe')})`,depth,path,isSq:true,priv});
+            }
+          });
+        }
+        return;
+      }
+      if(!matched)return;
+      let val=e.v==null?`(${TX('ikili veri')})`:e.v.join(' \\ ');
+      if(hide&&(g===0x10||t===0x00080080||t===0x00080090))val='••••••';
+      out.push({tag:t,key,vr,name:nm,val,depth,path,isSq:false,priv});
+    });
+  }
+  walk(tagMap,0,'');
+  return out;
+}
+
+/* renderTags'i tam DICOM dökümü + özelleştirilebilir QC grubu desteğiyle güncelle */
+let LAST_TAG_ROWS=[];
+renderTags=function(){
+  if($('#tabTags').hidden||!S.cur)return;
+  const tg=S.cur.vol.sliceTags[S.c[2]];
+  const q=($('#tagQ').value||'').toLowerCase().trim();
+  const hide=$('#hidePHI').checked;
+  const expandSeq=$('#tagSeq')?$('#tagSeq').checked:true;
+  const grp=getTagGroup($('#tagGrp')?$('#tagGrp').value:'all');
+  const tagSet=grp.tags?new Set(grp.tags):null;
+  let rows=flattenTags(tg,{hidePHI:hide,expandSeq,tagSet});
+  if(q){
+    rows=rows.filter(r=>(r.key+' '+r.vr+' '+r.name+' '+r.val+' '+r.path).toLowerCase().includes(q));
+  }
+  LAST_TAG_ROWS=rows;
+  if($('#tagCnt'))$('#tagCnt').textContent=`${rows.length} ${TX('etiket')}`;
+  if(!rows.length){$('#tagTbl').innerHTML=`<tr><td>${esc(TX('Etiket yok'))}</td></tr>`;return;}
+  $('#tagTbl').innerHTML=rows.map(r=>{
+    const ind=r.depth?'&nbsp;'.repeat(r.depth*2)+'↳ ':'';
+    const cls=r.isSq?' class="tagsq"':r.priv?' class="tagpriv"':'';
+    const dispVal=r.val.length>240?r.val.slice(0,240)+'…':r.val;
+    return `<tr${cls}><td title="${esc(r.path)}">${ind}${r.key} <span style="opacity:.55">${esc(r.vr)}</span></td><td>${esc(r.name)}</td><td title="${esc(r.val)}">${esc(dispVal)}</td></tr>`;
+  }).join('');
+};
+
+/* Tam dökümü (kesilmeden) panoya kopyala */
+if($('#tagCopy'))$('#tagCopy').onclick=async()=>{
+  const txt=LAST_TAG_ROWS.map(r=>`${'  '.repeat(r.depth)}${r.key}\t${r.vr}\t${r.name}\t${r.val}`).join('\n');
+  try{await navigator.clipboard.writeText(txt);setStatus(`${TX('Etiketler panoya kopyalandı.')} (${LAST_TAG_ROWS.length})`);}
+  catch(_){setStatus(TX('Pano erişimi reddedildi. Metni kutudan elle kopyalayın.'),true);}
+};
+
+/* --- Özel QC Etiket Grubu Düzenleyici --- */
+function tagGrpWin(){
+  const w=mkWin('tagGrpWin','Özel DICOM etiket grupları (QC)',720);
+  const T_=t=>esc(TX(t));
+  w.querySelector('h2').textContent=TX('Özel DICOM etiket grupları (QC)');
+  w.querySelector('.sub').textContent=TX('Boylamsal takip ve QC için yalnız görmek istediğiniz DICOM etiketlerini gruplayıp kaydedin.');
+  w.querySelector('.wfoot .go').textContent=TX('Kapat');
+  const b=w.querySelector('.wbody');
+
+  function draw(){
+    const curSlice=S.cur&&S.cur.vol?flattenTags(S.cur.vol.sliceTags[S.c[2]],{hidePHI:$('#hidePHI').checked,expandSeq:true}):[];
+    const uniqMap=new Map();curSlice.forEach(r=>{if(!uniqMap.has(r.tag))uniqMap.set(r.tag,r);});
+    const curList=[...uniqMap.values()];
+    b.innerHTML=`
+      <div class="cp-sec" style="border-top:0;margin-top:0;padding-top:0">
+        <h3>${T_('Kayıtlı özel gruplar')} (${USER_TAG_GRPS.length})</h3>
+        ${USER_TAG_GRPS.length?USER_TAG_GRPS.map(g=>`
+          <div class="cdrow" style="margin-bottom:4px">
+            <b>${esc(g.name)}</b>
+            <span class="cdcnt">${g.tags.length} ${T_('etiket')}</span>
+            <button class="btn" type="button" data-useg="${esc(g.id)}" style="min-height:26px;padding:2px 8px">${T_('Seç')}</button>
+            <button class="btn" type="button" data-edg="${esc(g.id)}" style="min-height:26px;padding:2px 8px">${T_('Düzenle')}</button>
+            <button class="btn" type="button" data-delg="${esc(g.id)}" style="min-height:26px;padding:2px 8px">×</button>
+          </div>`).join(''):`<p class="menuhint" style="margin:2px 0">${T_('Henüz özel etiket grubu yok. Aşağıdan yeni grup oluşturabilirsiniz.')}</p>`}
+      </div>
+      <div class="cp-sec">
+        <h3>${T_('Yeni / Düzenle QC Etiket Grubu')}</h3>
+        <div class="cdbar">
+          <input id="tgName" type="text" placeholder="${T_('Grup adı (ör. EARL Longitudinal PET)')}" style="flex:1;min-width:180px">
+          <button class="btn go" id="tgSave" type="button">${T_('Grubu kaydet')}</button>
+        </div>
+        <label style="display:block;font-size:12px;margin:6px 0 4px;color:var(--mute)">${T_('Etiket kodları (virgül veya boşlukla ayırın, ör: 0018,0050, 0028,0030, 0054,1103, 0018,1074)')}</label>
+        <textarea id="tgCodes" rows="3" style="width:100%;font-family:var(--mono);font-size:12px" placeholder="0008,0070, 0008,1090, 0018,0050, 0028,0030, 0054,1103"></textarea>
+        <div class="cdbar" style="margin-top:8px">
+          <input id="tgPickQ" type="search" placeholder="${T_('Açık kesitteki etiketlerden seçmek için ara…')}" style="flex:1;min-width:160px">
+        </div>
+        <div id="tgPickList" style="max-height:190px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px"></div>
+      </div>
+    `;
+    const codesEl=b.querySelector('#tgCodes'),nameEl=b.querySelector('#tgName'),pickEl=b.querySelector('#tgPickList');
+    let editId=null;
+    const getCodesSet=()=>parseTagCodes(codesEl.value);
+    const renderPick=()=>{
+      const q=(b.querySelector('#tgPickQ').value||'').toLowerCase().trim(),sel=getCodesSet();
+      const filtered=curList.filter(r=>!q||(r.key+' '+r.name+' '+r.val).toLowerCase().includes(q)).slice(0,150);
+      pickEl.innerHTML=filtered.map(r=>`<label class="chk" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${esc(r.key+' '+r.name+': '+r.val)}"><input type="checkbox" data-ptag="${r.tag}"${sel.has(r.tag)?' checked':''}> ${r.key} ${esc(r.name||r.vr)}</label>`).join('')||`<span class="menuhint">${T_('Etiket bulunamadı')}</span>`;
+      pickEl.querySelectorAll('[data-ptag]').forEach(ch=>ch.onchange=()=>{
+        const s=getCodesSet(),t=+ch.dataset.ptag;
+        if(ch.checked)s.add(t);else s.delete(t);
+        codesEl.value=[...s].sort((a,b)=>a-b).map(x=>`${hex4(x>>>16)},${hex4(x&0xFFFF)}`).join(', ');
+      });
+    };
+    renderPick();
+    b.querySelector('#tgPickQ').oninput=renderPick;
+    codesEl.onchange=renderPick;
+    b.querySelectorAll('[data-useg]').forEach(bt=>bt.onclick=()=>{
+      $('#tagGrp').value='u:'+bt.dataset.useg;renderTags();w.hidden=true;
+    });
+    b.querySelectorAll('[data-edg]').forEach(bt=>bt.onclick=()=>{
+      const g=USER_TAG_GRPS.find(x=>x.id===bt.dataset.edg);if(!g)return;
+      editId=g.id;nameEl.value=g.name;
+      codesEl.value=g.tags.map(x=>`${hex4(x>>>16)},${hex4(x&0xFFFF)}`).join(', ');
+      renderPick();
+    });
+    b.querySelectorAll('[data-delg]').forEach(bt=>bt.onclick=()=>{
+      USER_TAG_GRPS=USER_TAG_GRPS.filter(x=>x.id!==bt.dataset.delg);
+      saveUserTagGroups();renderTags();draw();
+    });
+    b.querySelector('#tgSave').onclick=()=>{
+      const tags=[...getCodesSet()].sort((a,b)=>a-b);
+      if(!tags.length){setStatus(TX('En az bir geçerli DICOM etiket kodu girin (ör. 0018,0050).'),true);return;}
+      const nm=(nameEl.value||'').trim()||`${TX('QC Grubu')} ${USER_TAG_GRPS.length+1}`;
+      if(editId){const g=USER_TAG_GRPS.find(x=>x.id===editId);if(g){g.name=nm;g.tags=tags;}}
+      else{const id='g'+Date.now().toString(36);USER_TAG_GRPS.push({id,name:nm,tags});editId=id;}
+      saveUserTagGroups();
+      $('#tagGrp').value='u:'+editId;renderTags();
+      setStatus(`${TX('Etiket grubu kaydedildi')}: ${nm} (${tags.length})`);
+      draw();
+    };
+  }
+  w._redraw=draw;
+  draw();
+  w.hidden=false;
+}
+
+/* --- Boylamsal (Longitudinal) QC Etiket Karşılaştırma Penceresi --- */
+function tagCmpWin(){
+  if(S.series.length<2){setStatus(TX('Karşılaştırma için en az 2 seri yükleyin (ör. önceki ve güncel tarama).'),true);return;}
+  const w=mkWin('tagCmpWin','Boylamsal QC Etiket Karşılaştırması',960);
+  const T_=t=>esc(TX(t));
+  w.querySelector('h2').textContent=TX('Boylamsal QC Etiket Karşılaştırması');
+  w.querySelector('.sub').textContent=TX('İki taramanın (ör. başlangıç ve takip) DICOM etiketlerini seçili QC grubuna göre yan yana karşılaştırır; farkları vurgular.');
+  w.querySelector('.wfoot .go').textContent=TX('Kapat');
+  const b=w.querySelector('.wbody');
+
+  const idxA=Math.max(0,S.series.indexOf(S.cur));
+  const idxB=S.series.findIndex((_,i)=>i!==idxA);
+  let selA=idxA,selB=idxB>=0?idxB:0,selGrp=$('#tagGrp')?$('#tagGrp').value:'all',diffOnly=false;
+
+  function draw(){
+    const sOpts=sel=>S.series.map((s,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(s.name)}</option>`).join('');
+    const gOpts=allTagGroups().map(g=>`<option value="${esc(g.id)}"${g.id===selGrp?' selected':''}>${esc(!g.uid?TX(g.name):g.name)}</option>`).join('');
+    const sA=S.series[selA],sB=S.series[selB];
+    const vA=sA?ensureVol(sA):null,vB=sB?ensureVol(sB):null;
+    const hide=$('#hidePHI').checked,grp=getTagGroup(selGrp),tagSet=grp.tags?new Set(grp.tags):null;
+    const rA=vA?flattenTags(vA.sliceTags[0],{hidePHI:hide,expandSeq:true,tagSet}).filter(r=>!r.isSq):[];
+    const rB=vB?flattenTags(vB.sliceTags[0],{hidePHI:hide,expandSeq:true,tagSet}).filter(r=>!r.isSq):[];
+    const mA=new Map(),mB=new Map(),keys=[];
+    const addKey=r=>{if(!keys.some(k=>k.path===r.path))keys.push(r);};
+    rA.forEach(r=>{mA.set(r.path,r);addKey(r);});
+    rB.forEach(r=>{mB.set(r.path,r);addKey(r);});
+    const comp=keys.map(k=>{
+      const a=mA.get(k.path),bv=mB.get(k.path);
+      const va=a?a.val:'—',vb=bv?bv.val:'—';
+      const same=a&&bv&&va===vb;
+      return {path:k.path,key:k.key,name:k.name,va,vb,same};
+    });
+    const shown=diffOnly?comp.filter(x=>!x.same):comp;
+    const nDiff=comp.filter(x=>!x.same).length,nSame=comp.length-nDiff;
+
+    b.innerHTML=`
+      <div class="cdbar">
+        <label>${T_('Seri A')} <select id="tcA" style="max-width:260px">${sOpts(selA)}</select></label>
+        <label>${T_('Seri B')} <select id="tcB" style="max-width:260px">${sOpts(selB)}</select></label>
+        <label>${T_('QC Grubu')} <select id="tcG">${gOpts}</select></label>
+        <label class="chk"><input id="tcDiff" type="checkbox"${diffOnly?' checked':''}> ${T_('Yalnız farkları göster')}</label>
+        <button class="btn" id="tcCsv" type="button">${T_('CSV kopyala')}</button>
+      </div>
+      <p class="menuhint" style="margin:4px 0 8px">${T_('Toplam')} ${comp.length} ${T_('etiket')} · <span style="color:#4fd18b">${nSame} ${T_('aynı')}</span> · <span style="color:#f2b84b">${nDiff} ${T_('farklı')}</span></p>
+      <div class="tagwrap" style="max-height:54vh">
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead><tr><th style="text-align:left;padding:5px">Tag</th><th style="text-align:left;padding:5px">${T_('Ad')}</th><th style="text-align:left;padding:5px">${T_('Seri A')}</th><th style="text-align:left;padding:5px">${T_('Seri B')}</th><th style="text-align:left;padding:5px">${T_('Durum')}</th></tr></thead>
+          <tbody>${shown.map(r=>`<tr class="${r.same?'tcmp-ok':'tcmp-diff'}"><td style="font-family:var(--mono);padding:4px 5px" title="${esc(r.path)}">${esc(r.key)}</td><td style="padding:4px 5px">${esc(r.name)}</td><td style="padding:4px 5px">${esc(r.va.slice(0,120))}</td><td style="padding:4px 5px">${esc(r.vb.slice(0,120))}</td><td class="tcmp-st" style="padding:4px 5px">${r.same?T_('Aynı'):T_('Farklı')}</td></tr>`).join('')||`<tr><td colspan="5" style="padding:8px">${T_('Fark bulunamadı.')}</td></tr>`}</tbody>
+        </table>
+      </div>
+    `;
+    b.querySelector('#tcA').onchange=e=>{selA=+e.target.value;draw();};
+    b.querySelector('#tcB').onchange=e=>{selB=+e.target.value;draw();};
+    b.querySelector('#tcG').onchange=e=>{selGrp=e.target.value;draw();};
+    b.querySelector('#tcDiff').onchange=e=>{diffOnly=e.target.checked;draw();};
+    b.querySelector('#tcCsv').onclick=async()=>{
+      const lines=['Tag\tName\tSeries A\tSeries B\tStatus',...shown.map(r=>`${r.path}\t${r.name}\t${r.va}\t${r.vb}\t${r.same?'MATCH':'DIFF'}`)].join('\n');
+      try{await navigator.clipboard.writeText(lines);setStatus(TX('Karşılaştırma CSV olarak panoya kopyalandı.'));}
+      catch(_){setStatus(TX('Pano erişimi reddedildi.'),true);}
+    };
+  }
+  w._redraw=draw;
+  draw();
+  w.hidden=false;
+}
+
+if($('#tagQ'))$('#tagQ').oninput=renderTags;
+if($('#hidePHI'))$('#hidePHI').onchange=renderTags;
+if($('#tagGrp'))$('#tagGrp').onchange=renderTags;
+if($('#tagSeq'))$('#tagSeq').onchange=renderTags;
+if($('#tagGrpEdit'))$('#tagGrpEdit').onclick=tagGrpWin;
+if($('#tagCmpBtn'))$('#tagCmpBtn').onclick=tagCmpWin;
+loadUserTagGroups();
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · MIT Lisansı (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
 const NO_UPD_KEY='dicomNoUpd';
