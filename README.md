@@ -12,7 +12,7 @@
 
 [![Download](https://img.shields.io/badge/Download-V.11.2.4%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.11.2.4-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
 
-![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-GNU%20GPLv3-blue?style=flat-square)](LICENSE)
 
 <img src="docs/images/hero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">
 
@@ -252,14 +252,18 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 <a id="zh"></a>
 
-<details>
-<summary><b>中文 · DICOM 查看器</b> — 在浏览器中运行的 DICOM 查看器。免费且开源。</summary>
+## 中文 · DICOM 查看器
+
+**在浏览器中运行的 DICOM 查看器。免费且开源。**
 
 一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
 **[⬇️ 下载 (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。
+
+> [!IMPORTANT]
+> 文件仅在浏览器中处理，从不发送到服务器。没有账户、广告或数据分析。仅在打开和更新程序时使用网络。
 
 ### 可打开的数据
 
@@ -342,18 +346,24 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 联系与反馈：yemlihaenestutenwork@gmail.com  
 **由医学物理师 Yemliha Enes Tüten 开发。**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="hi"></a>
 
-<details>
-<summary><b>हिन्दी · DICOM व्यूअर</b> — ब्राउज़र में चलने वाला DICOM व्यूअर। निःशुल्क और ओपन सोर्स।</summary>
+## हिन्दी · DICOM व्यूअर
+
+**ब्राउज़र में चलने वाला DICOM व्यूअर। निःशुल्क और ओपन सोर्स।**
 
 एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
 **[⬇️ डाउनलोड (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।
+
+> [!IMPORTANT]
+> फ़ाइलें केवल ब्राउज़र में संसाधित होती हैं और किसी सर्वर पर नहीं भेजी जातीं। कोई खाता, विज्ञापन या विश्लेषण नहीं है। इंटरनेट केवल प्रोग्राम खोलने और अपडेट करने के लिए उपयोग होता है।
 
 ### क्या खोलता है
 
@@ -436,18 +446,24 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 संपर्क और सुझाव: yemlihaenestutenwork@gmail.com  
 **चिकित्सा भौतिकविद् Yemliha Enes Tüten द्वारा विकसित।**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="es"></a>
 
-<details>
-<summary><b>Español · Visor DICOM</b> — Visor DICOM que funciona en el navegador. Gratuito y de código abierto.</summary>
+## Español · Visor DICOM
+
+**Visor DICOM que funciona en el navegador. Gratuito y de código abierto.**
 
 Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
 **[⬇️ Descargar (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.
+
+> [!IMPORTANT]
+> Los archivos se procesan solo en el navegador y nunca se envían a un servidor. No hay cuenta, publicidad ni analítica. Internet solo se usa para abrir y actualizar el programa.
 
 ### Qué abre
 
@@ -530,20 +546,26 @@ Publicado bajo la [Licencia GNU GPLv3](LICENSE). El decodificador JPEG 2000 proc
 Contacto y comentarios: yemlihaenestutenwork@gmail.com  
 **Desarrollado por el físico médico Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="ar"></a>
 
-<details>
-<summary><b>العربية · عارض DICOM</b> — عارض DICOM يعمل في المتصفح. مجاني ومفتوح المصدر.</summary>
-
 <div dir="rtl">
+
+## العربية · عارض DICOM
+
+**عارض DICOM يعمل في المتصفح. مجاني ومفتوح المصدر.**
 
 عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
 **[⬇️ تنزيل (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.
+
+> [!IMPORTANT]
+> تُعالَج الملفات في المتصفح فقط ولا تُرسل إلى أي خادم. لا يوجد حساب ولا إعلانات ولا تحليلات. يُستخدم الإنترنت فقط لفتح البرنامج وتحديثه.
 
 ### ما الذي يفتحه
 
@@ -632,18 +654,24 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 </div>
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="fr"></a>
 
-<details>
-<summary><b>Français · Visionneuse DICOM</b> — Visionneuse DICOM qui fonctionne dans le navigateur. Gratuite et open source.</summary>
+## Français · Visionneuse DICOM
+
+**Visionneuse DICOM qui fonctionne dans le navigateur. Gratuite et open source.**
 
 Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
 **[⬇️ Télécharger (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.
+
+> [!IMPORTANT]
+> Les fichiers sont traités uniquement dans le navigateur et ne sont jamais envoyés à un serveur. Il n'y a ni compte, ni publicité, ni statistiques. Internet sert uniquement à ouvrir et à mettre à jour le programme.
 
 ### Ce qu'elle ouvre
 
@@ -726,18 +754,24 @@ Publié sous [licence GNU GPLv3](LICENSE). Le décodeur JPEG 2000 provient de Mo
 Contact et commentaires : yemlihaenestutenwork@gmail.com  
 **Développé par le physicien médical Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="pt"></a>
 
-<details>
-<summary><b>Português · Visualizador DICOM</b> — Visualizador DICOM que funciona no navegador. Gratuito e de código aberto.</summary>
+## Português · Visualizador DICOM
+
+**Visualizador DICOM que funciona no navegador. Gratuito e de código aberto.**
 
 Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
 **[⬇️ Baixar (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
+
+> [!IMPORTANT]
+> Os arquivos são processados apenas no navegador e nunca são enviados a um servidor. Não há conta, publicidade nem análise de dados. A internet é usada apenas para abrir e atualizar o programa.
 
 ### O que abre
 
@@ -820,18 +854,24 @@ Distribuído sob a [Licença GNU GPLv3](LICENSE). O decodificador JPEG 2000 vem 
 Contato e sugestões: yemlihaenestutenwork@gmail.com  
 **Desenvolvido pelo físico médico Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="ru"></a>
 
-<details>
-<summary><b>Русский · DICOM-просмотрщик</b> — DICOM-просмотрщик, работающий в браузере. Бесплатный и с открытым исходным кодом.</summary>
+## Русский · DICOM-просмотрщик
+
+**DICOM-просмотрщик, работающий в браузере. Бесплатный и с открытым исходным кодом.**
 
 Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
 **[⬇️ Скачать (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.
+
+> [!IMPORTANT]
+> Файлы обрабатываются только в браузере и никогда не отправляются на сервер. Нет учётной записи, рекламы и аналитики. Интернет нужен только для открытия и обновления программы.
 
 ### Что открывает
 
@@ -914,18 +954,24 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 Контакты и отзывы: yemlihaenestutenwork@gmail.com  
 **Разработал медицинский физик Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="de"></a>
 
-<details>
-<summary><b>Deutsch · DICOM-Betrachter</b> — Ein DICOM-Betrachter, der im Browser läuft. Kostenlos und quelloffen.</summary>
+## Deutsch · DICOM-Betrachter
+
+**Ein DICOM-Betrachter, der im Browser läuft. Kostenlos und quelloffen.**
 
 Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
 **[⬇️ Herunterladen (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.
+
+> [!IMPORTANT]
+> Die Dateien werden ausschließlich im Browser verarbeitet und nie an einen Server gesendet. Es gibt kein Konto, keine Werbung und keine Analyse. Das Internet wird nur zum Öffnen und Aktualisieren des Programms benötigt.
 
 ### Was er öffnet
 
@@ -1008,18 +1054,24 @@ Veröffentlicht unter der [GNU GPLv3-Lizenz](LICENSE). Der JPEG-2000-Decoder sta
 Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com  
 **Entwickelt von Medizinphysiker Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="ja"></a>
 
-<details>
-<summary><b>日本語 · DICOM ビューア</b> — ブラウザで動く DICOM ビューア。無料のオープンソースです。</summary>
+## 日本語 · DICOM ビューア
+
+**ブラウザで動く DICOM ビューア。無料のオープンソースです。**
 
 CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
 **[⬇️ ダウンロード (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。
+
+> [!IMPORTANT]
+> ファイルはブラウザ内でのみ処理され、サーバーには送信されません。アカウント、広告、解析はありません。インターネットはプログラムを開くときと更新するときだけ使います。
 
 ### 開けるデータ
 
@@ -1102,20 +1154,26 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 お問い合わせ・ご意見：yemlihaenestutenwork@gmail.com  
 **医学物理士 Yemliha Enes Tüten が開発しました。**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="fa"></a>
 
-<details>
-<summary><b>فارسی · نمایشگر DICOM</b> — نمایشگر DICOM که در مرورگر اجرا می‌شود. رایگان و متن‌باز.</summary>
-
 <div dir="rtl">
+
+## فارسی · نمایشگر DICOM
+
+**نمایشگر DICOM که در مرورگر اجرا می‌شود. رایگان و متن‌باز.**
 
 نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
 **[⬇️ دانلود (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.
+
+> [!IMPORTANT]
+> فایل‌ها فقط در مرورگر پردازش می‌شوند و هرگز به سرور فرستاده نمی‌شوند. حساب کاربری، تبلیغ یا تحلیل داده وجود ندارد. اینترنت فقط برای باز کردن و به‌روزرسانی برنامه به کار می‌رود.
 
 ### چه چیزی را باز می‌کند
 
@@ -1204,18 +1262,24 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 </div>
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="ko"></a>
 
-<details>
-<summary><b>한국어 · DICOM 뷰어</b> — 브라우저에서 실행되는 DICOM 뷰어. 무료 오픈 소스입니다.</summary>
+## 한국어 · DICOM 뷰어
+
+**브라우저에서 실행되는 DICOM 뷰어. 무료 오픈 소스입니다.**
 
 CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
 **[⬇️ 다운로드 (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.
+
+> [!IMPORTANT]
+> 파일은 브라우저에서만 처리되며 서버로 전송되지 않습니다. 계정, 광고, 분석이 없습니다. 인터넷은 프로그램을 열고 업데이트할 때만 사용합니다.
 
 ### 여는 데이터
 
@@ -1298,18 +1362,24 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 문의 및 의견: yemlihaenestutenwork@gmail.com  
 **의학물리학자 Yemliha Enes Tüten이 개발했습니다.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="it"></a>
 
-<details>
-<summary><b>Italiano · Visualizzatore DICOM</b> — Un visualizzatore DICOM che funziona nel browser. Gratuito e open source.</summary>
+## Italiano · Visualizzatore DICOM
+
+**Un visualizzatore DICOM che funziona nel browser. Gratuito e open source.**
 
 Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
 **[⬇️ Scarica (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
+
+> [!IMPORTANT]
+> I file vengono elaborati solo nel browser e non vengono mai inviati a un server. Non ci sono account, pubblicità né analisi. Internet serve solo per aprire e aggiornare il programma.
 
 ### Cosa apre
 
@@ -1392,18 +1462,24 @@ Distribuito con [Licenza GNU GPLv3](LICENSE). Il decodificatore JPEG 2000 provie
 Contatti e segnalazioni: yemlihaenestutenwork@gmail.com  
 **Sviluppato dal fisico medico Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="pl"></a>
 
-<details>
-<summary><b>Polski · Przeglądarka DICOM</b> — Przeglądarka DICOM działająca w przeglądarce internetowej. Bezpłatna i otwartoźródłowa.</summary>
+## Polski · Przeglądarka DICOM
+
+**Przeglądarka DICOM działająca w przeglądarce internetowej. Bezpłatna i otwartoźródłowa.**
 
 Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
 **[⬇️ Pobierz (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.
+
+> [!IMPORTANT]
+> Pliki są przetwarzane wyłącznie w przeglądarce i nigdy nie są wysyłane na serwer. Nie ma konta, reklam ani analityki. Internet służy tylko do otwarcia i aktualizacji programu.
 
 ### Co otwiera
 
@@ -1486,18 +1562,24 @@ Udostępniono na [licencji GNU GPLv3](LICENSE). Dekoder JPEG 2000 pochodzi z Moz
 Kontakt i uwagi: yemlihaenestutenwork@gmail.com  
 **Autor: fizyk medyczny Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="uk"></a>
 
-<details>
-<summary><b>Українська · Переглядач DICOM</b> — Переглядач DICOM, що працює в браузері. Безкоштовний і з відкритим кодом.</summary>
+## Українська · Переглядач DICOM
+
+**Переглядач DICOM, що працює в браузері. Безкоштовний і з відкритим кодом.**
 
 Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
 **[⬇️ Завантажити (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.
+
+> [!IMPORTANT]
+> Файли обробляються лише в браузері й ніколи не надсилаються на сервер. Немає облікового запису, реклами чи аналітики. Інтернет потрібен лише для відкриття й оновлення програми.
 
 ### Що відкриває
 
@@ -1580,18 +1662,24 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 Контакти та відгуки: yemlihaenestutenwork@gmail.com  
 **Розробник: медичний фізик Yemliha Enes Tüten.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>
+
+---
 
 <a id="az"></a>
 
-<details>
-<summary><b>Azərbaycanca · DICOM baxıcı</b> — Brauzerdə işləyən DICOM baxıcı. Pulsuz və açıq mənbəli.</summary>
+## Azərbaycanca · DICOM baxıcı
+
+**Brauzerdə işləyən DICOM baxıcı. Pulsuz və açıq mənbəli.**
 
 Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
 **[⬇️ Endir (V.11.2.4 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.
+
+> [!IMPORTANT]
+> Fayllar yalnız brauzerdə emal olunur və heç bir serverə göndərilmir. Hesab, reklam və ya analitika yoxdur. İnternet yalnız proqramı açmaq və yeniləmək üçün istifadə olunur.
 
 ### Nəyi açır
 
@@ -1674,4 +1762,4 @@ Fayllar yalnız brauzerdə emal olunur və heç bir serverə göndərilmir. Hesa
 Əlaqə və rəy: yemlihaenestutenwork@gmail.com  
 **Tibbi fizik Yemliha Enes Tüten tərəfindən hazırlanıb.**
 
-</details>
+<p align="right"><a href="#top">↑ Top</a></p>

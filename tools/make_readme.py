@@ -602,7 +602,7 @@ badges=' '.join([
  '![install](%s)'%B('install','none · offline','2b6cb0'),
  '![privacy](%s)'%B('privacy','100% local · zero upload','0d9488'),
  '![runs on](%s)'%B('runs on','Windows · macOS · Linux · iOS · Android','222'),
- '[![license](%s)](LICENSE)'%B('license','MIT','blue')])
+ '[![license](%s)](LICENSE)'%B('license','GNU GPLv3','blue')])
 cards=[
  '| 🖥️ Görüntüleme · Viewing | ☢️ Nükleer Tıp & Radyoloji | 🎯 Radyoterapi & TPS | ✅ Medikal Fizik QA |',
  '|---|---|---|---|',
@@ -622,6 +622,6 @@ primary=['tr','en']
 others=[k for k in order if k not in primary]
 other_head=['<a id="other-languages"></a>','','## 🌐 Diğer Diller · Other Languages (15)','',
  ' · '.join('[%s](#%s)'%(L[k]['name'],k) for k in others),'']
-out='\n'.join(head)+'\n'+'\n---\n\n'.join(section(k,False) for k in primary)+'\n---\n\n'+'\n'.join(other_head)+'\n'+'\n'.join(section(k,True) for k in others)
+out='\n'.join(head)+'\n'+'\n---\n\n'.join(section(k,False) for k in primary)+'\n---\n\n'+'\n'.join(other_head)+'\n'+'\n---\n\n'.join(section(k,False) for k in others)
 open(os.path.join(ROOT,'README.md'),'w',encoding='utf-8').write(out.rstrip()+'\n')
 print('README',len(out)//1024,'KB')
