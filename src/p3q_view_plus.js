@@ -50,11 +50,13 @@ function drawViewPlus(v,ctx,vol,W,H,dpr,T,g){
   }
   /* Colorbar: yalnız ana görünümde, yeterli genişlikte, kaplama açıkken ya da renkli LUT seçiliyken */
   if(!S.colorbar||v.id!==S.main||W/dpr<260||H/dpr<180)return;
-  const useOv=!!(S.ov&&(!S.doseQ||S.ov.vol.mod!=='RTDOSE'));
+  const dqMode=!!(S.ov&&S.doseQ>0&&S.ov.vol.mod==='RTDOSE');
+  const useOv=!!S.ov;
   const showMain=!useOv&&!vol.color&&(S.cmap!=='gray'&&S.cmap!=='igray'||isPET(vol.mod));
   if(!useOv&&!showMain)return;
-  const cm=getCmap(useOv?S.ovCmap:S.cmap);
-  const lo=useOv?S.ovLo:(S.wl-S.ww/2),hi=useOv?S.ovHi:(S.wl+S.ww/2);
+  const cm=dqMode&&typeof DOSE_Q_LUT!=='undefined'?DOSE_Q_LUT:getCmap(useOv?S.ovCmap:S.cmap);
+  const lo=dqMode?S.doseQ:(useOv?S.ovLo:(S.wl-S.ww/2));
+  const hi=dqMode?Math.max(S.ov.vol.hmax||S.ovHi||S.doseQ,S.doseQ):(useOv?S.ovHi:(S.wl+S.ww/2));
   const unit=useOv?unitOf(S.ov.vol).trim():unitOf(vol).trim();
   const bw=12*dpr,bh=Math.min(180*dpr,H*.48),bx=W-bw-10*dpr,by=Math.round((H-bh)/2);
   ctx.save();

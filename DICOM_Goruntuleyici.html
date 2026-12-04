@@ -956,7 +956,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.1';
+const VER='V.11.6.2';
 const BUILD_DATE='04.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -9792,6 +9792,17 @@ function ensureLUT(vol){
   }
   vol.lutKey=key;
 }
+/* Doz eşiği (S.doseQ) için mavi → turkuaz → yeşil → sarı → kırmızı gradyan LUT (256 renk) */
+const DOSE_Q_LUT=(()=>{
+  const stops=[[0,24,96,255],[.25,0,210,255],[.5,40,220,80],[.75,255,220,20],[1,255,28,28]];
+  const a=new Uint32Array(256);
+  for(let i=0;i<256;i++){
+    const t=i/255;let s=0;while(s<stops.length-2&&t>stops[s+1][0])s++;
+    const [t0,r0,g0,b0]=stops[s],[t1,r1,g1,b1]=stops[s+1],f=(t-t0)/Math.max(1e-9,t1-t0);
+    a[i]=0xFF000000|(((b0+(b1-b0)*f)|0)<<16)|(((g0+(g1-g0)*f)|0)<<8)|((r0+(r1-r0)*f)|0);
+  }
+  return a;
+})();
 const ovKey=()=>S.ov?`${S.ov.vol.id}|${S.ovLo}|${S.ovHi}|${S.ovA}|${S.ovCmap}|${S.cmapRev}|${S.ovOff}|${S.doseMode}|${S.refDose}|${S.doseQ}|${S.fusMode}|${S.curtainX}|${S.chkSize}`:'';
 function blendOverlay(v,vol,g,px){
   const O=S.ov.vol,M=S.ov.M;
@@ -9802,8 +9813,8 @@ function blendOverlay(v,vol,g,px){
   const fMode=S.fusMode||'blend',cutU=Math.round((S.curtainX??.5)*g.w),chkN=Math.max(4,S.chkSize||32);
   const ovGray=isAnat(O.mod)&&fMode!=='blend';
   const gCm=ovGray?getCmap('gray'):cm;
-  /* S.doseQ (Gy): yalnızca bu doz ve üstünü alan bölge tek renkle, bu düzeyin izodoz çizgisiyle gösterilir */
-  const dose=O.mod==='RTDOSE',dq=dose&&S.doseQ>0?S.doseQ:0,keep=dose&&(dq||S.doseMode!=='wash'),wash=!dose||dq||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
+  /* S.doseQ (Gy): girilen eşik (mavi) ile maksimum doz (kırmızı) arasında mavi→kırmızı renk gradyanı + eşik izodoz çizgisi */
+  const dose=O.mod==='RTDOSE',dq=dose&&S.doseQ>0?S.doseQ:0,dqHi=dq?Math.max(O.hmax||S.ovHi||dq,dq):0,dqRng=dqHi-dq,keep=dose&&(dq||S.doseMode!=='wash'),wash=!dose||dq||S.doseMode!=='iso',diff=O.mod==='DOSEDIFF';
   const vals=keep?new Float32Array(g.w*g.h).fill(NaN):null;
   for(let w=0;w<g.h;w++)for(let u=0;u<g.w;u++){
     const val=sampleVol(O,xb+xu*u+xw*w,yb+yu*u+yw*w,zb+zu*u+zw*w);
@@ -9813,8 +9824,10 @@ function blendOverlay(v,vol,g,px){
     if(fMode==='curtain'&&u<cutU)continue;
     if(fMode==='checker'&&((((u/chkN)|0)+((w/chkN)|0))&1)===0)continue;
     const ph=val*sl+ic;if(diff&&Math.abs(ph)<S.diffThr)continue;
-    if(dq){if(ph<dq)continue;const o=w*g.w+u,b=px[o],a=a0*.8,br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
-      px[o]=0xFF000000|(((bb+(48-bb)*a)|0)<<16)|(((bg+(48-bg)*a)|0)<<8)|((br+(255-br)*a)|0);continue;}
+    if(dq){if(ph<dq)continue;
+      const t=dqRng>1e-9?Math.min(1,(ph-dq)/dqRng):1,c=DOSE_Q_LUT[Math.round(t*255)];
+      const o=w*g.w+u,b=px[o],a=a0*.85,br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
+      px[o]=0xFF000000|(((bb+(((c>>16)&255)-bb)*a)|0)<<16)|(((bg+(((c>>8)&255)-bg)*a)|0)<<8)|((br+((c&255)-br)*a)|0);continue;}
     let t=(ph-lo)/rng;
     if(fMode!=='blend'){
       t=t<0?0:t>1?1:t;
@@ -16517,11 +16530,13 @@ function drawViewPlus(v,ctx,vol,W,H,dpr,T,g){
   }
   /* Colorbar: yalnız ana görünümde, yeterli genişlikte, kaplama açıkken ya da renkli LUT seçiliyken */
   if(!S.colorbar||v.id!==S.main||W/dpr<260||H/dpr<180)return;
-  const useOv=!!(S.ov&&(!S.doseQ||S.ov.vol.mod!=='RTDOSE'));
+  const dqMode=!!(S.ov&&S.doseQ>0&&S.ov.vol.mod==='RTDOSE');
+  const useOv=!!S.ov;
   const showMain=!useOv&&!vol.color&&(S.cmap!=='gray'&&S.cmap!=='igray'||isPET(vol.mod));
   if(!useOv&&!showMain)return;
-  const cm=getCmap(useOv?S.ovCmap:S.cmap);
-  const lo=useOv?S.ovLo:(S.wl-S.ww/2),hi=useOv?S.ovHi:(S.wl+S.ww/2);
+  const cm=dqMode&&typeof DOSE_Q_LUT!=='undefined'?DOSE_Q_LUT:getCmap(useOv?S.ovCmap:S.cmap);
+  const lo=dqMode?S.doseQ:(useOv?S.ovLo:(S.wl-S.ww/2));
+  const hi=dqMode?Math.max(S.ov.vol.hmax||S.ovHi||S.doseQ,S.doseQ):(useOv?S.ovHi:(S.wl+S.ww/2));
   const unit=useOv?unitOf(S.ov.vol).trim():unitOf(vol).trim();
   const bw=12*dpr,bh=Math.min(180*dpr,H*.48),bx=W-bw-10*dpr,by=Math.round((H-bh)/2);
   ctx.save();
