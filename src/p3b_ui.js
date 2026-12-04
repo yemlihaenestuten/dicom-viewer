@@ -425,6 +425,17 @@ function toggleZen(force){
 }
 if($('#zenBtn'))$('#zenBtn').onclick=()=>toggleZen();
 if($('#zenExit'))$('#zenExit').onclick=()=>toggleZen(false);
+const THEME_META={dark:'#0d1013',black:'#000000',navy:'#080d16',light:'#f1f5f9'};
+function applyTheme(t,skipStore){
+  const v=THEME_META[t]?t:'dark';
+  if(v==='dark')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',v);
+  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',THEME_META[v]);
+  if($('#themeSel'))$('#themeSel').value=v;
+  if(!skipStore){try{localStorage.setItem('dicomTheme',v);}catch(_){}}
+}
+try{const st=localStorage.getItem('dicomTheme');if(st&&THEME_META[st])applyTheme(st,true);}catch(_){}
+if($('#themeSel'))$('#themeSel').onchange=e=>applyTheme(e.target.value);
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
   const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen',x:'erase',q:'ang',j:'cobb',l:'rec',t:'note',b:'mag',h:'grow',o:'obl',v:'spine'};

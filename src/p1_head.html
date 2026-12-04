@@ -564,6 +564,19 @@ body.zenMode .shell{grid-template-columns:minmax(0,1fr)!important;flex:1!importa
 body.zenMode .work{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important}
 body.zenMode .views,body.zenMode .grid{flex:1!important;height:auto!important;max-height:none!important;min-height:0!important}
 body.zenMode #zenExit{display:inline-flex}
+/* ---- 4 Arayüz Teması (Ayarlar -> Tema) ---- */
+html[data-theme="black"]{--bg:#000000;--panel:#090b0d;--line:#1d232a;--text:#e2e8f0;--mute:#7d8b99;--accent:#4cc2b0}
+html[data-theme="black"] select,html[data-theme="black"] input[type=number],html[data-theme="black"] input[type=search],html[data-theme="black"] input[type=text],html[data-theme="black"] textarea,html[data-theme="black"] .scard,html[data-theme="black"] .mki,html[data-theme="black"] .allmk{background:#050708}
+html[data-theme="black"] .menu,html[data-theme="black"] .wbox,html[data-theme="black"] .cp-drawer,html[data-theme="black"] .toolrow,html[data-theme="black"] .adv.open{background:#080a0c}
+html[data-theme="navy"]{--bg:#080d16;--panel:#101826;--line:#223047;--text:#e2eaf6;--mute:#899bb8;--accent:#56ccf2}
+html[data-theme="navy"] select,html[data-theme="navy"] input[type=number],html[data-theme="navy"] input[type=search],html[data-theme="navy"] input[type=text],html[data-theme="navy"] textarea,html[data-theme="navy"] .scard,html[data-theme="navy"] .mki,html[data-theme="navy"] .allmk{background:#0b121e}
+html[data-theme="navy"] .menu,html[data-theme="navy"] .wbox,html[data-theme="navy"] .cp-drawer,html[data-theme="navy"] .toolrow,html[data-theme="navy"] .adv.open{background:#0d1522}
+html[data-theme="light"]{--bg:#f1f5f9;--panel:#ffffff;--line:#cbd5e1;--text:#0f172a;--mute:#475569;--accent:#0f766e;--mark:#b45309;color-scheme:light}
+html[data-theme="light"] select,html[data-theme="light"] input[type=number],html[data-theme="light"] input[type=search],html[data-theme="light"] input[type=text],html[data-theme="light"] textarea,html[data-theme="light"] .scard,html[data-theme="light"] .mki,html[data-theme="light"] .allmk{background:#f8fafc;color:var(--text)}
+html[data-theme="light"] .menu,html[data-theme="light"] .wbox,html[data-theme="light"] .cp-drawer,html[data-theme="light"] .toolrow,html[data-theme="light"] .adv.open{background:#ffffff}
+html[data-theme="light"] #advBtn.on,html[data-theme="light"] .tool[aria-pressed=true],html[data-theme="light"] .tab[aria-selected=true]{background:#ccfbf1;color:#0f766e;border-color:#0f766e}
+html[data-theme="light"] .btn:hover,html[data-theme="light"] .tab:hover{border-color:#94a3b8}
+html[data-theme="light"] .status.err{color:#dc2626}
 </style>
 </head>
 <body>
@@ -703,6 +716,7 @@ body.zenMode #zenExit{display:inline-flex}
     <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
     <label class="chk" title="Izgaradaki tüm kutuları aynı fiziksel ölçekte (mm = mm) gösterir"><input id="sameScaleChk" type="checkbox"> Aynı ölçek (mm)</label>
     <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
+    <label title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)">Tema <select id="themeSel"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></label>
   </div>
   <div class="grp wl fus">
     <label>Kaplama <select id="ovSel"><option value="">Yok</option></select></label>
