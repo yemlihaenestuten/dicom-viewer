@@ -8,7 +8,19 @@ const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
 const RTL_LANGS=['ar','fa'];
 let LANG='tr';
-try{const l=localStorage.getItem('dicomLang');if(LANGS.includes(l))LANG=l;}catch(_){}
+try{
+  const saved=localStorage.getItem('dicomLang');
+  if(saved==='tr'||LANGS.includes(saved)){LANG=saved;}
+  else if(typeof navigator!=='undefined'){
+    const prefs=(navigator.languages&&navigator.languages.length?[...navigator.languages]:[navigator.language]).filter(Boolean);
+    let hit=null;
+    for(const p of prefs){
+      const code=String(p).toLowerCase().split(/[-_]/)[0];
+      if(code==='tr'||LANGS.includes(code)){hit=code;break;}
+    }
+    if(hit)LANG=hit;else if(prefs.length)LANG='en';
+  }
+}catch(_){}
 const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
