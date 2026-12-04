@@ -6,6 +6,7 @@ url=sys.argv[1] if len(sys.argv)>1 else 'https://yemlihaenestuten.github.io/dico
 VER=sys.argv[2] if len(sys.argv)>2 else 'V.9'
 MAIL='yemlihaenestutenwork@gmail.com'
 DL=url.rstrip('/')+'/indir.html'
+DL_OFF=url.rstrip('/')+'/indir.html?mode=offline'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 order=['tr','en','zh','hi','es','ar','fr','pt','ru','de','ja','fa','ko','it','pl','uk','az']
 RTL={'ar','fa'}
@@ -28,7 +29,7 @@ h_feat='Özellikler',feats=[
 'DVH (QUANTEC + fraksiyona duyarlı AAPM TG-101/HyTEC/Timmerman şablonları, CV metriği, tek tıkla Dmax/Coldspot sıçrama), Plan A|B yan yana senkron kıyaslama ve doz toplama (fiziksel/EQD2)',
 'Varian ve Elekta açı skalası',
 'PNG olarak kaydetme, yazdırılabilir rapor, hasta adını gizleme, etiket ve DVH tablosunu CSV olarak kopyalama',
-'İlk açılıştan sonra internetsiz çalışma, kendiliğinden güncelleme, telefonda ana ekrana ekleme',
+'İlk açılıştan sonra internetsiz çalışma, arka plan ağ sorgusu olmadan isteğe bağlı tıklayınca güncelleme ve %100 ağsız (güncellemesiz / Air-Gapped) ayrı sürüm',
 '17 dilde arayüz. Arapça ve Farsçada sağdan sola yerleşim'],
 h_shots='Ekran görüntüleri',caps=['RT yapılar, doz ve alan yönleri üç kesitte','PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG','Birden çok serinin ızgara düzeni','İki planın DVH karşılaştırması ve doz kısıtları','Telefon görünümü'],
 h_lic='Lisans',lic='[GNU GPLv3 Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 çözücüsü Mozilla pdf.js projesinden alınmıştır (Apache 2.0), ayrıntılar [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır.',
@@ -398,7 +399,7 @@ rows=[
  ['TPS İçin Hazırla (Eclipse / Monaco)','Enhanced Multi-Frame (5200,9229/9230) tek dilime bölme, karışık yönelim (IOP)/StackID ayırma, sıkıştırılmamış 16-bit Explicit VR LE dönüşüm, PS3.16 Ek L (0018,0015) temizleme, eksik MR/BT Tip 1 tamamlama, RTSTRUCT yeniden bağlama, düşük RAM (doğrudan klasöre yazma / seri seri ZIP), Siemens EOF kurtarma'],
  ['Arşiv, NIfTI & DICOM QC','ZIP, 7z, RAR, tar.gz, klasör, CD/DVD DICOMDIR, NIfTI-1 (.nii/.nii.gz) + maske→RTSTRUCT. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate. Tam DICOM Dökümü (iç içe SQ + private), özel QC etiket grupları ve Boylamsal QC Karşılaştırma']
 ],
-grp=['Görüntüleme & Renk Profili','Ölçüm, Radyoloji & Kontur','Nükleer Tıp & PET','Radyoterapi, TPS & Medikal Fizik QA','Kullanım & Formatlar'],h_priv='Gizlilik',priv='Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, reklam ya da analiz yoktur. İnternet yalnızca programı açmak ve güncellemek için kullanılır.',
+grp=['Görüntüleme & Renk Profili','Ölçüm, Radyoloji & Kontur','Nükleer Tıp & PET','Radyoterapi, TPS & Medikal Fizik QA','Kullanım & Formatlar'],h_priv='Gizlilik',priv='Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, reklam, analiz veya dış yazı tipi çağrısı yoktur. Standart tek dosya sürümü açılışta 0 ağ çağrısı yapar; güncelleme yalnızca **Güncelle** düğmesine tıklandığında kontrol edilir. Hastane BT ve tam yalıtılmış ortamlar için tüm güncelleme kodunun çıkarıldığı ve tarayıcı düzeyinde `connect-src \'none\'` ile kilitlenen **Güncellemesiz (Air-Gapped)** sürüm ayrı olarak sunulur.',
 h_val='Gerçek veriyle doğrulama',val=[
  '**Portal Dozimetri QA (Varian EPID):** 5 hastanın 15 gerçek 6X/6XFFF alanında (SRS, SBRT, Ependimoma, Serviks, Sürrenal) AAPM TG-218 3%/2 mm geçme oranları %98,30–%100,00 (bağımsız Python hesabıyla %0,00 fark).',
  '**Hasta QA (Gamma 3B):** 16 gerçek Tomoterapi Octavius 729 ölçümünde değerlendirilen nokta sayısı VeriSoft 6.1 ile birebir eşleşti; geçme oranı 8 vakada aynı, 7 vakada en çok 1,2 puan farklı.',
@@ -416,7 +417,7 @@ rows=[
  ['Prepare for TPS (Eclipse / Monaco)','Enhanced Multi-Frame (5200,9229/9230) splitting, mixed orientation (IOP)/StackID separation, uncompressed 16-bit Explicit VR LE conversion, PS3.16 Annex L (0018,0015) sanitizing, missing MR/CT Type 1 completion, RTSTRUCT relinking, low-RAM export (direct folder streaming / separate per-series ZIP), Siemens EOF recovery'],
  ['Archives, NIfTI & DICOM QC','ZIP, 7z, RAR, tar.gz, folders, CD/DVD DICOMDIR, NIfTI-1 (.nii/.nii.gz) + mask→RTSTRUCT. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate. Full DICOM Dump (nested SQ + private tags), custom QC tag groups, and Longitudinal QC Tag Comparison']
 ],
-grp=['Viewing & Color Profiles','Measurement, Radiology & Contouring','Nuclear Medicine & PET','Radiotherapy, TPS & Medical Physics QA','Everyday Use & Formats'],h_priv='Privacy',priv='Files are processed only in the browser and are never sent to a server. There is no account, no advertising and no analytics. The internet is used only to open and update the program.',
+grp=['Viewing & Color Profiles','Measurement, Radiology & Contouring','Nuclear Medicine & PET','Radiotherapy, TPS & Medical Physics QA','Everyday Use & Formats'],h_priv='Privacy',priv='Files are processed only in the browser and are never sent to a server. There is no account, no advertising, no analytics, and no external font/CDN request. The standard single-file build makes **zero** network requests on startup and only checks for updates if you explicitly click **Update**. For hospital IT and air-gapped networks, a dedicated **No-Update / Air-Gapped** build is provided with all update code removed and browser-enforced `CSP connect-src \'none\'`.',
 h_val='Real-data validation',val=[
  '**Portal Dosimetry QA (Varian EPID):** across 15 real 6X/6XFFF fields from 5 patients (SRS, SBRT, Ependymoma, Cervix, Adrenal), AAPM TG-218 3%/2 mm pass rates were 98.30%–100.00% (0.00% difference vs independent Python).',
  '**Patient QA (Gamma 3D):** across 16 real TomoTherapy Octavius 729 measurements, evaluated point counts matched VeriSoft 6.1 exactly; pass rates were identical in 8 cases and within 1.2 points in 7.',
@@ -567,8 +568,9 @@ def section(k,collapsible=False):
     if rtl:o+=['<div dir="rtl">','']
     if not collapsible:
         o+=['## %s · %s'%(d['name'],d['title']),'','**%s**'%d['tag'],'']
+    off_lbl='Güncellemesiz · Air-Gapped' if k=='tr' else 'Offline · No Update'
     o+=[d['intro'],'',
-        '**[⬇️ %s (%s HTML)](%s)**  ·  **[🌐 Web](%s)**  ·  **[📦 Releases](%s)**'%(d['dl'],VER,DL,url,RELS),'',
+        '**[⬇️ %s (%s HTML)](%s)**  ·  **[🔒 %s (%s)](%s)**  ·  **[🌐 Web](%s)**  ·  **[📦 Releases](%s)**'%(d['dl'],VER,DL,off_lbl,VER,DL_OFF,url,RELS),'',
         d['works'],'']
     if not collapsible:
         o+=['> [!IMPORTANT]','> %s'%d['priv'],'']
@@ -595,6 +597,7 @@ def section(k,collapsible=False):
 B=lambda l,m,c,st='flat-square':'https://img.shields.io/badge/%s-%s-%s?style=%s'%(l.replace('%','%25').replace(' ','%20').replace('-','--'),m.replace('%','%25').replace(' ','%20').replace('·','%C2%B7').replace('-','--'),c,st)
 cta=' '.join([
  '[![Download](%s)](%s)'%(B('Download',VER+' HTML','2ea043','for-the-badge'),DL),
+ '[![Download Offline Air-Gapped](%s)](%s)'%(B('Offline · No Update',VER+' Air--Gapped','0d9488','for-the-badge'),DL_OFF),
  '[![Open in Browser](%s)](%s)'%(B('Open','in Browser','0a7ea4','for-the-badge'),url),
  '[![Releases](%s)](%s)'%(B('Releases',VER,'3b434b','for-the-badge'),RELS)])
 badges=' '.join([

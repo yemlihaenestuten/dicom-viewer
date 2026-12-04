@@ -11,8 +11,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DICOM Görüntüleyici</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231b4b55'/%3E%3Cstop offset='1' stop-color='%230a1317'/%3E%3C/linearGradient%3E%3CradialGradient id='b' cx='.5' cy='.45' r='.6'%3E%3Cstop offset='0' stop-color='%23b3bec7'/%3E%3Cstop offset='1' stop-color='%236c7a85'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url%28%23g%29'/%3E%3Cellipse cx='32' cy='33' rx='15.5' ry='18.5' fill='%23eef3f6'/%3E%3Cellipse cx='32' cy='33' rx='12.6' ry='15.6' fill='url%28%23b%29'/%3E%3Cpath d='M32 18.5V47.5' stroke='%23566470' stroke-width='.9'/%3E%3Cellipse cx='28.6' cy='31.5' rx='2.1' ry='5.2' transform='rotate%28-14 28.6 31.5%29' fill='%2327323a'/%3E%3Cellipse cx='35.4' cy='31.5' rx='2.1' ry='5.2' transform='rotate%2814 35.4 31.5%29' fill='%2327323a'/%3E%3Cg stroke='%234cc2b0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 33H14M50 33H57M32 7V12M32 54V57'/%3E%3C/g%3E%3Ccircle cx='32' cy='33' r='2' fill='%23f2b84b'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Düzen: üstte dosya şeridi, altında araç çubuğu, ortada üç kesit, sağda işaret ve etiket paneli. Radyoloji görüntüleyicisi gibi tek koyu tema. */
 :root{
@@ -927,7 +925,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.2.9';
+const VER='V.11.3';
 const BUILD_DATE='04.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2432,18 +2430,24 @@ function fillFooter(){
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
   if(ts){ts.ariaLabel=TX('Tema');ts.title=TX('Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)');[...ts.options].forEach(op=>{if(!op._tr0)op._tr0=op.textContent;op.textContent=LANG==='tr'?op._tr0:TX(op._tr0);});}
   if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=(LANG==='tr'?'Güncelleme':TX('Güncelleme alma'));uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
-  if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);if(uo)ub.after(uo);if(gt)(uo||ub).after(gt);if(ts)(gt||uo||ub).after(ts);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
+  const c=$('#foot .credit');
+  if(c){
+    if(ub){c.appendChild(ub);setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar ve varsa yeni HTML dosyasını indirir. Arka planda otomatik sorgu yapmaz':'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar; varsa indirir ve programı yeniler. Arka planda otomatik sorgu yapmaz');}
+    if(uo){if(ub)ub.after(uo);else c.appendChild(uo);}
+    if(gt){const ref=uo||ub;if(ref)ref.after(gt);else c.appendChild(gt);}
+    if(ts){const ref2=gt||uo||ub;if(ref2)ref2.after(ts);else c.appendChild(ts);}
+    const old=document.getElementById('offl');if(old)old.remove();
+    if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}
+  }
 }
-/* Güncelle düğmesi masaüstünde üst şeritte (dil seçiminin yanında), telefonda alt bilgide durur */
+/* Güncelle, kılavuz ve tema düğmeleri masaüstünde üst şeritte, telefonda alt bilgide durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
-  const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),o=document.getElementById('offl');if(!ub)return;
+  const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
   const dst=UPD_TOP.matches?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
-  if(ub.parentNode!==dst)dst.appendChild(ub);
-  if(uo&&uo.previousElementSibling!==ub)ub.after(uo);
-  const gt=document.getElementById('guideTop'),ref=uo||ub;if(gt&&gt.previousElementSibling!==ref)ref.after(gt);
-  const ts=document.getElementById('themeSel'),ref2=gt||uo||ub;if(ts&&ts.previousElementSibling!==ref2)ref2.after(ts);
-  if(o&&o.parentNode!==dst)dst.appendChild(o);
+  [ub,uo,gt,ts,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+  let prev=null;
+  [ub,uo,gt,ts,o].forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 
@@ -18759,27 +18763,11 @@ function tpsHarmWin(){
 }
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · GNU GPLv3 (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
-/* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
-const NO_UPD_KEY='dicomNoUpd';
-function isNoUpd(){try{return localStorage.getItem(NO_UPD_KEY)==='1';}catch(_){return false;}}
-function setNoUpd(v){try{if(v)localStorage.setItem(NO_UPD_KEY,'1');else localStorage.removeItem(NO_UPD_KEY);}catch(_){}}
-function bindUpdOff(btn,onToggle){
-  const lbl=document.getElementById('updOffLbl'),chk=document.getElementById('updOff');
-  if(!lbl||!chk)return;
-  lbl.hidden=false;chk.checked=isNoUpd();
-  chk.addEventListener('change',()=>{
-    setNoUpd(chk.checked);
-    if(chk.checked){
-      btn.classList.remove('ready');setUpdState('');
-      const ask=document.getElementById('updAsk');if(ask)ask.hidden=true;
-      setStatus(TX('Güncelleme kontrolü kapatıldı. Program GitHub\'a bakmaz.'));
-    }
-    if(onToggle)onToggle(chk.checked);
-  });
-}
+/* ---------- İsteğe bağlı (tıklayınca) sürüm güncelleme & Web PWA ---------- */
+/* Açılışta veya arka planda hiçbir otomatik ağ sorgusu yapılmaz. */
 (function(){
   const btn=$('#updBtn');if(!btn)return;
-  /* Tek dosya olarak (file://) açıldığında: yalnızca yayın adresi varsa düğme o adresi açar */
+  const uo=document.getElementById('updOffLbl');if(uo)uo.hidden=true;
   if(UPD_FILE){fileUpdater(btn);return;}
   const net=()=>setNetOff(!navigator.onLine);
   window.addEventListener('online',net);window.addEventListener('offline',net);net();
@@ -18797,27 +18785,23 @@ function bindUpdOff(btn,onToggle){
     btn.classList.add('ready');setUpdState('new');
     setStatus('Yeni sürüm hazır: '+ver+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');
   }
-  async function check(silent){
-    if(isNoUpd()){if(!silent)setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return;}
-    if(!navigator.onLine){setNetOff(true);if(!silent)setStatus('Çevrimdışısınız. Güncelleme için internet gerekir. Program mevcut sürümle çalışmaya devam eder.',true);return;}
-    if(!silent)setStatus('Sürüm kontrol ediliyor.');
+  async function check(){
+    if(!navigator.onLine){setNetOff(true);setStatus('Çevrimdışısınız. Güncelleme için internet gerekir. Program mevcut sürümle çalışmaya devam eder.',true);return;}
+    setStatus('Sürüm kontrol ediliyor.');
     let j;
     try{
       const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
       if(!r.ok)throw new Error('http '+r.status);
       j=await r.json();
-    }catch(_){setNetOff(true);if(!silent)setStatus('Sürüm bilgisi alınamadı. İnternet bağlantısını kontrol edin.',true);return;}
+    }catch(_){setNetOff(true);setStatus('Sürüm bilgisi alınamadı. İnternet bağlantısını kontrol edin.',true);return;}
     setNetOff(false);
-    if(!j||!j.version||j.version===VER){setUpdState('ok');if(!silent)setStatus('Program güncel. Sürüm: '+VER);return;}
-    setUpdState('new');if(!silent)setStatus('Yeni sürüm indiriliyor.');
+    if(!j||!j.version||j.version===VER){setUpdState('ok');setStatus('Program güncel. Sürüm: '+VER);return;}
+    setUpdState('new');setStatus('Yeni sürüm indiriliyor.');
     try{
       await reg.update();
       waiting=reg.waiting||await waitInstalled(reg.installing).catch(()=>null);
-      /* henüz kendi görüntüsünü yüklememiş kullanıcı için kendiliğinden yenile */
-      const fresh=!S.series.length||S.series.every(s=>s.sample);
-      if(fresh){setStatus('Yeni sürüm yükleniyor: '+j.version);setTimeout(()=>location.reload(),600);return;}
       if(waiting)ready(j.version);else{btn.classList.add('ready');setUpdState('new');setStatus('Yeni sürüm hazır: '+j.version+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');}
-    }catch(_){waiting=null;if(!silent)setStatus('Güncelleme tamamlanamadı. Sayfayı yenileyip tekrar deneyin.',true);}
+    }catch(_){waiting=null;setStatus('Güncelleme tamamlanamadı. Sayfayı yenileyip tekrar deneyin.',true);}
   }
   function apply(){
     let done=false;
@@ -18827,41 +18811,34 @@ function bindUpdOff(btn,onToggle){
     setTimeout(go,waiting?4000:300);
   }
   btn.addEventListener('click',async()=>{
-    if(isNoUpd()){setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return;}
     if(busy)return;busy=true;btn.disabled=true;
-    try{if(btn.classList.contains('ready'))apply();else await check(false);}
+    try{if(btn.classList.contains('ready'))apply();else await check();}
     finally{busy=false;btn.disabled=false;}
   });
-  /* yeni service worker etkinleşince haber verir: yanıtla, kendi görüntüsü yoksa yeni sürümle yenile */
   navigator.serviceWorker.addEventListener('message',e=>{
     const d=e.data;if(!d||d.t!=='swnew')return;
     try{if(e.ports&&e.ports[0])e.ports[0].postMessage('ok');}catch(_){}
-    if(isNoUpd()||d.v===VER)return;
-    const fresh=!S.series.length||S.series.every(s=>s.sample);
-    if(fresh){setStatus('Yeni sürüm yükleniyor: '+d.v);setTimeout(()=>location.reload(),600);}
-    else{btn.classList.add('ready');setUpdState('new');setStatus('Yeni sürüm hazır: '+d.v+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');}
+    if(d.v===VER)return;
+    btn.classList.add('ready');setUpdState('new');
+    setStatus('Yeni sürüm hazır: '+d.v+'. Yüklü görüntüler kapanacak. Güncellemek için düğmeye tekrar basın.');
   });
   try{navigator.serviceWorker.startMessages();}catch(_){}
   navigator.serviceWorker.register('sw.js').then(r=>{
     reg=r;btn.hidden=false;
-    bindUpdOff(btn,off=>{if(!off&&navigator.onLine&&!busy)check(true);});
     head('link',{rel:'manifest',href:'manifest.webmanifest'});
     head('link',{rel:'apple-touch-icon',href:'icon-192.png'});
-    if(!isNoUpd()&&navigator.onLine)setTimeout(()=>check(true),2500);
   }).catch(()=>{});
 })();
 
-/* Tek dosya (file://) güncellemesi: yayın adresindeki version.json okunur, yeni sürüm varsa
-   HTML dosyası indirilip "DICOM GÖRÜNTÜLEYİCİ_GG.AA.YYYY_V.n.html" adıyla kaydedilir.
-   Otomatik kontrol yalnızca açılıştan sonraki ilk 1 dakika içinde yapılır (15 sn arayla dener).
-   Sonrasında yalnızca Güncelle düğmesi kontrol eder. */
+/* Tek dosya (file://) isteğe bağlı güncellemesi:
+   Açılışta veya arka planda hiçbir ağ çağrısı yapılmaz.
+   Yalnızca kullanıcı "Güncelle" düğmesine tıkladığında version.json okunur;
+   yeni sürüm varsa HTML dosyası indirilip "DICOM GÖRÜNTÜLEYİCİ_GG.AA.YYYY_V.n.html" adıyla kaydedilir. */
 function fileUpdater(btn){
   if(!UPDATE_URL)return;
   btn.hidden=false;
   const BASE=UPDATE_URL.replace(/\/?$/,'/');
-  const WINDOW_MS=60000,RETRY_MS=15000,T0=Date.now();
-  let busy=false,autoDone=false,timer=0,file=null,pending=null,asked=false;
-  /* sürüm karşılaştırma: V.8 < V.8.1 < V.8.1.1 < V.9 (parça parça) */
+  let busy=false,file=null;
   const cmpV=(a,b)=>{const x=String(a||'').match(/\d+/g)||[],y=String(b||'').match(/\d+/g)||[];for(let i=0;i<Math.max(x.length,y.length);i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d;}return 0;};
   const pad=n=>String(n).padStart(2,'0');
   function fdate(iso){
@@ -18891,61 +18868,23 @@ function fileUpdater(btn){
     file={blob:new Blob([t],{type:'text/html;charset=utf-8'}),name:'DICOM GÖRÜNTÜLEYİCİ_'+fdate(j.date)+'_'+j.version+'.html'};
     save();
   }
-  /* silent: otomatik kontrol. Ağ hatasında false döner (yeniden denenebilir). */
-  function ask(j){
-    asked=true;pending=j;btn.classList.add('ready');setUpdState('new');
-    const A=document.getElementById('updAsk');
-    document.getElementById('uaText').textContent='Yeni sürüm yayınlandı: '+fdate(j.date)+' · '+j.version+'. İndirmek ister misiniz?';
-    A.hidden=false;document.getElementById('uaYes').focus();
-  }
-  function closeAsk(){document.getElementById('updAsk').hidden=true;}
-  document.getElementById('uaYes').addEventListener('click',async()=>{
-    closeAsk();if(!pending||busy)return;busy=true;btn.disabled=true;
-    try{await download(pending);pending=null;}catch(_){setStatus('Güncelleme indirilemedi. İnternet bağlantısını kontrol edin.',true);}
-    finally{busy=false;btn.disabled=false;}
-  });
-  document.getElementById('uaNo').addEventListener('click',()=>{closeAsk();setStatus('Yeni sürüm şimdi indirilmedi. İstediğinizde Güncelle düğmesine basın.');});
   const net=()=>setNetOff(!navigator.onLine);
   window.addEventListener('online',net);window.addEventListener('offline',net);net();
-  async function check(silent){
-    if(isNoUpd()){if(!silent)setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return false;}
-    if(!navigator.onLine){setNetOff(true);if(!silent)setStatus('Çevrimdışısınız. Güncelleme için internet gerekir. Program mevcut sürümle çalışmaya devam eder.',true);return false;}
-    if(!silent)setStatus('Sürüm kontrol ediliyor.');
-    let j;
-    try{j=await getJSON();}catch(_){setNetOff(true);if(!silent)setStatus('Sürüm bilgisi alınamadı. İnternet bağlantısını kontrol edin.',true);return false;}
-    setNetOff(false);
-    if(!j||!j.version||cmpV(j.version,VER)<=0){setUpdState('ok');if(!silent)setStatus('Program güncel. Sürüm: '+VER);return true;}
-    setUpdState('new');
-    if(silent){if(!asked)ask(j);return true;}   /* otomatik kontrolde yalnızca bir kez sorulur */
-    try{await download(j);}catch(_){setStatus('Güncelleme indirilemedi. İnternet bağlantısını kontrol edin.',true);return false;}
-    return true;
-  }
-  function stopAuto(){autoDone=true;clearTimeout(timer);window.removeEventListener('online',onOnline);}
-  async function auto(){
-    if(autoDone||busy||isNoUpd())return;
-    if(Date.now()-T0>WINDOW_MS){stopAuto();return;}
-    busy=true;let ok=false;
-    try{ok=await check(true);}finally{busy=false;}
-    if(ok||file){stopAuto();return;}
-    const left=WINDOW_MS-(Date.now()-T0);
-    if(left<=0){stopAuto();return;}
-    timer=setTimeout(auto,Math.min(RETRY_MS,left));
-  }
-  function onOnline(){if(isNoUpd())return;clearTimeout(timer);auto();}
-  bindUpdOff(btn,off=>{
-    if(off){clearTimeout(timer);}
-    else if(navigator.onLine&&!busy){busy=true;check(true).finally(()=>{busy=false;});}
-  });
-  window.addEventListener('online',onOnline);
-  if(!isNoUpd())setTimeout(auto,1500);
   btn.addEventListener('click',async()=>{
-    if(isNoUpd()){setStatus(TX('Güncelleme alma seçili; GitHub kontrol edilmiyor. Kontrol etmek için işareti kaldırın.'));return;}
     if(busy)return;
     if(file){save();return;}
-    closeAsk();
+    if(!navigator.onLine){setNetOff(true);setStatus('Çevrimdışısınız. Güncelleme için internet gerekir. Program mevcut sürümle çalışmaya devam eder.',true);return;}
     busy=true;btn.disabled=true;
-    try{if(await check(false))stopAuto();}
-    finally{busy=false;btn.disabled=false;}
+    setStatus('Sürüm kontrol ediliyor.');
+    try{
+      const j=await getJSON();
+      setNetOff(false);
+      if(!j||!j.version||cmpV(j.version,VER)<=0){setUpdState('ok');setStatus('Program güncel. Sürüm: '+VER);return;}
+      setUpdState('new');
+      await download(j);
+    }catch(_){
+      setStatus('Güncelleme indirilemedi. İnternet bağlantısını kontrol edin.',true);
+    }finally{busy=false;btn.disabled=false;}
   });
 }
 

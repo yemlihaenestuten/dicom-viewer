@@ -26,6 +26,26 @@ assert html.count("const BUILD_DATE='';")==1
 html=html.replace("const BUILD_DATE='';","const BUILD_DATE='%s';"%_dt.date.today().strftime('%d.%m.%Y'))
 open(o+'index.html','w',encoding='utf-8').write(html)
 open(o+'DICOM_Goruntuleyici.html','w',encoding='utf-8').write(html)
+
+# Güncellemesiz / %100 Ağsız (Air-Gapped) sürüm: p3d_update.js, UPDATE_URL ve #updBtn yok; CSP connect-src 'none'
+chunks_off=[]
+for p in parts:
+    if p=='p2a_dicom.js':chunks_off.append('\n</script>\n<script id="dcmCore">\n')
+    if p=='p3d_update.js':
+        chunks_off.append(SIG+'/* Güncellemesiz / %100 Ağsız sürüm (Air-Gapped) */\nloadSample();\n')
+    else:
+        chunks_off.append((SIG if p.endswith('.js') else '')+open(d+p,encoding='utf-8').read())
+    if p=='p2d_codecs.js':chunks_off.append('\n</script>\n<script>\n')
+html_off=''.join(chunks_off)
+html_off=re.sub(r"const VER='[^']*';","const VER='%s';"%ver,html_off)
+html_off=html_off.replace("const BUILD_DATE='';","const BUILD_DATE='%s';"%_dt.date.today().strftime('%d.%m.%Y'))
+CSP='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'unsafe-eval\' blob:; worker-src blob:; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\';">'
+html_off=html_off.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+CSP,1)
+html_off=re.sub(r'<div class="welcome" id="updAsk"[\s\S]*?</div>\s*</div>\s*\n','',html_off,count=1)
+html_off=html_off.replace('<button id="updBtn" class="upd" type="button" hidden>Güncelle</button>','')
+html_off=html_off.replace('<label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label>','')
+assert abs(len(html)-len(html_off))<15000,'offline build size mismatch'
+open(o+'DICOM_Goruntuleyici_Offline.html','w',encoding='utf-8').write(html_off)
 open(o+'version.json','w').write(json.dumps({'version':ver,'date':__import__('datetime').date.today().isoformat(),'name':'DICOM Görüntüleyici'},ensure_ascii=False)+'\n')
 open(o+'sw.js','w',encoding='utf-8').write(SIG+"""/* DICOM Görüntüleyici: çevrimdışı önbellek. Sürüm değişince bu dosya da değişir. */
 const VERSION='%s';
@@ -64,7 +84,7 @@ self.addEventListener('fetch',e=>{
 open(o+'indir.html','w',encoding='utf-8').write(open(d+'indir.html',encoding='utf-8').read())  # tek tıkla indirme sayfası
 open(o+'manifest.webmanifest','w',encoding='utf-8').write(json.dumps({
  'name':'DICOM Görüntüleyici','short_name':'DICOM','description':'CT, MR, X-ray, PET DICOM viewer. Offline, single file.',
- 'start_url':'./','scope':'./','display':'standalone','background_color':'#0d1013','theme_color':'#0d1013','lang':'tr',
+ 'start_url':'./','scope':'./','display':'standalone','background_color':'#000000','theme_color':'#000000','lang':'tr',
  'icons':[{'src':'icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},ensure_ascii=False,indent=1)+'\n')
 # ---- simge: koyu camgöbeği zemin, aksiyel beyin kesiti, nişangâh ----
 LOGO_SVG=("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
@@ -80,7 +100,7 @@ LOGO_SVG=("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"
  "<circle cx='32' cy='33' r='2' fill='#f2b84b'/></svg>")
 import urllib.parse as _up
 LOGO_URI='data:image/svg+xml,'+_up.quote(LOGO_SVG,safe=":/=' ")
-for f in ('index.html','DICOM_Goruntuleyici.html'):
+for f in ('index.html','DICOM_Goruntuleyici.html','DICOM_Goruntuleyici_Offline.html'):
     t=open(o+f,encoding='utf-8').read()
     assert t.count('LOGO_DATA_URI')==2
     open(o+f,'w',encoding='utf-8').write(t.replace('LOGO_DATA_URI',LOGO_URI))

@@ -1506,18 +1506,24 @@ function fillFooter(){
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
   if(ts){ts.ariaLabel=TX('Tema');ts.title=TX('Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)');[...ts.options].forEach(op=>{if(!op._tr0)op._tr0=op.textContent;op.textContent=LANG==='tr'?op._tr0:TX(op._tr0);});}
   if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=(LANG==='tr'?'Güncelleme':TX('Güncelleme alma'));uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
-  if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);if(uo)ub.after(uo);if(gt)(uo||ub).after(gt);if(ts)(gt||uo||ub).after(ts);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
+  const c=$('#foot .credit');
+  if(c){
+    if(ub){c.appendChild(ub);setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar ve varsa yeni HTML dosyasını indirir. Arka planda otomatik sorgu yapmaz':'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar; varsa indirir ve programı yeniler. Arka planda otomatik sorgu yapmaz');}
+    if(uo){if(ub)ub.after(uo);else c.appendChild(uo);}
+    if(gt){const ref=uo||ub;if(ref)ref.after(gt);else c.appendChild(gt);}
+    if(ts){const ref2=gt||uo||ub;if(ref2)ref2.after(ts);else c.appendChild(ts);}
+    const old=document.getElementById('offl');if(old)old.remove();
+    if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}
+  }
 }
-/* Güncelle düğmesi masaüstünde üst şeritte (dil seçiminin yanında), telefonda alt bilgide durur */
+/* Güncelle, kılavuz ve tema düğmeleri masaüstünde üst şeritte, telefonda alt bilgide durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
-  const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),o=document.getElementById('offl');if(!ub)return;
+  const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
   const dst=UPD_TOP.matches?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
-  if(ub.parentNode!==dst)dst.appendChild(ub);
-  if(uo&&uo.previousElementSibling!==ub)ub.after(uo);
-  const gt=document.getElementById('guideTop'),ref=uo||ub;if(gt&&gt.previousElementSibling!==ref)ref.after(gt);
-  const ts=document.getElementById('themeSel'),ref2=gt||uo||ub;if(ts&&ts.previousElementSibling!==ref2)ref2.after(ts);
-  if(o&&o.parentNode!==dst)dst.appendChild(o);
+  [ub,uo,gt,ts,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+  let prev=null;
+  [ub,uo,gt,ts,o].forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 
