@@ -345,11 +345,13 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 }
 
 /* ---- Diğer menüsü, anahtar görüntüler, hesaplayıcı, histogram ---- */
-.menu{position:fixed;z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:2px;min-width:260px;max-width:min(360px,calc(100vw - 16px));max-height:calc(100vh - 24px);overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.menu{position:fixed;z-index:90;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:8px;width:min(840px,calc(100vw - 16px));max-height:calc(100vh - 24px);overflow-y:auto;box-shadow:0 14px 36px rgba(0,0,0,.6)}
 .menu[hidden]{display:none!important}
-.menu button{font:inherit;color:var(--text);background:transparent;border:0;border-radius:6px;padding:8px 10px;text-align:start;cursor:pointer;min-height:36px}
-.menu button:hover,.menu button:focus-visible{background:#1a2229}
-.menuhint{margin:4px 10px 4px;font-size:11px;color:var(--mute)}
+.mgrp{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;padding:5px;display:flex;flex-direction:column;gap:1px}
+.mcat{font-size:11px;font-weight:700;letter-spacing:.03em;color:var(--accent);padding:3px 7px 5px;margin-bottom:3px;border-bottom:1px solid var(--line);user-select:none}
+.menu button{font:inherit;font-size:12.5px;color:var(--text);background:transparent;border:0;border-radius:6px;padding:5px 8px;text-align:start;cursor:pointer;min-height:28px;line-height:1.25}
+.menu button:hover,.menu button:focus-visible{background:rgba(76,194,176,.14);color:var(--text)}
+.menuhint{grid-column:1/-1;margin:2px 6px 0;font-size:11px;color:var(--mute)}
 .keylist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0}
 .keyitem{display:flex;flex-direction:column;gap:4px;font-size:12px;position:relative}
 .keyitem img{width:100%;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:#000}
@@ -461,9 +463,11 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .toolrow .btn:active{transform:scale(.96)}
   .adv.open{left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));max-height:52dvh;border-radius:16px;padding:12px 12px 14px;border:1px solid rgba(255,255,255,.12);box-shadow:0 -12px 34px rgba(0,0,0,.7)}
   .adv.open::before,#moreMenu::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.22);margin:0 auto 10px;flex:none}
-  #moreMenu{left:8px!important;right:8px!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;top:auto!important;min-width:0;max-width:none;max-height:58dvh;overflow-y:auto;border-radius:16px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid rgba(255,255,255,.12);box-shadow:0 -12px 34px rgba(0,0,0,.72);-webkit-overflow-scrolling:touch}
+  #moreMenu{left:8px!important;right:8px!important;bottom:calc(66px + env(safe-area-inset-bottom))!important;top:auto!important;width:auto;min-width:0;max-width:none;max-height:62dvh;overflow-y:auto;border-radius:16px;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;border:1px solid rgba(255,255,255,.12);box-shadow:0 -12px 34px rgba(0,0,0,.72);-webkit-overflow-scrolling:touch}
   #moreMenu::before{grid-column:1/-1;margin-bottom:4px}
-  #moreMenu button{min-height:44px;padding:8px 10px;border-radius:10px;background:#192129;border:1px solid var(--line);font-size:12.5px;line-height:1.25}
+  #moreMenu .mgrp,#moreMenu .mgrp>div:not(.mcat){display:contents}
+  #moreMenu .mcat{grid-column:1/-1;margin:6px 2px 0;padding:4px 4px 4px;font-size:11.5px}
+  #moreMenu button{min-height:42px;padding:7px 9px;border-radius:10px;background:#192129;border:1px solid var(--line);font-size:12px;line-height:1.25}
   #moreMenu .menuhint{grid-column:1/-1;margin:2px 4px}
   .welcome{padding:8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
   .wbox{max-height:calc(100dvh - 16px);border-radius:16px}
@@ -688,47 +692,64 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
   </div>
 </nav>
 <div class="menu" id="moreMenu" role="menu" hidden>
-  <button type="button" role="menuitem" data-a="cprof">Renk &amp; kontrast profili</button>
-  <button type="button" role="menuitem" data-a="hp">Ekran düzenleri (Hanging)</button>
-  <button type="button" role="menuitem" data-a="gif">Hareketli GIF indir</button>
-  <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
-  <button type="button" role="menuitem" data-a="keydl">Anahtar görüntüleri PNG olarak indir</button>
-  <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
-  <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
-  <button type="button" role="menuitem" data-a="lmreg">3B Landmark hizalama</button>
-  <button type="button" role="menuitem" data-a="sub">Çıkarma görüntüsü (ana − kaplama)</button>
-  <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
-  <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar (Gap / Re-RT / Klinik)</button>
-  <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
-  <button type="button" role="menuitem" data-a="tpsharm">TPS İçin Hazırla (Eclipse / Monaco)</button>
-  <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
-  <button type="button" role="menuitem" data-a="plancmp">Plan A | B yan yana doz kıyaslama</button>
-  <button type="button" role="menuitem" data-a="bev">BEV &amp; MLC yaprak oynatıcı</button>
-  <button type="button" role="menuitem" data-a="thresh">Canlı eşikleme / Vücut konturu</button>
-  <button type="button" role="menuitem" data-a="roiops">Kontur 3B marj / Boolean / DSC</button>
-  <button type="button" role="menuitem" data-a="rtsexp">DICOM RTSTRUCT indir</button>
-  <button type="button" role="menuitem" data-a="dsum">Doz toplama (plan toplamı, füzyon)</button>
-  <button type="button" role="menuitem" data-a="ct4d">4D-CT (solunum fazları)</button>
-  <button type="button" role="menuitem" data-a="percist">PERCIST 1.0 &amp; Toplam MTV</button>
-  <button type="button" role="menuitem" data-a="dynpet">Dinamik PET / Patlak / Bozunma</button>
-  <button type="button" role="menuitem" data-a="sirt">SIRT Y-90 dozimetri (LDM)</button>
-  <button type="button" role="menuitem" data-a="thera">Teranostik MIRD dozimetri (Lu-177 / I-131)</button>
-  <button type="button" role="menuitem" data-a="suldeau">SUL (SUVlbm) &amp; Deauville 1–5 skoru</button>
-  <button type="button" role="menuitem" data-a="nmqc">Gama Kamera NEMA QC &amp; PET EARL 1/2</button>
-  <button type="button" role="menuitem" data-a="planarnm">Planar Dinamik NM (Renogram &amp; Mide Boşalma)</button>
-  <button type="button" role="menuitem" data-a="hotlab">Sıcak Oda QC &amp; Zırhlama (Kalibratör · Mo-99 · HVL)</button>
-  <button type="button" role="menuitem" data-a="thyroid">Tiroid I-131 Dozimetri (Marinelli–Quimby &amp; %RAIU)</button>
-  <button type="button" role="menuitem" data-a="neuronm">DaTscan (I-123) SBR &amp; Beyin PET SUVr</button>
-  <button type="button" role="menuitem" data-a="lungvq">Akciğer V/Q 6-Bölge Perfüzyon &amp; PPO-FEV1</button>
-  <button type="button" role="menuitem" data-a="cardiac">Kardiyak 17-Segment AHA Polar Harita (Bull's Eye)</button>
-  <button type="button" role="menuitem" data-a="voxthera">3B Voksel Teranostik Doz Haritası (DVK → RTDOSE)</button>
-  <button type="button" role="menuitem" data-a="imgqc">Fantom &amp; Görüntü QC (NEMA / NPS / SSDE)</button>
-  <button type="button" role="menuitem" data-a="qa">Hasta QA (gamma analizi)</button>
-  <button type="button" role="menuitem" data-a="portal">Portal QA (EPID gamma)</button>
-  <button type="button" role="menuitem" data-a="film">Film QA (Tomoterapi)</button>
-  <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
-  <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
-  <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
+  <div class="mgrp">
+    <div class="mcat">🖥️ Görüntüleme &amp; Radyoloji</div>
+    <button type="button" role="menuitem" data-a="cprof">Renk &amp; kontrast profili</button>
+    <button type="button" role="menuitem" data-a="hp">Ekran düzenleri (Hanging)</button>
+    <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
+    <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
+    <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
+    <button type="button" role="menuitem" data-a="lmreg">3B Landmark hizalama</button>
+    <button type="button" role="menuitem" data-a="sub">Çıkarma görüntüsü (ana − kaplama)</button>
+    <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
+    <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
+    <button type="button" role="menuitem" data-a="keydl">Anahtar görüntüleri PNG olarak indir</button>
+  </div>
+  <div class="mgrp">
+    <div class="mcat">🎯 Radyoterapi &amp; TPS</div>
+    <button type="button" role="menuitem" data-a="tpsharm">TPS İçin Hazırla (Eclipse / Monaco)</button>
+    <button type="button" role="menuitem" data-a="plancmp">Plan A | B yan yana doz kıyaslama</button>
+    <button type="button" role="menuitem" data-a="bev">BEV &amp; MLC yaprak oynatıcı</button>
+    <button type="button" role="menuitem" data-a="dsum">Doz toplama (plan toplamı, füzyon)</button>
+    <button type="button" role="menuitem" data-a="ct4d">4D-CT (solunum fazları)</button>
+    <button type="button" role="menuitem" data-a="thresh">Canlı eşikleme / Vücut konturu</button>
+    <button type="button" role="menuitem" data-a="roiops">Kontur 3B marj / Boolean / DSC</button>
+    <button type="button" role="menuitem" data-a="rtsexp">DICOM RTSTRUCT indir</button>
+  </div>
+  <div class="mgrp">
+    <div class="mcat">☢️ Nükleer Tıp &amp; Teranostik</div>
+    <button type="button" role="menuitem" data-a="percist">PERCIST 1.0 &amp; Toplam MTV</button>
+    <button type="button" role="menuitem" data-a="suldeau">SUL (SUVlbm) &amp; Deauville 1–5 skoru</button>
+    <button type="button" role="menuitem" data-a="thera">Teranostik MIRD dozimetri (Lu-177 / I-131)</button>
+    <button type="button" role="menuitem" data-a="voxthera">3B Voksel Teranostik Doz Haritası (DVK → RTDOSE)</button>
+    <button type="button" role="menuitem" data-a="sirt">SIRT Y-90 dozimetri (LDM)</button>
+    <button type="button" role="menuitem" data-a="thyroid">Tiroid I-131 Dozimetri (Marinelli–Quimby &amp; %RAIU)</button>
+    <button type="button" role="menuitem" data-a="dynpet">Dinamik PET / Patlak / Bozunma</button>
+    <button type="button" role="menuitem" data-a="planarnm">Planar Dinamik NM (Renogram &amp; Mide Boşalma)</button>
+    <button type="button" role="menuitem" data-a="neuronm">DaTscan (I-123) SBR &amp; Beyin PET SUVr</button>
+    <button type="button" role="menuitem" data-a="lungvq">Akciğer V/Q 6-Bölge Perfüzyon &amp; PPO-FEV1</button>
+    <button type="button" role="menuitem" data-a="cardiac">Kardiyak 17-Segment AHA Polar Harita (Bull's Eye)</button>
+  </div>
+  <div class="mgrp">
+    <div class="mcat">✅ Fizik QC &amp; Sıcak Oda</div>
+    <button type="button" role="menuitem" data-a="qa">Hasta QA (gamma analizi)</button>
+    <button type="button" role="menuitem" data-a="portal">Portal QA (EPID gamma)</button>
+    <button type="button" role="menuitem" data-a="film">Film QA (Tomoterapi)</button>
+    <button type="button" role="menuitem" data-a="nmqc">Gama Kamera NEMA QC &amp; PET EARL 1/2</button>
+    <button type="button" role="menuitem" data-a="hotlab">Sıcak Oda QC &amp; Zırhlama (Kalibratör · Mo-99 · HVL)</button>
+    <button type="button" role="menuitem" data-a="imgqc">Fantom &amp; Görüntü QC (NEMA / NPS / SSDE)</button>
+  </div>
+  <div class="mgrp" style="grid-column:span 2">
+    <div class="mcat">🧰 Hesaplayıcılar, Dışa Aktarma &amp; Oturum</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px">
+      <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar (Gap / Re-RT / Klinik)</button>
+      <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
+      <button type="button" role="menuitem" data-a="gif">Hareketli GIF indir</button>
+      <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
+      <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
+      <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
+    </div>
+  </div>
   <p class="menuhint">Pencere kısayolları (1–6): BT, CBCT, MR ve PET için otomatik değişir</p>
 </div>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
@@ -935,7 +956,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.5';
+const VER='V.11.5.1';
 const BUILD_DATE='04.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -19948,7 +19969,12 @@ function voxelTheraWin(){
     'Hesaplanan I-131 Tedavi Aktivitesi':'Calculated I-131 Therapy Activity',
     'İskemik Miyokard':'Ischemic Myocardium',
     '3B Teranostik RTDOSE (Gy) Üret':'Generate 3D Theranostic RTDOSE (Gy)',
-    '3B Teranostik RTDOSE oluşturuldu':'3D Theranostic RTDOSE generated'
+    '3B Teranostik RTDOSE oluşturuldu':'3D Theranostic RTDOSE generated',
+    '🖥️ Görüntüleme & Radyoloji':'🖥️ Viewing & Radiology',
+    '🎯 Radyoterapi & TPS':'🎯 Radiotherapy & TPS',
+    '☢️ Nükleer Tıp & Teranostik':'☢️ Nuclear Medicine & Theranostics',
+    '✅ Fizik QC & Sıcak Oda':'✅ Physics QC & Hot Lab',
+    '🧰 Hesaplayıcılar, Dışa Aktarma & Oturum':'🧰 Calculators, Export & Session'
   };
   Object.keys(M).forEach(k=>{if(!EXACT.en[k])EXACT.en[k]=M[k];});
 })();

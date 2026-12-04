@@ -442,7 +442,12 @@ function voxelTheraWin(){
     'Hesaplanan I-131 Tedavi Aktivitesi':'Calculated I-131 Therapy Activity',
     'İskemik Miyokard':'Ischemic Myocardium',
     '3B Teranostik RTDOSE (Gy) Üret':'Generate 3D Theranostic RTDOSE (Gy)',
-    '3B Teranostik RTDOSE oluşturuldu':'3D Theranostic RTDOSE generated'
+    '3B Teranostik RTDOSE oluşturuldu':'3D Theranostic RTDOSE generated',
+    '🖥️ Görüntüleme & Radyoloji':'🖥️ Viewing & Radiology',
+    '🎯 Radyoterapi & TPS':'🎯 Radiotherapy & TPS',
+    '☢️ Nükleer Tıp & Teranostik':'☢️ Nuclear Medicine & Theranostics',
+    '✅ Fizik QC & Sıcak Oda':'✅ Physics QC & Hot Lab',
+    '🧰 Hesaplayıcılar, Dışa Aktarma & Oturum':'🧰 Calculators, Export & Session'
   };
   Object.keys(M).forEach(k=>{if(!EXACT.en[k])EXACT.en[k]=M[k];});
 })();
