@@ -27,8 +27,8 @@ html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--font)}
 body{min-height:100%;display:flex;flex-direction:column;gap:10px;padding:10px 16px 16px}
 h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.01em}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
-.brand{display:flex;align-items:center;gap:8px 10px;margin-right:auto;flex-wrap:wrap;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
+.brand{display:flex;align-items:center;gap:4px 5px;margin-right:auto;flex-wrap:wrap;min-width:0}
 .by{color:var(--mute);font-size:12px;font-weight:500;letter-spacing:.2px}
 h1{letter-spacing:.6px}
 .logo{width:22px;height:22px;border-radius:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231b4b55'/%3E%3Cstop offset='1' stop-color='%230a1317'/%3E%3C/linearGradient%3E%3CradialGradient id='b' cx='.5' cy='.45' r='.6'%3E%3Cstop offset='0' stop-color='%23b3bec7'/%3E%3Cstop offset='1' stop-color='%236c7a85'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url%28%23g%29'/%3E%3Cellipse cx='32' cy='33' rx='15.5' ry='18.5' fill='%23eef3f6'/%3E%3Cellipse cx='32' cy='33' rx='12.6' ry='15.6' fill='url%28%23b%29'/%3E%3Cpath d='M32 18.5V47.5' stroke='%23566470' stroke-width='.9'/%3E%3Cellipse cx='28.6' cy='31.5' rx='2.1' ry='5.2' transform='rotate%28-14 28.6 31.5%29' fill='%2327323a'/%3E%3Cellipse cx='35.4' cy='31.5' rx='2.1' ry='5.2' transform='rotate%2814 35.4 31.5%29' fill='%2327323a'/%3E%3Cg stroke='%234cc2b0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 33H14M50 33H57M32 7V12M32 54V57'/%3E%3C/g%3E%3Ccircle cx='32' cy='33' r='2' fill='%23f2b84b'/%3E%3C/svg%3E") center/cover no-repeat}
@@ -303,8 +303,9 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 #foot .credit a.mail{color:inherit;opacity:.85;margin-inline-start:8px;text-decoration:underline;white-space:nowrap}
 /* sağdan sola dillerde (ar, fa) kaydırıcı, sayı ve etiket kodları soldan sağa kalır */
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] #tagTbl td:first-child,[dir=rtl] .probe,[dir=rtl] .sl{direction:ltr}
-.brand .upd{font-size:12px;padding:3px 11px;margin-left:6px;align-self:center}
-.brand .updoff{font-size:12px;align-self:center}
+.brand .upd{font-size:12px;padding:2px 8px;margin-left:0;align-self:center}
+.brand .updoff{font-size:12px;margin-left:0;align-self:center}
+#themeSel{min-height:26px;height:26px;padding:1px 6px;font-size:12px;border-radius:10px;max-width:142px;color:var(--text)}
 .brand .offl{align-self:center}
 #mkBtn .cnt:not(:empty){margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--mark);color:#241a05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
 #mkBtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent);background:#10211f}
@@ -716,7 +717,6 @@ html[data-theme="light"] .status.err{color:#dc2626}
     <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
     <label class="chk" title="Izgaradaki tüm kutuları aynı fiziksel ölçekte (mm = mm) gösterir"><input id="sameScaleChk" type="checkbox"> Aynı ölçek (mm)</label>
     <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
-    <label title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)">Tema <select id="themeSel"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></label>
   </div>
   <div class="grp wl fus">
     <label>Kaplama <select id="ovSel"><option value="">Yok</option></select></label>
@@ -891,7 +891,7 @@ html[data-theme="light"] .status.err{color:#dc2626}
     </div>
   </div>
 </div>
-<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme alma</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button></footer>
+<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
 <script>
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · GNU GPLv3 (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- 11 ek dil: es fr pt it zh ar fa az uk pl hi. Anahtarlar Türkçe kaynak metin; ph dizisi PHR_ROWS sırasıyla [İngilizce, çeviri]. Eksik olan İngilizceye düşer. ---------- */
@@ -900,7 +900,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.2.7';
+const VER='V.11.2.8';
 const BUILD_DATE='04.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2400,11 +2400,12 @@ function setUpdState(v){
 let NET_OFF=false;
 function setNetOff(v){NET_OFF=!!v;const e=document.getElementById('offl');if(e)e.hidden=!NET_OFF;}
 function fillFooter(){
-  const f=FOOT[LANG],ub=$('#updBtn'),uo=$('#updOffLbl'),gt=$('#guideTop');
+  const f=FOOT[LANG],ub=$('#updBtn'),uo=$('#updOffLbl'),gt=$('#guideTop'),ts=$('#themeSel');
   $('#foot').innerHTML=`${esc(f[0])}\n  <span class="only-mouse">${esc(f[1])}</span>\n  <span class="only-touch">${esc(f[2])}</span>\n  <div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
-  if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=TX('Güncelleme alma');uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
-  if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);if(uo)ub.after(uo);if(gt)(uo||ub).after(gt);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
+  if(ts){ts.ariaLabel=TX('Tema');ts.title=TX('Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)');[...ts.options].forEach(op=>{if(!op._tr0)op._tr0=op.textContent;op.textContent=LANG==='tr'?op._tr0:TX(op._tr0);});}
+  if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=(LANG==='tr'?'Güncelleme':TX('Güncelleme alma'));uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
+  if(ub){const c=$('#foot .credit');if(c){c.appendChild(ub);if(uo)ub.after(uo);if(gt)(uo||ub).after(gt);if(ts)(gt||uo||ub).after(ts);const old=document.getElementById('offl');if(old)old.remove();const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yeni sürüm olup olmadığına bakar. Varsa yeni HTML dosyasını indirip kaydeder. İnternet gerekir. Program açıldıktan sonraki ilk 1 dakika içinde kendisi de bir kez kontrol eder':'Yeni sürüm olup olmadığına bakar. Varsa indirir ve programı yeniler. İnternet gerekir, güncellemeden sonra program yine çevrimdışı çalışır');}
 }
 /* Güncelle düğmesi masaüstünde üst şeritte (dil seçiminin yanında), telefonda alt bilgide durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
@@ -2414,6 +2415,7 @@ function placeUpd(){
   if(ub.parentNode!==dst)dst.appendChild(ub);
   if(uo&&uo.previousElementSibling!==ub)ub.after(uo);
   const gt=document.getElementById('guideTop'),ref=uo||ub;if(gt&&gt.previousElementSibling!==ref)ref.after(gt);
+  const ts=document.getElementById('themeSel'),ref2=gt||uo||ub;if(ts&&ts.previousElementSibling!==ref2)ref2.after(ts);
   if(o&&o.parentNode!==dst)dst.appendChild(o);
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));

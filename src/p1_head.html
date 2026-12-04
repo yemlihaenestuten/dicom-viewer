@@ -27,8 +27,8 @@ html{-webkit-text-size-adjust:100%}
 html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 var(--font)}
 body{min-height:100%;display:flex;flex-direction:column;gap:10px;padding:10px 16px 16px}
 h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.01em}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
-.brand{display:flex;align-items:center;gap:8px 10px;margin-right:auto;flex-wrap:wrap;min-width:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px}
+.brand{display:flex;align-items:center;gap:4px 5px;margin-right:auto;flex-wrap:wrap;min-width:0}
 .by{color:var(--mute);font-size:12px;font-weight:500;letter-spacing:.2px}
 h1{letter-spacing:.6px}
 .logo{width:22px;height:22px;border-radius:5px;background:url("LOGO_DATA_URI") center/cover no-repeat}
@@ -303,8 +303,9 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 #foot .credit a.mail{color:inherit;opacity:.85;margin-inline-start:8px;text-decoration:underline;white-space:nowrap}
 /* sağdan sola dillerde (ar, fa) kaydırıcı, sayı ve etiket kodları soldan sağa kalır */
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] #tagTbl td:first-child,[dir=rtl] .probe,[dir=rtl] .sl{direction:ltr}
-.brand .upd{font-size:12px;padding:3px 11px;margin-left:6px;align-self:center}
-.brand .updoff{font-size:12px;align-self:center}
+.brand .upd{font-size:12px;padding:2px 8px;margin-left:0;align-self:center}
+.brand .updoff{font-size:12px;margin-left:0;align-self:center}
+#themeSel{min-height:26px;height:26px;padding:1px 6px;font-size:12px;border-radius:10px;max-width:142px;color:var(--text)}
 .brand .offl{align-self:center}
 #mkBtn .cnt:not(:empty){margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--mark);color:#241a05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
 #mkBtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent);background:#10211f}
@@ -716,7 +717,6 @@ html[data-theme="light"] .status.err{color:#dc2626}
     <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
     <label class="chk" title="Izgaradaki tüm kutuları aynı fiziksel ölçekte (mm = mm) gösterir"><input id="sameScaleChk" type="checkbox"> Aynı ölçek (mm)</label>
     <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
-    <label title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)">Tema <select id="themeSel"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></label>
   </div>
   <div class="grp wl fus">
     <label>Kaplama <select id="ovSel"><option value="">Yok</option></select></label>
@@ -891,5 +891,5 @@ html[data-theme="light"] .status.err{color:#dc2626}
     </div>
   </div>
 </div>
-<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme alma</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button></footer>
+<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
 <script>
