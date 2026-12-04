@@ -553,6 +553,16 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   html.mob-ios .pane.mini,html.mob-samsung .pane.mini,html.mob-android .pane.mini{grid-column:2;grid-row:auto}
   html.mob-ios #moreMenu,html.mob-samsung #moreMenu,html.mob-android #moreMenu{left:8px!important;right:8px!important;bottom:calc(54px + env(safe-area-inset-bottom))!important;top:auto!important;display:grid;grid-template-columns:repeat(3,1fr);max-width:none;max-height:66dvh;overflow-y:auto}
 }
+/* ---- Konsey / Temiz Ekran Modu (F) ---- */
+#zenBtn{padding:0 8px;min-width:30px;font-size:14px;line-height:1}
+#zenExit{display:none;position:fixed;top:6px;right:6px;z-index:55;min-height:26px;height:26px;padding:0 8px;font-size:13px;line-height:1;border-radius:99px;background:rgba(13,16,19,.74);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);color:var(--text);opacity:.72;cursor:pointer;align-items:center;justify-content:center}
+#zenExit:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
+body.zenMode{padding:4px!important;gap:4px!important;height:100vh!important;height:100dvh!important;overflow:hidden!important}
+body.zenMode header.top,body.zenMode #toolrow,body.zenMode #adv,body.zenMode #moreMenu,body.zenMode .studies,body.zenMode #side,body.zenMode .cp-drawer,body.zenMode .allmk,body.zenMode footer{display:none!important}
+body.zenMode .shell{grid-template-columns:minmax(0,1fr)!important;flex:1!important;min-height:0!important;height:100%!important;padding-right:0!important}
+body.zenMode .work{display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important}
+body.zenMode .views,body.zenMode .grid{flex:1!important;height:auto!important;max-height:none!important;min-height:0!important}
+body.zenMode #zenExit{display:inline-flex}
 </style>
 </head>
 <body>
@@ -569,6 +579,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   </div>
   <div id="status" class="status" role="status"></div>
 </header>
+<button class="btn" id="zenExit" type="button" aria-label="Temiz ekrandan çık" title="Temiz ekrandan çık (F / Esc)">⛶</button>
 
 <nav class="bar toolrow" id="toolrow" aria-label="Araçlar">
   <div class="grp" id="viewGrp">
@@ -602,6 +613,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
     <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
     <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
     <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
+    <button class="btn" id="zenBtn" type="button" aria-pressed="false" aria-label="Temiz ekran modu" title="Temiz ekran modu (F): üst ve yan çubukları gizleyip tüm ekranı görüntüye ayırır">⛶</button>
   </div>
   <span class="brk" aria-hidden="true"></span>
   <div class="grp" id="measGrp" role="group" aria-label="Ölçüm ve çizim aracı">

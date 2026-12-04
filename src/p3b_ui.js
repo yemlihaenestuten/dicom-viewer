@@ -412,10 +412,25 @@ $('#preset').onchange=e=>applyPreset(e.target.value);
 $('#wwR').oninput=e=>setWL(+e.target.value,S.wl);$('#wlR').oninput=e=>setWL(S.ww,+e.target.value);
 $('#wwN').onchange=e=>setWL(+e.target.value||1,S.wl);$('#wlN').onchange=e=>setWL(S.ww,+e.target.value||0);
 $('#inv').onchange=e=>{S.invert=e.target.checked;requestRender();};
+function toggleZen(force){
+  const on=force!==undefined?!!force:!document.body.classList.contains('zenMode');
+  document.body.classList.toggle('zenMode',on);
+  if($('#zenBtn'))$('#zenBtn').setAttribute('aria-pressed',String(on));
+  if(on){
+    if($('#moreMenu'))$('#moreMenu').hidden=true;
+    if($('#adv'))$('#adv').classList.remove('open');
+  }
+  layout();requestRender();
+  setTimeout(()=>{layout();requestRender();},40);
+}
+if($('#zenBtn'))$('#zenBtn').onclick=()=>toggleZen();
+if($('#zenExit'))$('#zenExit').onclick=()=>toggleZen(false);
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
   const k=e.key.toLowerCase(),m={c:'cross',w:'wl',s:'scroll',z:'zoom',p:'pan',r:'ruler',m:'mark',a:'align',e:'ell',k:'sph',d:'pen',x:'erase',q:'ang',j:'cobb',l:'rec',t:'note',b:'mag',h:'grow',o:'obl',v:'spine'};
   if(m[k]){if(k==='a'&&$('#alignBtn').hidden)return;setTool(m[k]);}
+  else if(k==='f'){e.preventDefault();toggleZen();}
+  else if(k==='escape'&&document.body.classList.contains('zenMode')&&[...document.querySelectorAll('.welcome')].every(w=>w.hidden)){toggleZen(false);}
   else if(k==='i'){S.invert=!S.invert;$('#inv').checked=S.invert;requestRender();}
   else if(k===' '){e.preventDefault();toggleCine();}
   else if(k==='+'||k==='=')zoomAll(1.25);else if(k==='-')zoomAll(.8);else if(k==='0')$('#zReset').click();
