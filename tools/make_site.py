@@ -8,7 +8,7 @@ root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 d=root+'/src/'
 o=root+'/'
 os.makedirs(o,exist_ok=True)
-parts=['p1_head.html','p0b_i18n_more.js','p0_i18n.js','p0c_v7.js','p0e_i18n_v11.js','p0d_guide.js','p2a_dicom.js','p2c_jpx.js','p2d_codecs.js','p2e_libarchive.js','p2f_libarchive_wasm.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3f_rt2.js','p3g_rad.js','p3h_rad2.js','p3i_v7ek.js','p3j_dosesum.js','p3k_qa.js','p3l_film.js','p3m_4dct.js','p3n_portal.js','p3o_colorprof.js','p3p_tags.js','p3q_view_plus.js','p3r_io_reg.js','p3s_rt_onc.js','p3t_nm_qc.js','p3u_tps_harm.js','p3v_nm_plus.js','p3w_nm_pro.js','p3x_dicomweb.js','p3d_update.js','p4_tail.html']
+parts=['p1_head.html','p0b_i18n_more.js','p0_i18n.js','p0c_v7.js','p0e_i18n_v11.js','p0d_guide.js','p2a_dicom.js','p2c_jpx.js','p2d_codecs.js','p2e_libarchive.js','p2f_libarchive_wasm.js','p2b_volume.js','p3a_core.js','p3b_ui.js','p3c_studies.js','p3e_tools.js','p3f_rt2.js','p3g_rad.js','p3h_rad2.js','p3i_v7ek.js','p3j_dosesum.js','p3k_qa.js','p3l_film.js','p3m_4dct.js','p3n_portal.js','p3o_colorprof.js','p3p_tags.js','p3q_view_plus.js','p3r_io_reg.js','p3s_rt_onc.js','p3t_nm_qc.js','p3u_tps_harm.js','p3v_nm_plus.js','p3w_nm_pro.js','p3d_update.js','p4_tail.html']
 SIG='/*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · GNU GPLv3 (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */\n'
 # p2a_dicom + p2c_jpx + p2d_codecs ayrı <script id="dcmCore"> bloğunda durur: ana iş parçacığında normal çalışır,
 # Web Worker havuzu da aynı kodu sıfır boyut artışı ile arka plan çekirdeklerinde çalıştırır.
@@ -27,12 +27,10 @@ html=html.replace("const BUILD_DATE='';","const BUILD_DATE='%s';"%_dt.date.today
 open(o+'index.html','w',encoding='utf-8').write(html)
 open(o+'DICOM_Goruntuleyici.html','w',encoding='utf-8').write(html)
 
-# Güncellemesiz / %100 Ağsız (Air-Gapped) sürüm: p3d_update.js, p3x_dicomweb.js, UPDATE_URL ve #updBtn yok; CSP connect-src 'none'
+# Güncellemesiz / %100 Ağsız (Air-Gapped) sürüm: p3d_update.js, UPDATE_URL ve #updBtn yok; CSP connect-src 'none'
 chunks_off=[]
 for p in parts:
     if p=='p2a_dicom.js':chunks_off.append('\n</script>\n<script id="dcmCore">\n')
-    if p=='p3x_dicomweb.js':
-        continue
     if p=='p3d_update.js':
         chunks_off.append(SIG+'/* Güncellemesiz / %100 Ağsız sürüm (Air-Gapped) */\nloadSample();\n')
     else:
@@ -46,8 +44,7 @@ html_off=html_off.replace('<meta charset="utf-8">','<meta charset="utf-8">\n'+CS
 html_off=re.sub(r'<div class="welcome" id="updAsk"[\s\S]*?</div>\s*</div>\s*\n','',html_off,count=1)
 html_off=html_off.replace('<button id="updBtn" class="upd" type="button" hidden>Güncelle</button>','')
 html_off=html_off.replace('<label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label>','')
-html_off=re.sub(r'\s*<button type="button" role="menuitem" data-a="dicomweb">[^<]*</button>','',html_off)
-assert abs(len(html)-len(html_off))<30000,'offline build size mismatch'
+assert abs(len(html)-len(html_off))<15000,'offline build size mismatch'
 open(o+'DICOM_Goruntuleyici_Offline.html','w',encoding='utf-8').write(html_off)
 open(o+'version.json','w').write(json.dumps({'version':ver,'date':__import__('datetime').date.today().isoformat(),'name':'DICOM Görüntüleyici'},ensure_ascii=False)+'\n')
 open(o+'sw.js','w',encoding='utf-8').write(SIG+"""/* DICOM Görüntüleyici: çevrimdışı önbellek. Sürüm değişince bu dosya da değişir. */
