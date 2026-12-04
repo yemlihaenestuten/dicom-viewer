@@ -555,6 +555,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 }
 /* ---- Konsey / Temiz Ekran Modu (F) ---- */
 #zenBtn{padding:0 8px;min-width:30px;font-size:14px;line-height:1}
+#newWinBtn,#zipLbl,#cdBtn,#dirLbl{text-transform:uppercase}
 #zenExit{display:none;position:fixed;top:6px;right:6px;z-index:55;min-height:26px;height:26px;padding:0 8px;font-size:13px;line-height:1;border-radius:99px;background:rgba(13,16,19,.74);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);color:var(--text);opacity:.72;cursor:pointer;align-items:center;justify-content:center}
 #zenExit:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
 body.zenMode{padding:4px!important;gap:4px!important;height:100vh!important;height:100dvh!important;overflow:hidden!important}
@@ -569,8 +570,8 @@ body.zenMode #zenExit{display:inline-flex}
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <div class="fbar">
-    <label class="btn" id="zipLbl" for="fileIn" title="DICOM dosyalarını ya da ZIP seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
     <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
+    <label class="btn" id="zipLbl" for="fileIn" title="DICOM dosyalarını ya da ZIP seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
     <button class="btn" id="cdBtn" type="button" title="CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar">CD / DVD</button><input id="cdIn" type="file" webkitdirectory multiple hidden>
     <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
     <button class="btn" id="clearBtn" type="button" title="Yüklenen tüm görüntüleri ve işaretleri kaldırır. Yeni bir hastaya geçerken kullanın" hidden>Görüntüleri kaldır</button>
@@ -885,7 +886,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.2.5';
+const VER='V.11.2.6';
 const BUILD_DATE='04.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
