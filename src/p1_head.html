@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="black">
 <head>
 <meta charset="utf-8">
 <!-- DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · GNU GPLv3 Lisansı. JPEG 2000 çözücü: Mozilla pdf.js (Apache 2.0). -->
@@ -7,7 +7,7 @@
 <meta name="copyright" content="© 2026 Yemliha Enes Tüten · GNU GPLv3">
 <meta name="license" content="GPL-3.0-or-later">
 <meta name="generator" content="DICOM GÖRÜNTÜLEYİCİ · Yemliha Enes Tüten">
-<meta name="theme-color" content="#0d1013">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DICOM Görüntüleyici</title>
 <link rel="icon" href="LOGO_DATA_URI">
@@ -578,6 +578,33 @@ html[data-theme="light"] .menu,html[data-theme="light"] .wbox,html[data-theme="l
 html[data-theme="light"] #advBtn.on,html[data-theme="light"] .tool[aria-pressed=true],html[data-theme="light"] .tab[aria-selected=true]{background:#ccfbf1;color:#0f766e;border-color:#0f766e}
 html[data-theme="light"] .btn:hover,html[data-theme="light"] .tab:hover{border-color:#94a3b8}
 html[data-theme="light"] .status.err{color:#dc2626}
+/* ---- V.11.2.9: Özel ince kaydırıcılar & scrollbar, PACS kutu çerçeveleri, Seriler modalite rozetleri ---- */
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--mute)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);margin-top:-4.5px;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .12s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+@media(pointer:coarse){input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px}input[type=range]::-moz-range-thumb{width:18px;height:18px}}
+.pane,.tile{transition:border-color .15s,box-shadow .15s}
+.pane .ph,.tile .th{border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+html[data-theme="light"] .pane .ph,html[data-theme="light"] .tile .th{background:rgba(15,23,42,.035)}
+.pane.main{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 14px rgba(76,194,176,.14)}
+.scard,.scard[data-mod]{border-left:3px solid var(--mcol,var(--line));transition:border-color .14s,background .14s}
+.scard.in,.scard.cur,.scard.ov{border-left-color:var(--mcol,var(--accent))}
+.scard:hover{border-color:var(--mute);border-left-color:var(--mcol,var(--accent))}
+.scard[data-mod="CT"]{--mcol:#4cc2b0}.scard[data-mod="MR"]{--mcol:#60a5fa}.scard[data-mod="PT"],.scard[data-mod="NM"]{--mcol:#f59e0b}
+.scard[data-mod="RTDOSE"],.scard[data-mod="DOSEDIFF"]{--mcol:#e879f9}.scard[data-mod="RTSTRUCT"]{--mcol:#4ade80}.scard[data-mod="OT"]{--mcol:#94a3b8}
+.scard .mtag{display:inline-block;padding:0 5px;margin-right:4px;border-radius:4px;font:600 10px/15px var(--mono);color:var(--mcol,var(--mute));background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--mcol,var(--line)) 45%,transparent);vertical-align:middle}
+html[data-theme="light"] .scard .mtag{background:rgba(15,23,42,.05)}
+html[data-theme="light"] .scard.cur{background:#e6f7f5;border-color:var(--accent)}
+html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
 </style>
 </head>
 <body>
@@ -891,5 +918,5 @@ html[data-theme="light"] .status.err{color:#dc2626}
     </div>
   </div>
 </div>
-<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
+<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="black" selected>Tam Siyah (OLED)</option><option value="dark">Koyu Antrasit</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
 <script>

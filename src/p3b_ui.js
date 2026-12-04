@@ -427,14 +427,14 @@ if($('#zenBtn'))$('#zenBtn').onclick=()=>toggleZen();
 if($('#zenExit'))$('#zenExit').onclick=()=>toggleZen(false);
 const THEME_META={dark:'#0d1013',black:'#000000',navy:'#080d16',light:'#f1f5f9'};
 function applyTheme(t,skipStore){
-  const v=THEME_META[t]?t:'dark';
+  const v=THEME_META[t]?t:'black';
   if(v==='dark')document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme',v);
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',THEME_META[v]);
   if($('#themeSel'))$('#themeSel').value=v;
   if(!skipStore){try{localStorage.setItem('dicomTheme',v);}catch(_){}}
 }
-try{const st=localStorage.getItem('dicomTheme');if(st&&THEME_META[st])applyTheme(st,true);}catch(_){}
+try{const st=localStorage.getItem('dicomTheme');applyTheme(st&&THEME_META[st]?st:'black',true);}catch(_){applyTheme('black',true);}
 if($('#themeSel'))$('#themeSel').onchange=e=>applyTheme(e.target.value);
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;

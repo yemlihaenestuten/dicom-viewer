@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="black">
 <head>
 <meta charset="utf-8">
 <!-- DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · GNU GPLv3 Lisansı. JPEG 2000 çözücü: Mozilla pdf.js (Apache 2.0). -->
@@ -7,7 +7,7 @@
 <meta name="copyright" content="© 2026 Yemliha Enes Tüten · GNU GPLv3">
 <meta name="license" content="GPL-3.0-or-later">
 <meta name="generator" content="DICOM GÖRÜNTÜLEYİCİ · Yemliha Enes Tüten">
-<meta name="theme-color" content="#0d1013">
+<meta name="theme-color" content="#000000">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DICOM Görüntüleyici</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231b4b55'/%3E%3Cstop offset='1' stop-color='%230a1317'/%3E%3C/linearGradient%3E%3CradialGradient id='b' cx='.5' cy='.45' r='.6'%3E%3Cstop offset='0' stop-color='%23b3bec7'/%3E%3Cstop offset='1' stop-color='%236c7a85'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url%28%23g%29'/%3E%3Cellipse cx='32' cy='33' rx='15.5' ry='18.5' fill='%23eef3f6'/%3E%3Cellipse cx='32' cy='33' rx='12.6' ry='15.6' fill='url%28%23b%29'/%3E%3Cpath d='M32 18.5V47.5' stroke='%23566470' stroke-width='.9'/%3E%3Cellipse cx='28.6' cy='31.5' rx='2.1' ry='5.2' transform='rotate%28-14 28.6 31.5%29' fill='%2327323a'/%3E%3Cellipse cx='35.4' cy='31.5' rx='2.1' ry='5.2' transform='rotate%2814 35.4 31.5%29' fill='%2327323a'/%3E%3Cg stroke='%234cc2b0' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M7 33H14M50 33H57M32 7V12M32 54V57'/%3E%3C/g%3E%3Ccircle cx='32' cy='33' r='2' fill='%23f2b84b'/%3E%3C/svg%3E">
@@ -578,6 +578,33 @@ html[data-theme="light"] .menu,html[data-theme="light"] .wbox,html[data-theme="l
 html[data-theme="light"] #advBtn.on,html[data-theme="light"] .tool[aria-pressed=true],html[data-theme="light"] .tab[aria-selected=true]{background:#ccfbf1;color:#0f766e;border-color:#0f766e}
 html[data-theme="light"] .btn:hover,html[data-theme="light"] .tab:hover{border-color:#94a3b8}
 html[data-theme="light"] .status.err{color:#dc2626}
+/* ---- V.11.2.9: Özel ince kaydırıcılar & scrollbar, PACS kutu çerçeveleri, Seriler modalite rozetleri ---- */
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--mute)}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);margin-top:-4.5px;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:transform .12s}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--accent);border:2px solid var(--panel);box-shadow:0 1px 4px rgba(0,0,0,.45)}
+@media(pointer:coarse){input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7px}input[type=range]::-moz-range-thumb{width:18px;height:18px}}
+.pane,.tile{transition:border-color .15s,box-shadow .15s}
+.pane .ph,.tile .th{border-bottom:1px solid var(--line);background:rgba(255,255,255,.025)}
+html[data-theme="light"] .pane .ph,html[data-theme="light"] .tile .th{background:rgba(15,23,42,.035)}
+.pane.main{border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 14px rgba(76,194,176,.14)}
+.scard,.scard[data-mod]{border-left:3px solid var(--mcol,var(--line));transition:border-color .14s,background .14s}
+.scard.in,.scard.cur,.scard.ov{border-left-color:var(--mcol,var(--accent))}
+.scard:hover{border-color:var(--mute);border-left-color:var(--mcol,var(--accent))}
+.scard[data-mod="CT"]{--mcol:#4cc2b0}.scard[data-mod="MR"]{--mcol:#60a5fa}.scard[data-mod="PT"],.scard[data-mod="NM"]{--mcol:#f59e0b}
+.scard[data-mod="RTDOSE"],.scard[data-mod="DOSEDIFF"]{--mcol:#e879f9}.scard[data-mod="RTSTRUCT"]{--mcol:#4ade80}.scard[data-mod="OT"]{--mcol:#94a3b8}
+.scard .mtag{display:inline-block;padding:0 5px;margin-right:4px;border-radius:4px;font:600 10px/15px var(--mono);color:var(--mcol,var(--mute));background:rgba(255,255,255,.06);border:1px solid color-mix(in srgb,var(--mcol,var(--line)) 45%,transparent);vertical-align:middle}
+html[data-theme="light"] .scard .mtag{background:rgba(15,23,42,.05)}
+html[data-theme="light"] .scard.cur{background:#e6f7f5;border-color:var(--accent)}
+html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
 </style>
 </head>
 <body>
@@ -891,7 +918,7 @@ html[data-theme="light"] .status.err{color:#dc2626}
     </div>
   </div>
 </div>
-<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="dark">Koyu Antrasit</option><option value="black">Tam Siyah (OLED)</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
+<footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="black" selected>Tam Siyah (OLED)</option><option value="dark">Koyu Antrasit</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
 <script>
 /*! DICOM GÖRÜNTÜLEYİCİ · © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · yemlihaenestutenwork@gmail.com · GNU GPLv3 (LICENSE). JPEG 2000 çözücü: Mozilla pdf.js, Apache 2.0. RAR/tar: libarchive, BSD (THIRD_PARTY_NOTICES.md). */
 /* ---------- 11 ek dil: es fr pt it zh ar fa az uk pl hi. Anahtarlar Türkçe kaynak metin; ph dizisi PHR_ROWS sırasıyla [İngilizce, çeviri]. Eksik olan İngilizceye düşer. ---------- */
@@ -900,7 +927,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.2.8';
+const VER='V.11.2.9';
 const BUILD_DATE='04.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -10321,14 +10348,14 @@ if($('#zenBtn'))$('#zenBtn').onclick=()=>toggleZen();
 if($('#zenExit'))$('#zenExit').onclick=()=>toggleZen(false);
 const THEME_META={dark:'#0d1013',black:'#000000',navy:'#080d16',light:'#f1f5f9'};
 function applyTheme(t,skipStore){
-  const v=THEME_META[t]?t:'dark';
+  const v=THEME_META[t]?t:'black';
   if(v==='dark')document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme',v);
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',THEME_META[v]);
   if($('#themeSel'))$('#themeSel').value=v;
   if(!skipStore){try{localStorage.setItem('dicomTheme',v);}catch(_){}}
 }
-try{const st=localStorage.getItem('dicomTheme');if(st&&THEME_META[st])applyTheme(st,true);}catch(_){}
+try{const st=localStorage.getItem('dicomTheme');applyTheme(st&&THEME_META[st]?st:'black',true);}catch(_){applyTheme('black',true);}
 if($('#themeSel'))$('#themeSel').onchange=e=>applyTheme(e.target.value);
 addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||!S.cur)return;
@@ -11037,12 +11064,13 @@ function renderStudies(){
     if(heads&&heads.has(i)){const [hp,hs,pk,sk]=heads.get(i);if(hp){L.appendChild(hp);hideP=!!S.stFold[pk];}if(!hideP)L.appendChild(hs);hideS=hideP||!!S.stFold[sk];}
     if(hideS)return;
     if(s.thumb===undefined)makeThumb(s);
-    const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;
+    const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;b.dataset.mod=s.mod||'OT';
     b.innerHTML='<img alt=""><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
     b.querySelector('.sx').onclick=e=>{e.stopPropagation();e.preventDefault();closeSeries(i);};
     const im=b.querySelector('img');im.draggable=false;if(s.thumb)im.src=s.thumb;else im.style.visibility='hidden';
     b.querySelector('b').textContent=s.desc||'(açıklama yok)';
-    b.querySelector('i').textContent=`${s.mod||'?'}${s.snum?' #'+s.snum:''} · ${s.n} görüntü${s.color?' · renkli':''}`;
+    const ii=b.querySelector('i'),mt=document.createElement('span');mt.className='mtag';mt.textContent=s.mod||'?';ii.appendChild(mt);
+    ii.appendChild(document.createTextNode(`${s.snum?'#'+s.snum+' · ':''}${s.n} ${TX('görüntü')}${s.color?' · '+TX('renkli'):''}`));
     b.onclick=()=>{if(!suppressClick)pickSeries(i);};
     watchDrag(b,()=>({type:'series',si:i}));
     L.appendChild(b);

@@ -62,12 +62,13 @@ function renderStudies(){
     if(heads&&heads.has(i)){const [hp,hs,pk,sk]=heads.get(i);if(hp){L.appendChild(hp);hideP=!!S.stFold[pk];}if(!hideP)L.appendChild(hs);hideS=hideP||!!S.stFold[sk];}
     if(hideS)return;
     if(s.thumb===undefined)makeThumb(s);
-    const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;
+    const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;b.dataset.mod=s.mod||'OT';
     b.innerHTML='<img alt=""><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
     b.querySelector('.sx').onclick=e=>{e.stopPropagation();e.preventDefault();closeSeries(i);};
     const im=b.querySelector('img');im.draggable=false;if(s.thumb)im.src=s.thumb;else im.style.visibility='hidden';
     b.querySelector('b').textContent=s.desc||'(açıklama yok)';
-    b.querySelector('i').textContent=`${s.mod||'?'}${s.snum?' #'+s.snum:''} · ${s.n} görüntü${s.color?' · renkli':''}`;
+    const ii=b.querySelector('i'),mt=document.createElement('span');mt.className='mtag';mt.textContent=s.mod||'?';ii.appendChild(mt);
+    ii.appendChild(document.createTextNode(`${s.snum?'#'+s.snum+' · ':''}${s.n} ${TX('görüntü')}${s.color?' · '+TX('renkli'):''}`));
     b.onclick=()=>{if(!suppressClick)pickSeries(i);};
     watchDrag(b,()=>({type:'series',si:i}));
     L.appendChild(b);
