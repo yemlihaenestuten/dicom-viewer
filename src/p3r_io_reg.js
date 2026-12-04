@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.11 Modül 2 (p3r_io_reg.js): NIfTI (.nii/.nii.gz), DICOM RTSTRUCT Dışa Aktarma, 3B Landmark Kabsch Hizalama, Canlı/Çift Eşikleme + Vücut Konturu, 3B Marj / Boolean / DSC & HD95 ===== */
 
 /* --- 1) NIfTI-1 (.nii / .nii.gz) Okuyucu (tarayıcı yerleşik DecompressionStream ile) --- */
@@ -135,7 +136,7 @@ function exportRTStruct(){
     strEl(0x00020003,'UI',sopUid),
     strEl(0x00020010,'UI','1.2.840.10008.1.2.1'),
     strEl(0x00020012,'UI','2.25.1062026'),
-    strEl(0x00020013,'SH','DICOM_VIEWER_V11')
+    strEl(0x00020013,'SH','YET_DCM_VIEWER')
   ]);
   const meta=concat([new Uint8Array(128),te.encode('DICM'),elem(0x00020000,'UL',u32(metaBody.length)),metaBody]);
 
@@ -189,6 +190,7 @@ function exportRTStruct(){
     strEl(0x0008103E,'LO','Exported RTSTRUCT'),
     strEl(0x00100010,'PN',S.hideNames?'ANONIM':gv(0x00100010,'ANONIM')),
     strEl(0x00100020,'LO',S.hideNames?'ANON':gv(0x00100020,'ANON')),
+    strEl(0x00181020,'LO','DICOM Viewer (Yemliha Enes Tuten) '+VER),
     strEl(0x0020000D,'UI',studyUid),
     strEl(0x0020000E,'UI',seriesUid),
     strEl(0x00200052,'UI',forUid),

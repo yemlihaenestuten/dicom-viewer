@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.10.5: Evrensel Renk ve Kontrast Profili Stüdyosu (BT, CBCT, MR, PET + manuel düzenleyici) ===== */
 const CPROF_KEY='dicomProfV1';
 let USER_PROFS=[];

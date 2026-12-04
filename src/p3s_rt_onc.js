@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.11 Modül 3 (p3s_rt_onc.js): TG-101/HyTEC Fraksiyon Kısıtları, Sıcak/Soğuk Nokta Atlama, Gap & Re-RT EQD2, BEV + MLC Oynatıcı ===== */
 
 /* --- 1) Fraksiyona Duyarlı Klinik OAR Kısıt Şablonları (QUANTEC / AAPM TG-101 / HyTEC / Timmerman / UK SABR) --- */

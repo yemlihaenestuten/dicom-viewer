@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 
 /* ---------- V.7: kalemle kontur, ara kesit doldurma, doz kısıtları, RT plan, doz karşılaştırma, PET MTV/TLG, PNG ve rapor, ad gizleme ---------- */
 S.rt.plans=[];S.rt.active=null;S.showBeams=true;S.mtvMode='p40';S.diffThr=0;

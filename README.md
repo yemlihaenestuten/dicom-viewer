@@ -10,7 +10,7 @@
 
 <sub>BT · CBCT · MR · PET/BT · 4D-CT · NIfTI-1 · Enhanced Multi-Frame · 22 LUT & Canlı Profil · Plan A|B · BEV/MLC · RTSTRUCT & TPS Harmonizer (Eclipse/Monaco) · PERCIST/Patlak/SIRT · Portal/Tomo/Film QA · NEMA/NPS/SSDE</sub>
 
-[![Download](https://img.shields.io/badge/Download-V.11.2.2%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.11.2.2-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
+[![Download](https://img.shields.io/badge/Download-V.11.2.3%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.11.2.3-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
 
 ![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
@@ -34,7 +34,7 @@
 
 Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.
 
-**[⬇️ İndir (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ İndir (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Desteklenen platformlar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge ve Firefox.
 
@@ -126,7 +126,7 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 ### Lisans
 
-[MIT Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 çözücüsü Mozilla pdf.js projesinden alınmıştır (Apache 2.0), ayrıntılar [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır.
+[GNU GPLv3 Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 çözücüsü Mozilla pdf.js projesinden alınmıştır (Apache 2.0), ayrıntılar [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır.
 
 İletişim ve geri bildirim: yemlihaenestutenwork@gmail.com  
 **Medikal Fizik Uzmanı Yemliha Enes Tüten tarafından geliştirilmiştir.**
@@ -143,7 +143,7 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.
 
-**[⬇️ Download (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Download (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Supported platforms:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge and Firefox.
 
@@ -235,7 +235,7 @@ Files are processed only in the browser and are never sent to a server. There is
 
 ### License
 
-Released under the [MIT License](LICENSE). The JPEG 2000 decoder is taken from Mozilla pdf.js (Apache 2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Released under the [GNU GPLv3 License](LICENSE). The JPEG 2000 decoder is taken from Mozilla pdf.js (Apache 2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Contact and feedback: yemlihaenestutenwork@gmail.com  
 **Developed by Medical Physicist Yemliha Enes Tüten.**
@@ -257,7 +257,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
-**[⬇️ 下载 (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ 下载 (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。
 
@@ -337,7 +337,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### 许可证
 
-本程序依据 [MIT 许可证](LICENSE) 发布。JPEG 2000 解码器来自 Mozilla pdf.js（Apache 2.0），详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+本程序依据 [GNU GPLv3 许可证](LICENSE) 发布。JPEG 2000 解码器来自 Mozilla pdf.js（Apache 2.0），详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 联系与反馈：yemlihaenestutenwork@gmail.com  
 **由医学物理师 Yemliha Enes Tüten 开发。**
@@ -351,7 +351,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
-**[⬇️ डाउनलोड (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ डाउनलोड (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।
 
@@ -431,7 +431,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### लाइसेंस
 
-[MIT लाइसेंस](LICENSE) के अंतर्गत जारी। JPEG 2000 डिकोडर Mozilla pdf.js (Apache 2.0) से लिया गया है; विवरण [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) में है।
+[GNU GPLv3 लाइसेंस](LICENSE) के अंतर्गत जारी। JPEG 2000 डिकोडर Mozilla pdf.js (Apache 2.0) से लिया गया है; विवरण [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) में है।
 
 संपर्क और सुझाव: yemlihaenestutenwork@gmail.com  
 **चिकित्सा भौतिकविद् Yemliha Enes Tüten द्वारा विकसित।**
@@ -445,7 +445,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
-**[⬇️ Descargar (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Descargar (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.
 
@@ -525,7 +525,7 @@ Los archivos se procesan solo en el navegador y nunca se envían a un servidor. 
 
 ### Licencia
 
-Publicado bajo la [Licencia MIT](LICENSE). El decodificador JPEG 2000 procede de Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Publicado bajo la [Licencia GNU GPLv3](LICENSE). El decodificador JPEG 2000 procede de Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Contacto y comentarios: yemlihaenestutenwork@gmail.com  
 **Desarrollado por el físico médico Yemliha Enes Tüten.**
@@ -541,7 +541,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
-**[⬇️ تنزيل (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ تنزيل (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.
 
@@ -625,7 +625,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 ### الترخيص
 
-منشور بموجب [ترخيص MIT](LICENSE). مفكك ترميز JPEG 2000 مأخوذ من Mozilla pdf.js (Apache 2.0)؛ انظر [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+منشور بموجب [ترخيص GNU GPLv3](LICENSE). مفكك ترميز JPEG 2000 مأخوذ من Mozilla pdf.js (Apache 2.0)؛ انظر [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 للتواصل والملاحظات: yemlihaenestutenwork@gmail.com  
 **من تطوير الفيزيائي الطبي Yemliha Enes Tüten.**
@@ -641,7 +641,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
-**[⬇️ Télécharger (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Télécharger (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.
 
@@ -721,7 +721,7 @@ Les fichiers sont traités uniquement dans le navigateur et ne sont jamais envoy
 
 ### Licence
 
-Publié sous [licence MIT](LICENSE). Le décodeur JPEG 2000 provient de Mozilla pdf.js (Apache 2.0) ; voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Publié sous [licence GNU GPLv3](LICENSE). Le décodeur JPEG 2000 provient de Mozilla pdf.js (Apache 2.0) ; voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Contact et commentaires : yemlihaenestutenwork@gmail.com  
 **Développé par le physicien médical Yemliha Enes Tüten.**
@@ -735,7 +735,7 @@ Contact et commentaires : yemlihaenestutenwork@gmail.com
 
 Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
-**[⬇️ Baixar (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Baixar (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -815,7 +815,7 @@ Os arquivos são processados apenas no navegador e nunca são enviados a um serv
 
 ### Licença
 
-Distribuído sob a [Licença MIT](LICENSE). O decodificador JPEG 2000 vem do Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Distribuído sob a [Licença GNU GPLv3](LICENSE). O decodificador JPEG 2000 vem do Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Contato e sugestões: yemlihaenestutenwork@gmail.com  
 **Desenvolvido pelo físico médico Yemliha Enes Tüten.**
@@ -829,7 +829,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
-**[⬇️ Скачать (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Скачать (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.
 
@@ -909,7 +909,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 ### Лицензия
 
-Распространяется по [лицензии MIT](LICENSE). Декодер JPEG 2000 взят из Mozilla pdf.js (Apache 2.0); см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Распространяется по [лицензии GNU GPLv3](LICENSE). Декодер JPEG 2000 взят из Mozilla pdf.js (Apache 2.0); см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Контакты и отзывы: yemlihaenestutenwork@gmail.com  
 **Разработал медицинский физик Yemliha Enes Tüten.**
@@ -923,7 +923,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
-**[⬇️ Herunterladen (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Herunterladen (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.
 
@@ -1003,7 +1003,7 @@ Die Dateien werden ausschließlich im Browser verarbeitet und nie an einen Serve
 
 ### Lizenz
 
-Veröffentlicht unter der [MIT-Lizenz](LICENSE). Der JPEG-2000-Decoder stammt aus Mozilla pdf.js (Apache 2.0); siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Veröffentlicht unter der [GNU GPLv3-Lizenz](LICENSE). Der JPEG-2000-Decoder stammt aus Mozilla pdf.js (Apache 2.0); siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com  
 **Entwickelt von Medizinphysiker Yemliha Enes Tüten.**
@@ -1017,7 +1017,7 @@ Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com
 
 CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
-**[⬇️ ダウンロード (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ ダウンロード (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。
 
@@ -1097,7 +1097,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### ライセンス
 
-[MIT ライセンス](LICENSE)で公開されています。JPEG 2000 デコーダーは Mozilla pdf.js（Apache 2.0）に由来します。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) をご覧ください。
+[GNU GPLv3 ライセンス](LICENSE)で公開されています。JPEG 2000 デコーダーは Mozilla pdf.js（Apache 2.0）に由来します。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) をご覧ください。
 
 お問い合わせ・ご意見：yemlihaenestutenwork@gmail.com  
 **医学物理士 Yemliha Enes Tüten が開発しました。**
@@ -1113,7 +1113,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
-**[⬇️ دانلود (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ دانلود (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.
 
@@ -1197,7 +1197,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### مجوز
 
-تحت [مجوز MIT](LICENSE) منتشر شده است. رمزگشای JPEG 2000 از Mozilla pdf.js (Apache 2.0) گرفته شده است؛ به [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) مراجعه کنید.
+تحت [مجوز GNU GPLv3](LICENSE) منتشر شده است. رمزگشای JPEG 2000 از Mozilla pdf.js (Apache 2.0) گرفته شده است؛ به [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) مراجعه کنید.
 
 تماس و بازخورد: yemlihaenestutenwork@gmail.com  
 **ساخته‌شده توسط فیزیک‌دان پزشکی Yemliha Enes Tüten.**
@@ -1213,7 +1213,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
-**[⬇️ 다운로드 (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ 다운로드 (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.
 
@@ -1293,7 +1293,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 ### 라이선스
 
-[MIT 라이선스](LICENSE)로 배포됩니다. JPEG 2000 디코더는 Mozilla pdf.js(Apache 2.0)에서 가져왔습니다. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하십시오.
+[GNU GPLv3 라이선스](LICENSE)로 배포됩니다. JPEG 2000 디코더는 Mozilla pdf.js(Apache 2.0)에서 가져왔습니다. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하십시오.
 
 문의 및 의견: yemlihaenestutenwork@gmail.com  
 **의학물리학자 Yemliha Enes Tüten이 개발했습니다.**
@@ -1307,7 +1307,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
-**[⬇️ Scarica (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Scarica (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -1387,7 +1387,7 @@ I file vengono elaborati solo nel browser e non vengono mai inviati a un server.
 
 ### Licenza
 
-Distribuito con [Licenza MIT](LICENSE). Il decodificatore JPEG 2000 proviene da Mozilla pdf.js (Apache 2.0); vedere [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Distribuito con [Licenza GNU GPLv3](LICENSE). Il decodificatore JPEG 2000 proviene da Mozilla pdf.js (Apache 2.0); vedere [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Contatti e segnalazioni: yemlihaenestutenwork@gmail.com  
 **Sviluppato dal fisico medico Yemliha Enes Tüten.**
@@ -1401,7 +1401,7 @@ Contatti e segnalazioni: yemlihaenestutenwork@gmail.com
 
 Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
-**[⬇️ Pobierz (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Pobierz (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.
 
@@ -1481,7 +1481,7 @@ Pliki są przetwarzane wyłącznie w przeglądarce i nigdy nie są wysyłane na 
 
 ### Licencja
 
-Udostępniono na [licencji MIT](LICENSE). Dekoder JPEG 2000 pochodzi z Mozilla pdf.js (Apache 2.0); zob. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Udostępniono na [licencji GNU GPLv3](LICENSE). Dekoder JPEG 2000 pochodzi z Mozilla pdf.js (Apache 2.0); zob. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Kontakt i uwagi: yemlihaenestutenwork@gmail.com  
 **Autor: fizyk medyczny Yemliha Enes Tüten.**
@@ -1495,7 +1495,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
-**[⬇️ Завантажити (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Завантажити (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.
 
@@ -1575,7 +1575,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 ### Ліцензія
 
-Поширюється за [ліцензією MIT](LICENSE). Декодер JPEG 2000 узято з Mozilla pdf.js (Apache 2.0); див. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Поширюється за [ліцензією GNU GPLv3](LICENSE). Декодер JPEG 2000 узято з Mozilla pdf.js (Apache 2.0); див. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Контакти та відгуки: yemlihaenestutenwork@gmail.com  
 **Розробник: медичний фізик Yemliha Enes Tüten.**
@@ -1589,7 +1589,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
-**[⬇️ Endir (V.11.2.2 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Endir (V.11.2.3 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.
 
@@ -1669,7 +1669,7 @@ Fayllar yalnız brauzerdə emal olunur və heç bir serverə göndərilmir. Hesa
 
 ### Lisenziya
 
-[MIT Lisenziyası](LICENSE) ilə yayımlanır. JPEG 2000 dekoderi Mozilla pdf.js layihəsindən götürülüb (Apache 2.0); ətraflı məlumat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) faylındadır.
+[GNU GPLv3 Lisenziyası](LICENSE) ilə yayımlanır. JPEG 2000 dekoderi Mozilla pdf.js layihəsindən götürülüb (Apache 2.0); ətraflı məlumat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) faylındadır.
 
 Əlaqə və rəy: yemlihaenestutenwork@gmail.com  
 **Tibbi fizik Yemliha Enes Tüten tərəfindən hazırlanıb.**

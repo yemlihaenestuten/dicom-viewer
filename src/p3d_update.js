@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Çevrimdışı kayıt (PWA) ve sürüm güncelleme ---------- */
 const NO_UPD_KEY='dicomNoUpd';
 function isNoUpd(){try{return localStorage.getItem(NO_UPD_KEY)==='1';}catch(_){return false;}}

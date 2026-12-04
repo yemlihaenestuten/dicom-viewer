@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- V.7 radyoloji araçları: döndürme ve aynalama, açı ve Cobb, RECIST ve lezyon takibi, ok ve not, büyüteç, tek tıkla hacim, eğik kesit ---------- */
 
 /* --- görünüm dönüşümü: görüntü pikseli (u,w) -> tuval pikseli. 90° döndürme ve aynalama dahil ---

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.10: Portal Dozimetri Hasta QA (Varian EPID Predicted vs Acquired 2B Gamma, AAPM TG-218) ===== */
 const PORTAL={pred:[],meas:[],pairs:[],cur:0,dd:3,dta:2,thr:10,norm:'global',passLim:95,relNorm:false,dx:0,dy:0,muOvr:0,cx:0,cy:0,res:null,batch:[],inst:'',phys:'',cmt:''};
 

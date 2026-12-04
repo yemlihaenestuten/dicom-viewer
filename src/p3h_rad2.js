@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- V.7 radyoloji araçları 2: pencere kısayolları, çıkarma, kalibrasyon, anahtar görüntü, bölge histogramı,
    omurga numaralama, önceki tetkikle karşılaştırma, hesaplayıcılar, anonim DICOM dışa aktarma ---------- */
 
@@ -397,6 +398,7 @@ function dicomSlice(s,vol,k,ids,uids){
   el.push(dNum(0x00280002,'US',[col?3:1]),dStr(0x00280004,'CS',col?'RGB':vol.mono1?'MONOCHROME1':'MONOCHROME2'));
   if(col)el.push(dNum(0x00280006,'US',[0]));
   el.push(dNum(0x00280010,'US',[vol.ny]),dNum(0x00280011,'US',[vol.nx]),dStr(0x00280030,'DS',DSa([vol.sy,vol.sx])));
+  el.push(dStr(0x00181020,'LO','DICOM Viewer (Yemliha Enes Tuten) '+VER));
   el.push(dNum(0x00280100,'US',[u8?8:16]),dNum(0x00280101,'US',[u8?8:16]),dNum(0x00280102,'US',[u8?7:15]),dNum(0x00280103,'US',[i16?1:0]));
   if(!col){const f=vol.suvF||1;el.push(dStr(0x00281052,'DS',DS(vol.icpt/f)),dStr(0x00281053,'DS',DS(vol.slope/f)));}
   const st=col?3:1,sub=data.subarray(k*nxy*st,(k+1)*nxy*st);
@@ -406,7 +408,7 @@ function dicomSlice(s,vol,k,ids,uids){
   const all=el.concat([dElem(0x7FE00010,u8?'OB':'OW',px)]).map(b=>({tag:((b[0]|b[1]<<8)<<16|(b[2]|b[3]<<8))>>>0,b}));
   all.sort((a,b)=>a.tag-b.tag);
   const body=cat(all.map(x=>x.b));
-  const ts='1.2.840.10008.1.2.1',meta=cat([dElem(0x00020001,'OB',new Uint8Array([0,1])),dStr(0x00020002,'UI',sopClass),dStr(0x00020003,'UI',sop),dStr(0x00020010,'UI',ts),dStr(0x00020012,'UI','2.25.1987052411235813213455'),dStr(0x00020013,'SH','DICOMGORUNTULEYICI')]);
+  const ts='1.2.840.10008.1.2.1',meta=cat([dElem(0x00020001,'OB',new Uint8Array([0,1])),dStr(0x00020002,'UI',sopClass),dStr(0x00020003,'UI',sop),dStr(0x00020010,'UI',ts),dStr(0x00020012,'UI','2.25.1987052411235813213455'),dStr(0x00020013,'SH','YET_DCM_VIEWER')]);
   const gl=dNum(0x00020000,'UL',[meta.length]),pre=new Uint8Array(132);pre.set(enc8.encode('DICM'),128);
   return cat([pre,gl,meta,body]);
 }

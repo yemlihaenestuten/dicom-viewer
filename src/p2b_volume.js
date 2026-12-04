@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Hacim oluşturma ---------- */
 let volCounter=0;
 function buildVolume(entries){

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- V.7 ek araçlar: 1B profil, plan indeksleri, ızgarada 3B imleç, zaman-yoğunluk eğrisi, Dixon yağ oranı,
    ek hesaplayıcılar (EQD2/BED, PSA dansitesi, TI-RADS, Bosniak), oturum kaydı (JSON), dönen 3B MIP, hasta/tetkik gruplaması ---------- */
 
@@ -240,7 +241,7 @@ const SESS_KEYS=['markers','rulers','trul','rois','vois','angs','recs','notes'];
 const strip=o=>JSON.parse(JSON.stringify(o,(k,v)=>k==='st'||k==='roi'||k==='vox'?undefined:v));
 function sessionSave(){
   const ser=S.series.filter(s=>!s.sample);if(!ser.length){setStatus(TX('Kaydedilecek görüntü yok.'),true);return;}
-  const out={app:'DICOM GÖRÜNTÜLEYİCİ',ver:VER,saved:new Date().toISOString(),series:{},rt:[],offs:{},keys:[]};
+  const out={app:'DICOM GÖRÜNTÜLEYİCİ',ver:VER,author:'Medical Physicist Yemliha Enes Tuten',license:'GPL-3.0-or-later',saved:new Date().toISOString(),series:{},rt:[],offs:{},keys:[]};
   ser.forEach(s=>{const o={};SESS_KEYS.forEach(k=>{if(s[k]&&s[k].length)o[k]=strip(s[k]);});
     if(s.spine&&s.spine.length){o.spine=s.spine.map(x=>({c:x.c,idx:x.idx,name:x.name}));o.spineAnchor=s.spineAnchor?s.spine.indexOf(s.spineAnchor):-1;}
     if(s.grows&&s.grows.length)o.grows=s.grows.map(g=>({no:g.no,name:g.name,seed:g.seed,st:g.st,roi:g.roi?g.roi.name:null}));

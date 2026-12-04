@@ -21,6 +21,7 @@ for l in LANGS:
     w105[l] = obj['v105']
     w106[l] = obj['v106']
 js = [
+    '/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */',
     '/* ---------- V.11.2.2: V.10.5-V.11.2 yeni arayüz metinlerinin 16 dilde çevirisi + 17 dilli Yenilikler & Karşılama maddeleri ---------- */',
     '(function(){',
     'const K=' + json.dumps(keys, ensure_ascii=False, separators=(',', ':')) + ';',

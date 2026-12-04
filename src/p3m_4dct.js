@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.10: 4D-CT (solunum fazları eşleştirme, 3 düzlem oynatma, hareket ölçümü, 4D-MIP / Ortalama BT / MinIP) ===== */
 const CT4D={groups:[],gi:0,phases:[],pi:0,playing:false,timer:0,fps:4,P:null,refP:null,wl:'lung',wc:-600,ww:1500,cmap:'gray',showRS:true,pingpong:false,dir:1,vols:[]};
 const CT4D_WL={lung:[-600,1500,'Akciğer'],med:[40,400,'Mediasten'],bone:[400,1800,'Kemik'],abd:[50,350,'Batın'],cbct_lung:[-350,1100,'CBCT Akciğer'],cbct_soft:[40,320,'CBCT Yumuşak doku']};

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.7 hasta QA: ölçüm (PTW VeriSoft .mcc) ile hesaplanan RTDOSE karşılaştırması, gamma 3B/2B ===== */
 /* Ölçüm düzlemi koronal kabul edilir: crossplane ekseni hasta x, inplane ekseni hasta z, düzlem derinliği hasta y.
    Otomatik eşleştirme ölçüm düzlemini doz hacminde arar (8 eksen yönü, kaba kafes + sürekli iyileştirme, kareler toplamı). */

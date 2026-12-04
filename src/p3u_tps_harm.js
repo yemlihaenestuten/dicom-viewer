@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.11.1 Modül: TPS Harmonizer (Varian Eclipse & Elekta Monaco İçin DICOM Hazırlama) ===== */
 
 /* --- 1) DICOM PS3.16 Ek L (BodyPartExamined 0018,0015) izin listesi + normalize edici --- */
@@ -262,6 +263,7 @@ function tpsDicomSlice(s,vol,k,opts,uids){
   }
   put(0x7FE00010,dElem(0x7FE00010,bits===8?'OB':'OW',pxBytes));
 
+  el.push({tag:0x00181020,b:dStr(0x00181020,'LO','DICOM Viewer TPS (Yemliha Enes Tuten) '+VER)});
   el.sort((a,b)=>a.tag-b.tag);
   const body=cat(el.map(x=>x.b));
   const ts='1.2.840.10008.1.2.1';
@@ -271,7 +273,7 @@ function tpsDicomSlice(s,vol,k,opts,uids){
     dStr(0x00020003,'UI',sopUid),
     dStr(0x00020010,'UI',ts),
     dStr(0x00020012,'UI','2.25.1987052411235813213455'),
-    dStr(0x00020013,'SH','DICOM_TPS_HARM')
+    dStr(0x00020013,'SH','YET_TPS_HARM')
   ]);
   const gl=dNum(0x00020000,'UL',[meta.length]),pre=new Uint8Array(132);pre.set(enc8.encode('DICM'),128);
   return {bytes:cat([pre,gl,meta,body]),sopUid,sopClass,studyUid,seriesUid,forUid,slLoc};
@@ -309,7 +311,7 @@ function buildHarmonizedRTStruct(set,sliceRecs,metaInfo){
     strEl(0x00020003,'UI',sopUid),
     strEl(0x00020010,'UI','1.2.840.10008.1.2.1'),
     strEl(0x00020012,'UI','2.25.1987052411235813213455'),
-    strEl(0x00020013,'SH','DICOM_TPS_HARM')
+    strEl(0x00020013,'SH','YET_TPS_HARM')
   ]);
   const meta=concat([new Uint8Array(128),te.encode('DICM'),elem(0x00020000,'UL',u32(metaBody.length)),metaBody]);
 
@@ -363,6 +365,7 @@ function buildHarmonizedRTStruct(set,sliceRecs,metaInfo){
     strEl(0x0008103E,'LO','Harmonized RTSTRUCT'),
     strEl(0x00100010,'PN',metaInfo.patName),
     strEl(0x00100020,'LO',metaInfo.patId),
+    strEl(0x00181020,'LO','DICOM Viewer TPS (Yemliha Enes Tuten) '+VER),
     strEl(0x0020000D,'UI',metaInfo.studyUid),
     strEl(0x0020000E,'UI',seriesUid),
     strEl(0x00200052,'UI',metaInfo.forUid),

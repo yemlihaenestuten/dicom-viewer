@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # README.md üretir (17 dil). Kullanım: python3 tools/make_readme.py <yayın adresi> [sürüm]
-# © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · DICOM GÖRÜNTÜLEYİCİ · MIT Lisansı
+# © 2026 Medikal Fizik Uzmanı Yemliha Enes Tüten · DICOM GÖRÜNTÜLEYİCİ · GNU GPLv3
 import sys,os
 url=sys.argv[1] if len(sys.argv)>1 else 'https://yemlihaenestuten.github.io/dicom-viewer/'
 VER=sys.argv[2] if len(sys.argv)>2 else 'V.9'
@@ -31,7 +31,7 @@ h_feat='Özellikler',feats=[
 'İlk açılıştan sonra internetsiz çalışma, kendiliğinden güncelleme, telefonda ana ekrana ekleme',
 '17 dilde arayüz. Arapça ve Farsçada sağdan sola yerleşim'],
 h_shots='Ekran görüntüleri',caps=['RT yapılar, doz ve alan yönleri üç kesitte','PET/BT füzyonu ve küre ölçümü: SUVmaks, MTV ve TLG','Birden çok serinin ızgara düzeni','İki planın DVH karşılaştırması ve doz kısıtları','Telefon görünümü'],
-h_lic='Lisans',lic='[MIT Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 çözücüsü Mozilla pdf.js projesinden alınmıştır (Apache 2.0), ayrıntılar [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır.',
+h_lic='Lisans',lic='[GNU GPLv3 Lisansı](LICENSE) ile yayımlanmıştır. JPEG 2000 çözücüsü Mozilla pdf.js projesinden alınmıştır (Apache 2.0), ayrıntılar [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) dosyasındadır.',
 contact='İletişim ve geri bildirim: {mail}',by='Medikal Fizik Uzmanı Yemliha Enes Tüten tarafından geliştirilmiştir.')
 L['en']=dict(name='English',title='DICOM Viewer',dl='Download',
 intro='A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.',
@@ -53,7 +53,7 @@ h_feat='Features',feats=[
 'Works offline after the first visit, updates itself and can be added to the phone home screen',
 'Interface in 17 languages, with right-to-left layout for Arabic and Persian'],
 h_shots='Screenshots',caps=['RT structures, dose and beam directions in three planes','PET/CT fusion with sphere measurement: SUVmax, MTV and TLG','Grid layout with several series','DVH comparison of two plans and dose constraints','Phone layout'],
-h_lic='License',lic='Released under the [MIT License](LICENSE). The JPEG 2000 decoder is taken from Mozilla pdf.js (Apache 2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='License',lic='Released under the [GNU GPLv3 License](LICENSE). The JPEG 2000 decoder is taken from Mozilla pdf.js (Apache 2.0); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Contact and feedback: {mail}',by='Developed by Medical Physicist Yemliha Enes Tüten.')
 L['zh']=dict(name='中文',title='DICOM 查看器',dl='下载',
 intro='一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。',
@@ -75,7 +75,7 @@ h_feat='功能',feats=[
 '首次访问后可离线使用，自动更新，可添加到手机主屏幕',
 '17 种界面语言，阿拉伯语和波斯语采用从右到左布局'],
 h_shots='屏幕截图',caps=['三个平面中的 RT 结构、剂量和射野方向','PET/CT 融合与球体测量：SUVmax、MTV 和 TLG','多个序列的网格布局','两个计划的 DVH 比较与剂量限值','手机界面'],
-h_lic='许可证',lic='本程序依据 [MIT 许可证](LICENSE) 发布。JPEG 2000 解码器来自 Mozilla pdf.js（Apache 2.0），详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。',
+h_lic='许可证',lic='本程序依据 [GNU GPLv3 许可证](LICENSE) 发布。JPEG 2000 解码器来自 Mozilla pdf.js（Apache 2.0），详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。',
 contact='联系与反馈：{mail}',by='由医学物理师 Yemliha Enes Tüten 开发。')
 L['hi']=dict(name='हिन्दी',title='DICOM व्यूअर',dl='डाउनलोड',
 intro='एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।',
@@ -97,7 +97,7 @@ h_feat='विशेषताएँ',feats=[
 'पहली बार खोलने के बाद ऑफ़लाइन काम करता है, स्वयं अपडेट होता है और फ़ोन की होम स्क्रीन पर जोड़ा जा सकता है',
 '17 भाषाओं में इंटरफ़ेस, अरबी और फ़ारसी के लिए दाएँ से बाएँ लेआउट'],
 h_shots='स्क्रीनशॉट',caps=['तीन तलों में RT संरचनाएँ, डोज़ और बीम दिशाएँ','PET/CT फ़्यूज़न और गोला माप: SUVmax, MTV और TLG','कई सीरीज़ का ग्रिड लेआउट','दो प्लानों की DVH तुलना और डोज़ सीमाएँ','फ़ोन लेआउट'],
-h_lic='लाइसेंस',lic='[MIT लाइसेंस](LICENSE) के अंतर्गत जारी। JPEG 2000 डिकोडर Mozilla pdf.js (Apache 2.0) से लिया गया है; विवरण [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) में है।',
+h_lic='लाइसेंस',lic='[GNU GPLv3 लाइसेंस](LICENSE) के अंतर्गत जारी। JPEG 2000 डिकोडर Mozilla pdf.js (Apache 2.0) से लिया गया है; विवरण [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) में है।',
 contact='संपर्क और सुझाव: {mail}',by='चिकित्सा भौतिकविद् Yemliha Enes Tüten द्वारा विकसित।')
 L['es']=dict(name='Español',title='Visor DICOM',dl='Descargar',
 intro='Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.',
@@ -119,7 +119,7 @@ h_feat='Funciones',feats=[
 'Funciona sin conexión tras la primera visita, se actualiza solo y puede añadirse a la pantalla de inicio del teléfono',
 'Interfaz en 17 idiomas, con disposición de derecha a izquierda para árabe y persa'],
 h_shots='Capturas de pantalla',caps=['Estructuras de RT, dosis y direcciones de los haces en tres planos','Fusión PET/TC con medición en esfera: SUVmáx, MTV y TLG','Cuadrícula con varias series','Comparación de HDV de dos planes y restricciones de dosis','Vista en el teléfono'],
-h_lic='Licencia',lic='Publicado bajo la [Licencia MIT](LICENSE). El decodificador JPEG 2000 procede de Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Licencia',lic='Publicado bajo la [Licencia GNU GPLv3](LICENSE). El decodificador JPEG 2000 procede de Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Contacto y comentarios: {mail}',by='Desarrollado por el físico médico Yemliha Enes Tüten.')
 L['ar']=dict(name='العربية',title='عارض DICOM',dl='تنزيل',
 intro='عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.',
@@ -141,7 +141,7 @@ h_feat='الميزات',feats=[
 'يعمل دون اتصال بعد الزيارة الأولى، ويحدّث نفسه، ويمكن إضافته إلى الشاشة الرئيسية للهاتف',
 'واجهة بـ 17 لغة، مع تخطيط من اليمين إلى اليسار للعربية والفارسية'],
 h_shots='لقطات الشاشة',caps=['بنى العلاج الإشعاعي والجرعة واتجاهات الحزم في ثلاثة مستويات','دمج PET/CT مع قياس الكرة: SUVmax وMTV وTLG','تخطيط شبكي لعدة سلاسل','مقارنة DVH لخطتين وقيود الجرعة','واجهة الهاتف'],
-h_lic='الترخيص',lic='منشور بموجب [ترخيص MIT](LICENSE). مفكك ترميز JPEG 2000 مأخوذ من Mozilla pdf.js (Apache 2.0)؛ انظر [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='الترخيص',lic='منشور بموجب [ترخيص GNU GPLv3](LICENSE). مفكك ترميز JPEG 2000 مأخوذ من Mozilla pdf.js (Apache 2.0)؛ انظر [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='للتواصل والملاحظات: {mail}',by='من تطوير الفيزيائي الطبي Yemliha Enes Tüten.')
 L['fr']=dict(name='Français',title='Visionneuse DICOM',dl='Télécharger',
 intro='Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d\'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.',
@@ -163,7 +163,7 @@ h_feat='Fonctionnalités',feats=[
 'Fonctionne hors ligne après la première visite, se met à jour automatiquement et peut être ajoutée à l\'écran d\'accueil du téléphone',
 'Interface en 17 langues, avec mise en page de droite à gauche pour l\'arabe et le persan'],
 h_shots='Captures d\'écran',caps=['Structures de RT, dose et directions des faisceaux dans les trois plans','Fusion TEP/TDM et mesure dans une sphère : SUVmax, MTV et TLG','Grille avec plusieurs séries','Comparaison des HDV de deux plans et contraintes de dose','Affichage sur téléphone'],
-h_lic='Licence',lic='Publié sous [licence MIT](LICENSE). Le décodeur JPEG 2000 provient de Mozilla pdf.js (Apache 2.0) ; voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Licence',lic='Publié sous [licence GNU GPLv3](LICENSE). Le décodeur JPEG 2000 provient de Mozilla pdf.js (Apache 2.0) ; voir [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Contact et commentaires : {mail}',by='Développé par le physicien médical Yemliha Enes Tüten.')
 L['pt']=dict(name='Português',title='Visualizador DICOM',dl='Baixar',
 intro='Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.',
@@ -185,7 +185,7 @@ h_feat='Recursos',feats=[
 'Funciona offline após o primeiro acesso, atualiza-se sozinho e pode ser adicionado à tela inicial do telefone',
 'Interface em 17 idiomas, com layout da direita para a esquerda em árabe e persa'],
 h_shots='Capturas de tela',caps=['Estruturas de RT, dose e direções dos campos em três planos','Fusão PET/TC com medição em esfera: SUVmáx, MTV e TLG','Grade com várias séries','Comparação de HDV de dois planos e restrições de dose','Layout no telefone'],
-h_lic='Licença',lic='Distribuído sob a [Licença MIT](LICENSE). O decodificador JPEG 2000 vem do Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Licença',lic='Distribuído sob a [Licença GNU GPLv3](LICENSE). O decodificador JPEG 2000 vem do Mozilla pdf.js (Apache 2.0); consulte [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Contato e sugestões: {mail}',by='Desenvolvido pelo físico médico Yemliha Enes Tüten.')
 L['ru']=dict(name='Русский',title='DICOM-просмотрщик',dl='Скачать',
 intro='Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.',
@@ -207,7 +207,7 @@ h_feat='Возможности',feats=[
 'Работает без интернета после первого открытия, обновляется самостоятельно и добавляется на главный экран телефона',
 'Интерфейс на 17 языках, для арабского и персидского — справа налево'],
 h_shots='Снимки экрана',caps=['RT-структуры, доза и направления пучков в трёх плоскостях','Совмещение ПЭТ/КТ и измерение сферой: SUVmax, MTV и TLG','Сетка с несколькими сериями','Сравнение DVH двух планов и дозовые ограничения','Вид на телефоне'],
-h_lic='Лицензия',lic='Распространяется по [лицензии MIT](LICENSE). Декодер JPEG 2000 взят из Mozilla pdf.js (Apache 2.0); см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Лицензия',lic='Распространяется по [лицензии GNU GPLv3](LICENSE). Декодер JPEG 2000 взят из Mozilla pdf.js (Apache 2.0); см. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Контакты и отзывы: {mail}',by='Разработал медицинский физик Yemliha Enes Tüten.')
 L['de']=dict(name='Deutsch',title='DICOM-Betrachter',dl='Herunterladen',
 intro='Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.',
@@ -229,7 +229,7 @@ h_feat='Funktionen',feats=[
 'Funktioniert nach dem ersten Aufruf offline, aktualisiert sich selbst und lässt sich zum Startbildschirm des Telefons hinzufügen',
 'Oberfläche in 17 Sprachen, Rechts-nach-links-Layout für Arabisch und Persisch'],
 h_shots='Bildschirmfotos',caps=['RT-Strukturen, Dosis und Feldrichtungen in drei Ebenen','PET/CT-Fusion mit Kugelmessung: SUVmax, MTV und TLG','Rasteransicht mit mehreren Serien','DVH-Vergleich zweier Pläne und Dosisvorgaben','Ansicht auf dem Telefon'],
-h_lic='Lizenz',lic='Veröffentlicht unter der [MIT-Lizenz](LICENSE). Der JPEG-2000-Decoder stammt aus Mozilla pdf.js (Apache 2.0); siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Lizenz',lic='Veröffentlicht unter der [GNU GPLv3-Lizenz](LICENSE). Der JPEG-2000-Decoder stammt aus Mozilla pdf.js (Apache 2.0); siehe [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Kontakt und Rückmeldungen: {mail}',by='Entwickelt von Medizinphysiker Yemliha Enes Tüten.')
 L['ja']=dict(name='日本語',title='DICOM ビューア',dl='ダウンロード',
 intro='CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。',
@@ -251,7 +251,7 @@ h_feat='機能',feats=[
 '初回表示後はオフラインで動作し、自動で更新され、スマートフォンのホーム画面に追加できます',
 '17 言語のインターフェース。アラビア語とペルシア語は右から左のレイアウト'],
 h_shots='スクリーンショット',caps=['3 断面での RT 構造、線量、ビーム方向','PET/CT フュージョンと球計測：SUVmax、MTV、TLG','複数シリーズのグリッド表示','2 プランの DVH 比較と線量制約','スマートフォン表示'],
-h_lic='ライセンス',lic='[MIT ライセンス](LICENSE)で公開されています。JPEG 2000 デコーダーは Mozilla pdf.js（Apache 2.0）に由来します。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) をご覧ください。',
+h_lic='ライセンス',lic='[GNU GPLv3 ライセンス](LICENSE)で公開されています。JPEG 2000 デコーダーは Mozilla pdf.js（Apache 2.0）に由来します。詳細は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) をご覧ください。',
 contact='お問い合わせ・ご意見：{mail}',by='医学物理士 Yemliha Enes Tüten が開発しました。')
 L['fa']=dict(name='فارسی',title='نمایشگر DICOM',dl='دانلود',
 intro='نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.',
@@ -273,7 +273,7 @@ h_feat='قابلیت‌ها',feats=[
 'پس از نخستین بازدید بدون اینترنت کار می‌کند، خودکار به‌روز می‌شود و به صفحه اصلی تلفن افزودنی است',
 'رابط کاربری به ۱۷ زبان، با چیدمان راست‌به‌چپ برای عربی و فارسی'],
 h_shots='تصاویر صفحه',caps=['ساختارهای پرتودرمانی، دوز و جهت میدان‌ها در سه نما','هم‌جوشی PET/CT و اندازه‌گیری کره: SUVmax، MTV و TLG','چیدمان شبکه‌ای چند سری','مقایسه DVH دو طرح و محدودیت‌های دوز','نمای تلفن'],
-h_lic='مجوز',lic='تحت [مجوز MIT](LICENSE) منتشر شده است. رمزگشای JPEG 2000 از Mozilla pdf.js (Apache 2.0) گرفته شده است؛ به [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) مراجعه کنید.',
+h_lic='مجوز',lic='تحت [مجوز GNU GPLv3](LICENSE) منتشر شده است. رمزگشای JPEG 2000 از Mozilla pdf.js (Apache 2.0) گرفته شده است؛ به [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) مراجعه کنید.',
 contact='تماس و بازخورد: {mail}',by='ساخته‌شده توسط فیزیک‌دان پزشکی Yemliha Enes Tüten.')
 L['ko']=dict(name='한국어',title='DICOM 뷰어',dl='다운로드',
 intro='CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.',
@@ -295,7 +295,7 @@ h_feat='기능',feats=[
 '처음 연 후에는 오프라인으로 작동하고, 자동으로 업데이트되며, 휴대전화 홈 화면에 추가할 수 있습니다',
 '17개 언어 인터페이스, 아랍어와 페르시아어는 오른쪽에서 왼쪽 배치'],
 h_shots='스크린샷',caps=['세 단면의 RT 구조, 선량 및 빔 방향','PET/CT 융합과 구 측정: SUVmax, MTV, TLG','여러 시리즈의 격자 배치','두 계획의 DVH 비교와 선량 제한','휴대전화 화면'],
-h_lic='라이선스',lic='[MIT 라이선스](LICENSE)로 배포됩니다. JPEG 2000 디코더는 Mozilla pdf.js(Apache 2.0)에서 가져왔습니다. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하십시오.',
+h_lic='라이선스',lic='[GNU GPLv3 라이선스](LICENSE)로 배포됩니다. JPEG 2000 디코더는 Mozilla pdf.js(Apache 2.0)에서 가져왔습니다. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)를 참조하십시오.',
 contact='문의 및 의견: {mail}',by='의학물리학자 Yemliha Enes Tüten이 개발했습니다.')
 L['it']=dict(name='Italiano',title='Visualizzatore DICOM',dl='Scarica',
 intro='Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all\'uso diagnostico.',
@@ -317,7 +317,7 @@ h_feat='Funzionalità',feats=[
 'Funziona offline dopo la prima visita, si aggiorna automaticamente e può essere aggiunto alla schermata iniziale del telefono',
 'Interfaccia in 17 lingue, con layout da destra a sinistra per arabo e persiano'],
 h_shots='Schermate',caps=['Strutture RT, dose e direzioni dei fasci nei tre piani','Fusione PET/TC con misura nella sfera: SUVmax, MTV e TLG','Griglia con più serie','Confronto DVH di due piani e vincoli di dose','Visualizzazione su telefono'],
-h_lic='Licenza',lic='Distribuito con [Licenza MIT](LICENSE). Il decodificatore JPEG 2000 proviene da Mozilla pdf.js (Apache 2.0); vedere [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Licenza',lic='Distribuito con [Licenza GNU GPLv3](LICENSE). Il decodificatore JPEG 2000 proviene da Mozilla pdf.js (Apache 2.0); vedere [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Contatti e segnalazioni: {mail}',by='Sviluppato dal fisico medico Yemliha Enes Tüten.')
 L['pl']=dict(name='Polski',title='Przeglądarka DICOM',dl='Pobierz',
 intro='Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.',
@@ -339,7 +339,7 @@ h_feat='Funkcje',feats=[
 'Działa offline po pierwszym otwarciu, aktualizuje się samoczynnie i można ją dodać do ekranu głównego telefonu',
 'Interfejs w 17 językach, z układem od prawej do lewej dla arabskiego i perskiego'],
 h_shots='Zrzuty ekranu',caps=['Struktury RT, dawka i kierunki wiązek w trzech płaszczyznach','Fuzja PET/TK z pomiarem kulą: SUVmax, MTV i TLG','Siatka z kilkoma seriami','Porównanie DVH dwóch planów i ograniczenia dawki','Widok na telefonie'],
-h_lic='Licencja',lic='Udostępniono na [licencji MIT](LICENSE). Dekoder JPEG 2000 pochodzi z Mozilla pdf.js (Apache 2.0); zob. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Licencja',lic='Udostępniono na [licencji GNU GPLv3](LICENSE). Dekoder JPEG 2000 pochodzi z Mozilla pdf.js (Apache 2.0); zob. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Kontakt i uwagi: {mail}',by='Autor: fizyk medyczny Yemliha Enes Tüten.')
 L['uk']=dict(name='Українська',title='Переглядач DICOM',dl='Завантажити',
 intro='Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.',
@@ -361,7 +361,7 @@ h_feat='Можливості',feats=[
 'Працює без інтернету після першого відкриття, оновлюється самостійно й додається на головний екран телефона',
 'Інтерфейс 17 мовами, для арабської та перської — справа наліво'],
 h_shots='Знімки екрана',caps=['RT-структури, доза й напрямки пучків у трьох площинах','Суміщення ПЕТ/КТ і вимірювання сферою: SUVmax, MTV і TLG','Сітка з кількома серіями','Порівняння DVH двох планів і дозові обмеження','Вигляд на телефоні'],
-h_lic='Ліцензія',lic='Поширюється за [ліцензією MIT](LICENSE). Декодер JPEG 2000 узято з Mozilla pdf.js (Apache 2.0); див. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
+h_lic='Ліцензія',lic='Поширюється за [ліцензією GNU GPLv3](LICENSE). Декодер JPEG 2000 узято з Mozilla pdf.js (Apache 2.0); див. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).',
 contact='Контакти та відгуки: {mail}',by='Розробник: медичний фізик Yemliha Enes Tüten.')
 L['az']=dict(name='Azərbaycanca',title='DICOM baxıcı',dl='Endir',
 intro='Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.',
@@ -383,7 +383,7 @@ h_feat='İmkanlar',feats=[
 'İlk açılışdan sonra internetsiz işləyir, özü yenilənir və telefonun əsas ekranına əlavə edilə bilər',
 '17 dildə interfeys, ərəb və fars dilləri üçün sağdan sola düzən'],
 h_shots='Ekran görüntüləri',caps=['Üç kəsikdə RT strukturları, doza və sahə istiqamətləri','PET/KT füzyonu və kürə ölçməsi: SUVmax, MTV və TLG','Bir neçə seriyanın şəbəkə düzəni','İki planın DVH müqayisəsi və doza məhdudiyyətləri','Telefon görünüşü'],
-h_lic='Lisenziya',lic='[MIT Lisenziyası](LICENSE) ilə yayımlanır. JPEG 2000 dekoderi Mozilla pdf.js layihəsindən götürülüb (Apache 2.0); ətraflı məlumat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) faylındadır.',
+h_lic='Lisenziya',lic='[GNU GPLv3 Lisenziyası](LICENSE) ilə yayımlanır. JPEG 2000 dekoderi Mozilla pdf.js layihəsindən götürülüb (Apache 2.0); ətraflı məlumat [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) faylındadır.',
 contact='Əlaqə və rəy: {mail}',by='Tibbi fizik Yemliha Enes Tüten tərəfindən hazırlanıb.')
 
 

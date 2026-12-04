@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 
 /* ---------- Ek sıkıştırma çözücüleri: JPEG-LS (ITU-T T.87), JPEG 2000 (pdf.js), 7z (LZMA, LZMA2) ---------- */
 

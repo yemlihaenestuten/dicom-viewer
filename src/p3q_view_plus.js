@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.11 Modül 1 (p3q_view_plus.js): Colorbar, İmleçte Tüm Seriler, Aynı Ölçek, Perde/Dama Füzyon, Gauss/Medyan Filtre, Plan A|B Yan Yana, Hanging Protocols, Saf JS GIF ===== */
 
 /* --- 1) Ekran katmanı Gauss / Medyan yumuşatma filtresi (ham DICOM pikseline dokunmaz) --- */

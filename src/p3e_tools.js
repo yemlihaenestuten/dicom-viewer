@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 
 /* ---------- V.5 araçları: SUV birimi, elips ROI, küre VOI, sine, kalın kesit, RT yapı ve doz, DVH ---------- */
 S.rt={sets:[],doseSi:-1};
@@ -345,7 +346,7 @@ ovAuto=function(){
 $('#ovAuto').onclick=()=>ovAuto();
 
 /* ---------- İmza: Medikal Fizik Uzmanı Yemliha Enes Tüten. Bu bölüm imzayı korur. ---------- */
-/* © 2026 Yemliha Enes Tüten. DICOM GÖRÜNTÜLEYİCİ. MIT Lisansı: telif ve izin bildiriminin tüm kopyalarda korunması lisans koşuludur. */
+/* © 2026 Yemliha Enes Tüten. DICOM GÖRÜNTÜLEYİCİ. GNU GPLv3 Lisansı: telif bildiriminin korunması ve türev çalışmaların açık kaynak kalması lisans koşuludur. */
 const _yet=String.fromCharCode(89,101,109,108,105,104,97,32,69,110,101,115,32,84,252,116,101,110);
 const _yetS=(()=>{try{return new TextDecoder().decode(Uint8Array.from(atob('TWVkaWthbCBGaXppayBVem1hbsSxIFllbWxpaGEgRW5lcyBUw7x0ZW4gwrcgRElDT00gR8OWUsOcTlTDnExFWcSwQ8Sw'),c=>c.charCodeAt(0)));}catch(_){return 'Medikal Fizik Uzmanı '+_yet;}})();
 const SIGN=Object.freeze({name:_yet,full:_yetS,mail:MAIL,year:2026});

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.11 Modül 4 (p3t_nm_qc.js): PERCIST/TMTV, Dinamik PET Patlak & Bozunma, SIRT Y-90 LDM Dozimetri, NEMA IEC / NPS (2D FFT) / BT SSDE ===== */
 
 /* --- 1) Boylamsal PERCIST 1.0 & Toplam MTV (TMTV / TLG) --- */

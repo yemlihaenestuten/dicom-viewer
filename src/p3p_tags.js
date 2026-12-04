@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.10.6: Tam DICOM Dökümü (iç içe SQ + özel etiketler), Özelleştirilebilir QC Etiket Grupları ve Boylamsal QC Karşılaştırma ===== */
 const TAG_GRP_KEY='dicomTagGroupsV1';
 let USER_TAG_GRPS=[];

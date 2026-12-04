@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- V.7 doz toplama: aynı BT'de doğrudan, farklı BT'lerde kendi rijit füzyonumuzla (REG dosyası kullanılmaz) ----------
    Füzyon: sabit BT (hedef) hasta koordinatı → hareketli BT (dozun BT'si) hasta koordinatı, P_m = R(P_f − c) + c + t.
    Toplama: hedef BT eksenlerinde 2,5 mm'lik ızgara; her doz kendi koordinatında üç doğrusal örneklenir.

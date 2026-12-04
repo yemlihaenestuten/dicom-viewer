@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ===== V.9 Tomoterapi film QA (TG-148, RITG148+ testlerine karşılık) =====
    Film taraması: sıkıştırmasız TIFF (8/16 bit, gri ya da RGB). Kırmızı kanal kullanılır, kararma = 1 − değer / arka plan (%99'luk değer).
    Testler: ışın düzlemi ve çene dönmesi (Beam Planarity / Jaw Twist), alan merkezi ve çene ayarı (Field Center vs Jaw Setting), MLC dönmesi ve dönme merkezi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser).

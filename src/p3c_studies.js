@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 
 /* ---------- Seriler paneli, ızgara görünümleri, elle füzyon ---------- */
 const GRIDS=[[1,1],[1,2],[2,1],[2,2],[2,3],[3,3],[4,4],[6,6]];

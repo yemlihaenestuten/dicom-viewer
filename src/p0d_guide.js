@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Kullanım kılavuzu (bölüm bölüm, 17 dil; V.8.1). Yeni özellik eklenince TR ve EN ile birlikte diğer 15 dil de güncellenir. ---------- */
 const GUIDE_BTN={tr:'Kullanım kılavuzu',en:'User guide',de:'Benutzerhandbuch',ko:'사용 설명서',ja:'使用説明書',ru:'Руководство',es:'Guía de uso',fr:"Guide d'utilisation",pt:'Guia de utilização',it:"Guida all'uso",zh:'使用指南',ar:'دليل الاستخدام',fa:'راهنمای استفاده',az:'İstifadə təlimatı',uk:'Посібник користувача',pl:'Instrukcja obsługi',hi:'उपयोग मार्गदर्शिका'};
 const GUIDE={
