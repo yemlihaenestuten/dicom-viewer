@@ -25,6 +25,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Hepsini kapat", "Hide all", "Alle ausblenden", "모두 숨기기", "すべて非表示", "Скрыть все"],
+
  ["4D-CT", "4D-CT", "4D-CT", "4D-CT", "4D-CT", "4D-КТ"],
  ["4D-CT (solunum fazları)", "4D-CT (respiratory phases)", "4D-CT (Atemphasen)", "4D-CT (호흡 위상)", "4D-CT（呼吸位相）", "4D-КТ (фазы дыхания)"],
  ["4D-CT solunum fazlarını eşleştirip oynatır, MIP ve ortalama BT üretir", "Aligns and plays 4D-CT respiratory phases, creates MIP and average CT", "Synchronisiert und spielt 4D-CT-Atemphasen ab, erzeugt MIP und Durchschnitts-CT", "4D-CT 호흡 위상을 동기화해 재생하고 MIP와 평균 CT를 생성합니다", "4D-CT の呼吸位相を同期再生し、MIP と平均 CT を生成します", "Совмещает и воспроизводит фазы 4D-КТ, создаёт MIP и среднюю КТ"],
