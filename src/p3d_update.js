@@ -1,10 +1,15 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
-/* ---------- İsteğe bağlı (tıklayınca) sürüm güncelleme & Web PWA ---------- */
-/* Açılışta veya arka planda hiçbir otomatik ağ sorgusu yapılmaz. */
+/* ---------- Sürüm güncelleme & Web PWA ---------- */
+/* #updOff işaretliyse açılışta otomatik kontrol yapılmaz; yalnızca Güncelle düğmesine elle basılınca kontrol edilir. */
+function _updNoAuto(){try{return localStorage.getItem('dicomNoUpd')==='1';}catch(_){return false;}}
 (function(){
   const btn=$('#updBtn');if(!btn)return;
-  const uo=document.getElementById('updOffLbl');if(uo)uo.hidden=true;
-  if(UPD_FILE){fileUpdater(btn);return;}
+  const uo=document.getElementById('updOffLbl'),uoChk=document.getElementById('updOff');
+  if(uoChk){
+    uoChk.checked=_updNoAuto();
+    uoChk.addEventListener('change',()=>{try{localStorage.setItem('dicomNoUpd',uoChk.checked?'1':'0');}catch(_){}});
+  }
+  if(UPD_FILE){fileUpdater(btn,uo,uoChk);return;}
   const net=()=>setNetOff(!navigator.onLine);
   window.addEventListener('online',net);window.addEventListener('offline',net);net();
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
@@ -60,19 +65,20 @@
   });
   try{navigator.serviceWorker.startMessages();}catch(_){}
   navigator.serviceWorker.register('sw.js').then(r=>{
-    reg=r;btn.hidden=false;
+    reg=r;btn.hidden=false;if(uo)uo.hidden=false;
     head('link',{rel:'manifest',href:'manifest.webmanifest'});
     head('link',{rel:'apple-touch-icon',href:'icon-192.png'});
+    if(!_updNoAuto()&&navigator.onLine)setTimeout(()=>{if(!_updNoAuto()&&!busy)check();},1200);
   }).catch(()=>{});
+  if(uoChk)uoChk.addEventListener('change',()=>{if(!uoChk.checked&&reg&&navigator.onLine&&!busy)check();});
 })();
 
-/* Tek dosya (file://) isteğe bağlı güncellemesi:
-   Açılışta veya arka planda hiçbir ağ çağrısı yapılmaz.
-   Yalnızca kullanıcı "Güncelle" düğmesine tıkladığında version.json okunur;
-   yeni sürüm varsa HTML dosyası indirilip "DICOM GÖRÜNTÜLEYİCİ_GG.AA.YYYY_V.n.html" adıyla kaydedilir. */
-function fileUpdater(btn){
+/* Tek dosya (file://) güncellemesi:
+   #updOff işaretli değilse açılışta bir kez sessizce version.json kontrol edilir;
+   işaretliyse yalnızca kullanıcı "Güncelle" düğmesine elle bastığında kontrol edilip indirilir. */
+function fileUpdater(btn,uo,uoChk){
   if(!UPDATE_URL)return;
-  btn.hidden=false;
+  btn.hidden=false;if(uo)uo.hidden=false;
   const BASE=UPDATE_URL.replace(/\/?$/,'/');
   let busy=false,file=null;
   const cmpV=(a,b)=>{const x=String(a||'').match(/\d+/g)||[],y=String(b||'').match(/\d+/g)||[];for(let i=0;i<Math.max(x.length,y.length);i++){const d=(+x[i]||0)-(+y[i]||0);if(d)return d;}return 0;};
@@ -106,6 +112,24 @@ function fileUpdater(btn){
   }
   const net=()=>setNetOff(!navigator.onLine);
   window.addEventListener('online',net);window.addEventListener('offline',net);net();
+  async function autoCheck(){
+    if(_updNoAuto()||!navigator.onLine||busy||file)return;
+    try{
+      const j=await getJSON();
+      setNetOff(false);
+      if(!j||!j.version||cmpV(j.version,VER)<=0){setUpdState('ok');return;}
+      setUpdState('new');
+      const ask=$('#updAsk'),ut=$('#uaText'),yes=$('#uaYes'),no=$('#uaNo');
+      if(ask&&ut&&yes&&no){
+        ut.textContent=TX('Yeni sürüm mevcut')+': '+j.version+' ('+VER+' → '+j.version+').';
+        ask.hidden=false;
+        no.onclick=()=>{ask.hidden=true;};
+        yes.onclick=async()=>{ask.hidden=true;if(!busy){busy=true;btn.disabled=true;try{await download(j);}catch(_){}finally{busy=false;btn.disabled=false;}}};
+      }
+    }catch(_){}
+  }
+  if(!_updNoAuto()&&navigator.onLine)setTimeout(autoCheck,1500);
+  if(uoChk)uoChk.addEventListener('change',()=>{if(!uoChk.checked&&navigator.onLine)autoCheck();});
   btn.addEventListener('click',async()=>{
     if(busy)return;
     if(file){save();return;}
