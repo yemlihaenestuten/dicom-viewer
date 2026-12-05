@@ -480,6 +480,19 @@ function orientTag(iop){
   return 'Obl';
 }
 function splitDupSeries(groups){
+  /* 0) Birden çok plan/klasörden gelen aynı SOPInstanceUID (+ kare) kopyalarını tekilleştir */
+  for(const [key,es] of groups.entries()){
+    if(es.length<2)continue;
+    const seen=new Set(),dedup=[];
+    for(const e of es){
+      const su=e.m.sopUid;
+      if(!su){dedup.push(e);continue;}
+      const k=su+'|'+(e.fi||0);
+      if(seen.has(k))continue;
+      seen.add(k);dedup.push(e);
+    }
+    if(dedup.length<es.length)groups.set(key,dedup);
+  }
   /* 1) Geometrik olarak karışık yönelimli (IOP > ~1.1° farklı) veya çoklu StackID'li serileri ayır */
   for(const [key,es] of [...groups.entries()]){
     if(es.length<2)continue;

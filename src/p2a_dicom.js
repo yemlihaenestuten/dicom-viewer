@@ -412,7 +412,7 @@ async function parseDicom(buf){
   const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
   return {frames,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
-    thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),forUid:str(T.for),
+    thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),sopUid:str(0x00080018,''),forUid:str(T.for),
     wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
     enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,
     refPlan:mod0==='RTDOSE'?(()=>{const e=tags.get(0x300C0002),it=e&&e.items&&e.items[0],u=it&&it.get(0x00081155);return u&&u.v?String(u.v[0]):'';})():''};
