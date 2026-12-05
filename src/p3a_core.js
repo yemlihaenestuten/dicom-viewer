@@ -90,8 +90,8 @@ function blendOverlay(v,vol,g,px){
     if(fMode==='checker'&&((((u/chkN)|0)+((w/chkN)|0))&1)===0)continue;
     const ph=val*sl+ic;if(diff&&Math.abs(ph)<S.diffThr)continue;
     if(dq){if(ph<dq)continue;
-      const t=dqRng>1e-9?Math.min(1,(ph-dq)/dqRng):1,c=DOSE_Q_LUT[Math.round(t*255)];
-      const o=w*g.w+u,b=px[o],a=a0*.85,br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
+      const t0=dqRng>1e-9?Math.min(1,Math.max(0,(ph-dq)/dqRng)):1,t=Math.pow(t0,.72),c=DOSE_Q_LUT[Math.round(t*255)];
+      const o=w*g.w+u,b=px[o],a=a0<=.02?0:Math.min(.92,Math.max(a0,.58)+.30*t),br=b&255,bg=(b>>8)&255,bb=(b>>16)&255;
       px[o]=0xFF000000|(((bb+(((c>>16)&255)-bb)*a)|0)<<16)|(((bg+(((c>>8)&255)-bg)*a)|0)<<8)|((br+((c&255)-br)*a)|0);continue;}
     let t=(ph-lo)/rng;
     if(fMode!=='blend'){

@@ -63,7 +63,7 @@ function drawViewPlus(v,ctx,vol,W,H,dpr,T,g){
   ctx.fillStyle='rgba(8,12,16,.78)';ctx.fillRect(bx-52*dpr,by-18*dpr,bw+56*dpr,bh+32*dpr);
   const steps=Math.max(32,Math.round(bh));
   for(let i=0;i<steps;i++){
-    const f=1-i/(steps-1),idx=useOv?Math.round(f*255):(()=>{let t=applyCurve(f,S.curve||'linear',S.gamma);let g0=Math.round(t*255);if(S.invert!==vol.mono1)g0=255-g0;return g0;})();
+    const f=1-i/(steps-1),idx=dqMode?Math.round(Math.pow(f,.72)*255):(useOv?Math.round(f*255):(()=>{let t=applyCurve(f,S.curve||'linear',S.gamma);let g0=Math.round(t*255);if(S.invert!==vol.mono1)g0=255-g0;return g0;})());
     const c=cm[idx];
     ctx.fillStyle=`rgb(${c&255},${(c>>8)&255},${(c>>16)&255})`;
     ctx.fillRect(bx,by+i*bh/steps,bw,Math.ceil(bh/steps)+1);
