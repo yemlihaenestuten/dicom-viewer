@@ -109,9 +109,40 @@ function blendOverlay(v,vol,g,px){
   }
   v.iso=vals?isoPaths(vals,g.w,g.h,O):null;
 }
+function doseSS(vol,pw,ph,gw,gh){
+  if(vol.color||(vol.mod!=='RTDOSE'&&vol.mod!=='DOSEDIFF'))return 1;
+  let ss=Math.min(4,Math.max(1,Math.round(Math.max(pw,ph)/0.65)));
+  while(ss>1&&(gw*ss>1024||gh*ss>1024))ss--;
+  return ss;
+}
+function fillSupersampledSlice(px,d,lut,mn,nx,ny,nz,id,i0,j0,k0,gw,gh,ss){
+  const ow=gw*ss,oh=gh*ss,nxy=nx*ny;let o=0;
+  for(let sw=0;sw<oh;sw++){
+    const rf=(sw+0.5)/ss-0.5;
+    let b0,b1,fw,sy0,sy1;
+    if(id==='ax'){
+      const y=rf<0?0:rf>ny-1?ny-1:rf,y0=y|0,y1=y0+1<ny?y0+1:y0;fw=y-y0;
+      b0=k0*nxy+y0*nx;b1=k0*nxy+y1*nx;sy0=1;sy1=1;
+    }else{
+      const z0f=nz-1-rf,z=z0f<0?0:z0f>nz-1?nz-1:z0f,z0=z|0,z1=z0+1<nz?z0+1:z0;fw=z-z0;
+      if(id==='co'){b0=z0*nxy+j0*nx;b1=z1*nxy+j0*nx;sy0=1;sy1=1;}
+      else{b0=z0*nxy+i0;b1=z1*nxy+i0;sy0=nx;sy1=nx;}
+    }
+    const nu=id==='sa'?ny:nx;
+    for(let su=0;su<ow;su++){
+      const uf=(su+0.5)/ss-0.5,u=uf<0?0:uf>nu-1?nu-1:uf,u0=u|0,u1=u0+1<nu?u0+1:u0,fu=u-u0;
+      const v00=d[b0+u0*sy0],v10=d[b0+u1*sy0],v01=d[b1+u0*sy1],v11=d[b1+u1*sy1];
+      const val=(v00*(1-fu)+v10*fu)*(1-fw)+(v01*(1-fu)+v11*fu)*fw;
+      px[o++]=lut[Math.round(val)-mn];
+    }
+  }
+}
 function renderSlice(v,vol,g){
   const {nx,ny,nz}=vol,[i0,j0,k0]=S.c,lut=vol.lut,lg=vol.lutG,mn=vol.min,d=vol.data,nxy=nx*ny;
-  if(v.off.width!==g.w||v.off.height!==g.h){v.off.width=g.w;v.off.height=g.h;v.img=v.octx.createImageData(g.w,g.h);}
+  const obl=v.id!=='ax'&&oblOn();
+  const ss=!S.ov&&!obl&&S.slab===0?doseSS(vol,g.pw,g.ph,g.w,g.h):1;
+  const ow=g.w*ss,oh=g.h*ss;
+  if(v.off.width!==ow||v.off.height!==oh){v.off.width=ow;v.off.height=oh;v.img=v.octx.createImageData(ow,oh);}
   const px=new Uint32Array(v.img.data.buffer);let o=0;
   let put=vol.color?q=>{const b=3*q;px[o++]=0xFF000000|(lg[d[b+2]-mn]<<16)|(lg[d[b+1]-mn]<<8)|lg[d[b]-mn];}:q=>{px[o++]=lut[d[q]-mn];};
   /* kalın kesit: görünüm ekseni boyunca ortalama, MIP ya da MinIP */
@@ -125,12 +156,13 @@ function renderSlice(v,vol,g){
       px[o++]=lut[a-mn];
     };
   }
-  if(v.id!=='ax'&&oblOn())renderOblique(v,vol,g,px);
+  if(ss>1)fillSupersampledSlice(px,d,lut,mn,nx,ny,nz,v.id,i0,j0,k0,g.w,g.h,ss);
+  else if(obl)renderOblique(v,vol,g,px);
   else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
-  if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(v.img.data,g.w,g.h,S.filtMode);
-  if(S.sharp>0)applySharp(v.img.data,g.w,g.h,S.sharp);
+  if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(v.img.data,ow,oh,S.filtMode);
+  if(S.sharp>0)applySharp(v.img.data,ow,oh,S.sharp);
   if(S.ov)blendOverlay(v,vol,g,px);
   v.octx.putImageData(v.img,0,0);
 }
@@ -156,7 +188,8 @@ function renderView(v){
   const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${S.filtMode||'none'}|${obl?S.c.join(',')+'|'+S.obl:''}`;
   if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
   const T=viewT(g.w,g.h,g.pw,g.ph,W,H,v.zoom,v.panx,v.pany,v.o),P=T.P;
-  ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=T.s*Math.min(g.pw,g.ph)<3;ctx.drawImage(v.off,0,0);ctx.restore();
+  const isDose=vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF'||(S.ov&&(S.ov.vol.mod==='RTDOSE'||S.ov.vol.mod==='DOSEDIFF'));
+  ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=isDose||T.s*Math.min(g.pw,g.ph)<3;if(ctx.imageSmoothingEnabled)ctx.imageSmoothingQuality='high';ctx.drawImage(v.off,0,0,g.w,g.h);ctx.restore();
   v.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:g.w,h:g.h,T};
   const [u,w]=toUV(v.id,S.c,vol);
   if(vol.nz>1){
