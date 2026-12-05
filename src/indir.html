@@ -26,30 +26,23 @@ a.btn.alt{background:transparent;color:#4cc2b0}
   <p id="name"></p>
   <div class="row">
     <button id="again" type="button" hidden>Tekrar indir / Download again</button>
-    <a id="altDl" class="btn alt" href="?mode=offline"></a>
     <a class="btn alt" href="./">Web / Open web</a>
   </div>
 </div>
 <script>
 (async function(){
-  const offline=new URLSearchParams(location.search).get('mode')==='offline';
-  const msg=document.getElementById('msg'),nm=document.getElementById('name'),again=document.getElementById('again'),sub=document.getElementById('sub'),altDl=document.getElementById('altDl');
-  sub.textContent=offline
-    ?'Güncellemesiz · %100 Ağsız (Air-Gapped) Sürüm / Zero-Network Air-Gapped Edition (no update code, CSP connect-src \'none\')'
-    :'Standart Tek Dosya · İsteğe Bağlı Tıklayınca Güncelleme / Standard Single-File · Manual Click-Only Update (zero background network)';
-  altDl.href=offline?'indir.html':'indir.html?mode=offline';
-  altDl.textContent=offline?'Standart sürüm / Standard':'Güncellemesiz / Air-Gapped';
+  const msg=document.getElementById('msg'),nm=document.getElementById('name'),again=document.getElementById('again'),sub=document.getElementById('sub');
+  sub.textContent='Tek Dosya · İsteğe Bağlı Tıklayınca Güncelleme / Single-File · Manual Click-Only Update';
   const pad=n=>String(n).padStart(2,'0');
   function fdate(iso){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||'');if(m)return m[3]+'.'+m[2]+'.'+m[1];const d=new Date();return pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear();}
   let url,name;
   function save(){const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();}
   try{
     const j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
-    const src=offline?'DICOM_Goruntuleyici_Offline.html':'DICOM_Goruntuleyici.html';
-    const r=await fetch(src+'?t='+Date.now(),{cache:'no-store'});
+    const r=await fetch('DICOM_Goruntuleyici.html?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error('http '+r.status);
     const t=await r.text();
-    name='DICOM GÖRÜNTÜLEYİCİ_'+fdate(j.date)+'_'+j.version+(offline?'_OFFLINE':'')+'.html';
+    name='DICOM GÖRÜNTÜLEYİCİ_'+fdate(j.date)+'_'+j.version+'.html';
     url=URL.createObjectURL(new Blob([t],{type:'text/html;charset=utf-8'}));
     save();
     msg.textContent='İndirme başladı. Dosyayı İndirilenler klasöründen açın. / Download started. Open the file from your Downloads folder.';

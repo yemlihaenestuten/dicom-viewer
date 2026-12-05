@@ -6,7 +6,6 @@ url=sys.argv[1] if len(sys.argv)>1 else 'https://yemlihaenestuten.github.io/dico
 VER=sys.argv[2] if len(sys.argv)>2 else 'V.9'
 MAIL='yemlihaenestutenwork@gmail.com'
 DL=url.rstrip('/')+'/indir.html'
-DL_OFF=url.rstrip('/')+'/indir.html?mode=offline'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 order=['tr','en','zh','hi','es','ar','fr','pt','ru','de','ja','fa','ko','it','pl','uk','az']
 RTL={'ar','fa'}
@@ -568,9 +567,8 @@ def section(k,collapsible=False):
     if rtl:o+=['<div dir="rtl">','']
     if not collapsible:
         o+=['## %s · %s'%(d['name'],d['title']),'','**%s**'%d['tag'],'']
-    off_lbl='Güncellemesiz · Air-Gapped' if k=='tr' else 'Offline · No Update'
     o+=[d['intro'],'',
-        '**[⬇️ %s (%s HTML)](%s)**  ·  **[🔒 %s (%s)](%s)**  ·  **[🌐 Web](%s)**  ·  **[📦 Releases](%s)**'%(d['dl'],VER,DL,off_lbl,VER,DL_OFF,url,RELS),'',
+        '**[⬇️ %s (%s HTML)](%s)**  ·  **[🌐 Web](%s)**  ·  **[📦 Releases](%s)**'%(d['dl'],VER,DL,url,RELS),'',
         d['works'],'']
     if not collapsible:
         o+=['> [!IMPORTANT]','> %s'%d['priv'],'']
@@ -597,7 +595,6 @@ def section(k,collapsible=False):
 B=lambda l,m,c,st='flat-square':'https://img.shields.io/badge/%s-%s-%s?style=%s'%(l.replace('%','%25').replace(' ','%20').replace('-','--'),m.replace('%','%25').replace(' ','%20').replace('·','%C2%B7').replace('-','--'),c,st)
 cta=' '.join([
  '[![Download](%s)](%s)'%(B('Download',VER+' HTML','2ea043','for-the-badge'),DL),
- '[![Download Offline Air-Gapped](%s)](%s)'%(B('Offline · No Update',VER+' Air--Gapped','0d9488','for-the-badge'),DL_OFF),
  '[![Open in Browser](%s)](%s)'%(B('Open','in Browser','0a7ea4','for-the-badge'),url),
  '[![Releases](%s)](%s)'%(B('Releases',VER,'3b434b','for-the-badge'),RELS)])
 badges=' '.join([
