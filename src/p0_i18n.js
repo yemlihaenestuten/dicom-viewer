@@ -25,6 +25,9 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Doz (cGy)", "Dose (cGy)", "Dosis (cGy)", "선량 (cGy)", "線量 (cGy)", "Доза (cGy)"],
+ ["Yüzde (%)", "Percent (%)", "Prozent (%)", "퍼센트 (%)", "パーセント (%)", "Процент (%)"],
+
  ["Hepsini kapat", "Hide all", "Alle ausblenden", "모두 숨기기", "すべて非表示", "Скрыть все"],
 
  ["4D-CT", "4D-CT", "4D-CT", "4D-CT", "4D-CT", "4D-КТ"],

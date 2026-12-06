@@ -679,7 +679,7 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
   </div>
   <div class="grp" id="playGrp">
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
-    <label class="doseq" id="doseQLbl" hidden>Doz <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy / %)"> <select id="doseQUnit" aria-label="Doz birimi"><option value="cgy" selected>cGy</option><option value="pct">%</option></select> <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
+    <label class="doseq" id="doseQLbl" hidden><select id="doseQUnit" aria-label="Doz veya yüzde"><option value="cgy" selected>Doz (cGy)</option><option value="pct">Yüzde (%)</option></select> <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy / %)"> <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
     <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
