@@ -1545,6 +1545,7 @@ const TIPS=[
  ["#rtQaBtn","Hasta QA: PTW VeriSoft ölçümünü (.mcc) hesaplanan RTDOSE ile gamma analiziyle karşılaştırır. Ölçüm düzlemi otomatik eşleştirilir, kriterler ayarlanır, VeriSoft benzeri rapor üretir."],
  ["#dvhTopBtn","Ekrandaki doz ve aynı BT'nin yapı setiyle doz-hacim histogramını (DVH) açar. Yapay zekâ ile çizilmiş setler, onaylı set varsa başta gizlidir; RT sekmesinden açılabilir."],
  ["#rtSumBtn","Aynı BT'deki planları doğrudan, farklı BT'deki planları otomatik rijit füzyonla toplar (fiziksel ya da EQD2)."],
+["#sumTopBtn","Aynı BT'deki planları doğrudan, farklı BT'deki planları otomatik rijit füzyonla toplar (fiziksel ya da EQD2)."],
  ["#doseQ","Yazdığınız dozu (cGy) ve üstünü alan bölgeyi gösterir, o dozun izodoz çizgisini çizer. Boş bırakınca tüm doz görünür. Doz gösterilirken görüntü üzerinde rakam tuşlarına basmak bu kutuya yazar. Gy için sonuna Gy yazın (ör. 28,5 Gy)."],
  ["#nHide","İşaretlenirse bu sürümün yenilikleri bir daha gösterilmez"],
  ["#wHide","İşaretlenirse karşılama penceresi açılışta bir daha gösterilmez (Yardım düğmesinden her zaman açılabilir)"],

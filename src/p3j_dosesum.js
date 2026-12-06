@@ -265,6 +265,7 @@ function showReg(tgt,dose){
 }
 
 $('#rtSumBtn').onclick=()=>sumWin();
+if($('#sumTopBtn'))$('#sumTopBtn').onclick=()=>sumWin();
 
 /* --- yapı seti varsayılanları: aynı BT'de onaylı/klinik set varsa yapay zekâ setleri ve masa konturları başta gizli --- */
 function applyRsDefaults(){

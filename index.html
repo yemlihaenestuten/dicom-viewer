@@ -688,6 +688,7 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
     <button class="btn" id="pngBtn" type="button">PNG</button>
     <button class="btn" id="repBtn" type="button">Rapor</button>
     <button class="btn" id="dvhTopBtn" type="button">DVH</button>
+    <button class="btn" id="sumTopBtn" type="button">Doz toplama</button>
     <button class="btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">Diğer ▾</button>
   </div>
 </nav>
@@ -956,7 +957,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.11';
+const VER='V.11.6.12';
 const BUILD_DATE='06.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2500,6 +2501,7 @@ const TIPS=[
  ["#rtQaBtn","Hasta QA: PTW VeriSoft ölçümünü (.mcc) hesaplanan RTDOSE ile gamma analiziyle karşılaştırır. Ölçüm düzlemi otomatik eşleştirilir, kriterler ayarlanır, VeriSoft benzeri rapor üretir."],
  ["#dvhTopBtn","Ekrandaki doz ve aynı BT'nin yapı setiyle doz-hacim histogramını (DVH) açar. Yapay zekâ ile çizilmiş setler, onaylı set varsa başta gizlidir; RT sekmesinden açılabilir."],
  ["#rtSumBtn","Aynı BT'deki planları doğrudan, farklı BT'deki planları otomatik rijit füzyonla toplar (fiziksel ya da EQD2)."],
+["#sumTopBtn","Aynı BT'deki planları doğrudan, farklı BT'deki planları otomatik rijit füzyonla toplar (fiziksel ya da EQD2)."],
  ["#doseQ","Yazdığınız dozu (cGy) ve üstünü alan bölgeyi gösterir, o dozun izodoz çizgisini çizer. Boş bırakınca tüm doz görünür. Doz gösterilirken görüntü üzerinde rakam tuşlarına basmak bu kutuya yazar. Gy için sonuna Gy yazın (ör. 28,5 Gy)."],
  ["#nHide","İşaretlenirse bu sürümün yenilikleri bir daha gösterilmez"],
  ["#wHide","İşaretlenirse karşılama penceresi açılışta bir daha gösterilmez (Yardım düğmesinden her zaman açılabilir)"],
@@ -14375,6 +14377,7 @@ function showReg(tgt,dose){
 }
 
 $('#rtSumBtn').onclick=()=>sumWin();
+if($('#sumTopBtn'))$('#sumTopBtn').onclick=()=>sumWin();
 
 /* --- yapı seti varsayılanları: aynı BT'de onaylı/klinik set varsa yapay zekâ setleri ve masa konturları başta gizli --- */
 function applyRsDefaults(){
