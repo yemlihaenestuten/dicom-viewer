@@ -161,11 +161,15 @@ const W_ok=(v,dpr)=>v.cv.width/dpr>320;
 
 /* --- izodoz: kare yürüme (marching squares), görüntü pikseli biriminde Path2D --- */
 const ISO_LV=[[107,'#ff2bd6'],[100,'#ff3030'],[95,'#ff8c1a'],[90,'#ffe11a'],[80,'#7dff3a'],[70,'#1ad9ff'],[50,'#3a6bff'],[30,'#a07bff']];
-function isoPaths(vals,W,H,O){
-  /* %100: girilen referans doz, yoksa açık dozun kendi plan reçetesi (yoksa aynı FoR / ilk plan), o da yoksa en yüksek doz */
+function doseRefGy(){
+  const O=S.ov&&S.ov.vol;if(!O)return 0;
   const pl=S.rt&&S.rt.plans||[],os=S.ov&&S.ov.series;
   const rx=(os&&os.refPlan&&pl.find(x=>x.sop===os.refPlan&&x.rx>0))||(O.forUid&&pl.find(x=>x.forUid===O.forUid&&x.rx>0))||pl.find(x=>x.rx>0);
-  const ref=S.refDose>0?S.refDose:rx?rx.rx:O.hmax;if(!(ref>0))return null;
+  return S.refDose>0?S.refDose:rx?rx.rx:O.hmax||0;
+}
+function isoPaths(vals,W,H,O){
+  /* %100: girilen referans doz, yoksa açık dozun kendi plan reçetesi (yoksa aynı FoR / ilk plan), o da yoksa en yüksek doz */
+  const ref=doseRefGy();if(!(ref>0))return null;
   const out=[],dq=O.mod==='RTDOSE'&&S.doseQ>0?S.doseQ:0;
   /* yazılan doz varsa yalnız o düzey çizilir */
   for(const [pct,col] of (dq?[[dq/ref*100,'#ffe11a']]:ISO_LV)){
@@ -240,7 +244,7 @@ function drawStructs(v,ctx,vol,g,T,dpr){
 $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));renderRT();requestRender();};
 $('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};
 $('#doseMode').onchange=e=>{S.doseMode=e.target.value;requestRender();};
-$('#refDose').onchange=e=>{S.refDose=+e.target.value||0;requestRender();};
+$('#refDose').onchange=e=>{S.refDose=+e.target.value||0;if(typeof applyDoseQ==='function'&&$('#doseQ')&&$('#doseQ').value)applyDoseQ();else requestRender();};
 $('#rtDoseOv').onclick=()=>{
   const si=$('#rtDoseSel').value;if(si==='')return;const dose=S.series[+si];
   let base=S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)?S.cur:null;

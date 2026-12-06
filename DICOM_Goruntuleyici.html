@@ -371,7 +371,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .histcv{position:static;inset:auto;cursor:default;display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 #stList .sgh{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mute);font:inherit;font-size:12px;padding:6px 4px 2px;cursor:pointer}#stList .sgp{color:var(--text);font-weight:600;border-top:1px solid var(--line);margin-top:4px}#stList .sgs{padding-left:12px}
 .mipcv{position:static;inset:auto;width:auto;height:auto;display:block;max-width:100%;max-height:62vh;object-fit:contain;margin:0 auto;background:#fff;border-radius:6px;cursor:ew-resize;touch-action:none}
-.doseq{display:inline-flex;align-items:center;gap:6px;padding:0 4px;color:var(--text);font-size:13px}.doseq input{width:74px;padding:5px 7px;border-radius:8px;border:1px solid var(--accent);background:#0d1418;color:var(--text);font:inherit}.doseq .btn{padding:4px 8px}
+.doseq{display:inline-flex;align-items:center;gap:6px;padding:0 4px;color:var(--text);font-size:13px}.doseq input{width:74px;padding:5px 7px;border-radius:8px;border:1px solid var(--accent);background:#0d1418;color:var(--text);font:inherit}.doseq select{padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:#0d1418;color:var(--text);font:inherit}.doseq .btn{padding:4px 8px}
 #rulerList .hist{background:none;border:0;color:var(--mute);font-size:15px;cursor:pointer;padding:2px 6px}#rulerList .hist:hover{color:var(--accent)}
 .cdbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
 .cdlist{display:flex;flex-direction:column;gap:4px}
@@ -679,7 +679,7 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
   </div>
   <div class="grp" id="playGrp">
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
-    <label class="doseq" id="doseQLbl" hidden>Doz <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy)"> cGy <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
+    <label class="doseq" id="doseQLbl" hidden>Doz <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy / %)"> <select id="doseQUnit" aria-label="Doz birimi"><option value="cgy" selected>cGy</option><option value="pct">%</option></select> <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
     <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
@@ -956,7 +956,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.9';
+const VER='V.11.6.10';
 const BUILD_DATE='06.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -12013,11 +12013,15 @@ const W_ok=(v,dpr)=>v.cv.width/dpr>320;
 
 /* --- izodoz: kare yürüme (marching squares), görüntü pikseli biriminde Path2D --- */
 const ISO_LV=[[107,'#ff2bd6'],[100,'#ff3030'],[95,'#ff8c1a'],[90,'#ffe11a'],[80,'#7dff3a'],[70,'#1ad9ff'],[50,'#3a6bff'],[30,'#a07bff']];
-function isoPaths(vals,W,H,O){
-  /* %100: girilen referans doz, yoksa açık dozun kendi plan reçetesi (yoksa aynı FoR / ilk plan), o da yoksa en yüksek doz */
+function doseRefGy(){
+  const O=S.ov&&S.ov.vol;if(!O)return 0;
   const pl=S.rt&&S.rt.plans||[],os=S.ov&&S.ov.series;
   const rx=(os&&os.refPlan&&pl.find(x=>x.sop===os.refPlan&&x.rx>0))||(O.forUid&&pl.find(x=>x.forUid===O.forUid&&x.rx>0))||pl.find(x=>x.rx>0);
-  const ref=S.refDose>0?S.refDose:rx?rx.rx:O.hmax;if(!(ref>0))return null;
+  return S.refDose>0?S.refDose:rx?rx.rx:O.hmax||0;
+}
+function isoPaths(vals,W,H,O){
+  /* %100: girilen referans doz, yoksa açık dozun kendi plan reçetesi (yoksa aynı FoR / ilk plan), o da yoksa en yüksek doz */
+  const ref=doseRefGy();if(!(ref>0))return null;
   const out=[],dq=O.mod==='RTDOSE'&&S.doseQ>0?S.doseQ:0;
   /* yazılan doz varsa yalnız o düzey çizilir */
   for(const [pct,col] of (dq?[[dq/ref*100,'#ffe11a']]:ISO_LV)){
@@ -12092,7 +12096,7 @@ function drawStructs(v,ctx,vol,g,T,dpr){
 $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));renderRT();requestRender();};
 $('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};
 $('#doseMode').onchange=e=>{S.doseMode=e.target.value;requestRender();};
-$('#refDose').onchange=e=>{S.refDose=+e.target.value||0;requestRender();};
+$('#refDose').onchange=e=>{S.refDose=+e.target.value||0;if(typeof applyDoseQ==='function'&&$('#doseQ')&&$('#doseQ').value)applyDoseQ();else requestRender();};
 $('#rtDoseOv').onclick=()=>{
   const si=$('#rtDoseSel').value;if(si==='')return;const dose=S.series[+si];
   let base=S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)?S.cur:null;
@@ -14070,21 +14074,25 @@ function groupHead(cls,key,text,n){
 }
 
 
-/* --- 9) yazılan dozu gösterme: 'Doz … cGy' kutusu (boşsa tüm doz) --- */
+/* --- 9) yazılan dozu gösterme: 'Doz … cGy / %' kutusu (boşsa tüm doz) --- */
 S.doseQ=0;
 function parseDoseQ(t){
   t=String(t||'').trim().toLowerCase().replace(',','.');if(!t)return 0;
-  const gy=/gy/.test(t)&&!/cgy/.test(t),v=parseFloat(t);if(!(v>0))return 0;
-  return gy?v:v/100;
+  const v=parseFloat(t);if(!(v>0))return 0;
+  const gy=/gy/.test(t)&&!/cgy/.test(t);if(gy)return v;
+  const pct=/%/.test(t)||(!/cgy/.test(t)&&$('#doseQUnit')&&$('#doseQUnit').value==='pct');
+  if(pct){const ref=typeof doseRefGy==='function'?doseRefGy():(S.ov&&S.ov.vol?S.ov.vol.hmax:0);return ref>0?ref*v/100:0;}
+  return v/100;
 }
 function applyDoseQ(){
   const q=parseDoseQ($('#doseQ').value);S.doseQ=q;requestRender();
   if(!S.ov||S.ov.vol.mod!=='RTDOSE')return;
-  const mx=S.ov.vol.hmax;
-  if(q>0)setStatus(()=>`${TX('Gösterilen doz')}: ≥ ${fmt(q*100)} cGy (${fmt(q)} Gy)${mx>0&&q>mx?' · '+TX('Bu doz plandaki en yüksek dozdan büyük.')+' '+fmt(mx*100)+' cGy':''}`,mx>0&&q>mx);
+  const mx=S.ov.vol.hmax,ref=typeof doseRefGy==='function'?doseRefGy():mx;
+  if(q>0)setStatus(()=>`${TX('Gösterilen doz')}: ≥ ${fmt(q*100)} cGy (${fmt(q)} Gy${ref>0?' · '+fmt(q/ref*100)+'%':''})${mx>0&&q>mx?' · '+TX('Bu doz plandaki en yüksek dozdan büyük.')+' '+fmt(mx*100)+' cGy':''}`,mx>0&&q>mx);
   else setStatus(()=>TX('Tüm doz gösteriliyor.'));
 }
 $('#doseQ').addEventListener('input',applyDoseQ);
+if($('#doseQUnit'))$('#doseQUnit').addEventListener('change',applyDoseQ);
 $('#doseQ').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();$('#doseQ').value='';applyDoseQ();$('#doseQ').blur();}else if(e.key==='Enter'){e.preventDefault();$('#doseQ').blur();}});
 $('#doseQX').onclick=()=>{$('#doseQ').value='';applyDoseQ();};
 /* doz ekrandayken görüntü üzerinde rakam yazmak bu kutuya yazar (1-6 pencere kısayolları yerine) */
