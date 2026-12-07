@@ -25,6 +25,16 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Canlı Renk Çubuğu (HU/SUV/Gy), çoklu seri çapraz değer okuma ve Gaussian/Median filtreler", "Live Colorbar (HU/SUV/Gy), multi-series crosshair probe & Gaussian/Median filters", "Live-Farbskala (HU/SUV/Gy), Mehrfachserien-Sonde & Gauß-/Medianfilter", "실시간 컬러바(HU/SUV/Gy), 다중 시리즈 크로스헤어 프로브 및 가우시안/미디언 필터", "ライブカラーバー（HU/SUV/Gy）・複数シリーズ値表示・ガウシアン/メディアンフィルタ", "Шкала цветов (HU/SUV/Gy), перекрёстный зонд по сериям и фильтры Гаусса/медианы"],
+ ["1×1–6×6 ızgara, aynı fiziksel ölçek (mm=mm), lokalizer çizgisi ve 3B dönen MIP", "1×1–6×6 grid, same physical scale (mm=mm), localizer lines & rotating 3D MIP", "1×1–6×6-Raster, gleicher Maßstab (mm=mm), Lokalisierungslinien & rotierendes 3D-MIP", "1×1–6×6 그리드, 동일 물리 축척(mm=mm), 로컬라이저 선 및 회전 3D MIP", "1×1〜6×6グリッド・同一実寸表示(mm=mm)・スカウト線・回転3D MIP", "Сетка 1×1–6×6, единый масштаб (мм=мм), линии локалайзера и вращаемый 3D MIP"],
+ ["Otomatik kesit oynatma (Cine / Boşluk), 0–360° Varian/Elekta açı skalası ve cetvelle kalibrasyon", "Auto slice playback (Cine / Space), 0–360° Varian/Elekta angle scale & ruler calibration", "Auto-Wiedergabe (Cine / Leertaste), 0–360° Varian/Elekta-Winkelskala & Lineal-Kalibrierung", "자동 단면 재생 (Cine / Space), 0–360° Varian/Elekta 각도 눈금 및 자 교정", "自動スライス再生（Space）・0–360° Varian/Elekta角度目盛・定規校正", "Автопрокрутка срезов (Cine / Пробел), шкала углов 0–360° Varian/Elekta и калибровка"],
+ ["RTPLAN ışın/ark çizgileri, izomerkez gösterimi ve gantry/kolimatör açıları", "RTPLAN beam/arc lines, isocenter display and gantry/collimator angles", "RTPLAN-Feld-/Bogenlinien, Isozentrumsanzeige und Gantry-/Kollimatorwinkel", "RTPLAN 빔/아크 선, 아이소센터 표시 및 갠트리/콜리메이터 각도", "RTPLANビーム/アーク線、アイソセンタ表示、ガントリ/コリメータ角度", "Линии пучков/дуг RTPLAN, изоцентр и углы гентри/коллиматора"],
+ ["Doz Farkı (DOSEDIFF) analizi ve Plan A | B ortak doz ölçeği kilitleme", "Dose Difference (DOSEDIFF) analysis and Plan A | B shared dose scale lock", "Dosisdifferenz (DOSEDIFF) und gemeinsame Plan A | B Dosisskala", "선량 차이 (DOSEDIFF) 분석 및 Plan A | B 공통 선량 눈금 잠금", "線量差分（DOSEDIFF）解析と Plan A | B 共通線量スケール固定", "Анализ разности доз (DOSEDIFF) и общая шкала доз для Плана A | B"],
+ ["Dosyada kilo yoksa elle kilo girişi ile otomatik SUV kalibrasyonu", "Manual weight entry for automatic PET SUV calibration when missing from header", "Manuelle Gewichtseingabe für automatische PET-SUV-Kalibrierung", "헤더에 체중 누락 시 수동 입력으로 PET SUV 자동 보정", "体重情報欠損時の手動入力によるPET SUV自動較正", "Автоматический расчёт PET SUV с ручным вводом веса при отсутствии в тегах"],
+ ["Planar Dinamik NM (Renogram, Mide Boşalma) ve Dinamik PET / Patlak / Bozunma", "Planar Dynamic NM (Renogram, Gastric Emptying) & Dynamic PET / Patlak / Decay", "Planare dynamische NM (Renogramm, Magenentleerung) & Dynamisches PET / Patlak", "평면 동적 핵의학(레노그램, 위배출) 및 동적 PET / Patlak / 붕괴 보정", "プラナー動的NM（レノグラム・胃排出）および動的PET / Patlak / 減衰", "Планарная динамическая сцинтиграфия (ренография, желудок) и динамический ПЭТ / Патлак"],
+ ["Hızlı Anonim DICOM indir (ZIP) ve DICOM Etiketleri sekmesinde arama/kopyalama/gizleme", "Quick Anonymised DICOM ZIP export & full DICOM Tags search/copy/mask", "Schneller anonymer DICOM-ZIP-Export & DICOM-Tags suchen/kopieren/ausblenden", "빠른 익명 DICOM ZIP 내보내기 및 DICOM 태그 검색/복사/숨기기", "簡易匿名DICOM ZIP出力およびDICOMタグ検索・コピー・マスク", "Быстрый экспорт анонимного DICOM ZIP и поиск/копирование/скрытие тегов"],
+ ["Anahtar görüntüler (★) toplu PNG ZIP indirme ve tam ekran Zen okuma modu", "Key images (★) batch PNG ZIP export and distraction-free Zen mode", "Schlüsselbilder (★) als PNG-ZIP-Download und ablenkungsfreier Zen-Modus", "키 이미지(★) 일괄 PNG ZIP 저장 및 집중 Zen 모드", "キー画像（★）一括PNG ZIP出力と集中Zenモード", "Пакетное скачивание ключевых снимков (★) в PNG ZIP и режим Дзен"],
+
  ["Tam Anonim Veri (Araştırma)", "Export Anonymised (Research)", "Vollständig anonymisierte Daten (Forschung)", "완전 익명 데이터 (연구용)", "完全匿名データ（研究用）", "Полностью анонимные данные (для исследований)"],
  ["Header, Private tag, UID, piksel yazı maskesi ve kemik korumalı yüz maskeleme", "Headers, private tags, UIDs, burned-in pixel masking & bone-safe face defacing", "Header, Private-Tags, UIDs, Pixel-Maskierung & knochengeschütztes Defacing", "헤더, 프라이빗 태그, UID, 픽셀 마스킹 및 뼈 보호 안면 비식별화", "ヘッダ・プライベートタグ・UID削除、文字マスク、骨保護フェイスマスク", "Заголовки, private-теги, UID, маска текста и костно-безопасный deface"],
  ["1) Seriler (Scout / Doz Raporları otomatik çıkarılır)", "1) Series (Scout / Dose Reports auto-excluded)", "1) Serien (Scout / Dosisberichte automatisch ausgeschlossen)", "1) 시리즈 (Scout / 선량 보고서 자동 제외)", "1) シリーズ（スカウト・線量レポートは自動除外）", "1) Серии (Scout / Dose Report исключаются автоматически)"],
@@ -1565,22 +1575,29 @@ function welBody(b){
   const grid=`<div class="wel-grid">${[
     card('🖥️','Görüntüleme & Radyoloji',[
       'Aksiyal, koronal ve sagital eşzamanlı 3 kesit MPR ve kalın kesit MIP / MinIP',
+      '1×1–6×6 ızgara, aynı fiziksel ölçek (mm=mm), lokalizer çizgisi ve 3B dönen MIP',
       'CT, MR, PET, CBCT, US, mamografi ve NIfTI (.nii/.nii.gz) okuma',
       'Füzyon modları: Bindirme, Perde (Split), Dama Tahtası ve 3B Landmark hizalama',
+      'Canlı Renk Çubuğu (HU/SUV/Gy), çoklu seri çapraz değer okuma ve Gaussian/Median filtreler',
+      'Otomatik kesit oynatma (Cine / Boşluk), 0–360° Varian/Elekta açı skalası ve cetvelle kalibrasyon',
       'Cetvel, açı, elips/küre histogramı, omurga numaralama ve RECIST ölçümü',
       'Renk/kontrast profili, ekran düzenleri (Hanging), çıkarma görüntüsü ve GIF dışa aktarma'
     ]),
     card('🎯','Radyoterapi & TPS',[
       'RTSTRUCT konturlama, otomatik interpolasyon, canlı eşikleme / BODY, 3B marj, Boolean & DSC',
+      'RTPLAN ışın/ark çizgileri, izomerkez gösterimi ve gantry/kolimatör açıları',
       'RTDOSE izodoz çizgileri (cGy / % seçimi) ve etkileşimli DVH eğrisi + CSV kopyalama',
+      'Doz Farkı (DOSEDIFF) analizi ve Plan A | B ortak doz ölçeği kilitleme',
       'BEV & MLC yaprak oynatıcı ve senkron Plan A | B yan yana doz kıyaslama',
       'Çoklu plan Doz Toplama ve 4D-CT solunum fazları + canlı RTDOSE bindirme',
       'TPS İçin Hazırla (Varian Eclipse & Elekta Monaco) harmonizasyon ve RTSTRUCT dışa aktarma'
     ]),
     card('☢️','Nükleer Tıp & Teranostik',[
       'PET SUVbw, SUL (SUVlbm), Deauville 1–5 skoru ve PERCIST 1.0 + Toplam MTV',
+      'Dosyada kilo yoksa elle kilo girişi ile otomatik SUV kalibrasyonu',
       'Teranostik MIRD ve 3B Voksel DVK dozimetrisi (Lu-177 / I-131 → RTDOSE)',
       'SIRT Y-90 LDM ve Tiroid I-131 (Marinelli–Quimby & %RAIU) dozimetrisi',
+      'Planar Dinamik NM (Renogram, Mide Boşalma) ve Dinamik PET / Patlak / Bozunma',
       'Dinamik PET / Patlak, Planar Dinamik NM (Renogram) ve DaTscan / Beyin SUVr',
       'Akciğer V/Q 6-Bölge perfüzyon ve Kardiyak 17-Segment AHA Polar Harita'
     ]),
@@ -1596,10 +1613,12 @@ function welBody(b){
       'Scout, lokalizer, doz raporu ve Secondary Capture serilerini otomatik dışlama',
       'Canlı önizlemede gömülü yazılar (burned-in text) için ROI kutusu veya kenar bandı maskeleme',
       'Kemik korumalı Baş BT Yüz Maskeleme (Deface): Beyin ve kafatasına dokunmadan yüz gizleme',
+      'Hızlı Anonim DICOM indir (ZIP) ve DICOM Etiketleri sekmesinde arama/kopyalama/gizleme',
       'Adları gizle düğmesi ile sunumlarda hasta kimliğini ekrandan, PNG ve rapordan kaldırma'
     ]),
     card('🧰','Araçlar, Rapor & Oturum',[
       'Tek tıkla PNG kaydetme, anahtar görüntüler ve yazdırılabilir PDF klinik rapor',
+      'Anahtar görüntüler (★) toplu PNG ZIP indirme ve tam ekran Zen okuma modu',
       'Klinik hesaplayıcılar (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)',
       'Önceki tetkikle senkron karşılaştırma ve işaret listesi (tıklayınca kesite gider)',
       'Tüm ölçüm, not ve kullanıcı konturlarını JSON oturumu olarak kaydetme/açma',
