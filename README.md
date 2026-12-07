@@ -10,7 +10,7 @@
 
 <sub>BT · CBCT · MR · PET/BT · 4D-CT · NIfTI-1 · Enhanced Multi-Frame · 22 LUT & Canlı Profil · Plan A|B · BEV/MLC · RTSTRUCT & TPS Harmonizer (Eclipse/Monaco) · PERCIST/Patlak/SIRT · Portal/Tomo/Film QA · NEMA/NPS/SSDE</sub>
 
-[![Download](https://img.shields.io/badge/Download-V.9%20HTML-2ea043?style=for-the-badge)](V.11.6.34/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](V.11.6.34) [![Releases](https://img.shields.io/badge/Releases-V.9-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
+[![Download](https://img.shields.io/badge/Download-V.11.6.34%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.11.6.34-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
 
 ![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-GNU%20GPLv3-blue?style=flat-square)](LICENSE)
 
@@ -34,7 +34,7 @@
 
 Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyoterapi (RT) DICOM dosyalarını tarayıcıda açan, kurulum gerektirmeyen, tek dosyalık ve ücretsiz bir görüntüleyicidir. Dosyalar hiçbir sunucuya yüklenmez, yalnızca cihazınızda işlenir. Tanı amaçlı değildir.
 
-**[⬇️ İndir (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ İndir (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Desteklenen platformlar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge ve Firefox.
 
@@ -110,7 +110,7 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 ### Nasıl açılır
 
-1. Web adresinden doğrudan açılabilir: V.11.6.34
+1. Web adresinden doğrudan açılabilir: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Ya da yukarıdaki **İndir** bağlantısıyla HTML dosyası indirilip tarayıcıda açılabilir. iPhone ve iPad'de dosya Safari ile açılmalıdır.
 
 ### Gizlilik
@@ -143,7 +143,7 @@ Dosyalar yalnızca tarayıcıda işlenir, hiçbir sunucuya gönderilmez. Hesap, 
 
 A free, single-file viewer that opens computed tomography (CT), magnetic resonance (MR), X-ray, PET and radiotherapy (RT) DICOM files in the browser without installation. Files are never uploaded to a server and are processed only on your device. Not intended for diagnostic use.
 
-**[⬇️ Download (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Download (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Supported platforms:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge and Firefox.
 
@@ -219,7 +219,7 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 
 ### Getting started
 
-1. Open it directly from the web address: V.11.6.34
+1. Open it directly from the web address: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Alternatively, download the HTML file with the **Download** link above and open it in a browser. On iPhone and iPad, open the file with Safari.
 
 ### Privacy
@@ -258,7 +258,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 一款免费的单文件查看器，无需安装即可在浏览器中打开 CT、MR、X 射线、PET 和放射治疗（RT）DICOM 文件。文件不会上传到任何服务器，仅在您的设备上处理。不用于诊断。
 
-**[⬇️ 下载 (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ 下载 (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **支持的平台：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge 和 Firefox。
 
@@ -325,7 +325,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### 使用方法
 
-1. 可直接通过网址打开：V.11.6.34
+1. 可直接通过网址打开：https://yemlihaenestuten.github.io/dicom-viewer/
 2. 也可以通过上方的**下载**链接下载 HTML 文件并在浏览器中打开。在 iPhone 和 iPad 上请使用 Safari 打开该文件。
 
 ### 隐私
@@ -358,7 +358,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 एक निःशुल्क, एकल-फ़ाइल व्यूअर जो बिना इंस्टॉलेशन के ब्राउज़र में CT, MR, एक्स-रे, PET और रेडियोथेरेपी (RT) DICOM फ़ाइलें खोलता है। फ़ाइलें किसी सर्वर पर अपलोड नहीं होतीं और केवल आपके डिवाइस पर संसाधित होती हैं। यह निदान के लिए नहीं है।
 
-**[⬇️ डाउनलोड (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ डाउनलोड (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **समर्थित प्लेटफ़ॉर्म:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge और Firefox।
 
@@ -425,7 +425,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 ### शुरुआत कैसे करें
 
-1. वेब पते से सीधे खोलें: V.11.6.34
+1. वेब पते से सीधे खोलें: https://yemlihaenestuten.github.io/dicom-viewer/
 2. या ऊपर दिए **डाउनलोड** लिंक से HTML फ़ाइल डाउनलोड करके ब्राउज़र में खोलें। iPhone और iPad पर फ़ाइल को Safari से खोलें।
 
 ### गोपनीयता
@@ -458,7 +458,7 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 Visor gratuito de un solo archivo que abre en el navegador, sin instalación, archivos DICOM de tomografía computarizada (TC), resonancia magnética (RM), rayos X, PET y radioterapia (RT). Los archivos no se suben a ningún servidor y se procesan únicamente en su dispositivo. No está destinado a uso diagnóstico.
 
-**[⬇️ Descargar (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Descargar (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatibles:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge y Firefox.
 
@@ -525,7 +525,7 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 ### Cómo empezar
 
-1. Puede abrirse directamente desde la dirección web: V.11.6.34
+1. Puede abrirse directamente desde la dirección web: https://yemlihaenestuten.github.io/dicom-viewer/
 2. También puede descargar el archivo HTML con el enlace **Descargar** de arriba y abrirlo en un navegador. En iPhone y iPad, abra el archivo con Safari.
 
 ### Privacidad
@@ -560,7 +560,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 عارض مجاني في ملف واحد يفتح ملفات DICOM للتصوير المقطعي المحوسب (CT) والرنين المغناطيسي (MR) والأشعة السينية وPET والعلاج الإشعاعي (RT) في المتصفح دون تثبيت. لا تُرفع الملفات إلى أي خادم، بل تُعالَج على جهازك فقط. غير مخصص للاستخدام التشخيصي.
 
-**[⬇️ تنزيل (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ تنزيل (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **المنصات المدعومة:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome وSafari وEdge وFirefox.
 
@@ -631,7 +631,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 ### طريقة البدء
 
-1. يمكن فتحه مباشرة من عنوان الويب: V.11.6.34
+1. يمكن فتحه مباشرة من عنوان الويب: https://yemlihaenestuten.github.io/dicom-viewer/
 2. أو نزّل ملف HTML من رابط **تنزيل** أعلاه وافتحه في المتصفح. على iPhone وiPad افتح الملف باستخدام Safari.
 
 ### الخصوصية
@@ -666,7 +666,7 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans installation, les fichiers DICOM de tomodensitométrie (TDM), d'IRM, de radiographie, de TEP et de radiothérapie (RT). Les fichiers ne sont envoyés à aucun serveur et sont traités uniquement sur votre appareil. Non destinée à un usage diagnostique.
 
-**[⬇️ Télécharger (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Télécharger (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plateformes prises en charge :** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge et Firefox.
 
@@ -733,7 +733,7 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 ### Prise en main
 
-1. Ouverture directe depuis l'adresse web : V.11.6.34
+1. Ouverture directe depuis l'adresse web : https://yemlihaenestuten.github.io/dicom-viewer/
 2. Vous pouvez aussi télécharger le fichier HTML avec le lien **Télécharger** ci-dessus et l'ouvrir dans un navigateur. Sur iPhone et iPad, ouvrez le fichier avec Safari.
 
 ### Confidentialité
@@ -766,7 +766,7 @@ Contact et commentaires : yemlihaenestutenwork@gmail.com
 
 Visualizador gratuito em um único arquivo que abre no navegador, sem instalação, arquivos DICOM de tomografia computadorizada (TC), ressonância magnética (RM), raios X, PET e radioterapia (RT). Os arquivos não são enviados a nenhum servidor e são processados apenas no seu dispositivo. Não se destina a uso diagnóstico.
 
-**[⬇️ Baixar (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Baixar (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Plataformas compatíveis:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -833,7 +833,7 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 ### Como começar
 
-1. Abra diretamente pelo endereço web: V.11.6.34
+1. Abra diretamente pelo endereço web: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Ou baixe o arquivo HTML pelo link **Baixar** acima e abra-o em um navegador. No iPhone e no iPad, abra o arquivo com o Safari.
 
 ### Privacidade
@@ -866,7 +866,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Бесплатный просмотрщик в одном файле, который открывает в браузере без установки DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и лучевой терапии (RT). Файлы не загружаются на сервер и обрабатываются только на вашем устройстве. Не предназначен для диагностики.
 
-**[⬇️ Скачать (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Скачать (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Поддерживаемые платформы:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge и Firefox.
 
@@ -933,7 +933,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 ### Начало работы
 
-1. Откройте программу по веб-адресу: V.11.6.34
+1. Откройте программу по веб-адресу: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Либо скачайте HTML-файл по ссылке **Скачать** выше и откройте его в браузере. На iPhone и iPad открывайте файл в Safari.
 
 ### Конфиденциальность
@@ -966,7 +966,7 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Computertomographie (CT), Magnetresonanztomographie (MR), Röntgen, PET und Strahlentherapie (RT) ohne Installation im Browser öffnet. Die Dateien werden auf keinen Server hochgeladen und ausschließlich auf Ihrem Gerät verarbeitet. Nicht für diagnostische Zwecke bestimmt.
 
-**[⬇️ Herunterladen (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Herunterladen (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Unterstützte Plattformen:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge und Firefox.
 
@@ -1033,7 +1033,7 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 ### Erste Schritte
 
-1. Direkt über die Webadresse öffnen: V.11.6.34
+1. Direkt über die Webadresse öffnen: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Alternativ die HTML-Datei über den Link **Herunterladen** oben laden und im Browser öffnen. Auf iPhone und iPad die Datei mit Safari öffnen.
 
 ### Datenschutz
@@ -1066,7 +1066,7 @@ Kontakt und Rückmeldungen: yemlihaenestutenwork@gmail.com
 
 CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、インストール不要でブラウザで開ける無料の単一ファイル型ビューアです。ファイルはサーバーにアップロードされず、お使いの端末内でのみ処理されます。診断目的には使用できません。
 
-**[⬇️ ダウンロード (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ ダウンロード (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **対応環境：** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome、Safari、Edge、Firefox。
 
@@ -1133,7 +1133,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### 使い始め方
 
-1. Web アドレスから直接開けます：V.11.6.34
+1. Web アドレスから直接開けます：https://yemlihaenestuten.github.io/dicom-viewer/
 2. または上の**ダウンロード**リンクから HTML ファイルを保存し、ブラウザで開いてください。iPhone と iPad では Safari で開いてください。
 
 ### プライバシー
@@ -1168,7 +1168,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 نمایشگری رایگان و تک‌فایلی که فایل‌های DICOM سی‌تی اسکن (CT)، تصویربرداری تشدید مغناطیسی (MR)، رادیوگرافی، PET و پرتودرمانی (RT) را بدون نصب در مرورگر باز می‌کند. فایل‌ها به هیچ سروری بارگذاری نمی‌شوند و فقط روی دستگاه شما پردازش می‌شوند. برای استفاده تشخیصی در نظر گرفته نشده است.
 
-**[⬇️ دانلود (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ دانلود (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **سکوهای پشتیبانی‌شده:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome، Safari، Edge و Firefox.
 
@@ -1239,7 +1239,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 ### شروع کار
 
-1. مستقیم از نشانی وب باز کنید: V.11.6.34
+1. مستقیم از نشانی وب باز کنید: https://yemlihaenestuten.github.io/dicom-viewer/
 2. یا فایل HTML را با پیوند **دانلود** بالا دریافت کنید و در مرورگر باز کنید. در iPhone و iPad فایل را با Safari باز کنید.
 
 ### حریم خصوصی
@@ -1274,7 +1274,7 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라우저에서 여는 무료 단일 파일 뷰어입니다. 파일은 서버에 업로드되지 않으며 사용자의 기기에서만 처리됩니다. 진단 목적으로 사용할 수 없습니다.
 
-**[⬇️ 다운로드 (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ 다운로드 (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **지원 플랫폼:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge, Firefox.
 
@@ -1341,7 +1341,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 ### 시작하기
 
-1. 웹 주소에서 바로 열 수 있습니다: V.11.6.34
+1. 웹 주소에서 바로 열 수 있습니다: https://yemlihaenestuten.github.io/dicom-viewer/
 2. 또는 위의 **다운로드** 링크로 HTML 파일을 받아 브라우저에서 여십시오. iPhone과 iPad에서는 Safari로 여십시오.
 
 ### 개인정보
@@ -1374,7 +1374,7 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 Visualizzatore gratuito in un unico file che apre nel browser, senza installazione, file DICOM di tomografia computerizzata (TC), risonanza magnetica (RM), radiografia, PET e radioterapia (RT). I file non vengono caricati su alcun server e sono elaborati esclusivamente sul dispositivo. Non è destinato all'uso diagnostico.
 
-**[⬇️ Scarica (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Scarica (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Piattaforme supportate:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge e Firefox.
 
@@ -1441,7 +1441,7 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 ### Come iniziare
 
-1. Apertura diretta dall'indirizzo web: V.11.6.34
+1. Apertura diretta dall'indirizzo web: https://yemlihaenestuten.github.io/dicom-viewer/
 2. In alternativa, scaricare il file HTML con il collegamento **Scarica** qui sopra e aprirlo in un browser. Su iPhone e iPad aprire il file con Safari.
 
 ### Privacy
@@ -1474,7 +1474,7 @@ Contatti e segnalazioni: yemlihaenestutenwork@gmail.com
 
 Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przeglądarce internetowej pliki DICOM z tomografii komputerowej (TK), rezonansu magnetycznego (MR), radiografii, PET i radioterapii (RT). Pliki nie są przesyłane na żaden serwer i są przetwarzane wyłącznie na Państwa urządzeniu. Nie jest przeznaczona do celów diagnostycznych.
 
-**[⬇️ Pobierz (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Pobierz (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Obsługiwane platformy:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge i Firefox.
 
@@ -1541,7 +1541,7 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 ### Pierwsze kroki
 
-1. Można ją otworzyć bezpośrednio pod adresem: V.11.6.34
+1. Można ją otworzyć bezpośrednio pod adresem: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Można też pobrać plik HTML za pomocą łącza **Pobierz** powyżej i otworzyć go w przeglądarce. Na iPhonie i iPadzie plik należy otworzyć w Safari.
 
 ### Prywatność
@@ -1574,7 +1574,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Безкоштовний переглядач в одному файлі, що відкриває в браузері без встановлення DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і променевої терапії (RT). Файли не завантажуються на жоден сервер і обробляються лише на вашому пристрої. Не призначений для діагностики.
 
-**[⬇️ Завантажити (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Завантажити (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Підтримувані платформи:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge і Firefox.
 
@@ -1641,7 +1641,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 ### Початок роботи
 
-1. Відкрийте програму за вебадресою: V.11.6.34
+1. Відкрийте програму за вебадресою: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Або завантажте HTML-файл за посиланням **Завантажити** вище й відкрийте його в браузері. На iPhone та iPad відкривайте файл у Safari.
 
 ### Конфіденційність
@@ -1674,7 +1674,7 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterapiya (RT) DICOM fayllarını quraşdırma olmadan brauzerdə açan pulsuz, tək fayllı baxıcıdır. Fayllar heç bir serverə yüklənmir, yalnız cihazınızda emal olunur. Diaqnostik məqsəd üçün nəzərdə tutulmayıb.
 
-**[⬇️ Endir (V.9 HTML)](V.11.6.34/indir.html)**  ·  **[🌐 Web](V.11.6.34)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
+**[⬇️ Endir (V.11.6.34 HTML)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html)**  ·  **[🌐 Web](https://yemlihaenestuten.github.io/dicom-viewer/)**  ·  **[📦 Releases](https://github.com/yemlihaenestuten/dicom-viewer/releases)**
 
 **Dəstəklənən platformalar:** Windows · macOS · Linux · ChromeOS · HarmonyOS · Android · iOS<br>Chrome, Safari, Edge və Firefox.
 
@@ -1741,7 +1741,7 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 ### Necə başlamalı
 
-1. Veb ünvandan birbaşa açmaq olar: V.11.6.34
+1. Veb ünvandan birbaşa açmaq olar: https://yemlihaenestuten.github.io/dicom-viewer/
 2. Və ya yuxarıdakı **Endir** keçidi ilə HTML faylını endirib brauzerdə açın. iPhone və iPad-də faylı Safari ilə açın.
 
 ### Məxfilik
