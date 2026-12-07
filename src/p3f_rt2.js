@@ -208,7 +208,7 @@ function beamDir(pos,deg){
   switch(pos){case 'FFS':return [-s,-c,0];case 'HFP':return [-s,c,0];case 'FFP':return [s,c,0];case 'HFDL':return [-c,-s,0];case 'HFDR':return [c,s,0];case 'FFDL':return [-c,s,0];case 'FFDR':return [c,-s,0];default:return [s,-c,0];}
 }
 function drawPlan(v,ctx,vol,g,T,dpr){
-  if(v.id!=='ax'||!S.showBeams||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
+  if(v.id!=='ax'||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
   const G=vol.geom,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   ctx.save();ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   /* ekranda bir planın dozu gösteriliyorsa yalnız o planın alanları çizilir */
@@ -220,6 +220,7 @@ function drawPlan(v,ctx,vol,g,T,dpr){
     p.beams.forEach((b,bi)=>{
       if(!b.iso||b.gantry==null)return;
       drawn++;
+      if(!S.showBeams)return;
       const d=[b.iso[0]-G.O[0],b.iso[1]-G.O[1],b.iso[2]-G.O[2]],i=dot(d,G.r)/vol.sx,j=dot(d,G.c)/vol.sy,k=dot(d,G.n)/vol.sz;
       const [X,Y]=T.P(i+.5,j+.5),near=Math.abs(k-S.c[2])<=.5;
       isos.set(b.iso.join(','),{X,Y,near});
@@ -253,12 +254,12 @@ function drawPlan(v,ctx,vol,g,T,dpr){
       ctx.beginPath();ctx.arc(o.X,o.Y,r,0,6.2832);ctx.moveTo(o.X-r*1.6,o.Y);ctx.lineTo(o.X+r*1.6,o.Y);ctx.moveTo(o.X,o.Y-r*1.6);ctx.lineTo(o.X,o.Y+r*1.6);ctx.stroke();});
   });
   if(drawn>0){
-    const ht='✕ '+TX('Hepsini kapat'),hx=8*dpr,hy=44*dpr,hw=ctx.measureText(ht).width+10*dpr,hh=16*dpr;
+    const ht=S.showBeams?('✕ '+TX('Hepsini kapat')):('↻ '+TX('Hepsini aç')),hx=8*dpr,hy=44*dpr,hw=ctx.measureText(ht).width+10*dpr,hh=16*dpr;
     ctx.globalAlpha=1;ctx.textAlign='left';
     ctx.fillStyle='rgba(20,26,34,.85)';ctx.fillRect(hx-3*dpr,hy-12*dpr,hw,hh);
-    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=1*dpr;ctx.strokeRect(hx-3*dpr,hy-12*dpr,hw,hh);
+    ctx.strokeStyle=S.showBeams?'rgba(255,255,255,.28)':'rgba(76,194,176,.65)';ctx.lineWidth=1*dpr;ctx.strokeRect(hx-3*dpr,hy-12*dpr,hw,hh);
     ctx.fillStyle='#e5edf5';ctx.fillText(ht,hx+2*dpr,hy);
-    v.hits.push({x0:hx-3*dpr,y0:hy-12*dpr,x1:hx-3*dpr+hw,y1:hy-12*dpr+hh,del:()=>{S.showBeams=false;const c=$('#beamChk');if(c)c.checked=false;}});
+    v.hits.push({x0:hx-3*dpr,y0:hy-12*dpr,x1:hx-3*dpr+hw,y1:hy-12*dpr+hh,del:()=>{S.showBeams=!S.showBeams;const c=$('#beamChk');if(c)c.checked=S.showBeams;}});
   }
   ctx.restore();
 }

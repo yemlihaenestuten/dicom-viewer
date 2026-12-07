@@ -25,6 +25,8 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Hepsini aç", "Show all", "Alle einblenden", "모두 켜기", "すべて表示", "Показать все"],
+
  ["Özellik ara...", "Search features...", "Funktionen suchen...", "기능 검색...", "機能を検索...", "Поиск функций..."],
  ["Tümü", "All", "Alle", "전체", "すべて", "Все"],
  ["Klasör aç", "Open folder", "Ordner öffnen", "폴더 열기", "フォルダを開く", "Открыть папку"],
