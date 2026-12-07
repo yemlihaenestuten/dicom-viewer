@@ -754,10 +754,10 @@ async function loadFiles(list,opts){
       handleParsed(m,liteApplied);
     }catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
   };
-  let cdPreviewShown=false,lastPreviewN=0,lastPreviewT=0;
+  const CD_STEPS=[4,60,140,240,360,520,720,1000];
+  let cdPreviewShown=false,cdStepIdx=0;
   const flushCDPreview=async()=>{
     if(!all.length)return;
-    lastPreviewN=all.length;lastPreviewT=Date.now();
     const groups=new Map();
     for(const e of all){const k=`${e.m.suid}|${e.m.info.rows}x${e.m.info.cols}|${e.m.info.color?'c':'g'}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}
     const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m;return {key,_cdPart:true,name:`${m.mod||'?'} · ${m.desc||'Seri'} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}`,desc:m.desc||'',snum:m.snum||0,sub:0,n:es.length,entries:es.slice(),vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||'',srcTS:m.ts||''};});
@@ -788,7 +788,8 @@ async function loadFiles(list,opts){
         await one(i);done++;
         if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}
       }
-      if(files.length>12&&((!cdPreviewShown&&all.length>=4)||(cdPreviewShown&&all.length-lastPreviewN>=24&&(Date.now()-lastPreviewT)>=2500))){await flushCDPreview();}
+      const nextStep=cdStepIdx<CD_STEPS.length?CD_STEPS[cdStepIdx]:(1000+(cdStepIdx-CD_STEPS.length+1)*300);
+      if(files.length>12&&all.length>=nextStep){cdStepIdx++;await flushCDPreview();}
     }
     if(inFlight.size)await Promise.all(inFlight);
     setStatus(`${done} / ${files.length} dosya okundu`);
