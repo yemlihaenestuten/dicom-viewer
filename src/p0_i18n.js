@@ -1704,10 +1704,12 @@ function fillFooter(){
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
-  const dst=UPD_TOP.matches?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
-  [ub,uo,gt,ts,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
+  const list=top?[ub,uo,gt,o]:[ub,uo,gt,ts,o];
+  list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
   let prev=null;
-  [ub,uo,gt,ts,o].forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
+  list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
+  if(top&&ts){const hb=dst.querySelector('#helpBtn');if(hb)hb.before(ts);else dst.appendChild(ts);}
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 
