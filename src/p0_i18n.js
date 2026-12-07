@@ -25,6 +25,13 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Özellik ara...", "Search features...", "Funktionen suchen...", "기능 검색...", "機能を検索...", "Поиск функций..."],
+ ["Tümü", "All", "Alle", "전체", "すべて", "Все"],
+ ["Klasör aç", "Open folder", "Ordner öffnen", "폴더 열기", "フォルダを開く", "Открыть папку"],
+ ["ZIP / Dosya ekle", "Add ZIP / Files", "ZIP / Dateien hinzufügen", "ZIP / 파일 추가", "ZIP・ファイル追加", "Добавить ZIP / файлы"],
+ ["100% Çevrimdışı · 0 Sunucu · 0 AI", "100% Offline · 0 Server · 0 AI", "100% Offline · 0 Server · 0 KI", "100% 오프라인 · 서버 없음 · AI 없음", "100%オフライン・サーバー不要・AIなし", "100% офлайн · без серверов · без ИИ"],
+ ["Tek Dosya PWA · 17 Dil · GNU GPLv3", "Single-File PWA · 17 Languages · GNU GPLv3", "Einzeldatei-PWA · 17 Sprachen · GNU GPLv3", "단일 파일 PWA · 17개 언어 · GNU GPLv3", "単一ファイルPWA · 17言語 · GNU GPLv3", "Однофайловый PWA · 17 языков · GNU GPLv3"],
+
  ["Canlı Renk Çubuğu (HU/SUV/Gy), çoklu seri çapraz değer okuma ve Gaussian/Median filtreler", "Live Colorbar (HU/SUV/Gy), multi-series crosshair probe & Gaussian/Median filters", "Live-Farbskala (HU/SUV/Gy), Mehrfachserien-Sonde & Gauß-/Medianfilter", "실시간 컬러바(HU/SUV/Gy), 다중 시리즈 크로스헤어 프로브 및 가우시안/미디언 필터", "ライブカラーバー（HU/SUV/Gy）・複数シリーズ値表示・ガウシアン/メディアンフィルタ", "Шкала цветов (HU/SUV/Gy), перекрёстный зонд по сериям и фильтры Гаусса/медианы"],
  ["1×1–6×6 ızgara, aynı fiziksel ölçek (mm=mm), lokalizer çizgisi ve 3B dönen MIP", "1×1–6×6 grid, same physical scale (mm=mm), localizer lines & rotating 3D MIP", "1×1–6×6-Raster, gleicher Maßstab (mm=mm), Lokalisierungslinien & rotierendes 3D-MIP", "1×1–6×6 그리드, 동일 물리 축척(mm=mm), 로컬라이저 선 및 회전 3D MIP", "1×1〜6×6グリッド・同一実寸表示(mm=mm)・スカウト線・回転3D MIP", "Сетка 1×1–6×6, единый масштаб (мм=мм), линии локалайзера и вращаемый 3D MIP"],
  ["Otomatik kesit oynatma (Cine / Boşluk), 0–360° Varian/Elekta açı skalası ve cetvelle kalibrasyon", "Auto slice playback (Cine / Space), 0–360° Varian/Elekta angle scale & ruler calibration", "Auto-Wiedergabe (Cine / Leertaste), 0–360° Varian/Elekta-Winkelskala & Lineal-Kalibrierung", "자동 단면 재생 (Cine / Space), 0–360° Varian/Elekta 각도 눈금 및 자 교정", "自動スライス再生（Space）・0–360° Varian/Elekta角度目盛・定規校正", "Автопрокрутка срезов (Cine / Пробел), шкала углов 0–360° Varian/Elekta и калибровка"],
@@ -1561,19 +1568,10 @@ function fillNews(){
   const wht=document.getElementById('wHideTx');if(wht)wht.textContent=n.hide;
   document.getElementById('nClose').textContent=n.btn;
 }
-/* Ana sayfa (#welcome): 17 dilde kategorik özellik kartları + hızlı başlangıç */
+/* Ana sayfa (#welcome): hero banner, hızlı aksiyonlar, canlı arama/filtre, 17 dilde 6 kategorik kart */
 function welBody(b){
-  const li=k=>'<li>'+esc(TX(k))+'</li>';
-  const card=(ico,title,keys)=>`<div class="wel-card"><h4>${ico} ${esc(TX(title))}</h4><ul>${keys.map(li).join('')}</ul></div>`;
-  const pill=(t,d)=>`<div class="wel-pill"><b>${esc(TX(t))}</b>${esc(TX(d))}</div>`;
-  const hero=`<div class="wel-hero">${[
-    pill('1. Dosya / ZIP / Klasör Yükle','ZIP ekle veya Klasör ekle ile CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE ve NIfTI (.nii/.nii.gz) dosyalarını anında açın.'),
-    pill('2. Kesit, Izgara & 3B MPR','1×1–6×6 ızgara, senkron kaydırma, lokalizer çizgisi, kalın kesit (Ort./MIP/MinIP) ve 3B dönen MIP kullanın.'),
-    pill('3. Tamamen Offline & Güvenli','Kurulum, sunucu veya AI yoktur. Tüm veriler yalnızca kendi cihazınızın tarayıcısında işlenir.'),
-    pill('4. Platform & 17 Dil Desteği','Windows, Mac, iOS ve Android üzerinde Chrome, Safari, Edge, Firefox ile 17 dilde çalışır.')
-  ].join('')}</div>`;
-  const grid=`<div class="wel-grid">${[
-    card('🖥️','Görüntüleme & Radyoloji',[
+  const cats=[
+    ['rad','🖥️','Görüntüleme & Radyoloji',[
       'Aksiyal, koronal ve sagital eşzamanlı 3 kesit MPR ve kalın kesit MIP / MinIP',
       '1×1–6×6 ızgara, aynı fiziksel ölçek (mm=mm), lokalizer çizgisi ve 3B dönen MIP',
       'CT, MR, PET, CBCT, US, mamografi ve NIfTI (.nii/.nii.gz) okuma',
@@ -1582,8 +1580,8 @@ function welBody(b){
       'Otomatik kesit oynatma (Cine / Boşluk), 0–360° Varian/Elekta açı skalası ve cetvelle kalibrasyon',
       'Cetvel, açı, elips/küre histogramı, omurga numaralama ve RECIST ölçümü',
       'Renk/kontrast profili, ekran düzenleri (Hanging), çıkarma görüntüsü ve GIF dışa aktarma'
-    ]),
-    card('🎯','Radyoterapi & TPS',[
+    ]],
+    ['rt','🎯','Radyoterapi & TPS',[
       'RTSTRUCT konturlama, otomatik interpolasyon, canlı eşikleme / BODY, 3B marj, Boolean & DSC',
       'RTPLAN ışın/ark çizgileri, izomerkez gösterimi ve gantry/kolimatör açıları',
       'RTDOSE izodoz çizgileri (cGy / % seçimi) ve etkileşimli DVH eğrisi + CSV kopyalama',
@@ -1591,8 +1589,8 @@ function welBody(b){
       'BEV & MLC yaprak oynatıcı ve senkron Plan A | B yan yana doz kıyaslama',
       'Çoklu plan Doz Toplama ve 4D-CT solunum fazları + canlı RTDOSE bindirme',
       'TPS İçin Hazırla (Varian Eclipse & Elekta Monaco) harmonizasyon ve RTSTRUCT dışa aktarma'
-    ]),
-    card('☢️','Nükleer Tıp & Teranostik',[
+    ]],
+    ['nm','☢️','Nükleer Tıp & Teranostik',[
       'PET SUVbw, SUL (SUVlbm), Deauville 1–5 skoru ve PERCIST 1.0 + Toplam MTV',
       'Dosyada kilo yoksa elle kilo girişi ile otomatik SUV kalibrasyonu',
       'Teranostik MIRD ve 3B Voksel DVK dozimetrisi (Lu-177 / I-131 → RTDOSE)',
@@ -1600,37 +1598,83 @@ function welBody(b){
       'Planar Dinamik NM (Renogram, Mide Boşalma) ve Dinamik PET / Patlak / Bozunma',
       'Dinamik PET / Patlak, Planar Dinamik NM (Renogram) ve DaTscan / Beyin SUVr',
       'Akciğer V/Q 6-Bölge perfüzyon ve Kardiyak 17-Segment AHA Polar Harita'
-    ]),
-    card('✅','Fizik QC & Sıcak Oda',[
+    ]],
+    ['qc','✅','Fizik QC & Sıcak Oda',[
       'Hasta QA (2D/3D Gamma analizi, profil kıyaslama ve geçme oranı)',
       'Portal QA (EPID gamma) ve Film QA (Tomoterapi kalibrasyon & analiz)',
       'Gama Kamera NEMA QC ve PET EARL 1/2 fantom doğrulama',
       'Sıcak Oda QC & Zırhlama (Doz kalibratörü, Mo-99, HVL hesabı)',
       'Fantom & Görüntü QC (NEMA, Gürültü Güç Spektrumu NPS ve SSDE)'
-    ]),
-    card('🔒','Gizlilik & Tam Anonim Veri',[
+    ]],
+    ['priv','🔒','Gizlilik & Tam Anonim Veri',[
       'Tam Anonim Veri (Araştırma): Header, Private tag, tarih ve izlenebilir UID temizliği',
       'Scout, lokalizer, doz raporu ve Secondary Capture serilerini otomatik dışlama',
       'Canlı önizlemede gömülü yazılar (burned-in text) için ROI kutusu veya kenar bandı maskeleme',
       'Kemik korumalı Baş BT Yüz Maskeleme (Deface): Beyin ve kafatasına dokunmadan yüz gizleme',
       'Hızlı Anonim DICOM indir (ZIP) ve DICOM Etiketleri sekmesinde arama/kopyalama/gizleme',
       'Adları gizle düğmesi ile sunumlarda hasta kimliğini ekrandan, PNG ve rapordan kaldırma'
-    ]),
-    card('🧰','Araçlar, Rapor & Oturum',[
+    ]],
+    ['tools','🧰','Araçlar, Rapor & Oturum',[
       'Tek tıkla PNG kaydetme, anahtar görüntüler ve yazdırılabilir PDF klinik rapor',
       'Anahtar görüntüler (★) toplu PNG ZIP indirme ve tam ekran Zen okuma modu',
       'Klinik hesaplayıcılar (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)',
       'Önceki tetkikle senkron karşılaştırma ve işaret listesi (tıklayınca kesite gider)',
       'Tüm ölçüm, not ve kullanıcı konturlarını JSON oturumu olarak kaydetme/açma',
       'Tek dosya PWA: İsteğe bağlı manuel Güncelle düğmesi ve 4 arayüz teması'
-    ])
+    ]]
+  ];
+  const top=`<div class="wel-top">
+    <div class="wel-badges">
+      <span class="wel-badge">🔒 ${esc(TX('100% Çevrimdışı · 0 Sunucu · 0 AI'))}</span>
+      <span class="wel-badge">⚡ ${esc(TX('Tek Dosya PWA · 17 Dil · GNU GPLv3'))}</span>
+    </div>
+    <div class="wel-actions">
+      <button class="btn" type="button" id="welOpenDir">📁 ${esc(TX('Klasör aç'))}</button>
+      <button class="btn go" type="button" id="welOpenZip" style="min-height:34px;padding:5px 12px">📦 ${esc(TX('ZIP / Dosya ekle'))}</button>
+    </div>
+  </div>`;
+  const pill=(t,d)=>`<div class="wel-pill"><b>${esc(TX(t))}</b>${esc(TX(d))}</div>`;
+  const steps=`<div class="wel-steps">${[
+    pill('1. Dosya / ZIP / Klasör Yükle','ZIP ekle veya Klasör ekle ile CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE ve NIfTI (.nii/.nii.gz) dosyalarını anında açın.'),
+    pill('2. Kesit, Izgara & 3B MPR','1×1–6×6 ızgara, senkron kaydırma, lokalizer çizgisi, kalın kesit (Ort./MIP/MinIP) ve 3B dönen MIP kullanın.'),
+    pill('3. Tamamen Offline & Güvenli','Kurulum, sunucu veya AI yoktur. Tüm veriler yalnızca kendi cihazınızın tarayıcısında işlenir.'),
+    pill('4. Platform & 17 Dil Desteği','Windows, Mac, iOS ve Android üzerinde Chrome, Safari, Edge, Firefox ile 17 dilde çalışır.')
   ].join('')}</div>`;
+  const tabs=`<div class="wel-bar">
+    <input id="welSearch" type="search" placeholder="🔍 ${esc(TX('Özellik ara...'))}">
+    <div class="wel-tabs">
+      <button type="button" class="wel-tab on" data-cat="all">${esc(TX('Tümü'))}</button>
+      ${cats.map(([id,ico,t])=>`<button type="button" class="wel-tab" data-cat="${id}">${ico} ${esc(TX(t))}</button>`).join('')}
+    </div>
+  </div>`;
+  const li=k=>'<li>'+esc(TX(k))+'</li>';
+  const grid=`<div class="wel-grid">${cats.map(([id,ico,title,keys])=>`<div class="wel-card" data-cat="${id}"><h4><span>${ico} ${esc(TX(title))}</span><span class="wel-cnt">${keys.length}</span></h4><ul>${keys.map(li).join('')}</ul></div>`).join('')}</div>`;
   const idx=b.lastIndexOf('<h3>');
-  return hero+grid+(idx>=0?b.slice(idx):'');
+  const info=idx>=0?`<div class="wel-info">${b.slice(idx)}</div>`:'';
+  return top+steps+tabs+grid+info;
 }
 function fillWelcome(){
-  const w=WELCOME[LANG];
-  $('#wTitle').textContent=w.title;$('#wSub').textContent=w.sub;$('#wBody').innerHTML=welBody(w.body);$('#wSign').innerHTML=w.sign;$('#wClose').textContent=w.btn;
+  const w=WELCOME[LANG],wb=$('#wBody');
+  $('#wTitle').textContent=w.title;$('#wSub').textContent=w.sub;wb.innerHTML=welBody(w.body);$('#wSign').innerHTML=w.sign;$('#wClose').textContent=w.btn;
+  const dz=wb.querySelector('#welOpenZip'),dd=wb.querySelector('#welOpenDir'),sr=wb.querySelector('#welSearch');
+  if(dz)dz.onclick=()=>{const fi=document.getElementById('fileIn');if(fi)fi.click();};
+  if(dd)dd.onclick=()=>{const di=document.getElementById('dirIn');if(di)di.click();};
+  let curCat='all';
+  const filter=()=>{
+    const q=(sr&&sr.value||'').trim().toLowerCase();
+    wb.querySelectorAll('.wel-card').forEach(c=>{
+      const catOk=curCat==='all'||c.dataset.cat===curCat;
+      let vis=0;
+      c.querySelectorAll('li').forEach(l=>{const m=!q||l.textContent.toLowerCase().includes(q);l.hidden=!m;if(m)vis++;});
+      c.hidden=!(catOk&&vis>0);
+    });
+  };
+  if(sr)sr.oninput=filter;
+  wb.querySelectorAll('.wel-tab').forEach(t=>t.onclick=()=>{
+    curCat=t.dataset.cat;
+    wb.querySelectorAll('.wel-tab').forEach(x=>x.classList.toggle('on',x===t));
+    filter();
+  });
 }
 /* Güncelle düğmesinin yazısı: yeni sürüm varsa "Güncelleme", yoksa "Güncel", henüz bilinmiyorsa "Güncelle" */
 let UPD_STATE='';
