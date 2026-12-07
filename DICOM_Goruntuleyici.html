@@ -745,6 +745,7 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px">
       <button type="button" role="menuitem" data-a="calc">Hesaplayıcılar (Gap / Re-RT / Klinik)</button>
       <button type="button" role="menuitem" data-a="anon">Anonim DICOM indir (ZIP)</button>
+      <button type="button" role="menuitem" data-a="anonfull">Tam Anonim Veri (Araştırma)</button>
       <button type="button" role="menuitem" data-a="gif">Hareketli GIF indir</button>
       <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
       <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
@@ -957,8 +958,8 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.12';
-const BUILD_DATE='06.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const VER='V.11.6.13';
+const BUILD_DATE='07.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
@@ -13645,17 +13646,65 @@ const COPY_TAGS=[[0x00080008,'CS'],[0x00080020,'DA'],[0x00080021,'DA'],[0x000800
 const RP_TAGS=[[0x00180031,'LO'],[0x00181072,'TM'],[0x00181074,'DS'],[0x00181075,'DS'],[0x00181076,'DS'],[0x00181078,'DT']];
 const SOP_BY_MOD={CT:'1.2.840.10008.5.1.4.1.1.2',MR:'1.2.840.10008.5.1.4.1.1.4',PT:'1.2.840.10008.5.1.4.1.1.128'};
 function tval(t,tag){const e=t&&t.get(tag);return e&&e.v&&e.v.length?e.v:null;}
-function dicomSlice(s,vol,k,ids,uids){
+const DATE_TAGS=new Set([0x00080020,0x00080021,0x00080022,0x00080030,0x00080031,0x00080032]);
+function sliceBgRaw(vol){
+  if(vol.color)return 0;
+  if(vol.mod==='CT'){
+    let v=Math.round((-1000-vol.icpt)/(vol.slope||1));
+    if(vol.data instanceof Int16Array)v=Math.max(-32768,Math.min(32767,v));
+    else if(vol.data instanceof Uint16Array)v=Math.max(0,Math.min(65535,v));
+    else if(vol.data instanceof Uint8Array)v=0;
+    return v;
+  }
+  return 0;
+}
+function applySlicePrivacy(arr,vol,k,opts,markFn){
+  if(!opts)return;
+  const nx=vol.nx,ny=vol.ny,col=vol.color,st=col?3:1,bg=sliceBgRaw(vol);
+  const put=(x,y)=>{if(markFn){markFn(x,y);return;}const i=(y*nx+x)*st;if(col){arr[i]=0;arr[i+1]=0;arr[i+2]=0;}else arr[i]=bg;};
+  const paintRect=(x0,y0,x1,y1)=>{
+    const a=Math.max(0,Math.floor(x0)),b=Math.min(nx-1,Math.ceil(x1)),c=Math.max(0,Math.floor(y0)),d=Math.min(ny-1,Math.ceil(y1));
+    for(let y=c;y<=d;y++)for(let x=a;x<=b;x++)put(x,y);
+  };
+  if(opts.bandPct>0){const bh=Math.max(1,Math.round(ny*(opts.bandPct/100)));paintRect(0,0,nx-1,bh-1);paintRect(0,ny-bh,nx-1,ny-1);}
+  if(opts.rects&&opts.rects.length)opts.rects.forEach(r=>paintRect(r.x0,r.y0,r.x1,r.y1));
+  if(opts.deface&&vol.mod==='CT'&&!col){
+    const G=vol.geom||{r:[1,0,0],c:[0,1,0]};
+    const cy=Math.abs(G.c?G.c[1]:1),ry=Math.abs(G.r?G.r[1]:0);
+    const alongY=cy>=ry;
+    const dir=alongY?((G.c&&G.c[1]<0)?-1:1):((G.r&&G.r[1]<0)?-1:1);
+    const stepMm=(alongY?vol.sy:vol.sx)||1;
+    const maxSteps=Math.max(1,Math.round((opts.defaceMm||14)/stepMm));
+    const sl=vol.slope||1,ic=vol.icpt||0;
+    const skinRaw=(-350-ic)/sl,boneRaw=(350-ic)/sl;
+    const outer=alongY?nx:ny,inner=alongY?ny:nx;
+    for(let o=0;o<outer;o++){
+      let hit=false,steps=0;
+      for(let s=0;s<inner;s++){
+        const i=dir>0?s:(inner-1-s);
+        const x=alongY?o:i,y=alongY?i:o;
+        const v=arr[y*nx+x];
+        if(!hit){if(v>=skinRaw)hit=true;else continue;}
+        if(v>=boneRaw||steps>=maxSteps)break;
+        put(x,y);steps++;
+      }
+    }
+  }
+}
+function dicomSlice(s,vol,k,ids,uids,opts){
+  opts=opts||{};
   const t=vol.sliceTags[k]||vol.sliceTags[0],nxy=vol.nx*vol.ny,el=[];
   const sop=uidNew(),sopClass=(tval(t,0x00080016)||[])[0]||SOP_BY_MOD[vol.mod]||'1.2.840.10008.5.1.4.1.1.7';
   const map=(tag,key)=>{const o=(tval(t,tag)||[])[0]||key;if(!uids.has(o))uids.set(o,uidNew());return uids.get(o);};
   el.push(dStr(0x00080005,'CS','ISO_IR 192'));
-  COPY_TAGS.forEach(([tag,vr])=>{if(tag===0x0008103E)return;const v=tval(t,tag);if(v&&v.join('').trim()!=='')el.push(dStr(tag,vr,v.join('\\')));});
+  COPY_TAGS.forEach(([tag,vr])=>{if(tag===0x0008103E)return;if(opts.stripDates&&DATE_TAGS.has(tag))return;const v=tval(t,tag);if(v&&v.join('').trim()!=='')el.push(dStr(tag,vr,v.join('\\')));});
   /* seri açıklaması: alt seri etiketiyle (ör. "· b=800", "· #3") */
   {const d=s.desc||((tval(t,0x0008103E)||[])[0])||'';if(d)el.push(dStr(0x0008103E,'LO',d.slice(0,64)));}
   el.push(dStr(0x00080016,'UI',sopClass),dStr(0x00080018,'UI',sop));
   if(!tval(t,0x00080060))el.push(dStr(0x00080060,'CS',vol.mod||'OT'));
-  el.push(dStr(0x00100010,'PN','ANONIM'),dStr(0x00100020,'LO',ids.pid),dStr(0x00100030,'DA',''),dStr(0x00120062,'CS','YES'),dStr(0x00120063,'LO','DICOM GORUNTULEYICI anonimlestirme'));
+  const mList=['Header+Private+UID'];if(opts.stripDates)mList.push('NoDates');if(opts.bandPct>0||(opts.rects&&opts.rects.length))mList.push('PixelMask');if(opts.deface&&vol.mod==='CT')mList.push('Deface');
+  el.push(dStr(0x00100010,'PN','ANONIM'),dStr(0x00100020,'LO',ids.pid),dStr(0x00100030,'DA',''),dStr(0x00120062,'CS','YES'),dStr(0x00120063,'LO','DICOM GORUNTULEYICI: '+mList.join('+')));
+  if(opts.bandPct>0||(opts.rects&&opts.rects.length)||opts.deface)el.push(dStr(0x00280301,'CS','NO'));
   /* elle girilen kilo SUV için yazılır */
   if(vol.suvKg&&!tval(t,0x00101030))el.push(dStr(0x00101030,'DS',DS(vol.suvKg)));
   el.push(dStr(0x0020000D,'UI',map(0x0020000D,'st'+ids.sk)),dStr(0x0020000E,'UI',(()=>{const o=((tval(t,0x0020000E)||[])[0]||'')+'|'+s.key;if(!uids.has(o))uids.set(o,uidNew());return uids.get(o);})()),dStr(0x00200010,'SH',''),dStr(0x00200013,'IS',String(k+1)));
@@ -13674,7 +13723,9 @@ function dicomSlice(s,vol,k,ids,uids){
   el.push(dNum(0x00280100,'US',[u8?8:16]),dNum(0x00280101,'US',[u8?8:16]),dNum(0x00280102,'US',[u8?7:15]),dNum(0x00280103,'US',[i16?1:0]));
   if(!col){const f=vol.suvF||1;el.push(dStr(0x00281052,'DS',DS(vol.icpt/f)),dStr(0x00281053,'DS',DS(vol.slope/f)));}
   const st=col?3:1,sub=data.subarray(k*nxy*st,(k+1)*nxy*st);
-  let px=new Uint8Array(sub.buffer.slice(sub.byteOffset,sub.byteOffset+sub.byteLength));
+  const work=new data.constructor(sub);
+  if(opts.bandPct>0||(opts.rects&&opts.rects.length)||opts.deface)applySlicePrivacy(work,vol,k,opts);
+  let px=new Uint8Array(work.buffer,work.byteOffset,work.byteLength);
   if(px.length&1){const p=new Uint8Array(px.length+1);p.set(px);px=p;}
   /* sıralama: etiket numarasına göre artan */
   const all=el.concat([dElem(0x7FE00010,u8?'OB':'OW',px)]).map(b=>({tag:((b[0]|b[1]<<8)<<16|(b[2]|b[3]<<8))>>>0,b}));
@@ -13714,6 +13765,112 @@ async function exportAnon(onlyBlob){
   return blob;
 }
 
+function isResearchSkipSeries(s){
+  const v=s.vol||(s.entries&&s.entries[0]&&s.entries[0].tags);
+  const gv=t=>{const e=v&&v.get&&v.get(t);return e&&e.v?String(e.v.join(' ')).toUpperCase():'';};
+  const txt=(String(s.desc||'')+' '+gv(0x00080008)+' '+gv(0x0008103E)).toUpperCase();
+  const burned=gv(0x00280301)==='YES';
+  return burned||/LOCALIZER|SCOUT|TOPOGRAM|SURVIEW|DOSE\s*REPORT|SECONDARY|SCREEN\s*SAVE/.test(txt)||s.mod==='SC';
+}
+function fullAnonWin(){
+  const list=S.series.filter(s=>!s.sample&&!s.derived&&s.mod!=='DOSEDIFF'&&s.mod!=='RTDOSE'&&(s.vol||s.entries));
+  if(!list.length){setStatus(TX('Dışa aktarılacak görüntü serisi yok.'),true);return;}
+  const w=mkWin('fullAnonWin',TX('Tam Anonim Veri (Araştırma)'),880);
+  w.querySelector('h2').textContent=TX('Tam Anonim Veri (Araştırma)');
+  w.querySelector('.sub').textContent=TX('Header, Private tag, UID, piksel yazı maskesi ve kemik korumalı yüz maskeleme');
+  const defPid='ANON'+Math.random().toString(36).slice(2,8).toUpperCase();
+  const b=w.querySelector('.wbody');
+  b.innerHTML=`<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12.5px">
+      <div style="font-weight:700;color:var(--acc)">${TX('1) Seriler (Scout / Doz Raporları otomatik çıkarılır)')}</div>
+      <div id="faList" style="max-height:155px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:4px"></div>
+      <div style="font-weight:700;color:var(--acc);margin-top:4px">${TX('2) Tam De-identifikasyon Kuralları')}</div>
+      <label style="display:flex;gap:8px;align-items:center">${TX('Anonim Hasta ID')}: <input id="faPid" type="text" value="${defPid}" style="flex:1;padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)"></label>
+      <label class="chk"><input id="faDates" type="checkbox" checked> ${TX('Tarih ve saat etiketlerini temizle (Study/Series/Acq Date)')}</label>
+      <label class="chk"><input id="faPriv" type="checkbox" checked disabled> ${TX('Tüm Private üretici etiketlerini sil & Yeni UID üret (her zaman aktif)')}</label>
+      <label class="chk" style="display:flex;gap:8px;align-items:center"><input id="faBandChk" type="checkbox"> ${TX('Üst/Alt gömülü yazı bandını maskele (%)')}: <input id="faBandPct" type="number" min="2" max="30" value="10" style="width:54px;padding:2px 6px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--fg)"></label>
+      <label class="chk"><input id="faDeface" type="checkbox"> ${TX('Baş BT Yüz Maskeleme (Deface — kemik korumalı)')}</label>
+      <label style="display:flex;gap:8px;align-items:center;padding-left:22px">${TX('Yüz derinliği (mm)')}: <input id="faDefMm" type="range" min="6" max="24" value="14" style="flex:1"><span id="faDefVal">14 mm</span></label>
+      <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">
+        <button class="btn" id="faClrRect" type="button">${TX('Çizili Kutuları Temizle')}</button>
+        <button class="btn acc" id="faExport" type="button" style="flex:1">${TX('Tam Anonim ZIP İndir')}</button>
+      </div>
+      <div id="faMsg" style="color:var(--mute);font-size:12px"></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <span style="font-weight:700">${TX('Canlı Maske Önizleme')}</span>
+        <span style="color:var(--mute)">${TX('Gömülü yazıyı kapatmak için kutu çizin')}</span>
+      </div>
+      <canvas id="faCv" width="380" height="380" style="width:100%;max-width:380px;aspect-ratio:1/1;background:#000;border:1px solid var(--line);border-radius:8px;cursor:crosshair;align-self:center"></canvas>
+      <div style="display:flex;gap:8px;align-items:center;font-size:12px">
+        <span>${TX('Kesit')}:</span><input id="faSlice" type="range" min="0" max="0" value="0" style="flex:1"><span id="faSlTxt">1/1</span>
+      </div>
+    </div>
+  </div>`;
+  const faList=b.querySelector('#faList'),cv=b.querySelector('#faCv'),ctx=cv.getContext('2d'),slR=b.querySelector('#faSlice'),slTxt=b.querySelector('#faSlTxt');
+  const rectsBySeries=new Map();let activeS=list[0];
+  const getOpts=(s)=>{
+    const bandOn=b.querySelector('#faBandChk').checked;
+    return {
+      stripDates:b.querySelector('#faDates').checked,
+      bandPct:bandOn?(parseFloat(b.querySelector('#faBandPct').value)||10):0,
+      rects:rectsBySeries.get(s)||[],
+      deface:b.querySelector('#faDeface').checked,
+      defaceMm:parseInt(b.querySelector('#faDefMm').value,10)||14
+    };
+  };
+  list.forEach((s,idx)=>{
+    const skip=isResearchSkipSeries(s),row=document.createElement('label');
+    row.style.cssText='display:flex;align-items:center;gap:6px;cursor:pointer;padding:2px 4px;border-radius:4px';
+    row.innerHTML=`<input type="checkbox" data-i="${idx}" ${skip?'':'checked'}> <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(shortName(s))}</span>${skip?`<span style="color:#f59e0b;font-size:11px">⚠ Scout/Rapor</span>`:''}`;
+    row.onclick=()=>{activeS=s;syncSliceSlider();drawPrev();};
+    faList.appendChild(row);
+  });
+  const syncSliceSlider=()=>{const vol=ensureVol(activeS);slR.max=Math.max(0,vol.nz-1);slR.value=Math.floor(vol.nz/2);};
+  const drawPrev=(dragRect)=>{
+    const vol=ensureVol(activeS),k=Math.min(vol.nz-1,Math.max(0,parseInt(slR.value,10)||0));
+    slTxt.textContent=`${k+1}/${vol.nz}`;
+    const nx=vol.nx,ny=vol.ny,nxy=nx*ny,col=vol.color,st=col?3:1;
+    cv.width=nx;cv.height=ny;
+    const img=ctx.createImageData(nx,ny),d=img.data,sub=vol.data.subarray(k*nxy*st,(k+1)*nxy*st);
+    const ww=vol.ww||400,wl=vol.wl||40,lo=wl-ww/2,inv=255/(ww||1),sl=vol.slope||1,ic=vol.icpt||0;
+    for(let i=0;i<nxy;i++){
+      const p=i*4;
+      if(col){d[p]=sub[i*3];d[p+1]=sub[i*3+1];d[p+2]=sub[i*3+2];d[p+3]=255;}
+      else{const v=Math.max(0,Math.min(255,((sub[i]*sl+ic)-lo)*inv));d[p]=d[p+1]=d[p+2]=v;d[p+3]=255;}
+    }
+    applySlicePrivacy(sub,vol,k,getOpts(activeS),(x,y)=>{const p=(y*nx+x)*4;d[p]=Math.min(255,d[p]*0.45+140);d[p+1]*=0.35;d[p+2]*=0.35;});
+    ctx.putImageData(img,0,0);
+    if(dragRect){ctx.strokeStyle='#ef4444';ctx.lineWidth=Math.max(1,nx/180);ctx.strokeRect(dragRect.x0,dragRect.y0,dragRect.x1-dragRect.x0,dragRect.y1-dragRect.y0);}
+  };
+  let drag0=null;
+  const pt=e=>{const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*(cv.width/r.width),y:(e.clientY-r.top)*(cv.height/r.height)};};
+  cv.onmousedown=e=>{drag0=pt(e);};
+  cv.onmousemove=e=>{if(!drag0)return;const p=pt(e);drawPrev({x0:Math.min(drag0.x,p.x),y0:Math.min(drag0.y,p.y),x1:Math.max(drag0.x,p.x),y1:Math.max(drag0.y,p.y)});};
+  window.addEventListener('mouseup',e=>{if(!drag0)return;const p=pt(e),r={x0:Math.min(drag0.x,p.x),y0:Math.min(drag0.y,p.y),x1:Math.max(drag0.x,p.x),y1:Math.max(drag0.y,p.y)};drag0=null;if(r.x1-r.x0>3&&r.y1-r.y0>3){const arr=rectsBySeries.get(activeS)||[];arr.push(r);rectsBySeries.set(activeS,arr);}drawPrev();});
+  b.querySelector('#faClrRect').onclick=()=>{rectsBySeries.set(activeS,[]);drawPrev();};
+  b.querySelector('#faDefMm').oninput=e=>{b.querySelector('#faDefVal').textContent=e.target.value+' mm';drawPrev();};
+  ['#faBandChk','#faBandPct','#faDeface'].forEach(sel=>b.querySelector(sel).onchange=()=>drawPrev());
+  slR.oninput=()=>drawPrev();
+  b.querySelector('#faExport').onclick=async()=>{
+    const chks=[...faList.querySelectorAll('input[type=checkbox]:checked')].map(c=>list[+c.dataset.i]);
+    if(!chks.length){b.querySelector('#faMsg').textContent=TX('En az bir seri seçin.');return;}
+    const pid=(b.querySelector('#faPid').value||defPid).trim(),uids=new Map(),ids={pid,sk:Date.now()},files=[];let n=0;
+    for(let idx=0;idx<chks.length;idx++){
+      const s=chks[idx],vol=ensureVol(s),opts=getOpts(s);
+      b.querySelector('#faMsg').textContent=`${TX('Anonim DICOM hazırlanıyor')}: ${shortName(s)} (${idx+1}/${chks.length})`;await tick();
+      const dir=`S${String(idx+1).padStart(2,'0')}_${(vol.mod||'OT')}_${String(s.desc||'seri').replace(/[^\w\-]+/g,'_').slice(0,40)}`;
+      for(let k=0;k<vol.nz;k++){files.push({name:`${dir}/IMG${String(k+1).padStart(4,'0')}.dcm`,data:dicomSlice(s,vol,k,ids,uids,opts)});n++;}
+    }
+    const blob=zipStore(files);
+    download(URL.createObjectURL(blob),`DICOM_research_anon_${stamp()}.zip`);
+    b.querySelector('#faMsg').textContent=`✅ ${chks.length} ${TX('seri')}, ${n} ${TX('dosya')} (${pid}).`;
+    setStatus(`${TX('Tam Anonim Veri indirildi')}: ${chks.length} ${TX('seri')}, ${n} ${TX('dosya')}`);
+  };
+  syncSliceSlider();drawPrev();w.hidden=false;
+}
+
 /* --- Diğer menüsü --- */
 (function(){
   const btn=$('#moreBtn'),menu=$('#moreMenu');if(!btn||!menu)return;
@@ -13729,7 +13886,7 @@ async function exportAnon(onlyBlob){
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close();});
-  const act={cprof:()=>colorProfWin(),hp:()=>hpWin(),gif:()=>exportGifWin(),plancmp:()=>planCmpWin(),lmreg:()=>landmarkRegWin(),thresh:()=>threshSegWin(),roiops:()=>roiOpsWin(),rtsexp:()=>exportRTStruct(),tpsharm:()=>tpsHarmWin(),bev:()=>bevWin(),percist:()=>percistWin(),dynpet:()=>dynPetWin(),sirt:()=>sirtWin(),thera:()=>theranosticsWin(),suldeau:()=>sulDeauvilleWin(),nmqc:()=>nmCameraQcWin(),planarnm:()=>planarNmWin(),hotlab:()=>hotLabWin(),thyroid:()=>thyroidI131Win(),neuronm:()=>neuroNmWin(),lungvq:()=>lungVqWin(),cardiac:()=>cardiacPolarWin(),voxthera:()=>voxelTheraWin(),imgqc:()=>imgQcWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon()};
+  const act={cprof:()=>colorProfWin(),hp:()=>hpWin(),gif:()=>exportGifWin(),plancmp:()=>planCmpWin(),lmreg:()=>landmarkRegWin(),thresh:()=>threshSegWin(),roiops:()=>roiOpsWin(),rtsexp:()=>exportRTStruct(),tpsharm:()=>tpsHarmWin(),bev:()=>bevWin(),percist:()=>percistWin(),dynpet:()=>dynPetWin(),sirt:()=>sirtWin(),thera:()=>theranosticsWin(),suldeau:()=>sulDeauvilleWin(),nmqc:()=>nmCameraQcWin(),planarnm:()=>planarNmWin(),hotlab:()=>hotLabWin(),thyroid:()=>thyroidI131Win(),neuronm:()=>neuroNmWin(),lungvq:()=>lungVqWin(),cardiac:()=>cardiacPolarWin(),voxthera:()=>voxelTheraWin(),imgqc:()=>imgQcWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon(),anonfull:()=>fullAnonWin()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
   const rtBtns={rtPlanCmpBtn:()=>planCmpWin(),rtBevBtn:()=>bevWin(),rtRoiOpsBtn:()=>roiOpsWin(),rtThreshBtn:()=>threshSegWin(),rtExpRtsBtn:()=>exportRTStruct(),rtTpsHarmBtn:()=>tpsHarmWin()};
   Object.keys(rtBtns).forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>{try{const r=rtBtns[id]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}};});
