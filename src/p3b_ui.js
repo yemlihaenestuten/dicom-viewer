@@ -1115,17 +1115,6 @@ if(_nwb)_nwb.addEventListener('click',()=>{
   W.addEventListener('click',e=>{if(e.target===W)hide();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!W.hidden)hide();});
   if(location.hash==='#new'){try{history.replaceState(null,'',location.href.split('#')[0]);}catch(_){}return;}
-  /* Yenilikler: her sürümde, "Bir daha gösterme" işaretlenene kadar karşılamadan önce açılır */
-  const N=document.getElementById('news'),KEY='dicomNewsHide';
-  let seen='';try{seen=localStorage.getItem(KEY)||'';}catch(_){}
-  if(!N||seen===VER){show(false);return;}
-  const closeN=()=>{
-    if(N.hidden)return;
-    if(document.getElementById('nHide').checked){try{localStorage.setItem(KEY,VER);}catch(_){}}
-    N.hidden=true;show(false);
-  };
-  document.getElementById('nClose').addEventListener('click',closeN);
-  N.addEventListener('click',e=>{if(e.target===N)closeN();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!N.hidden){e.stopImmediatePropagation();closeN();}},true);
-  N.hidden=false;document.getElementById('nClose').focus();
+  /* Yenilikler banner'ı kullanıcı isteğiyle kaldırıldı: doğrudan karşılama kontrolüne geç */
+  show(false);
 })();
