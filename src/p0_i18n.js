@@ -1625,7 +1625,6 @@ function welBody(b){
   ];
   const top=`<div class="wel-top">
     <div class="wel-badges">
-      <span class="wel-badge">🔒 ${esc(TX('100% Çevrimdışı · 0 Sunucu · 0 AI'))}</span>
       <span class="wel-badge">⚡ ${esc(TX('Tek Dosya PWA · 17 Dil · GNU GPLv3'))}</span>
     </div>
     <div class="wel-actions">

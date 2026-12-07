@@ -981,7 +981,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.16';
+const VER='V.11.6.17';
 const BUILD_DATE='07.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2605,7 +2605,6 @@ function welBody(b){
   ];
   const top=`<div class="wel-top">
     <div class="wel-badges">
-      <span class="wel-badge">🔒 ${esc(TX('100% Çevrimdışı · 0 Sunucu · 0 AI'))}</span>
       <span class="wel-badge">⚡ ${esc(TX('Tek Dosya PWA · 17 Dil · GNU GPLv3'))}</span>
     </div>
     <div class="wel-actions">
