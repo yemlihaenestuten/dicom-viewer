@@ -353,18 +353,19 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .ttl{display:flex;flex-direction:column;gap:1px;line-height:1.15;min-width:0}
   .ttl-top{display:flex;align-items:center;gap:8px}
   .brand .ttl .by{font-size:11px}
-  .toolrow{gap:8px 16px;align-items:center}
-  .toolrow .grp{flex-wrap:nowrap;gap:8px}
+  .toolrow{gap:5px 10px;align-items:center;padding:5px 10px}
+  .toolrow .grp{flex-wrap:nowrap;gap:5px;align-items:center}
+  .toolrow #toolGrp,.toolrow #zoomGrp,.toolrow #playGrp{padding-inline-start:10px;border-inline-start:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
   .toolrow .seg{gap:0;border-radius:7px;overflow:hidden;flex:none}
-  .toolrow .seg>.btn,.toolrow .seg>select{border-radius:0;margin-inline-start:-1px;min-height:32px}
+  .toolrow .seg>.btn,.toolrow .seg>select{border-radius:0;margin-inline-start:-1px;min-height:28px;height:28px;padding:0 8px}
   .toolrow .seg>:first-child{margin-inline-start:0}
   .toolrow .seg>.btn:focus-visible{outline-offset:-3px}
   .toolrow .seg>.btn[aria-pressed=true]{position:relative;z-index:1}
   .toolrow .seg>select{border-color:var(--line)}
-  .toolrow #viewGrp select{min-height:32px}
-  .toolrow .btn{min-height:32px}
-  .toolrow .end{margin-inline-start:auto}
-  .toolrow .brk{display:block;flex-basis:100%;height:0;margin:-4px 0}
+  .toolrow #viewGrp select{min-height:28px;height:28px}
+  .toolrow .btn{min-height:28px;height:28px;padding:0 9px;font-size:12px}
+  .toolrow .end,.toolrow #outGrp{margin-inline-start:auto}
+  .toolrow .brk{display:block;flex-basis:100%;height:1px;background:color-mix(in srgb,var(--line) 55%,transparent);margin:1px 0}
   #homeBtn{margin-left:0}
 }
 
@@ -982,7 +983,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.21';
+const VER='V.11.6.22';
 const BUILD_DATE='07.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
