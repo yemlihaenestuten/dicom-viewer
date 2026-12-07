@@ -95,11 +95,14 @@ footer{color:var(--mute);font-size:12px}
 
 
 /* ---- seriler paneli, ızgara, füzyon hizalama ---- */
-.shell{display:grid;grid-template-columns:230px minmax(0,1fr);gap:8px;align-items:start}
+.shell{display:grid;grid-template-columns:var(--st-w,230px) minmax(0,1fr);gap:8px;align-items:start}
 .shell>.work{min-width:0}
 .shell.nost{grid-template-columns:minmax(0,1fr)}
 .shell.nost .studies{display:none}
-.studies{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0;max-height:clamp(440px,calc(76vh + 60px),960px);max-height:clamp(440px,calc(76dvh + 60px),960px)}
+.studies{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0;max-height:clamp(440px,calc(76vh + 60px),960px);max-height:clamp(440px,calc(76dvh + 60px),960px)}
+.st-res{position:absolute;top:6px;bottom:6px;right:-4px;width:8px;cursor:col-resize;border-radius:4px;z-index:5}
+.st-res:hover,.st-res.on{background:color-mix(in srgb,var(--accent) 55%,transparent)}
+@media(max-width:720px){.st-res{display:none}}
 .sthead{display:flex;justify-content:space-between;align-items:center;font-size:13px}
 .sthead span{color:var(--mute)}
 .stlist{display:flex;flex-direction:column;gap:6px;overflow:auto}
@@ -832,7 +835,7 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
 </section>
 
 <div class="shell nost" id="shell">
-<aside class="studies" id="studies" aria-label="Seriler"><div class="sthead"><b>Seriler</b><span id="stN"></span></div><div class="stlist" id="stList"></div></aside>
+<aside class="studies" id="studies" aria-label="Seriler"><div class="sthead"><b>Seriler</b><span id="stN"></span></div><div class="stlist" id="stList"></div><div class="st-res" id="stRes" aria-hidden="true"></div></aside>
 <main class="work">
   <div class="views" id="views"></div>
   <div class="grid" id="grid" hidden></div>

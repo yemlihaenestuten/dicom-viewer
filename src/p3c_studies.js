@@ -506,8 +506,15 @@ function goMPR(series){
   S.mode='mpr';$('#views').hidden=false;$('#grid').hidden=true;$('#layoutSel').value='mpr';
   setSeries(s);updateFusUI();markStudies();
 }
+(()=>{const sh=$('#shell'),rs=$('#stRes'),st=$('#studies');if(!sh||!rs||!st)return;
+  let drag=null;
+  rs.addEventListener('mousedown',e=>{e.preventDefault();drag={x0:e.clientX,w0:st.getBoundingClientRect().width||230};rs.classList.add('on');document.body.style.cursor='col-resize';});
+  window.addEventListener('mousemove',e=>{if(!drag)return;const w=Math.max(230,Math.min(460,Math.round(drag.w0+(e.clientX-drag.x0))));sh.style.setProperty('--st-w',w+'px');});
+  window.addEventListener('mouseup',()=>{if(!drag)return;drag=null;rs.classList.remove('on');document.body.style.cursor='';window.dispatchEvent(new Event('resize'));});
+})();
 $('#homeBtn').onclick=async()=>{
   try{
+    $('#shell').style.removeProperty('--st-w');
     const n=S.series.length;if(!n)return;
     if(n<=1){goMPR(S.series[0]);setStatus('İlk görünüme dönüldü: 3 kesit, ortalanmış, varsayılan kontrast.');return;}
     S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;S.ov=null;
