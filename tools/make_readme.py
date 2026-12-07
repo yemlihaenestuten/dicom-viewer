@@ -597,11 +597,11 @@ os.makedirs(BADGE_DIR,exist_ok=True)
 def _txt_w(s,big=False):
     w=0.0
     for ch in s:
-        if ch in 'ilIjtf.,:;|!· ':w+=4.2 if big else 3.8
-        elif ch in 'WMQGmw@%':w+=9.6 if big else 8.8
-        elif ch.isupper() or ch.isdigit():w+=7.8 if big else 6.8
-        else:w+=6.6 if big else 6.0
-    return w*(1.12 if big else 1.0)
+        if ch in 'ilIjtf.,:;|!· ':w+=4.4 if big else 4.0
+        elif ch in 'WMQGmw@%':w+=10.0 if big else 9.2
+        elif ch.isupper() or ch.isdigit():w+=8.0 if big else 7.2
+        else:w+=7.0 if big else 6.7
+    return w*(1.12 if big else 1.05)
 def _esc_xml(s):
     return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
 def B(slug,l,m,c,st='flat-square'):
@@ -640,7 +640,7 @@ badges=' '.join([
  '![languages](%s)'%B('languages','languages','17','8a63d2'),
  '![install](%s)'%B('install','install','none · offline','2b6cb0'),
  '![privacy](%s)'%B('privacy','privacy','100% local · zero upload','0d9488'),
- '![runs on](%s)'%B('runs on','runs on','Windows · macOS · Linux · iOS · Android','222'),
+ '![runs on](%s)'%B('runs-on','runs on','Windows · macOS · Linux · iOS · Android','222'),
  '[![license](%s)](LICENSE)'%B('license','license','GNU GPLv3','blue')])
 cards=[
  '| 🖥️ Görüntüleme · Viewing | ☢️ Nükleer Tıp & Radyoloji | 🎯 Radyoterapi & TPS | ✅ Medikal Fizik QA |',
