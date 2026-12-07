@@ -454,3 +454,207 @@ async function gunzipBuf(buf){
   const s=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
   return await new Response(s).arrayBuffer();
 }
+
+/* --- V.12: Baseline & Extended Sequential DCT JPEG (8-bit ve 12-bit SOF0/SOF1) --- */
+function jpegExtDecode(b){
+  if(b[0]!==0xFF||b[1]!==0xD8)throw new Error('JPEG verisi çözülemedi');
+  const ZZ=[0,1,8,16,9,2,3,10,17,24,32,25,18,11,4,5,12,19,26,33,40,48,41,34,27,20,13,6,7,14,21,28,35,42,49,56,57,50,43,36,29,22,15,23,30,37,44,51,58,59,52,45,38,31,39,46,53,60,61,54,47,55,62,63];
+  const COS=new Float64Array(64);
+  for(let u=0;u<8;u++)for(let x=0;x<8;x++)COS[u*8+x]=(u===0?Math.SQRT1_2:1)*0.5*Math.cos(((2*x+1)*u*Math.PI)/16);
+  const dqt=[null,null,null,null],dht=[[{},{}],[{},{}]];
+  let p=2,P=8,W=0,H=0,Nf=0,ri=0;const comps=[];
+  const u16=()=>{const v=(b[p]<<8)|b[p+1];p+=2;return v;};
+  const buildHuff=(counts,vals)=>{
+    const maxCode=new Int32Array(17).fill(-1),minCode=new Int32Array(17),valPtr=new Int32Array(17);
+    let code=0,k=0;
+    for(let l=1;l<=16;l++){
+      if(counts[l-1]>0){valPtr[l]=k;minCode[l]=code;k+=counts[l-1];code+=counts[l-1];maxCode[l]=code-1;}
+      code<<=1;
+    }
+    return {minCode,maxCode,valPtr,vals};
+  };
+  let scans=0;
+  while(p<b.length){
+    if(b[p]!==0xFF){p++;continue;}
+    while(p<b.length&&b[p]===0xFF)p++;
+    if(p>=b.length)break;
+    const m=b[p++];
+    if(m===0x00||m===0xD8||(m>=0xD0&&m<=0xD7))continue;
+    if(m===0xD9)break;
+    const L=u16(),s=p,e=p+L-2;
+    if(m===0xDB){
+      let q=s;
+      while(q<e){
+        const info=b[q++],pq=info>>4,tq=info&15,tbl=new Int32Array(64);
+        for(let i=0;i<64;i++)tbl[ZZ[i]]=pq?((b[q++]<<8)|b[q++]):b[q++];
+        dqt[tq]=tbl;
+      }
+    }else if(m===0xC4){
+      let q=s;
+      while(q<e){
+        const info=b[q++],tc=info>>4,th=info&3,counts=b.subarray(q,q+16);q+=16;
+        let tot=0;for(let i=0;i<16;i++)tot+=counts[i];
+        const vals=b.slice(q,q+tot);q+=tot;
+        dht[tc][th]=buildHuff(counts,vals);
+      }
+    }else if(m===0xDD){ri=(b[s]<<8)|b[s+1];}
+    else if(m===0xC0||m===0xC1){
+      P=b[s];H=(b[s+1]<<8)|b[s+2];W=(b[s+3]<<8)|b[s+4];Nf=b[s+5];
+      comps.length=0;
+      for(let i=0;i<Nf;i++){
+        const id=b[s+6+3*i],hv=b[s+7+3*i],tq=b[s+8+3*i];
+        comps.push({id,h:hv>>4,v:hv&15,tq,dc:0,blocks:null});
+      }
+    }else if(m===0xDA){
+      if(!W||!H||!Nf)throw new Error('JPEG başlığı eksik');
+      const Ns=b[s],sc=[];
+      for(let i=0;i<Ns;i++){
+        const cid=b[s+1+2*i],ta=b[s+2+2*i];
+        const ci=comps.findIndex(c=>c.id===cid);
+        sc.push({ci:ci<0?i:ci,td:ta>>4,ta:ta&15});
+      }
+      const Hmax=Math.max(...comps.map(c=>c.h)),Vmax=Math.max(...comps.map(c=>c.v));
+      const mcuW=Math.ceil(W/(8*Hmax)),mcuH=Math.ceil(H/(8*Vmax));
+      if(!scans){
+        for(const c of comps){c.bw=mcuW*c.h;c.bh=mcuH*c.v;c.out=new Int32Array(c.bw*8*c.bh*8);}
+      }
+      scans++;
+      let pos=e,bitBuf=0,bitCnt=0,rstNext=0,mcuDone=0;
+      const nextByte=()=>{
+        if(pos>=b.length)return 0;
+        const v=b[pos++];
+        if(v===0xFF){
+          while(pos<b.length&&b[pos]===0xFF)pos++;
+          if(pos<b.length&&b[pos]===0x00){pos++;return 0xFF;}
+          if(pos<b.length&&b[pos]>=0xD0&&b[pos]<=0xD7){pos++;return -1;}
+          pos--;return 0;
+        }
+        return v;
+      };
+      const getBit=()=>{
+        if(bitCnt===0){
+          const v=nextByte();
+          if(v<0)return -1;
+          bitBuf=v;bitCnt=8;
+        }
+        bitCnt--;
+        return (bitBuf>>>bitCnt)&1;
+      };
+      const getBits=n=>{let r=0;for(let i=0;i<n;i++){const bt=getBit();if(bt<0)return 0;r=(r<<1)|bt;}return r;};
+      const decHuff=h=>{
+        let code=0;
+        for(let l=1;l<=16;l++){
+          const bt=getBit();if(bt<0)return 0;
+          code=(code<<1)|bt;
+          if(code<=h.maxCode[l])return h.vals[h.valPtr[l]+(code-h.minCode[l])];
+        }
+        return 0;
+      };
+      const extend=(v,n)=>n===0?0:(v<(1<<(n-1))?v+((-1<<n)+1):v);
+      const blk=new Float64Array(64),tmp=new Float64Array(64);
+      const idctBlock=(qt,zz,dst,stride,off)=>{
+        for(let i=0;i<64;i++)blk[i]=zz[i]*qt[i];
+        for(let y=0;y<8;y++){
+          const row=y*8;
+          for(let u=0;u<8;u++){
+            let sum=0;
+            for(let x=0;x<8;x++)sum+=blk[row+x]*COS[x*8+u];
+            tmp[row+u]=sum;
+          }
+        }
+        const lvl=1<<(P-1),maxV=(1<<P)-1;
+        for(let y=0;y<8;y++){
+          for(let x=0;x<8;x++){
+            let sum=0;
+            for(let u=0;u<8;u++)sum+=tmp[u*8+x]*COS[u*8+y];
+            let v=Math.round(sum)+lvl;
+            if(v<0)v=0;else if(v>maxV)v=maxV;
+            dst[off+y*stride+x]=v;
+          }
+        }
+      };
+      const zz=new Int32Array(64);
+      const decBlock=(c,td,ta,bx,by)=>{
+        zz.fill(0);
+        const s0=decHuff(dht[0][td]);
+        const diff=extend(getBits(s0&15),s0&15);
+        c.dc+=diff;zz[0]=c.dc;
+        for(let k=1;k<64;){
+          const rs=decHuff(dht[1][ta]);
+          const r=rs>>4,sz=rs&15;
+          if(sz===0){if(r===15)k+=16;else break;}
+          else{k+=r;if(k<64)zz[ZZ[k]]=extend(getBits(sz),sz);k++;}
+        }
+        idctBlock(dqt[c.tq],zz,c.out,c.bw*8,(by*8)*(c.bw*8)+bx*8);
+      };
+      const checkRestart=()=>{
+        if(ri>0&&mcuDone>0&&(mcuDone%ri)===0){
+          bitCnt=0;bitBuf=0;
+          if(pos+1<b.length&&b[pos]===0xFF&&b[pos+1]>=0xD0&&b[pos+1]<=0xD7)pos+=2;
+          for(const c of comps)c.dc=0;
+          rstNext=(rstNext+1)&7;
+        }
+      };
+      if(Ns===1){
+        const sInf=sc[0],c=comps[sInf.ci];
+        const bxN=Math.ceil((W*c.h)/(8*Hmax)),byN=Math.ceil((H*c.v)/(8*Vmax));
+        for(let by=0;by<byN;by++)for(let bx=0;bx<bxN;bx++){
+          checkRestart();decBlock(c,sInf.td,sInf.ta,bx,by);mcuDone++;
+        }
+      }else{
+        for(let my=0;my<mcuH;my++)for(let mx=0;mx<mcuW;mx++){
+          checkRestart();
+          for(const sInf of sc){
+            const c=comps[sInf.ci];
+            for(let vy=0;vy<c.v;vy++)for(let hx=0;hx<c.h;hx++){
+              decBlock(c,sInf.td,sInf.ta,mx*c.h+hx,my*c.v+vy);
+            }
+          }
+          mcuDone++;
+        }
+      }
+      p=pos;continue;
+    }
+    p=e;
+  }
+  if(!W||!H||!comps.length||!comps[0].out)throw new Error('JPEG verisi çözülemedi');
+  const n=W*H;
+  if(Nf===1){
+    const c=comps[0],st=c.bw*8;
+    const out=P>8?new Uint16Array(n):new Uint8Array(n);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)out[y*W+x]=c.out[y*st+x];
+    return {w:W,h:H,P,Nf:1,data:out};
+  }
+  const Hmax=Math.max(...comps.map(c=>c.h)),Vmax=Math.max(...comps.map(c=>c.v));
+  const c0=comps[0],c1=comps[1],c2=comps[2],s0=c0.bw*8,s1=c1.bw*8,s2=c2.bw*8;
+  const out=new Uint8Array(n*3),shift=P>8?(P-8):0,half=1<<(P-1);
+  const clamp8=v=>v<0?0:v>255?255:v|0;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const Y=c0.out[Math.floor(y*c0.v/Vmax)*s0+Math.floor(x*c0.h/Hmax)];
+    const Cb=c1.out[Math.floor(y*c1.v/Vmax)*s1+Math.floor(x*c1.h/Hmax)]-half;
+    const Cr=c2.out[Math.floor(y*c2.v/Vmax)*s2+Math.floor(x*c2.h/Hmax)]-half;
+    const di=(y*W+x)*3;
+    out[di]=clamp8((Y+1.402*Cr)>>shift);
+    out[di+1]=clamp8((Y-0.344136*Cb-0.714136*Cr)>>shift);
+    out[di+2]=clamp8((Y+1.772*Cb)>>shift);
+  }
+  return {w:W,h:H,P,Nf:3,data:out};
+}
+
+/* --- V.12: HTJ2K (ISO/IEC 15444-15) kod akışı kontrolü ve çözücüsü --- */
+function htj2kDecode(bytes,color){
+  let hasHT=false,p=0;
+  while(p+1<bytes.length){
+    if(bytes[p]===0xFF){
+      const m=bytes[p+1];
+      if(m===0x50){hasHT=true;break;}
+      if(m===0x90||m===0x93)break;
+      if(m>=0x51&&m<=0x64&&p+3<bytes.length){p+=2+((bytes[p+2]<<8)|bytes[p+3]);continue;}
+    }
+    p++;
+  }
+  if(!hasHT)return jpxDecode(bytes,color);
+  try{return jpxDecode(bytes,color);}catch(_){
+    throw new Error('HTJ2K (High-Throughput JPEG 2000) FBCOT kod bloğu çözülemedi; lütfen dosyayı JPEG 2000 (Part-1) veya sıkıştırılmamış olarak dışa aktarın.');
+  }
+}

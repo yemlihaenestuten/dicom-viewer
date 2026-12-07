@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 'use strict';
 /* ---------- DICOM ayrıştırıcı ---------- */
-const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70',JLS:'1.2.840.10008.1.2.4.80',JLS2:'1.2.840.10008.1.2.4.81',J2K:'1.2.840.10008.1.2.4.90',J2K2:'1.2.840.10008.1.2.4.91',J2KM:'1.2.840.10008.1.2.4.92',J2KM2:'1.2.840.10008.1.2.4.93'};
+const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPE:'1.2.840.10008.1.2.4.51',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70',JLS:'1.2.840.10008.1.2.4.80',JLS2:'1.2.840.10008.1.2.4.81',J2K:'1.2.840.10008.1.2.4.90',J2K2:'1.2.840.10008.1.2.4.91',J2KM:'1.2.840.10008.1.2.4.92',J2KM2:'1.2.840.10008.1.2.4.93',HTJ2K1:'1.2.840.10008.1.2.4.201',HTJ2K2:'1.2.840.10008.1.2.4.202',HTJ2K3:'1.2.840.10008.1.2.4.203'};
 const TSNAME={'1.2.840.10008.1.2.4.51':'JPEG genişletilmiş','1.2.840.10008.1.2.4.80':'JPEG-LS kayıpsız','1.2.840.10008.1.2.4.81':'JPEG-LS','1.2.840.10008.1.2.4.90':'JPEG 2000 kayıpsız','1.2.840.10008.1.2.4.91':'JPEG 2000','1.2.840.10008.1.2.4.201':'HTJ2K','1.2.840.10008.1.2.4.202':'HTJ2K','1.2.840.10008.1.2.4.203':'HTJ2K'};
 const LONG_VR=new Set(['OB','OW','OF','OD','OL','OV','SQ','UC','UR','UT','UN']);
 const PAL_DESC=new Set([0x00281101,0x00281102,0x00281103]),PAL_DATA=new Set([0x00281201,0x00281202,0x00281203]);
@@ -10,7 +10,7 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227]);
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x00700308,0x00700309,0x0070030A,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F]);
 /* örtük VR'de uzun olabilecek metin değerleri */
 const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
@@ -104,6 +104,7 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     if(out&&(vr==='SQ'||(!explicit&&SQ_TAGS.has(tag)))){out.set(tag,{vr:'SQ',v:null,items:readSeq(c,vs,vs+len,explicit).items});p=vs+len;continue;}
     if(out){
       if(PAL_DATA.has(tag)){const a=[];for(let i=0;i<(len>>1);i++)a.push(dv.getUint16(vs+2*i,le));out.set(tag,{vr:'OW',v:a});}
+      else if(tag===0x00420011||tag===0x00640009){out.set(tag,{vr,v:null,raw:u8.slice(vs,vs+len)});}
       else{
         const v=decodeVal(c,vr,vs,len);out.set(tag,{vr,v});
         if(tag===T.cs&&v&&CHARSETS[v[v.length-1]]){try{c.dec=new TextDecoder(CHARSETS[v[v.length-1]]);}catch(_){}}
@@ -253,10 +254,22 @@ function nativeFrame(buf,off,info,le,planar){
 }
 async function getFrames(c,info,ts,le){
   const {rows,cols,spp,bits,nf}=info,n=rows*cols;
-  if(bits!==8&&bits!==16&&bits!==32)throw new Error('Desteklenmeyen piksel biti: '+bits);
+  if(bits!==1&&bits!==8&&bits!==16&&bits!==32)throw new Error('Desteklenmeyen piksel biti: '+bits);
   if(spp!==1&&!(spp===3&&bits===8))throw new Error('Desteklenmeyen örnek sayısı: '+spp);
   let frames=[];
   if(c.pixel){
+    if(bits===1){
+      const per=Math.ceil(n/8);
+      for(let f=0;f<nf;f++){
+        const off=c.pixel.start+f*per;
+        if(off>=c.buf.byteLength)break;
+        const out=new Uint8Array(n),u=c.u8;
+        for(let i=0;i<n;i++){const b=u[off+(i>>3)];out[i]=(b>>(i&7))&1;}
+        frames.push(out);
+      }
+      if(!frames.length)throw new Error('Piksel verisi eksik');
+      return frames;
+    }
     const per=n*spp*bits/8;
     for(let f=0;f<nf;f++){
       const off=c.pixel.start+f*per;
@@ -285,9 +298,17 @@ async function getFrames(c,info,ts,le){
       const bytes=cat(g);
       if(ts===TS.RLE){
         frames.push(nativeFrame(decodeRLE(bytes,n,bits/8,spp).buffer,0,info,true,true));
-      }else if(ts===TS.JPB){
-        if(bits!==8)throw new Error('12 bit JPEG desteklenmiyor');
-        frames.push(await jpegDecode(bytes,spp===3));
+      }else if(ts===TS.JPB||ts===TS.JPE){
+        if(ts===TS.JPE||bits>8){
+          const r=jpegExtDecode(bytes);
+          if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
+          if(r.Nf===1)frames.push(packMono(r.data,info,r.P,false));
+          else frames.push(r.data);
+        }else frames.push(await jpegDecode(bytes,spp===3));
+      }else if(ts===TS.HTJ2K1||ts===TS.HTJ2K2||ts===TS.HTJ2K3){
+        const r=htj2kDecode(bytes,spp===3);
+        if(r.w*r.h!==n)throw new Error('HTJ2K boyutu etiketle uyuşmuyor');
+        frames.push(spp===3?r.data:packMono(r.data,info,r.precision,r.isSigned));
       }else if(ts===TS.JPL||ts===TS.JPL1){
         const r=jpegLossless(bytes);
         if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
@@ -335,6 +356,9 @@ async function parseDicom(buf){
   if(!info.rows||!info.cols){
     if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
     if(mod0==='RTPLAN'||sop==='1.2.840.10008.5.1.4.1.1.481.5')return {rtplan:parseRTPlan(tags),tags,mod:'RTPLAN'};
+    if(sop==='1.2.840.10008.5.1.4.1.1.104.1'||tags.has(0x00420011))return {pdf:parseEncapPDF(tags),tags,mod:'DOC'};
+    if(mod0==='SR'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.88\./.test(sop))return {sr:parseSR(tags),tags,mod:'SR'};
+    if(mod0==='REG'||sop==='1.2.840.10008.5.1.4.1.1.66.1'||sop==='1.2.840.10008.5.1.4.1.1.66.3')return {reg:parseREG(tags),tags,mod:'REG'};
     throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
   }
   if(info.photo==='PALETTE COLOR'){
@@ -343,6 +367,7 @@ async function parseDicom(buf){
   }
   info.color=info.spp===3||!!info.pal;
   const frames=await getFrames(c,info,ts,c.le);
+  if(mod0==='SEG'||sop==='1.2.840.10008.5.1.4.1.1.66.4')return {seg:parseSEG(tags,info,frames),tags,mod:'SEG'};
   /* Portal Dozimetri (EPID): CALCULATED_DOSE (hesaplanan) ya da ACQUIRED_DOSE (ölçülen) RTIMAGE */
   if(mod0==='RTIMAGE'&&!info.color){
     const itE=tags.get(0x00080008),itype=itE&&itE.v?itE.v.join('/').toUpperCase():'';
@@ -516,6 +541,103 @@ function parseRTPlan(tags){
       iso:isoE?isoE.v.slice(0,3).map(Number):null,mu:mu.has(num)?mu.get(num):null,mlcBounds,mlcType,cps:cpList});
   });
   return plan;
+}
+
+/* --- V.12: Encapsulated PDF, DICOM SR, DICOM REG/DVF ve DICOM SEG ayrıştırıcıları --- */
+function parseEncapPDF(tags){
+  const str=t=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):'';};
+  const doc=tags.get(0x00420011);
+  if(!doc||!doc.raw)throw new Error('Gömülü PDF verisi eksik');
+  return {bytes:new Uint8Array(doc.raw),title:str(0x00420010)||str(0x0008103E)||'DICOM PDF',patient:str(0x00100010).replace(/\^+/g,' ').trim(),date:str(0x00080020),sop:str(0x00080018)};
+}
+function parseSR(tags){
+  const str=(m,t)=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):'';};
+  const codeName=m=>{
+    const sq=m.get(0x0040A043),it=sq&&sq.items&&sq.items[0];
+    return it?(str(it,0x00080104)||str(it,0x00080100)):'';
+  };
+  const walk=m=>{
+    const vt=str(m,0x0040A040),nm=codeName(m);
+    let val='';
+    if(vt==='TEXT')val=str(m,0x0040A160);
+    else if(vt==='CODE'){const sq=m.get(0x0040A168),it=sq&&sq.items&&sq.items[0];val=it?(str(it,0x00080104)||str(it,0x00080100)):'';}
+    else if(vt==='NUM'){
+      const sq=m.get(0x0040A300),it=sq&&sq.items&&sq.items[0];
+      if(it){const nv=str(it,0x0040A30A),us=it.get(0x004008EA),ui=us&&us.items&&us.items[0];val=nv+(ui?' '+(str(ui,0x00080100)||str(ui,0x00080104)):'');}
+    }else if(vt==='PNAME')val=str(m,0x0040A123).replace(/\^+/g,' ').trim();
+    else if(vt==='DATETIME'||vt==='DATE'||vt==='TIME')val=str(m,0x0040A120)||str(m,0x0040A121)||str(m,0x0040A122);
+    else if(vt==='UIDREF')val=str(m,0x0040A124);
+    const chSq=m.get(0x0040A730),children=chSq&&chSq.items?chSq.items.map(walk):[];
+    return {vt,nm,val,children};
+  };
+  return {title:codeName(tags)||str(tags,0x0008103E)||'DICOM SR',patient:str(tags,0x00100010).replace(/\^+/g,' ').trim(),date:str(tags,0x00080020),completion:str(tags,0x0040A491),verification:str(tags,0x0040A493),sop:str(tags,0x00080018),root:walk(tags)};
+}
+function parseREG(tags){
+  const str=(m,t)=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):'';};
+  const nums=(m,t)=>{const e=m.get(t);return e&&e.v?e.v.map(Number).filter(Number.isFinite):null;};
+  const rigids=[],deforms=[];
+  const rSq=tags.get(0x00700308);
+  if(rSq&&rSq.items){
+    for(const it of rSq.items){
+      const forUid=str(it,0x00200052),mSq=it.get(0x00700309);
+      if(mSq&&mSq.items)for(const mi of mSq.items){
+        const ms=mi.get(0x0070030A),m0=ms&&ms.items&&ms.items[0],mat=m0?nums(m0,0x300600C6):null;
+        if(mat&&mat.length===16)rigids.push({forUid,type:str(m0,0x0070030C)||'RIGID',mat});
+      }
+    }
+  }
+  const dSq=tags.get(0x00640002);
+  if(dSq&&dSq.items){
+    for(const it of dSq.items){
+      const srcFor=str(it,0x00640003),gSq=it.get(0x00640005),g0=gSq&&gSq.items&&gSq.items[0];
+      if(!g0)continue;
+      const dims=nums(g0,0x00640007),res=nums(g0,0x00640008),ipp=nums(g0,0x00200032),iop=nums(g0,0x00200037);
+      const vg=g0.get(0x00640009);
+      if(dims&&dims.length===3&&res&&res.length===3&&vg&&vg.raw){
+        const buf=vg.raw.slice().buffer;
+        deforms.push({srcFor,dims,res,ipp:ipp||[0,0,0],iop:iop||[1,0,0,0,1,0],vec:new Float32Array(buf)});
+      }
+    }
+  }
+  return {sop:str(tags,0x00080018),desc:str(tags,0x0008103E)||'DICOM REG',forUid:str(tags,0x00200052),rigids,deforms};
+}
+function parseSEG(tags,info,frames){
+  const str=(m,t)=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):'';};
+  const nums=(m,t)=>{const e=m.get(t);return e&&e.v?e.v.map(Number).filter(Number.isFinite):null;};
+  const segSq=tags.get(0x00620002),segs=new Map();
+  const lab2rgb=(L,a,b)=>{
+    const y=(L*100/65535+16)/116,x=(a/65535*255-128)/500+y,z=y-(b/65535*255-128)/200;
+    const f=v=>v>0.206897?v*v*v:(v-16/116)/7.787;
+    const X=0.95047*f(x),Y=f(y),Z=1.08883*f(z);
+    const c=v=>{const u=v>0.0031308?1.055*Math.pow(v,1/2.4)-0.055:12.92*v;return Math.max(0,Math.min(255,Math.round(u*255)));};
+    return [c(3.2406*X-1.5372*Y-0.4986*Z),c(-0.9689*X+1.8758*Y+0.0415*Z),c(0.0557*X-0.2040*Y+1.0570*Z)];
+  };
+  if(segSq&&segSq.items)for(const it of segSq.items){
+    const num=Number(str(it,0x00620004))||1,name=str(it,0x00620005)||('SEG_'+num);
+    const lab=nums(it,0x0062000D);
+    segs.set(num,{num,name,color:lab&&lab.length===3?lab2rgb(lab[0],lab[1],lab[2]):[76,194,176],frames:[]});
+  }
+  const shSq=tags.get(0x52009229),shIt=shSq&&shSq.items&&shSq.items[0];
+  const pfSq=tags.get(0x52009230),pfItems=pfSq&&pfSq.items?pfSq.items:[];
+  const getS=(it,t)=>{const m=it&&it.get(t);if(m)return m;return shIt?shIt.get(t):null;};
+  const pxSq=getS(null,0x00289110),pxIt=pxSq&&pxSq.items&&pxSq.items[0];
+  const psBase=pxIt?nums(pxIt,0x00280030):nums(tags,0x00280030);
+  const orSq=getS(null,0x00209116),orIt=orSq&&orSq.items&&orSq.items[0];
+  const iopBase=orIt?nums(orIt,0x00200037):nums(tags,0x00200037);
+  for(let fi=0;fi<frames.length;fi++){
+    const pf=pfItems[fi];
+    const siSq=pf?pf.get(0x0062000A):null,siIt=siSq&&siSq.items&&siSq.items[0];
+    const segNum=siIt?(Number(str(siIt,0x0062000B))||1):1;
+    const pSq=pf?pf.get(0x00209113):null,pIt=pSq&&pSq.items&&pSq.items[0];
+    const ipp=pIt?nums(pIt,0x00200032):nums(tags,0x00200032);
+    const poSq=pf?pf.get(0x00209116):null,poIt=poSq&&poSq.items&&poSq.items[0];
+    const iop=poIt?nums(poIt,0x00200037):iopBase;
+    const ppSq=pf?pf.get(0x00289110):null,ppIt=ppSq&&ppSq.items&&ppSq.items[0];
+    const ps=ppIt?nums(ppIt,0x00280030):psBase;
+    if(!segs.has(segNum))segs.set(segNum,{num:segNum,name:'SEG_'+segNum,color:[76,194,176],frames:[]});
+    segs.get(segNum).frames.push({data:frames[fi],ipp:ipp||[0,0,fi],iop:iop||[1,0,0,0,1,0],ps:ps||[1,1]});
+  }
+  return {sop:str(tags,0x00080018),desc:str(tags,0x0008103E)||'DICOM SEG',forUid:str(tags,0x00200052),rows:info.rows,cols:info.cols,segs:[...segs.values()]};
 }
 
 /* Hafif mod: 384 pikselden büyük kesitleri 2x2 ortalamayla yarıya indirir */

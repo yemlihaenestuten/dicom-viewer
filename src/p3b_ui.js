@@ -607,7 +607,7 @@ const dcmPool=(()=>{
     const cores=navigator.hardwareConcurrency||4;
     const mob=typeof DESK!=='undefined'?!DESK.matches:matchMedia('(max-width:720px)').matches;
     const n=Math.max(2,Math.min(mob?4:6,cores>2?cores-1:2));
-    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
+    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
     try{
       url=URL.createObjectURL(new Blob([el.textContent,boot],{type:'text/javascript'}));
       for(let i=0;i<n;i++){
@@ -639,7 +639,7 @@ const dcmPool=(()=>{
       if(r&&r.needMain&&r.buf){
         window.__dcmWorkerStats.mainParsed++;
         const m=await parseDicom(r.buf);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m));
+        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
         return {m,liteApplied};
       }
       if(r&&r.fallback){
@@ -647,14 +647,14 @@ const dcmPool=(()=>{
         const b2=await entry.read();
         window.__dcmWorkerStats.mainParsed++;
         const m=await parseDicom(b2);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m));
+        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
         return {m,liteApplied};
       }
       throw new Error((r&&r.err)||'DICOM dosyası okunamadı');
     }
     window.__dcmWorkerStats.mainParsed++;
     const m=await parseDicom(buf);
-    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&downsample2(m));
+    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
     return {m,liteApplied};
   }
   return {parse,count:()=>workers.length,canUse:()=>!disabled,shutdown};
@@ -703,7 +703,7 @@ async function loadFiles(list,opts){
     if(dicomdir&&!zipErr){setStatus(TX('DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.'),true);return;}
     setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;
   }
-  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0;
+  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0,ndoc=0,nreg=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   /* paralel okuma + çok çekirdekli Web Worker çözme; optik CD/DVD'de okuma sıralı (1) kalır */
   const liteOn=!!$('#lite').checked;
@@ -713,6 +713,10 @@ async function loadFiles(list,opts){
     if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
     if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
     if(m.portal){if(typeof portalAdd==='function'&&portalAdd(m.portal))nport++;ok++;return;}
+    if(m.pdf){S.docs=S.docs||[];S.docs.push({type:'pdf',...m.pdf});ndoc++;ok++;return;}
+    if(m.sr){S.docs=S.docs||[];S.docs.push({type:'sr',...m.sr});ndoc++;ok++;return;}
+    if(m.reg){S.regs=S.regs||[];S.regs.push(m.reg);nreg++;ok++;return;}
+    if(m.seg){if(typeof addSegSet==='function'&&addSegSet(m.seg))nrt++;ok++;return;}
     if(liteApplied)lite++;
     /* Enhanced Multi-Frame: kare başına geometri/ölçek/pencerelemeyi klasik tek-kareli dilim kayıtlarına aç */
     if(m.enhanced&&m.perFrame&&m.frames.length>=1&&m.mod!=='RTDOSE'){
@@ -823,6 +827,8 @@ async function loadFiles(list,opts){
   if(!all.length&&nfilm){setTimeout(()=>{try{filmWin();}catch(_){}},50);setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setTimeout(()=>{try{qaWin();}catch(_){}},50);setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
   if(!all.length&&nport){if(nrt||nplan)renderRT();setTimeout(()=>{try{portalWin();}catch(_){}},50);setStatus(TX('Portal dozimetri dosyaları yüklendi. Portal QA penceresi açıldı.'));return;}
+  if(!all.length&&ndoc){setTimeout(()=>{try{if(typeof srPdfWin==='function')srPdfWin();}catch(_){}},50);setStatus(`${ndoc} ${TX('DICOM SR / PDF raporu yüklendi.')}`);return;}
+  if(!all.length&&nreg){setTimeout(()=>{try{if(typeof dirRegWin==='function')dirRegWin();}catch(_){}},50);setStatus(`${nreg} ${TX('DICOM REG hizalama nesnesi yüklendi.')}`);return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
   if(nrt||nplan)renderRT();
