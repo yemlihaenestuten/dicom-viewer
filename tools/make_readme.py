@@ -631,7 +631,7 @@ def B(slug,l,m,c,st='flat-square'):
     )
     fn=slug+'.svg'
     open(os.path.join(BADGE_DIR,fn),'w',encoding='utf-8').write(svg)
-    return 'docs/badges/'+fn
+    return f'docs/badges/{fn}?v={VER}'
 cta=' '.join([
  '[![Download](%s)](%s)'%(B('download','Download',VER+' HTML','2ea043','for-the-badge'),DL),
  '[![Open in Browser](%s)](%s)'%(B('open','Open','in Browser','0a7ea4','for-the-badge'),url),

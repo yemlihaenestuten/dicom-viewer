@@ -10,9 +10,9 @@
 
 <sub>BT · CBCT · MR · PET/BT · 4D-CT · NIfTI-1 · Enhanced Multi-Frame · 22 LUT & Canlı Profil · Plan A|B · BEV/MLC · RTSTRUCT & TPS Harmonizer (Eclipse/Monaco) · PERCIST/Patlak/SIRT · Portal/Tomo/Film QA · NEMA/NPS/SSDE</sub>
 
-[![Download](docs/badges/download.svg)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](docs/badges/open.svg)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](docs/badges/releases.svg)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
+[![Download](docs/badges/download.svg?v=V.12)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](docs/badges/open.svg?v=V.12)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](docs/badges/releases.svg?v=V.12)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
 
-![languages](docs/badges/languages.svg) ![install](docs/badges/install.svg) ![privacy](docs/badges/privacy.svg) ![runs on](docs/badges/runs-on.svg) [![license](docs/badges/license.svg)](LICENSE)
+![languages](docs/badges/languages.svg?v=V.12) ![install](docs/badges/install.svg?v=V.12) ![privacy](docs/badges/privacy.svg?v=V.12) ![runs on](docs/badges/runs-on.svg?v=V.12) [![license](docs/badges/license.svg?v=V.12)](LICENSE)
 
 <img src="docs/images/hero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">
 
