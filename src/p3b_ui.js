@@ -754,6 +754,22 @@ async function loadFiles(list,opts){
       handleParsed(m,liteApplied);
     }catch(err){bad++;why.set(err.message,(why.get(err.message)||0)+1);}
   };
+  let cdPreviewShown=false,lastPreviewN=0;
+  const flushCDPreview=async()=>{
+    if(!all.length)return;
+    lastPreviewN=all.length;
+    const groups=new Map();
+    for(const e of all){const k=`${e.m.suid}|${e.m.info.rows}x${e.m.info.cols}|${e.m.info.color?'c':'g'}`;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(e);}
+    const fresh=[...groups.entries()].map(([key,es])=>{const m=es[0].m;return {key,_cdPart:true,name:`${m.mod||'?'} · ${m.desc||'Seri'} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}`,desc:m.desc||'',snum:m.snum||0,sub:0,n:es.length,entries:es.slice(),vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||'',srcTS:m.ts||''};});
+    const baseOld=S.series.filter(s=>!s.sample&&!s._cdPart);
+    S.series=[...baseOld,...fresh];
+    if(!cdPreviewShown){cdPreviewShown=true;try{await initStudies(`${done} / ${files.length} ${TX('dosya okundu')}…`,{add:!!baseOld.length});}catch(_){}}
+    else{
+      const prevCur=S.cur&&S.cur._cdPart?fresh.find(x=>x.key===S.cur.key)||fresh[0]:null;
+      refreshSeriesList();
+      if(prevCur&&S.mode==='mpr'){setSeries(prevCur);}
+    }
+  };
   const stepN=cdMode?4:12;
   if(cdMode){
     /* optik sürücüde kafa zıplamasın diye okuma daima sıralı (1); Worker açıksa çözme arka planda örtüşür */
@@ -772,6 +788,7 @@ async function loadFiles(list,opts){
         await one(i);done++;
         if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}
       }
+      if(files.length>16&&((!cdPreviewShown&&all.length>=12)||(cdPreviewShown&&all.length-lastPreviewN>=48))){await flushCDPreview();}
     }
     if(inFlight.size)await Promise.all(inFlight);
     setStatus(`${done} / ${files.length} dosya okundu`);
@@ -817,7 +834,7 @@ async function loadFiles(list,opts){
     return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||'',srcTS,fromEnhanced,mixedOrient:!!es.mixedOrient,eofRecovered};})
     .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||(a.key.split('|')[0]===b.key.split('|')[0]?a.sub-b.sub:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
-  const old=S.series.filter(s=>!s.sample),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
+  const old=S.series.filter(s=>!s.sample&&!s._cdPart),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
   if(!added.length){if(nrt||nplan){requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}setStatus(`Seçilen seri${dup>1?'ler':''} zaten yüklü. Yeni seri eklenmedi.`,true);return;}
   const first=!old.length;
   if(first){S.offs={};S.ov=null;}
@@ -895,11 +912,12 @@ function showCDPicker(cat,resolveEntry,cdMode,label){
     $('#lite').checked=lite.checked;
     win.hidden=true;
     setStatus(TX('CD dosyaları hazırlanıyor'));await tick();
+    const rels=[];
+    chosen.forEach(x=>x.sr.files.forEach(rel=>rels.push(rel)));
+    rels.sort((a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'}));
     const out=[];
-    for(const x of chosen){
-      for(const rel of x.sr.files){
-        try{const en=await resolveEntry(rel);if(en)out.push(en);}catch(_){}
-      }
+    for(const rel of rels){
+      try{const en=await resolveEntry(rel);if(en)out.push(en);}catch(_){}
     }
     if(!out.length){setStatus(TX('CD içindeki seçili dosyalar okunamadı.'),true);return;}
     await loadFiles(out,{cd:cdMode});
@@ -946,7 +964,7 @@ async function handleDirFiles(list,fromCD){
     }catch(_){}
   }
   /* DICOMDIR yoksa ama CD'de çok sayıda alt klasör varsa klasöre göre seri seçici sun */
-  const skip=n=>/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$)/i.test(n)||SKIP_EXT.test(n);
+  const skip=n=>/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$|jre|java|viewer|bin|help|html|docs|support)(\/|$)/i.test(n)||SKIP_EXT.test(n);
   const kept=arr.filter(f=>!skip(relOf(f)));
   if(fromCD&&kept.length>150){
     const byDir=new Map();
@@ -959,7 +977,7 @@ async function handleDirFiles(list,fromCD){
       return;
     }
   }
-  loadFiles(kept.length?kept:arr,{cd:fromCD});
+  return await loadFiles(kept.length?kept:arr,{cd:fromCD});
 }
 
 /* File System Access API ile doğrudan CD/DVD sürücüsü (önce yalnız DICOMDIR okunur; destek yoksa webkitdirectory'ye düşer) */
@@ -980,7 +998,7 @@ async function openCD(){
       let ddirH=rootMap.get('dicomdir'),baseH=dir,baseKey='';
       if(!ddirH){
         for(const [k,h] of rootMap){
-          if(h.kind==='directory'&&(k==='dicom'||k==='images'||k==='ihe_pdi')){
+          if(h.kind==='directory'&&(k==='dicom'||k==='images'||k==='ihe_pdi'||k==='data'||k==='studies'||k==='cd')){
             const sm=await getMap(k,h);
             if(sm.get('dicomdir')&&sm.get('dicomdir').kind==='file'){ddirH=sm.get('dicomdir');baseH=h;baseKey=k;break;}
           }
@@ -1012,7 +1030,7 @@ async function openCD(){
       const walk=async(dh,pref)=>{
         for await(const [name,h] of dh.entries()){
           const rel=pref?pref+'/'+name:name;
-          if(h.kind==='directory'){if(!/^(__MACOSX|\..*)$/i.test(name))await walk(h,rel);}
+          if(h.kind==='directory'){if(!/^(__MACOSX|\..*|jre|java|viewer|bin|help|html|docs|support|autorun)$/i.test(name))await walk(h,rel);}
           else if(h.kind==='file'){
             if(/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$)/i.test(rel)||SKIP_EXT.test(name))continue;
             const en={name,rel,read:async()=>await (await h.getFile()).arrayBuffer()};
