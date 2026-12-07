@@ -1659,7 +1659,7 @@ function fillWelcome(){
   $('#wTitle').textContent=w.title;$('#wSub').textContent=w.sub;wb.innerHTML=welBody(w.body);$('#wSign').innerHTML=w.sign;$('#wClose').textContent=w.btn;
   const dz=wb.querySelector('#welOpenZip'),dd=wb.querySelector('#welOpenDir'),sr=wb.querySelector('#welSearch');
   if(dz)dz.onclick=()=>{const fi=document.getElementById('fileIn');if(fi)fi.click();};
-  if(dd)dd.onclick=()=>{const di=document.getElementById('dirIn');if(di)di.click();};
+  if(dd)dd.onclick=()=>{if(typeof openDir==='function')openDir();else{const di=document.getElementById('dirIn');if(di)di.click();}};
   let curCat='all';
   const filter=()=>{
     const q=(sr&&sr.value||'').trim().toLowerCase();

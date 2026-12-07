@@ -558,7 +558,9 @@ function splitDupSeries(groups){
     vals.forEach((v,i)=>{const g=best.by.get(v);const lb=v===''?'?':best.lab(v);g.subLabel=es.subLabel?es.subLabel+' · '+lb:lb;g.subOrder=(es.subOrder||0)*100+i+1;if(es.mixedOrient)g.mixedOrient=true;groups.set(key+'|'+best.id+'='+v,g);});
   }
 }
-const SKIP_EXT=/\.(exe|dll|msi|bat|cmd|sh|app|dmg|jpg|jpeg|png|gif|bmp|ico|webp|svg|pdf|htm|html|css|js|xml|txt|rtf|doc|docx|xls|xlsx|ppt|pptx|inf|ini|lnk|url|jar|class|mp4|avi|mov|wmv|mp3|wav|ttf|otf|woff2?|log|md|json|cfg|so|dylib)$/i;
+const SKIP_EXT=/\.(exe|dll|msi|bat|cmd|sh|app|dmg|jpg|jpeg|png|gif|bmp|ico|webp|svg|pdf|htm|html|css|js|xml|txt|rtf|doc|docx|xls|xlsx|ppt|pptx|inf|ini|lnk|url|jar|class|mp4|avi|mov|wmv|mp3|wav|ttf|otf|woff2?|log|md|json|cfg|so|dylib|chm|hlp|ocx|cpl|scr|sys|drv|cur|ani|pdb)$/i;
+const SKIP_DIR=/^(__MACOSX|\..*|jre|java|viewer|bin|help|html|docs|support|autorun)$/i;
+const SKIP_META=/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$)/i;
 
 /* --- V.10.4: Çok çekirdekli Web Worker DICOM havuzu (izin yoksa ana iş parçacığına sorunsuz düşer) --- */
 window.__dcmWorkerStats={workers:0,workerParsed:0,mainParsed:0,fallback:false};
@@ -663,13 +665,14 @@ async function loadFiles(list,opts){
   const cdMode=!!(opts&&opts.cd);
   const files=[];let zipErr='';
   setStatus('Dosyalar hazırlanıyor');
-  const skipName=n=>/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$)/i.test(n)||SKIP_EXT.test(n);
+  const skipName=n=>SKIP_META.test(n)||SKIP_EXT.test(n);
   let dicomdir=0;
   for(const f of picked){
     if(f&&typeof f.read==='function'&&!(f instanceof File)){
       if(!skipName(f.name))files.push(f);
       continue;
     }
+    if(f instanceof File&&f.size===0)continue;
     const nm=f.webkitRelativePath||f._rel||f.name;
     if(/\.zip$/i.test(f.name)||f.type==='application/zip'||f.type==='application/x-zip-compressed'){
       try{zipEntries(await readFileBuf(f)).forEach(en=>{if(!skipName(en.name))files.push({name:en.name,read:en.read});});}
@@ -965,13 +968,13 @@ async function handleDirFiles(list,fromCD){
     }catch(_){}
   }
   /* DICOMDIR yoksa ama CD'de çok sayıda alt klasör varsa klasöre göre seri seçici sun */
-  const skip=n=>/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$|jre|java|viewer|bin|help|html|docs|support)(\/|$)/i.test(n)||SKIP_EXT.test(n);
+  const skip=n=>SKIP_META.test(n)||/(^|\/)(jre|java|viewer|bin|help|html|docs|support)(\/|$)/i.test(n)||SKIP_EXT.test(n);
   const kept=arr.filter(f=>!skip(relOf(f)));
   if(fromCD&&kept.length>150){
     const byDir=new Map();
     for(const f of kept){const r=relOf(f),dir=r.includes('/')?r.slice(0,r.lastIndexOf('/')):'/';if(!byDir.has(dir))byDir.set(dir,[]);byDir.get(dir).push(f);}
     if(byDir.size>=2){
-      const series=[...byDir.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([dir,fs],i)=>({mod:'DICOM',snum:i+1,desc:dir,uid:dir,files:fs.map(f=>relOf(f))}));
+      const series=[...byDir.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'})).map(([dir,fs],i)=>({mod:'DICOM',snum:i+1,desc:dir,uid:dir,files:fs.map(f=>relOf(f))}));
       const byPath=new Map(kept.map(f=>[relOf(f),f]));
       const rootName=relOf(kept[0]).split('/')[0]||'CD / DVD';
       showCDPicker({studies:[{patient:'',date:'',desc:rootName,uid:'',series}],totalFiles:kept.length},rel=>{const f=byPath.get(rel);return f?{name:f.name,read:()=>readFileBuf(f)}:null;},true,rootName);
@@ -981,17 +984,18 @@ async function handleDirFiles(list,fromCD){
   return await loadFiles(kept.length?kept:arr,{cd:fromCD});
 }
 
-/* File System Access API ile doğrudan CD/DVD sürücüsü (önce yalnız DICOMDIR okunur; destek yoksa webkitdirectory'ye düşer) */
-async function openCD(){
+/* File System Access API ile doğrudan CD/DVD veya klasör tarama (DICOMDIR varsa seriler listelenir; destek yoksa webkitdirectory'ye düşer) */
+async function openDirPicker(fromCD){
+  const fallbackIn=fromCD?'#cdIn':'#dirIn';
   if(typeof window.showDirectoryPicker==='function'){
     let dir=null;
-    try{dir=await window.showDirectoryPicker({id:'dicom-cd',mode:'read'});}
+    try{dir=await window.showDirectoryPicker({id:fromCD?'dicom-cd':'dicom-dir',mode:'read'});}
     catch(err){
       if(err&&err.name==='AbortError')return;
-      $('#cdIn').click();return;
+      $(fallbackIn).click();return;
     }
     try{
-      setStatus(TX('CD / DVD taranıyor'));await tick();
+      setStatus(TX(fromCD?'CD / DVD taranıyor':'Dosyalar hazırlanıyor'));await tick();
       const listDir=async dh=>{const m=new Map();for await(const [k,v] of dh.entries())m.set(k.toLowerCase(),v);return m;};
       const dirCache=new Map();
       const getMap=async(key,dh)=>{if(!dirCache.has(key))dirCache.set(key,await listDir(dh));return dirCache.get(key);};
@@ -1021,19 +1025,19 @@ async function openCD(){
             if(!fh||fh.kind!=='file')return null;
             return {name:fh.name,read:async()=>await (await fh.getFile()).arrayBuffer()};
           };
-          showCDPicker(cat,resolvePath,true,dir.name||'CD / DVD');
+          showCDPicker(cat,resolvePath,fromCD||cat.totalFiles>400,dir.name||(fromCD?'CD / DVD':'Klasör'));
           setStatus(TX('CD / DVD içeriği hazır. Açmak istediğiniz serileri seçin.'));
           return;
         }
       }
-      /* DICOMDIR yoksa alt klasörleri tara (exe/jpg/pdf gibi gereksiz dosyaları atla) */
+      /* DICOMDIR yoksa alt klasörleri tara (gereksiz klasör ve uzantıları atla) */
       const byDir=new Map(),all=[];
       const walk=async(dh,pref)=>{
         for await(const [name,h] of dh.entries()){
           const rel=pref?pref+'/'+name:name;
-          if(h.kind==='directory'){if(!/^(__MACOSX|\..*|jre|java|viewer|bin|help|html|docs|support|autorun)$/i.test(name))await walk(h,rel);}
+          if(h.kind==='directory'){if(!SKIP_DIR.test(name))await walk(h,rel);}
           else if(h.kind==='file'){
-            if(/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$)/i.test(rel)||SKIP_EXT.test(name))continue;
+            if(SKIP_META.test(rel)||SKIP_EXT.test(name))continue;
             const en={name,rel,read:async()=>await (await h.getFile()).arrayBuffer()};
             all.push(en);
             const d=pref||'/';if(!byDir.has(d))byDir.set(d,[]);byDir.get(d).push(en);
@@ -1042,31 +1046,40 @@ async function openCD(){
       };
       await walk(dir,'');
       if(!all.length){setStatus(TX('CD / DVD içinde okunacak DICOM dosyası bulunamadı.'),true);return;}
-      if(all.length>150&&byDir.size>=2){
+      if(fromCD&&all.length>150&&byDir.size>=2){
         const byRel=new Map(all.map(x=>[x.rel,x]));
-        const series=[...byDir.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([d,fs],i)=>({mod:'DICOM',snum:i+1,desc:d,uid:d,files:fs.map(x=>x.rel)}));
+        const series=[...byDir.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'})).map(([d,fs],i)=>({mod:'DICOM',snum:i+1,desc:d,uid:d,files:fs.map(x=>x.rel)}));
         showCDPicker({studies:[{patient:'',date:'',desc:dir.name||'CD / DVD',uid:'',series}],totalFiles:all.length},rel=>byRel.get(rel)||null,true,dir.name||'CD / DVD');
         setStatus(TX('CD / DVD içeriği hazır. Açmak istediğiniz serileri seçin.'));
         return;
       }
-      await loadFiles(all,{cd:true});
+      await loadFiles(all,{cd:fromCD});
     }catch(err){setStatus(TX('CD / DVD okunamadı')+': '+err.message,true);}
     return;
   }
-  $('#cdIn').click();
+  $(fallbackIn).click();
 }
+function openCD(){return openDirPicker(true);}
+function openDir(){return openDirPicker(false);}
 $('#cdBtn').onclick=()=>openCD();
+const _dirLbl=$('#dirLbl');
+if(_dirLbl)_dirLbl.onclick=e=>{if(typeof window.showDirectoryPicker==='function'){e.preventDefault();openDir();}};
 $('#cdIn').onchange=e=>{const l=[...e.target.files];e.target.value='';handleDirFiles(l,true);};
 $('#fileIn').onchange=e=>{const l=[...e.target.files];e.target.value='';loadFiles(l);};
 $('#dirIn').onchange=e=>{const l=[...e.target.files];e.target.value='';handleDirFiles(l,false);};
 $('#seriesSel').onchange=e=>pickSeries(+e.target.value);
 addEventListener('dragover',e=>e.preventDefault());
-/* klasör sürüklenirse içindeki dosyalar da okunur */
+/* klasör sürüklenirse içindeki dosyalar da okunur (gereksiz CD/sistem klasörleri taranmadan atlanır) */
 async function walkEntry(en,out){
-  if(en.isFile){await new Promise(r=>en.file(f=>{try{f._rel=en.fullPath||'';}catch(_){}out.push(f);r();},r));}
-  else if(en.isDirectory){
+  if(en.isDirectory){
+    if(SKIP_DIR.test(en.name))return;
     const rd=en.createReader();
     for(;;){const part=await new Promise(r=>rd.readEntries(r,()=>r([])));if(!part.length)break;for(const c of part)await walkEntry(c,out);}
+    return;
+  }
+  if(en.isFile){
+    if(SKIP_META.test(en.name)||SKIP_EXT.test(en.name))return;
+    await new Promise(r=>en.file(f=>{try{f._rel=en.fullPath||'';}catch(_){}if(f.size>0)out.push(f);r();},r));
   }
 }
 addEventListener('drop',async e=>{
