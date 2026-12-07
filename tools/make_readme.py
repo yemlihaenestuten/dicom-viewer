@@ -592,17 +592,56 @@ def section(k,collapsible=False):
     else:
         o+=['<p align="right"><a href="#top">↑ Top</a></p>','']
     return '\n'.join(o)
-B=lambda l,m,c,st='flat-square':'https://img.shields.io/badge/%s-%s-%s?style=%s'%(l.replace('%','%25').replace(' ','%20').replace('-','--'),m.replace('%','%25').replace(' ','%20').replace('·','%C2%B7').replace('-','--'),c,st)
+BADGE_DIR=os.path.join(ROOT,'docs','badges')
+os.makedirs(BADGE_DIR,exist_ok=True)
+def _txt_w(s,big=False):
+    w=0.0
+    for ch in s:
+        if ch in 'ilIjtf.,:;|!· ':w+=4.2 if big else 3.8
+        elif ch in 'WMQGmw@%':w+=9.6 if big else 8.8
+        elif ch.isupper() or ch.isdigit():w+=7.8 if big else 6.8
+        else:w+=6.6 if big else 6.0
+    return w*(1.12 if big else 1.0)
+def _esc_xml(s):
+    return s.replace('&','&amp;').replace('<','&lt;').replace('>','&gt;').replace('"','&quot;')
+def B(slug,l,m,c,st='flat-square'):
+    big=(st=='for-the-badge')
+    lt=l.upper() if big else l
+    rt=m.upper() if big else m
+    h=28 if big else 20
+    pad=12 if big else 7
+    lw=round(_txt_w(lt,big)+pad*2)
+    rw=round(_txt_w(rt,big)+pad*2)
+    tw=lw+rw
+    fs=10 if big else 11
+    ty=17.5 if big else 14
+    col=c if c.startswith('#') else ('#'+c if all(x in '0123456789abcdefABCDEF' for x in c) and len(c) in (3,6) else {'blue':'#007ec6'}.get(c,'#555'))
+    ls=' letter-spacing="1"' if big else ''
+    svg=(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{tw}" height="{h}" role="img" aria-label="{_esc_xml(l)}: {_esc_xml(m)}">'
+        f'<title>{_esc_xml(l)}: {_esc_xml(m)}</title>'
+        f'<g shape-rendering="crispEdges">'
+        f'<rect width="{lw}" height="{h}" fill="#555"/>'
+        f'<rect x="{lw}" width="{rw}" height="{h}" fill="{col}"/>'
+        f'</g>'
+        f'<g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="{fs}">'
+        f'<text x="{lw/2:.1f}" y="{ty}"{ls}>{_esc_xml(lt)}</text>'
+        f'<text x="{lw+rw/2:.1f}" y="{ty}" font-weight="bold"{ls}>{_esc_xml(rt)}</text>'
+        f'</g></svg>\n'
+    )
+    fn=slug+'.svg'
+    open(os.path.join(BADGE_DIR,fn),'w',encoding='utf-8').write(svg)
+    return 'docs/badges/'+fn
 cta=' '.join([
- '[![Download](%s)](%s)'%(B('Download',VER+' HTML','2ea043','for-the-badge'),DL),
- '[![Open in Browser](%s)](%s)'%(B('Open','in Browser','0a7ea4','for-the-badge'),url),
- '[![Releases](%s)](%s)'%(B('Releases',VER,'3b434b','for-the-badge'),RELS)])
+ '[![Download](%s)](%s)'%(B('download','Download',VER+' HTML','2ea043','for-the-badge'),DL),
+ '[![Open in Browser](%s)](%s)'%(B('open','Open','in Browser','0a7ea4','for-the-badge'),url),
+ '[![Releases](%s)](%s)'%(B('releases','Releases',VER,'3b434b','for-the-badge'),RELS)])
 badges=' '.join([
- '![languages](%s)'%B('languages','17','8a63d2'),
- '![install](%s)'%B('install','none · offline','2b6cb0'),
- '![privacy](%s)'%B('privacy','100% local · zero upload','0d9488'),
- '![runs on](%s)'%B('runs on','Windows · macOS · Linux · iOS · Android','222'),
- '[![license](%s)](LICENSE)'%B('license','GNU GPLv3','blue')])
+ '![languages](%s)'%B('languages','languages','17','8a63d2'),
+ '![install](%s)'%B('install','install','none · offline','2b6cb0'),
+ '![privacy](%s)'%B('privacy','privacy','100% local · zero upload','0d9488'),
+ '![runs on](%s)'%B('runs on','runs on','Windows · macOS · Linux · iOS · Android','222'),
+ '[![license](%s)](LICENSE)'%B('license','license','GNU GPLv3','blue')])
 cards=[
  '| 🖥️ Görüntüleme · Viewing | ☢️ Nükleer Tıp & Radyoloji | 🎯 Radyoterapi & TPS | ✅ Medikal Fizik QA |',
  '|---|---|---|---|',

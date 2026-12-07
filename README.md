@@ -10,9 +10,9 @@
 
 <sub>BT · CBCT · MR · PET/BT · 4D-CT · NIfTI-1 · Enhanced Multi-Frame · 22 LUT & Canlı Profil · Plan A|B · BEV/MLC · RTSTRUCT & TPS Harmonizer (Eclipse/Monaco) · PERCIST/Patlak/SIRT · Portal/Tomo/Film QA · NEMA/NPS/SSDE</sub>
 
-[![Download](https://img.shields.io/badge/Download-V.11.6.35%20HTML-2ea043?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](https://img.shields.io/badge/Open-in%20Browser-0a7ea4?style=for-the-badge)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](https://img.shields.io/badge/Releases-V.11.6.35-3b434b?style=for-the-badge)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
+[![Download](docs/badges/download.svg)](https://yemlihaenestuten.github.io/dicom-viewer/indir.html) [![Open in Browser](docs/badges/open.svg)](https://yemlihaenestuten.github.io/dicom-viewer/) [![Releases](docs/badges/releases.svg)](https://github.com/yemlihaenestuten/dicom-viewer/releases)
 
-![languages](https://img.shields.io/badge/languages-17-8a63d2?style=flat-square) ![install](https://img.shields.io/badge/install-none%20%C2%B7%20offline-2b6cb0?style=flat-square) ![privacy](https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20zero%20upload-0d9488?style=flat-square) ![runs on](https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20iOS%20%C2%B7%20Android-222?style=flat-square) [![license](https://img.shields.io/badge/license-GNU%20GPLv3-blue?style=flat-square)](LICENSE)
+![languages](docs/badges/languages.svg) ![install](docs/badges/install.svg) ![privacy](docs/badges/privacy.svg) ![runs on](docs/badges/runs on.svg) [![license](docs/badges/license.svg)](LICENSE)
 
 <img src="docs/images/hero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">
 
