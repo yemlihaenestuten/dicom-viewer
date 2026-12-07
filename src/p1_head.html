@@ -348,9 +348,10 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .seg{display:flex;align-items:center;gap:6px}
 .brk{display:none}
 @media(max-width:720px),(pointer:coarse) and (max-height:520px){.toolrow .end{order:-1;display:flex;gap:6px;flex:none}.toolrow .seg{flex:none}}
-.ttl{display:contents}
+.ttl,.ttl-top{display:contents}
 @media(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px){
   .ttl{display:flex;flex-direction:column;gap:1px;line-height:1.15;min-width:0}
+  .ttl-top{display:flex;align-items:center;gap:8px}
   .brand .ttl .by{font-size:11px}
   .toolrow{gap:8px 16px;align-items:center}
   .toolrow .grp{flex-wrap:nowrap;gap:8px}
@@ -634,7 +635,7 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><h1>DICOM GÖRÜNTÜLEYİCİ</h1><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><span class="ttl-top"><h1>DICOM GÖRÜNTÜLEYİCİ</h1></span><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <div class="fbar">
     <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
     <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>

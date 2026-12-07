@@ -1709,7 +1709,7 @@ function placeUpd(){
   list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
   let prev=null;
   list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
-  if(top&&ts){const hb=dst.querySelector('#helpBtn');if(hb)hb.before(ts);else dst.appendChild(ts);}
+  if(top&&ts){const tt=dst.querySelector('.ttl-top');if(tt&&ts.parentNode!==tt)tt.appendChild(ts);}
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 
