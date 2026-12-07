@@ -315,7 +315,9 @@ async function ct4dWin(){
     const fD=doses.find(x=>!grp.forUid||!x.s.forUid||x.s.forUid===grp.forUid)||doses[0];
     CT4D.doseSi=(ovD||fD).i;
   }
-  const doseSel=doses.length?`<label>${T_('Doz')} <select id="c4Dose"><option value="-1">${T_('Yok')}</option>${doses.map(x=>`<option value="${x.i}"${x.i===CT4D.doseSi?' selected':''}>${esc(x.s.desc||'RTDOSE')}</option>`).join('')}</select></label>`:'';
+  const curUnit=$('#doseQUnit')?$('#doseQUnit').value:'cgy';
+  const curVal=$('#doseQ')?$('#doseQ').value:'';
+  const doseSel=doses.length?`<label>${T_('Doz')} <select id="c4Dose"><option value="-1">${T_('Yok')}</option>${doses.map(x=>`<option value="${x.i}"${x.i===CT4D.doseSi?' selected':''}>${esc(x.s.desc||'RTDOSE')}</option>`).join('')}</select></label><label class="doseq" id="c4DoseQLbl"${CT4D.doseSi>=0?'':' hidden'}><select id="c4DoseQUnit" aria-label="${T_('Doz (cGy)')}"><option value="cgy"${curUnit==='cgy'?' selected':''}>${T_('Doz (cGy)')}</option><option value="pct"${curUnit==='pct'?' selected':''}>${T_('Yüzde (%)')}</option></select> <input id="c4DoseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="${T_('tümü')}" value="${esc(curVal)}" style="width:68px"> <button class="btn" id="c4DoseQX" type="button">×</button></label>`:'';
   const wlOpts=Object.entries(CT4D_WL).map(([k,v])=>`<option value="${k}"${k===CT4D.wl?' selected':''}>${T_(v[2])}</option>`).join('');
   const cmOpts=CMAP_LIST.map(([v,t])=>`<option value="${v}"${v===CT4D.cmap?' selected':''}>${T_(t)}</option>`).join('');
 
@@ -416,7 +418,22 @@ async function ct4dWin(){
   $q('#c4Wl').onchange=e=>{CT4D.wl=e.target.value;const v=CT4D_WL[CT4D.wl];if(v){CT4D.wc=v[0];CT4D.ww=v[1];}draw();};
   $q('#c4Cmap').onchange=e=>{CT4D.cmap=e.target.value;draw();};
   $q('#c4Rs').onchange=e=>{CT4D.showRS=e.target.checked;draw();};
-  if($q('#c4Dose'))$q('#c4Dose').onchange=e=>{CT4D.doseSi=+e.target.value;draw();};
+  const applyC4DoseQ=()=>{
+    const dqIn=$q('#c4DoseQ'),dqU=$q('#c4DoseQUnit'),dqLbl=$q('#c4DoseQLbl');
+    if(dqLbl)dqLbl.hidden=CT4D.doseSi<0;
+    if(!dqIn)return;
+    const ds=CT4D.doseSi>=0?S.series[CT4D.doseSi]:null;
+    const u=dqU?dqU.value:'cgy';
+    S.doseQ=typeof parseDoseQ==='function'?parseDoseQ(dqIn.value,u,ds):0;
+    if($('#doseQ'))$('#doseQ').value=dqIn.value;
+    if($('#doseQUnit')&&dqU)$('#doseQUnit').value=u;
+    requestRender();draw();
+  };
+  if($q('#c4Dose'))$q('#c4Dose').onchange=e=>{CT4D.doseSi=+e.target.value;applyC4DoseQ();};
+  if($q('#c4DoseQ'))$q('#c4DoseQ').oninput=applyC4DoseQ;
+  if($q('#c4DoseQUnit'))$q('#c4DoseQUnit').onchange=applyC4DoseQ;
+  if($q('#c4DoseQ'))$q('#c4DoseQ').onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();$q('#c4DoseQ').value='';applyC4DoseQ();$q('#c4DoseQ').blur();}else if(e.key==='Enter'){e.preventDefault();$q('#c4DoseQ').blur();}};
+  if($q('#c4DoseQX'))$q('#c4DoseQX').onclick=()=>{if($q('#c4DoseQ'))$q('#c4DoseQ').value='';applyC4DoseQ();};
   $q('#c4Pp').onchange=e=>{CT4D.pingpong=e.target.checked;};
   $q('#c4Rng').oninput=e=>{CT4D.pi=+e.target.value;draw();};
   w.querySelectorAll('[data-c4p]').forEach(b=>b.onclick=()=>{CT4D.pi=+b.dataset.c4p;draw();});

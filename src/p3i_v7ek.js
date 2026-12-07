@@ -344,16 +344,26 @@ function groupHead(cls,key,text,n){
 
 /* --- 9) yazılan dozu gösterme: 'Doz … cGy / %' kutusu (boşsa tüm doz) --- */
 S.doseQ=0;
-function parseDoseQ(t){
+function doseRefFor(ds){
+  const V=ds&&ds.vol;if(!V)return typeof doseRefGy==='function'?doseRefGy():0;
+  const pl=S.rt&&S.rt.plans||[];
+  const rx=(ds.refPlan&&pl.find(x=>x.sop===ds.refPlan&&x.rx>0))||(V.forUid&&pl.find(x=>x.forUid===V.forUid&&x.rx>0))||pl.find(x=>x.rx>0);
+  return S.refDose>0?S.refDose:rx?rx.rx:V.hmax||0;
+}
+function parseDoseQ(t,unitVal,doseSer){
   t=String(t||'').trim().toLowerCase().replace(',','.');if(!t)return 0;
   const v=parseFloat(t);if(!(v>0))return 0;
   const gy=/gy/.test(t)&&!/cgy/.test(t);if(gy)return v;
-  const pct=/%/.test(t)||(!/cgy/.test(t)&&$('#doseQUnit')&&$('#doseQUnit').value==='pct');
-  if(pct){const ref=typeof doseRefGy==='function'?doseRefGy():(S.ov&&S.ov.vol?S.ov.vol.hmax:0);return ref>0?ref*v/100:0;}
+  const u=unitVal||($('#doseQUnit')&&$('#doseQUnit').value)||'cgy';
+  const pct=/%/.test(t)||(!/cgy/.test(t)&&u==='pct');
+  if(pct){const ref=doseSer?doseRefFor(doseSer):(typeof doseRefGy==='function'?doseRefGy():(S.ov&&S.ov.vol?S.ov.vol.hmax:0));return ref>0?ref*v/100:0;}
   return v/100;
 }
 function applyDoseQ(){
   const q=parseDoseQ($('#doseQ').value);S.doseQ=q;requestRender();
+  const c4i=$('#c4DoseQ'),c4u=$('#c4DoseQUnit');
+  if(c4i)c4i.value=$('#doseQ').value;
+  if(c4u&&$('#doseQUnit'))c4u.value=$('#doseQUnit').value;
   if(!S.ov||S.ov.vol.mod!=='RTDOSE')return;
   const mx=S.ov.vol.hmax,ref=typeof doseRefGy==='function'?doseRefGy():mx;
   if(q>0)setStatus(()=>`${TX('Gösterilen doz')}: ≥ ${fmt(q*100)} cGy (${fmt(q)} Gy${ref>0?' · '+fmt(q/ref*100)+'%':''})${mx>0&&q>mx?' · '+TX('Bu doz plandaki en yüksek dozdan büyük.')+' '+fmt(mx*100)+' cGy':''}`,mx>0&&q>mx);
