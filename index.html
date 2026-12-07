@@ -326,7 +326,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 [dir=rtl] input[type=range],[dir=rtl] input[type=number],[dir=rtl] #tagTbl td:first-child,[dir=rtl] .probe,[dir=rtl] .sl{direction:ltr}
 .brand .upd{font-size:12px;padding:2px 8px;margin-left:0;align-self:center}
 .brand .updoff{font-size:12px;margin-left:0;align-self:center}
-#themeSel{min-height:26px;height:26px;padding:1px 6px;font-size:12px;border-radius:10px;max-width:142px;color:var(--text)}
+#themeSel{min-height:22px;height:22px;padding:0 5px;font-size:11px;border-radius:8px;max-width:126px;color:var(--text)}
 .brand .offl{align-self:center}
 #mkBtn .cnt:not(:empty){margin-left:6px;min-width:20px;padding:0 6px;border-radius:10px;background:var(--mark);color:#241a05;font-size:11px;font-weight:700;line-height:18px;text-align:center}
 #mkBtn[aria-expanded=true]{border-color:var(--accent);color:var(--accent);background:#10211f}
@@ -982,7 +982,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.11.6.20';
+const VER='V.11.6.21';
 const BUILD_DATE='07.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -2686,11 +2686,19 @@ const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) 
 function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
   const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
-  const list=top?[ub,uo,gt,o]:[ub,uo,gt,ts,o];
-  list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
-  let prev=null;
-  list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
-  if(top&&ts){const tt=dst.querySelector('.ttl-top');if(tt&&ts.parentNode!==tt)tt.appendChild(ts);}
+  if(top){
+    const hb=dst.querySelector('#helpBtn'),ls=dst.querySelector('#langSel'),tt=dst.querySelector('.ttl-top');
+    if(tt&&ts&&ts.parentNode!==tt)tt.appendChild(ts);
+    [gt,ub,uo,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+    if(hb&&gt)hb.after(gt);
+    let prev=ls;
+    [ub,uo,o].forEach(el=>{if(!el)return;if(prev)prev.after(el);prev=el;});
+  }else{
+    const list=[ub,uo,gt,ts,o];
+    list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+    let prev=null;
+    list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
+  }
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 

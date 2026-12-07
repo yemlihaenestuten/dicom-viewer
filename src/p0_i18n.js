@@ -1705,11 +1705,19 @@ const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) 
 function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
   const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
-  const list=top?[ub,uo,gt,o]:[ub,uo,gt,ts,o];
-  list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
-  let prev=null;
-  list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
-  if(top&&ts){const tt=dst.querySelector('.ttl-top');if(tt&&ts.parentNode!==tt)tt.appendChild(ts);}
+  if(top){
+    const hb=dst.querySelector('#helpBtn'),ls=dst.querySelector('#langSel'),tt=dst.querySelector('.ttl-top');
+    if(tt&&ts&&ts.parentNode!==tt)tt.appendChild(ts);
+    [gt,ub,uo,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+    if(hb&&gt)hb.after(gt);
+    let prev=ls;
+    [ub,uo,o].forEach(el=>{if(!el)return;if(prev)prev.after(el);prev=el;});
+  }else{
+    const list=[ub,uo,gt,ts,o];
+    list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+    let prev=null;
+    list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
+  }
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));
 
