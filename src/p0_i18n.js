@@ -1686,7 +1686,7 @@ let NET_OFF=false;
 function setNetOff(v){NET_OFF=!!v;const e=document.getElementById('offl');if(e)e.hidden=!NET_OFF;}
 function fillFooter(){
   const f=FOOT[LANG],ub=$('#updBtn'),uo=$('#updOffLbl'),gt=$('#guideTop'),ts=$('#themeSel');
-  $('#foot').innerHTML=`${esc(f[0])}\n  <span class="only-mouse">${esc(f[1])}</span>\n  <span class="only-touch">${esc(f[2])}</span>\n  <div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
+  $('#foot').innerHTML=`<span class="foot-msg" title="${esc(f[0]+' '+f[1])}">${esc(f[0])} <span class="only-mouse">${esc(f[1])}</span><span class="only-touch">${esc(f[2])}</span></span><div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
   if(ts){ts.ariaLabel=TX('Tema');ts.title=TX('Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)');[...ts.options].forEach(op=>{if(!op._tr0)op._tr0=op.textContent;op.textContent=LANG==='tr'?op._tr0:TX(op._tr0);});}
   if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=(LANG==='tr'?'Güncelleme':TX('Güncelleme alma'));uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}

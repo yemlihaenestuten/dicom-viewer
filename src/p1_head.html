@@ -339,8 +339,10 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .side #markList,.side #rulerList{grid-template-columns:1fr}
   .side .allmk{margin:8px 0 0}
   .side .tagwrap{max-height:none}
-  footer{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 14px;line-height:1.35}
-  footer .credit{width:auto;margin-left:auto;padding-top:0;border-top:0}
+  footer{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:12px;line-height:1.25;font-size:11px}
+  .foot-msg{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  footer .credit{flex:0 0 auto;width:auto;margin-inline-start:auto;padding-top:0;border-top:0;white-space:nowrap}
+  .views{height:clamp(460px,calc(100vh - 156px),1200px);height:clamp(460px,calc(100dvh - 156px),1200px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
