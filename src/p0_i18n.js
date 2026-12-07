@@ -25,6 +25,67 @@ const MAIL='yemlihaenestutenwork@gmail.com';
 
 /* [Türkçe, İngilizce, Almanca, Korece, Japonca, Rusça] */
 const EXACT_ROWS=[
+ ["Tam Anonim Veri (Araştırma)", "Export Anonymised (Research)", "Vollständig anonymisierte Daten (Forschung)", "완전 익명 데이터 (연구용)", "完全匿名データ（研究用）", "Полностью анонимные данные (для исследований)"],
+ ["Header, Private tag, UID, piksel yazı maskesi ve kemik korumalı yüz maskeleme", "Headers, private tags, UIDs, burned-in pixel masking & bone-safe face defacing", "Header, Private-Tags, UIDs, Pixel-Maskierung & knochengeschütztes Defacing", "헤더, 프라이빗 태그, UID, 픽셀 마스킹 및 뼈 보호 안면 비식별화", "ヘッダ・プライベートタグ・UID削除、文字マスク、骨保護フェイスマスク", "Заголовки, private-теги, UID, маска текста и костно-безопасный deface"],
+ ["1) Seriler (Scout / Doz Raporları otomatik çıkarılır)", "1) Series (Scout / Dose Reports auto-excluded)", "1) Serien (Scout / Dosisberichte automatisch ausgeschlossen)", "1) 시리즈 (Scout / 선량 보고서 자동 제외)", "1) シリーズ（スカウト・線量レポートは自動除外）", "1) Серии (Scout / Dose Report исключаются автоматически)"],
+ ["2) Tam De-identifikasyon Kuralları", "2) Full De-identification Rules", "2) Vollständige De-Identifikationsregeln", "2) 완전 비식별화 규칙", "2) 完全匿名化ルール", "2) Правила полной деидентификации"],
+ ["Anonim Hasta ID", "Anonymised Patient ID", "Anonymisierte Patienten-ID", "익명 환자 ID", "匿名患者ID", "Анонимный ID пациента"],
+ ["Tarih ve saat etiketlerini temizle (Study/Series/Acq Date)", "Strip date & time tags (Study/Series/Acq Date)", "Datums- & Zeit-Tags entfernen (Study/Series/Acq Date)", "날짜 및 시간 태그 제거 (Study/Series/Acq Date)", "日付・時刻タグを削除（検査/シリーズ/撮影日）", "Удалить теги даты и времени (Study/Series/Acq Date)"],
+ ["Tüm Private üretici etiketlerini sil & Yeni UID üret (her zaman aktif)", "Strip all Private vendor tags & regenerate UIDs (always active)", "Alle privaten Hersteller-Tags löschen & UIDs neu erzeugen (immer aktiv)", "모든 제조사 프라이빗 태그 삭제 및 UID 재생성 (항상 활성)", "全プライベートタグ削除とUID再生成（常時有効）", "Удалить все private-теги и пересоздать UID (всегда активно)"],
+ ["Üst/Alt gömülü yazı bandını maskele (%)", "Mask top/bottom burned-in text bands (%)", "Obere/untere eingebrannte Textbänder maskieren (%)", "상/하단 삽입 텍스트 띠 마스킹 (%)", "上下の焼き込み文字帯をマスク（%）", "Маскировать верхнюю/нижнюю полосу с текстом (%)"],
+ ["Baş BT Yüz Maskeleme (Deface — kemik korumalı)", "Head CT Face Masking (Deface — bone-safe)", "Kopf-CT Gesichtsmaskierung (Deface — knochengeschützt)", "두부 CT 안면 마스킹 (Deface — 뼈 보호)", "頭部CTフェイスマスク（Deface・骨保護）", "Маскировка лица на КТ головы (Deface — защита костей)"],
+ ["Yüz derinliği (mm)", "Face depth (mm)", "Gesichtstiefe (mm)", "안면 깊이 (mm)", "顔面深度 (mm)", "Глубина лица (мм)"],
+ ["Çizili Kutuları Temizle", "Clear Drawn Boxes", "Gezeichnete Boxen löschen", "그린 상자 지우기", "描画ボックスを消去", "Очистить области"],
+ ["Tam Anonim ZIP İndir", "Download Full Anonymised ZIP", "Vollständig anonymisierte ZIP herunterladen", "완전 익명 ZIP 다운로드", "完全匿名ZIPをダウンロード", "Скачать анонимный ZIP"],
+ ["Canlı Maske Önizleme", "Live Mask Preview", "Live-Maskenvorschau", "실시간 마스크 미리보기", "ライブマスクプレビュー", "Предпросмотр маски"],
+ ["Gömülü yazıyı kapatmak için kutu çizin", "Draw a box to black out burned-in text", "Box ziehen, um eingebrannten Text abzudecken", "삽입 텍스트를 가리려면 상자를 그리세요", "焼き込み文字を隠す範囲をドラッグ", "Нарисуйте рамку, чтобы скрыть текст"],
+ ["En az bir seri seçin.", "Select at least one series.", "Mindestens eine Serie auswählen.", "하나 이상의 시리즈를 선택하세요.", "1つ以上のシリーズを選択してください。", "Выберите хотя бы одну серию."],
+ ["Tam Anonim Veri indirildi", "Full anonymised data downloaded", "Vollständig anonymisierte Daten heruntergeladen", "완전 익명 데이터 다운로드됨", "完全匿名データをダウンロードしました", "Полностью анонимные данные скачаны"],
+ ["1. Dosya / ZIP / Klasör Yükle", "1. Load File / ZIP / Folder", "1. Datei / ZIP / Ordner laden", "1. 파일 / ZIP / 폴더 불러오기", "1. ファイル / ZIP / フォルダ読込", "1. Загрузите файл / ZIP / папку"],
+ ["ZIP ekle veya Klasör ekle ile CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE ve NIfTI (.nii/.nii.gz) dosyalarını anında açın.", "Open CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE and NIfTI (.nii/.nii.gz) files instantly via Add ZIP or Add Folder.", "Öffnen Sie CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE und NIfTI (.nii/.nii.gz) sofort über ZIP oder Ordner hinzufügen.", "ZIP 추가 또는 폴더 추가로 CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE 및 NIfTI(.nii/.nii.gz)를 즉시 엽니다.", "ZIPまたはフォルダ追加でCT・MR・PET・RTSTRUCT・RTPLAN・RTDOSE・NIfTI(.nii/.nii.gz)を即座に表示。", "Открывайте КТ, МРТ, ПЭТ, RTSTRUCT, RTPLAN, RTDOSE и NIfTI (.nii/.nii.gz) через ZIP или папку."],
+ ["2. Kesit, Izgara & 3B MPR", "2. Slices, Grid & 3D MPR", "2. Schichten, Raster & 3D-MPR", "2. 단면, 그리드 및 3D MPR", "2. 断面・グリッド・3D MPR", "2. Срезы, сетка и 3D MPR"],
+ ["1×1–6×6 ızgara, senkron kaydırma, lokalizer çizgisi, kalın kesit (Ort./MIP/MinIP) ve 3B dönen MIP kullanın.", "Use 1×1–6×6 grid, synced scrolling, localizer lines, thick slice (Avg/MIP/MinIP) and rotating 3D MIP.", "Nutzen Sie 1×1–6×6-Raster, synchrones Scrollen, Lokalisierungslinien, Dickschicht (Avg/MIP/MinIP) & 3D-MIP.", "1×1–6×6 그리드, 동기화 스크롤, 로컬라이저 선, 두꺼운 단면(평균/MIP/MinIP), 회전 3D MIP를 사용하세요.", "1×1〜6×6グリッド、同期スクロール、スカウト線、厚切り(平均/MIP/MinIP)、回転3D MIPに対応。", "Сетка 1×1–6×6, синхронная прокрутка, линии локалайзера, толстый срез (Avg/MIP/MinIP) и 3D MIP."],
+ ["3. Tamamen Offline & Güvenli", "3. 100% Offline & Private", "3. 100% Offline & Privat", "3. 100% 오프라인 및 보안", "3. 完全オフライン・安全", "3. Полностью офлайн и безопасно"],
+ ["Kurulum, sunucu veya AI yoktur. Tüm veriler yalnızca kendi cihazınızın tarayıcısında işlenir.", "No installation, no server, no AI. All data is processed strictly inside your own browser.", "Keine Installation, kein Server, keine KI. Alle Daten bleiben lokal in Ihrem Browser.", "설치, 서버 전송, AI가 없습니다. 모든 데이터는 사용자의 브라우저 내에서만 처리됩니다.", "インストール・サーバー送信・AIなし。すべての処理はブラウザ内のみで完結します。", "Без установки, серверов и ИИ. Все данные обрабатываются только в вашем браузере."],
+ ["4. Platform & 17 Dil Desteği", "4. Multi-Platform & 17 Languages", "4. Plattformen & 17 Sprachen", "4. 멀티 플랫폼 및 17개 언어", "4. マルチプラットフォーム・17言語", "4. Кроссплатформенность и 17 языков"],
+ ["Windows, Mac, iOS ve Android üzerinde Chrome, Safari, Edge, Firefox ile 17 dilde çalışır.", "Runs on Windows, Mac, iOS & Android with Chrome, Safari, Edge or Firefox in 17 languages.", "Läuft auf Windows, Mac, iOS & Android mit Chrome, Safari, Edge und Firefox in 17 Sprachen.", "Windows, Mac, iOS, Android의 Chrome, Safari, Edge, Firefox에서 17개 언어로 동작합니다.", "Windows・Mac・iOS・AndroidのChrome/Safari/Edge/Firefoxで17言語に対応。", "Работает на Windows, Mac, iOS и Android в Chrome, Safari, Edge, Firefox на 17 языках."],
+ ["Görüntüleme & Radyoloji", "Viewing & Radiology", "Ansicht & Radiologie", "영상 보기 및 영상의학", "表示・放射線診断", "Просмотр и радиология"],
+ ["Aksiyal, koronal ve sagital eşzamanlı 3 kesit MPR ve kalın kesit MIP / MinIP", "Simultaneous axial, coronal & sagittal 3-plane MPR and thick-slice MIP / MinIP", "Gleichzeitiges axiales, koronales & sagittales 3-Ebenen-MPR sowie MIP / MinIP", "축상·관상·시상 동시 3면 MPR 및 두꺼운 단면 MIP / MinIP", "アキシャル・コロナル・サジタル同時3断面MPRと厚切りMIP / MinIP", "Одновременный MPR в 3 плоскостях (аксиал/корональ/сагитталь) и MIP / MinIP"],
+ ["CT, MR, PET, CBCT, US, mamografi ve NIfTI (.nii/.nii.gz) okuma", "Reads CT, MR, PET, CBCT, US, mammography and NIfTI (.nii/.nii.gz)", "Liest CT, MR, PET, CBCT, US, Mammografie und NIfTI (.nii/.nii.gz)", "CT, MR, PET, CBCT, 초음파, 유방촬영 및 NIfTI(.nii/.nii.gz) 지원", "CT・MR・PET・CBCT・US・マンモ・NIfTI (.nii/.nii.gz) 読込対応", "Чтение КТ, МРТ, ПЭТ, CBCT, УЗИ, маммографии и NIfTI (.nii/.nii.gz)"],
+ ["Füzyon modları: Bindirme, Perde (Split), Dama Tahtası ve 3B Landmark hizalama", "Fusion modes: Overlay, Split Curtain, Checkerboard & 3D Landmark registration", "Fusionsmodi: Überlagerung, Vorhang (Split), Schachbrett & 3D-Landmark-Registrierung", "융합 모드: 오버레이, 커튼(분할), 체커보드 및 3D 랜드마크 정합", "フュージョン：重ね合わせ・カーテン分割・チェッカーボード・3Dランドマーク位置合わせ", "Режимы слияния: наложение, шторка, шахматная доска и 3D регистрация по меткам"],
+ ["Cetvel, açı, elips/küre histogramı, omurga numaralama ve RECIST ölçümü", "Ruler, angle, ellipse/sphere histogram, spine labelling and RECIST tracking", "Lineal, Winkel, Ellipsen-/Kugel-Histogramm, Wirbelbeschriftung & RECIST", "자, 각도, 타원/구 히스토그램, 척추 번호 매기기 및 RECIST 측정", "定規・角度・楕円/球ヒストグラム・脊椎番号付け・RECIST計測", "Линейка, угол, гистограмма эллипса/сферы, нумерация позвонков и RECIST"],
+ ["Renk/kontrast profili, ekran düzenleri (Hanging), çıkarma görüntüsü ve GIF dışa aktarma", "Color/contrast profiles, hanging protocols, subtraction image and GIF export", "Farb-/Kontrastprofile, Hanging-Protokolle, Subtraktionsbild & GIF-Export", "색상/대비 프로필, 행잉 프로토콜, 감산 영상 및 GIF 내보내기", "カラー/コントラスト設定、ハンギングプロトコル、差分画像、GIF出力", "Профили контраста, протоколы развески, вычитание и экспорт GIF"],
+ ["Radyoterapi & TPS", "Radiotherapy & TPS", "Strahlentherapie & TPS", "방사선치료 및 TPS", "放射線治療・TPS", "Лучевая терапия и TPS"],
+ ["RTSTRUCT konturlama, otomatik interpolasyon, canlı eşikleme / BODY, 3B marj, Boolean & DSC", "RTSTRUCT contouring, auto-interpolation, live threshold / BODY, 3D margin, Boolean & DSC", "RTSTRUCT-Konturierung, Interpolation, Live-Schwellenwert / BODY, 3D-Margin, Boolean & DSC", "RTSTRUCT 윤곽 그리기, 자동 보간, 실시간 임계값/BODY, 3D 마진, 불리언 및 DSC", "RTSTRUCT輪郭描画・補間・リアルタイム閾値/BODY・3Dマージン・ブール演算・DSC", "Контуринг RTSTRUCT, интерполяция, порог/BODY, 3D отступ, булевы операции и DSC"],
+ ["RTDOSE izodoz çizgileri (cGy / % seçimi) ve etkileşimli DVH eğrisi + CSV kopyalama", "RTDOSE isodoses (cGy / % selector) and interactive DVH curves + CSV export", "RTDOSE-Isodosen (cGy / %-Auswahl) und interaktive DVH-Kurven + CSV-Export", "RTDOSE 등선량 곡선 (cGy / % 선택) 및 대화형 DVH + CSV 복사", "RTDOSE等線量曲線（cGy / %切替）と対話型DVH＋CSV出力", "Изодозы RTDOSE (выбор cGy / %) и интерактивный DVH + экспорт в CSV"],
+ ["BEV & MLC yaprak oynatıcı ve senkron Plan A | B yan yana doz kıyaslama", "BEV & MLC leaf animator and synced Plan A | B side-by-side dose comparison", "BEV & MLC-Lamellen-Animator sowie synchroner Plan A | B Dosisvergleich", "BEV & MLC 리프 애니메이터 및 동기화된 Plan A | B 나란히 선량 비교", "BEV・MLCリーフ再生と同期 Plan A | B 並列線量比較", "BEV и аниматор лепестков MLC + сравнение доз План A | B рядом"],
+ ["Çoklu plan Doz Toplama ve 4D-CT solunum fazları + canlı RTDOSE bindirme", "Multi-plan Dose Sum and 4D-CT respiratory phases + live RTDOSE overlay", "Mehrfachplan-Dosissummation und 4D-CT-Atemphasen + Live-RTDOSE-Overlay", "다중 플랜 선량 합산 및 4D-CT 호흡 위상 + 실시간 RTDOSE 오버레이", "複数プラン線量合算・4D-CT呼吸位相＋リアルタイムRTDOSE重ね合わせ", "Суммация доз планов и 4D-КТ фазы дыхания + наложение RTDOSE"],
+ ["TPS İçin Hazırla (Varian Eclipse & Elekta Monaco) harmonizasyon ve RTSTRUCT dışa aktarma", "Prepare for TPS (Varian Eclipse & Elekta Monaco) harmonization & RTSTRUCT export", "Für TPS vorbereiten (Varian Eclipse & Elekta Monaco) Harmonisierung & RTSTRUCT-Export", "TPS 준비 (Varian Eclipse & Elekta Monaco) 호환 변환 및 RTSTRUCT 내보내기", "TPS向け変換（Varian Eclipse / Elekta Monaco）とRTSTRUCT出力", "Подготовка для TPS (Eclipse / Monaco) и экспорт RTSTRUCT"],
+ ["Nükleer Tıp & Teranostik", "Nuclear Medicine & Theranostics", "Nuklearmedizin & Theranostik", "핵의학 및 테라노스틱스", "核医学・セラノスティクス", "Ядерная медицина и тераностика"],
+ ["PET SUVbw, SUL (SUVlbm), Deauville 1–5 skoru ve PERCIST 1.0 + Toplam MTV", "PET SUVbw, SUL (SUVlbm), Deauville 1–5 score and PERCIST 1.0 + Total MTV", "PET SUVbw, SUL (SUVlbm), Deauville 1–5 & PERCIST 1.0 + Gesamt-MTV", "PET SUVbw, SUL(SUVlbm), Deauville 1–5 점수 및 PERCIST 1.0 + 총 MTV", "PET SUVbw・SUL(SUVlbm)・Deauville 1–5・PERCIST 1.0 + 総MTV", "ПЭТ SUVbw, SUL (SUVlbm), шкала Deauville 1–5 и PERCIST 1.0 + MTV"],
+ ["Teranostik MIRD ve 3B Voksel DVK dozimetrisi (Lu-177 / I-131 → RTDOSE)", "Theranostics MIRD & 3D Voxel DVK dosimetry (Lu-177 / I-131 → RTDOSE)", "Theranostik MIRD & 3D-Voxel-DVK-Dosimetrie (Lu-177 / I-131 → RTDOSE)", "테라노스틱스 MIRD 및 3D 복셀 DVK 선량계측 (Lu-177 / I-131 → RTDOSE)", "セラノスティクス MIRD・3DボクセルDVK線量計算（Lu-177 / I-131 → RTDOSE）", "Тераностика MIRD и 3D воксельная дозиметрия DVK (Lu-177 / I-131 → RTDOSE)"],
+ ["SIRT Y-90 LDM ve Tiroid I-131 (Marinelli–Quimby & %RAIU) dozimetrisi", "SIRT Y-90 LDM and Thyroid I-131 (Marinelli–Quimby & %RAIU) dosimetry", "SIRT Y-90 LDM und Schilddrüsen-I-131 (Marinelli–Quimby & %RAIU) Dosimetrie", "SIRT Y-90 LDM 및 갑상선 I-131 (Marinelli–Quimby & %RAIU) 선량계측", "SIRT Y-90 LDM・甲状腺I-131（Marinelli–Quimby & %RAIU）線量計算", "Дозиметрия SIRT Y-90 LDM и щитовидной железы I-131 (Marinelli–Quimby)"],
+ ["Dinamik PET / Patlak, Planar Dinamik NM (Renogram) ve DaTscan / Beyin SUVr", "Dynamic PET / Patlak, Planar Dynamic NM (Renogram) & DaTscan / Brain SUVr", "Dynamisches PET / Patlak, Planares NM (Renogramm) & DaTscan / Hirn-SUVr", "동적 PET / Patlak, 평면 동적 핵의학(레노그램) 및 DaTscan / 뇌 SUVr", "動的PET / Patlak・プラナー動的NM（レノグラム）・DaTscan / 脳SUVr", "Динамический ПЭТ / Патлак, ренография и DaTscan / SUVr головного мозга"],
+ ["Akciğer V/Q 6-Bölge perfüzyon ve Kardiyak 17-Segment AHA Polar Harita", "Lung V/Q 6-zone perfusion and Cardiac 17-segment AHA Polar Map", "Lungen-V/Q-6-Zonen-Perfusion & Kardiales 17-Segment-AHA-Polardiagramm", "폐 V/Q 6구역 관류 및 심장 17분절 AHA 극좌표 지도", "肺V/Q 6領域血流評価と心臓17セグメントAHA極座標マップ", "Перфузия легких V/Q (6 зон) и 17-сегментная полярная карта сердца AHA"],
+ ["Fizik QC & Sıcak Oda", "Physics QC & Hot Lab", "Physik-QC & Heißlabor", "물리 QC 및 핫랩", "物理QC・ホットラボ", "Физический КК и горячая лаборатория"],
+ ["Hasta QA (2D/3D Gamma analizi, profil kıyaslama ve geçme oranı)", "Patient QA (2D/3D Gamma analysis, profile comparison & pass rate)", "Patienten-QA (2D/3D-Gamma-Analyse, Profilvergleich & Pass-Rate)", "환자 QA (2D/3D 감마 분석, 프로파일 비교 및 통과율)", "患者QA（2D/3Dガンマ解析・プロファイル比較・パス率）", "Гарантия качества пациента (2D/3D гамма-анализ и процент прохождения)"],
+ ["Portal QA (EPID gamma) ve Film QA (Tomoterapi kalibrasyon & analiz)", "Portal QA (EPID gamma) and Film QA (Tomotherapy calibration & analysis)", "Portal-QA (EPID-Gamma) und Film-QA (Tomotherapie-Kalibrierung & Analyse)", "포탈 QA (EPID 감마) 및 필름 QA (토모테라피 교정 및 분석)", "ポータルQA（EPIDガンマ）およびフィルムQA（トモセラピー校正・解析）", "Portal QA (EPID гамма) и Film QA (калибровка и анализ томотерапии)"],
+ ["Gama Kamera NEMA QC ve PET EARL 1/2 fantom doğrulama", "Gamma Camera NEMA QC and PET EARL 1/2 phantom verification", "Gammakamera NEMA-QC und PET EARL 1/2 Phantom-Verifikation", "감마 카메라 NEMA QC 및 PET EARL 1/2 팬텀 검증", "ガンマカメラNEMA QCとPET EARL 1/2ファントム検証", "Контроль качества гамма-камеры NEMA и фантом ПЭТ EARL 1/2"],
+ ["Sıcak Oda QC & Zırhlama (Doz kalibratörü, Mo-99, HVL hesabı)", "Hot Lab QC & Shielding (Dose calibrator, Mo-99, HVL calculation)", "Heißlabor-QC & Abschirmung (Aktivimeter, Mo-99, HVL-Berechnung)", "핫랩 QC 및 차폐 (선량 교정기, Mo-99, HVL 계산)", "ホットラボQC・遮蔽計算（ドーズキャリブレータ・Mo-99・HVL）", "КК горячей лаборатории и защита (активиметр, Mo-99, HVL)"],
+ ["Fantom & Görüntü QC (NEMA, Gürültü Güç Spektrumu NPS ve SSDE)", "Phantom & Image QC (NEMA, Noise Power Spectrum NPS & SSDE)", "Phantom- & Bild-QC (NEMA, Rauschleistungsspektrum NPS & SSDE)", "팬텀 및 영상 QC (NEMA, 잡음 전력 스펙트럼 NPS 및 SSDE)", "ファントム・画像QC（NEMA・雑音パワースペクトルNPS・SSDE）", "КК изображений и фантомов (NEMA, спектр шума NPS и SSDE)"],
+ ["Gizlilik & Tam Anonim Veri", "Privacy & Full Anonymisation", "Datenschutz & Vollständige Anonymisierung", "개인정보 보호 및 완전 익명화", "プライバシー・完全匿名化", "Конфиденциальность и полная анонимизация"],
+ ["Tam Anonim Veri (Araştırma): Header, Private tag, tarih ve izlenebilir UID temizliği", "Export Anonymised (Research): Strips headers, private tags, dates & traceable UIDs", "Vollständig anonymisiert (Forschung): Bereinigt Header, Private-Tags, Daten & UIDs", "완전 익명 데이터 (연구용): 헤더, 프라이빗 태그, 날짜 및 추적 가능 UID 제거", "完全匿名データ（研究用）：ヘッダ・プライベートタグ・日付・UIDを完全消去", "Полностью анонимные данные: очистка заголовков, private-тегов, дат и UID"],
+ ["Scout, lokalizer, doz raporu ve Secondary Capture serilerini otomatik dışlama", "Auto-excludes scout, localizer, dose report and Secondary Capture series", "Schließt Scout-, Lokalisierer-, Dosisberichts- & Secondary-Capture-Serien automatisch aus", "Scout, 로컬라이저, 선량 보고서 및 Secondary Capture 시리즈 자동 제외", "スカウト・位置決め・線量レポート・Secondary Captureを自動除外", "Автоисключение scout, локалайзеров, отчетов дозы и Secondary Capture"],
+ ["Canlı önizlemede gömülü yazılar (burned-in text) için ROI kutusu veya kenar bandı maskeleme", "Live preview blackout ROI box or edge-band masking for burned-in text", "Live-Vorschau mit ROI-Box- oder Randband-Maskierung für eingebrannten Text", "실시간 미리보기에서 삽입 텍스트용 ROI 상자 또는 가장자리 띠 마스킹", "焼き込み文字を隠すライブプレビューのROI矩形・上下帯マスキング", "Предпросмотр маскировки текста рамкой ROI или краевой полосой"],
+ ["Kemik korumalı Baş BT Yüz Maskeleme (Deface): Beyin ve kafatasına dokunmadan yüz gizleme", "Bone-safe Head CT Defacing: Masks facial surface without touching brain or skull", "Knochengeschütztes Kopf-CT-Defacing: Maskiert Gesicht ohne Gehirn/Schädel zu verändern", "뼈 보호 두부 CT 안면 마스킹 (Deface): 뇌와 두개골을 보존하며 얼굴 표면 비식별화", "骨保護頭部CTフェイスマスク（Deface）：脳と頭蓋骨を守り顔面表面を匿名化", "Костно-безопасный Deface КТ головы: скрывает лицо, не затрагивая мозг и череп"],
+ ["Adları gizle düğmesi ile sunumlarda hasta kimliğini ekrandan, PNG ve rapordan kaldırma", "Hide Names button removes patient identity from screen, PNG and reports", "Namen-ausblenden-Taste entfernt Patientendaten von Bildschirm, PNG & Berichten", "이름 숨기기 버튼으로 화면, PNG 및 보고서에서 환자 정보 제거", "名前を隠すボタンで画面・PNG・レポートから患者名を非表示", "Кнопка «Скрыть имена» убирает имя пациента с экрана, PNG и отчетов"],
+ ["Araçlar, Rapor & Oturum", "Tools, Reports & Session", "Werkzeuge, Berichte & Sitzung", "도구, 보고서 및 세션", "ツール・レポート・セッション", "Инструменты, отчеты и сессия"],
+ ["Tek tıkla PNG kaydetme, anahtar görüntüler ve yazdırılabilir PDF klinik rapor", "One-click PNG export, key images and printable PDF clinical report", "Ein-Klick-PNG-Export, Schlüsselbilder und druckbarer PDF-Klinikbericht", "원클릭 PNG 저장, 키 이미지 및 인쇄 가능한 PDF 임상 보고서", "ワンクリックPNG保存、キー画像、印刷用PDF臨床レポート", "Сохранение PNG в один клик, ключевые снимки и печатный PDF-отчет"],
+ ["Klinik hesaplayıcılar (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)", "Clinical calculators (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)", "Klinische Rechner (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)", "임상 계산기 (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)", "臨床計算ツール（Gap、Re-RT BED/EQD2、Fleischner、Lung-RADS、Washout）", "Клинические калькуляторы (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)"],
+ ["Önceki tetkikle senkron karşılaştırma ve işaret listesi (tıklayınca kesite gider)", "Synced prior study comparison and bookmarks list (click to jump to slice)", "Synchroner Vorstudien-Vergleich & Markierungsliste (Klick springt zur Schicht)", "이전 검사와 동기화 비교 및 마커 목록 (클릭 시 해당 단면 이동)", "過去検査との同期比較とマーカー一覧（クリックで該当スライスへ移動）", "Синхронное сравнение с прошлым исследованием и список закладок-срезов"],
+ ["Tüm ölçüm, not ve kullanıcı konturlarını JSON oturumu olarak kaydetme/açma", "Save / load all measurements, notes and user contours as a JSON session", "Alle Messungen, Notizen & Benutzerkonturen als JSON-Sitzung speichern/laden", "모든 측정, 메모 및 사용자 윤곽선을 JSON 세션으로 저장/불러오기", "すべての計測・メモ・ユーザー輪郭をJSONセッションとして保存/復元", "Сохранение и загрузка всех измерений, заметок и контуров в JSON-сессии"],
+ ["Tek dosya PWA: İsteğe bağlı manuel Güncelle düğmesi ve 4 arayüz teması", "Single-file PWA: Optional manual Update button and 4 UI themes", "Einzeldatei-PWA: Optionale manuelle Update-Taste & 4 Oberflächenthemen", "단일 파일 PWA: 선택적 수동 업데이트 버튼 및 4가지 UI 테마", "単一ファイルPWA：手動更新ボタンと4つのUIテーマ搭載", "Однофайловый PWA: ручная кнопка обновления и 4 темы оформления"],
+
  ["Doz (cGy)", "Dose (cGy)", "Dosis (cGy)", "선량 (cGy)", "線量 (cGy)", "Доза (cGy)"],
  ["Yüzde (%)", "Percent (%)", "Prozent (%)", "퍼센트 (%)", "パーセント (%)", "Процент (%)"],
 
@@ -1490,8 +1551,64 @@ function fillNews(){
   const wht=document.getElementById('wHideTx');if(wht)wht.textContent=n.hide;
   document.getElementById('nClose').textContent=n.btn;
 }
-/* yetenek listesine (ilk <ul>) V.7 maddeleri eklenir */
-function welBody(b){const it=(typeof V8NEWS!=='undefined'&&(V8NEWS[LANG]||V8NEWS.en))||[];const i=b.indexOf('</ul>');return i<0||!it.length?b:b.slice(0,i)+it.slice(0,8).map(x=>'<li>'+x+'</li>').join('')+b.slice(i);}
+/* Ana sayfa (#welcome): 17 dilde kategorik özellik kartları + hızlı başlangıç */
+function welBody(b){
+  const li=k=>'<li>'+esc(TX(k))+'</li>';
+  const card=(ico,title,keys)=>`<div class="wel-card"><h4>${ico} ${esc(TX(title))}</h4><ul>${keys.map(li).join('')}</ul></div>`;
+  const pill=(t,d)=>`<div class="wel-pill"><b>${esc(TX(t))}</b>${esc(TX(d))}</div>`;
+  const hero=`<div class="wel-hero">${[
+    pill('1. Dosya / ZIP / Klasör Yükle','ZIP ekle veya Klasör ekle ile CT, MR, PET, RTSTRUCT, RTPLAN, RTDOSE ve NIfTI (.nii/.nii.gz) dosyalarını anında açın.'),
+    pill('2. Kesit, Izgara & 3B MPR','1×1–6×6 ızgara, senkron kaydırma, lokalizer çizgisi, kalın kesit (Ort./MIP/MinIP) ve 3B dönen MIP kullanın.'),
+    pill('3. Tamamen Offline & Güvenli','Kurulum, sunucu veya AI yoktur. Tüm veriler yalnızca kendi cihazınızın tarayıcısında işlenir.'),
+    pill('4. Platform & 17 Dil Desteği','Windows, Mac, iOS ve Android üzerinde Chrome, Safari, Edge, Firefox ile 17 dilde çalışır.')
+  ].join('')}</div>`;
+  const grid=`<div class="wel-grid">${[
+    card('🖥️','Görüntüleme & Radyoloji',[
+      'Aksiyal, koronal ve sagital eşzamanlı 3 kesit MPR ve kalın kesit MIP / MinIP',
+      'CT, MR, PET, CBCT, US, mamografi ve NIfTI (.nii/.nii.gz) okuma',
+      'Füzyon modları: Bindirme, Perde (Split), Dama Tahtası ve 3B Landmark hizalama',
+      'Cetvel, açı, elips/küre histogramı, omurga numaralama ve RECIST ölçümü',
+      'Renk/kontrast profili, ekran düzenleri (Hanging), çıkarma görüntüsü ve GIF dışa aktarma'
+    ]),
+    card('🎯','Radyoterapi & TPS',[
+      'RTSTRUCT konturlama, otomatik interpolasyon, canlı eşikleme / BODY, 3B marj, Boolean & DSC',
+      'RTDOSE izodoz çizgileri (cGy / % seçimi) ve etkileşimli DVH eğrisi + CSV kopyalama',
+      'BEV & MLC yaprak oynatıcı ve senkron Plan A | B yan yana doz kıyaslama',
+      'Çoklu plan Doz Toplama ve 4D-CT solunum fazları + canlı RTDOSE bindirme',
+      'TPS İçin Hazırla (Varian Eclipse & Elekta Monaco) harmonizasyon ve RTSTRUCT dışa aktarma'
+    ]),
+    card('☢️','Nükleer Tıp & Teranostik',[
+      'PET SUVbw, SUL (SUVlbm), Deauville 1–5 skoru ve PERCIST 1.0 + Toplam MTV',
+      'Teranostik MIRD ve 3B Voksel DVK dozimetrisi (Lu-177 / I-131 → RTDOSE)',
+      'SIRT Y-90 LDM ve Tiroid I-131 (Marinelli–Quimby & %RAIU) dozimetrisi',
+      'Dinamik PET / Patlak, Planar Dinamik NM (Renogram) ve DaTscan / Beyin SUVr',
+      'Akciğer V/Q 6-Bölge perfüzyon ve Kardiyak 17-Segment AHA Polar Harita'
+    ]),
+    card('✅','Fizik QC & Sıcak Oda',[
+      'Hasta QA (2D/3D Gamma analizi, profil kıyaslama ve geçme oranı)',
+      'Portal QA (EPID gamma) ve Film QA (Tomoterapi kalibrasyon & analiz)',
+      'Gama Kamera NEMA QC ve PET EARL 1/2 fantom doğrulama',
+      'Sıcak Oda QC & Zırhlama (Doz kalibratörü, Mo-99, HVL hesabı)',
+      'Fantom & Görüntü QC (NEMA, Gürültü Güç Spektrumu NPS ve SSDE)'
+    ]),
+    card('🔒','Gizlilik & Tam Anonim Veri',[
+      'Tam Anonim Veri (Araştırma): Header, Private tag, tarih ve izlenebilir UID temizliği',
+      'Scout, lokalizer, doz raporu ve Secondary Capture serilerini otomatik dışlama',
+      'Canlı önizlemede gömülü yazılar (burned-in text) için ROI kutusu veya kenar bandı maskeleme',
+      'Kemik korumalı Baş BT Yüz Maskeleme (Deface): Beyin ve kafatasına dokunmadan yüz gizleme',
+      'Adları gizle düğmesi ile sunumlarda hasta kimliğini ekrandan, PNG ve rapordan kaldırma'
+    ]),
+    card('🧰','Araçlar, Rapor & Oturum',[
+      'Tek tıkla PNG kaydetme, anahtar görüntüler ve yazdırılabilir PDF klinik rapor',
+      'Klinik hesaplayıcılar (Gap, Re-RT BED/EQD2, Fleischner, Lung-RADS, Washout)',
+      'Önceki tetkikle senkron karşılaştırma ve işaret listesi (tıklayınca kesite gider)',
+      'Tüm ölçüm, not ve kullanıcı konturlarını JSON oturumu olarak kaydetme/açma',
+      'Tek dosya PWA: İsteğe bağlı manuel Güncelle düğmesi ve 4 arayüz teması'
+    ])
+  ].join('')}</div>`;
+  const idx=b.lastIndexOf('<h3>');
+  return hero+grid+(idx>=0?b.slice(idx):'');
+}
 function fillWelcome(){
   const w=WELCOME[LANG];
   $('#wTitle').textContent=w.title;$('#wSub').textContent=w.sub;$('#wBody').innerHTML=welBody(w.body);$('#wSign').innerHTML=w.sign;$('#wClose').textContent=w.btn;
