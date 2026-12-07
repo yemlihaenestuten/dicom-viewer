@@ -643,6 +643,14 @@ html[data-theme="light"] .pane .ph,html[data-theme="light"] .tile .th{background
 html[data-theme="light"] .scard .mtag{background:rgba(15,23,42,.05)}
 html[data-theme="light"] .scard.cur{background:#e6f7f5;border-color:var(--accent)}
 html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
+*{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+html[data-theme="light"] *{scrollbar-color:#94a3b8 transparent}
+html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#cbd5e1}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
 </style>
 </head>
 <body>
