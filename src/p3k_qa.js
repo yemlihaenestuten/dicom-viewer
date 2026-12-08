@@ -229,10 +229,11 @@ function qaWin(){
   $q('#qaK').oninput=()=>{O.userScale=true;const si=$q('#qaScaleInfo');if(si)si.textContent='';};
   $q('#qaM').onchange=()=>{rd();O.p=null;O.userScale=false;S.qa.res=null;qaWin();};
   $q('#qaD').onchange=()=>{rd();O.p=null;O.userScale=false;S.qa.res=null;qaWin();};
-  const ctx=()=>{rd();const m=S.qa.meas[O.mi],D=O.di>=0?ensureVol(qaDoses()[O.di]):null;if(!m){setStatus(TX('Önce ölçüm dosyası (.mcc) yükleyin.'),true);return null;}if(!D){setStatus(TX('Hesaplanan doz (RTDOSE) yükleyin.'),true);return null;}return {m,D};};
+  const ctx=()=>{rd();const m=S.qa.meas[O.mi],dSer=O.di>=0?qaDoses()[O.di]:null,D=dSer?ensureVol(dSer):null;if(!m){setStatus(TX('Önce ölçüm dosyası (.mcc) yükleyin.'),true);return null;}if(!D){setStatus(TX('Hesaplanan doz (RTDOSE) yükleyin.'),true);return null;}return {m,D,dSer};};
   const align=async()=>{const c=ctx();if(!c)return false;
     setStatus(TX('Ölçüm düzlemi doz hacminde aranıyor'));await tick();
     const t=performance.now(),r=await qaAlign(c.m,c.D,f=>setStatus(`${TX('Ölçüm düzlemi doz hacminde aranıyor')} %${Math.round(f*100)}`));
+    if(!S.series.includes(c.dSer))return false;
     O.p=r.p;O.fl=r.fl;O.rms=r.rms;$q('#qaPx').value=r.p[0].toFixed(2);$q('#qaPy').value=r.p[1].toFixed(2);$q('#qaPz').value=r.p[2].toFixed(2);$q('#qaFl').value=r.fl;
     $q('#qaAlInfo').textContent=`RMS ${r.rms.toFixed(3)} Gy · ${((performance.now()-t)/1000).toFixed(1)} s`;setStatus(TX('Eşleştirme tamam.'));return true;};
   $q('#qaAlignBtn').onclick=()=>align().catch(err=>setStatus(TX('Eşleştirme yapılamadı: ')+err.message,true));
@@ -242,7 +243,8 @@ function qaWin(){
     if(!O.p){setStatus(TX('Konum girin ya da otomatik eşleştirmeyi açın.'),true);return;}
     setStatus(TX('Gamma hesaplanıyor'));await tick();
     const R=await qaGamma(c.m,c.D,O,f=>setStatus(`${TX('Gamma hesaplanıyor')} %${Math.round(f*100)}`));
-    R.rms=Math.sqrt(qaSSE(c.m,qaSampler(c.D),O.p,O.fl,O.scale||1));R.mName=c.m.name;R.dName=shortName(qaDoses()[O.di]);R.dSer=qaDoses()[O.di];R.m=c.m;
+    if(!S.series.includes(c.dSer))return;
+    R.rms=Math.sqrt(qaSSE(c.m,qaSampler(c.D),O.p,O.fl,O.scale||1));R.mName=c.m.name;R.dName=shortName(c.dSer);R.dSer=c.dSer;R.m=c.m;
     S.qa.res=R;qaShow();setStatus(`Gamma: ${R.rate.toFixed(1)} % (${R.ps}/${R.ev})`);
   }catch(err){setStatus(TX('Gamma hesaplanamadı: ')+err.message,true);}};
   $q('#qaRep').onclick=()=>{rd();qaReport();};

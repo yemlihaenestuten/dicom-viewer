@@ -623,7 +623,7 @@ function loadSample(){
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(typeof dvhHide!=='undefined')dvhHide.clear();
-  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};
+  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;QAST.scale=1;QAST.autoFx=0;QAST.userScale=false;}
   if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}

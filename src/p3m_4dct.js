@@ -194,8 +194,9 @@ function draw4DPlane(cv,V,plane,P,wc,ww,refP,showRS,phaseLbl,doseVol){
 
 /* 4D-MIP / 4D-AIP (Ortalama BT) / 4D-MinIP 3B serisi üretir ve ana görüntüleyiciye ekler */
 async function make4DProj(mode){
-  if(!CT4D.vols.length)return;
-  const V0=CT4D.vols[0],N=V0.nx*V0.ny*V0.nz,P=CT4D.vols.length;
+  const vols=(CT4D.vols||[]).filter(Boolean);
+  if(!vols.length)return;
+  const V0=vols[0],N=V0.nx*V0.ny*V0.nz,P=vols.length;
   const lbl=mode==='mip'?'4D-MIP':mode==='minip'?'4D-MinIP':'4D-AIP';
   setStatus(`${TX(lbl)} ${TX('hesaplanıyor')} (${P} ${TX('faz')})...`);await tick();
   const out=new Float32Array(N);
@@ -203,7 +204,8 @@ async function make4DProj(mode){
   const cnt=mode==='aip'?new Uint16Array(N):null;
   const nxy=V0.nx*V0.ny;
   for(let p=0;p<P;p++){
-    const Vp=CT4D.vols[p],M=makeOverlayMap(V0,Vp,[0,0,0]);
+    const Vp=vols[p];if(!Vp||!Vp.geom)continue;
+    const M=makeOverlayMap(V0,Vp,[0,0,0]);
     const m00=M[0][0],m01=M[0][1],m02=M[0][2],m03=M[0][3];
     const m10=M[1][0],m11=M[1][1],m12=M[1][2],m13=M[1][3];
     const m20=M[2][0],m21=M[2][1],m22=M[2][2],m23=M[2][3];
