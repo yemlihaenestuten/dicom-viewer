@@ -342,10 +342,19 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   .side #markList,.side #rulerList{grid-template-columns:1fr}
   .side .allmk{margin:8px 0 0}
   .side .tagwrap{max-height:none}
-  footer{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:12px;line-height:1.25;font-size:11px}
+  footer{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:10px;line-height:1.25;font-size:11px;flex:0 0 auto}
   .foot-msg{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   footer .credit{flex:0 0 auto;width:auto;margin-inline-start:auto;padding-top:0;border-top:0;white-space:nowrap}
-  .views{height:clamp(460px,calc(100vh - 156px),1200px);height:clamp(460px,calc(100dvh - 156px),1200px)}
+  html{height:100%}
+  body{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overflow:hidden;gap:6px;padding:6px 12px 8px}
+  .top,.toolrow{flex:0 0 auto}
+  .adv{flex:0 0 auto;max-height:28dvh;overflow-y:auto}
+  .shell{flex:1 1 0;min-height:0;align-items:stretch;overflow:hidden}
+  .shell>.work{height:100%;min-height:0;gap:4px}
+  .views,.grid{flex:1 1 0;min-height:0;height:auto;max-height:none}
+  .probe{flex:0 0 auto;min-height:16px;padding:1px 4px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .studies{height:100%;max-height:100%;min-height:0;overflow:hidden}
+  .stlist{flex:1 1 0;min-height:0;overflow:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -1013,7 +1022,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.12.0.1';
+const VER='V.12.0.2';
 const BUILD_DATE='08.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -12421,17 +12430,12 @@ function goMarker(s,m){
     setStatus(`${shortName(s)} · ${m.name}`);
   }catch(err){setStatus('Seri açılamadı: '+err.message,true);}
 }
-/* --- masaüstünde tüm sayfa pencereye sığar (kaydırma gerekmez). Telefon düzenine dokunmaz --- */
+/* --- masaüstünde tüm sayfa CSS flex ile pencereye sığar (kaydırma gerekmez). Telefon düzenine dokunmaz --- */
 const DESK=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function fitHeights(){
   const de=document.documentElement;
-  if(!DESK.matches){de.style.removeProperty('--vh');return;}
-  const el=$('#grid').hidden?$('#views'):$('#grid');
-  const cur=el.getBoundingClientRect().height;
-  const ft=$('#foot'),pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
-  const bottom=(ft?ft.getBoundingClientRect().bottom:el.getBoundingClientRect().bottom)+pb;
-  const h=Math.max(160,Math.floor(cur-(bottom-innerHeight)));
-  if(Math.abs(cur-h)>1||!de.style.getPropertyValue('--vh'))de.style.setProperty('--vh',h+'px');
+  de.style.removeProperty('--vh');
+  if(DESK.matches&&typeof requestRender==='function')requestRender();
 }
 addEventListener('resize',fitHeights);addEventListener('load',fitHeights);
 if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>requestAnimationFrame(fitHeights));['.top','#toolrow','#adv','#foot','.probe'].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e);});}

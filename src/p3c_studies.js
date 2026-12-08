@@ -715,17 +715,12 @@ function goMarker(s,m){
     setStatus(`${shortName(s)} · ${m.name}`);
   }catch(err){setStatus('Seri açılamadı: '+err.message,true);}
 }
-/* --- masaüstünde tüm sayfa pencereye sığar (kaydırma gerekmez). Telefon düzenine dokunmaz --- */
+/* --- masaüstünde tüm sayfa CSS flex ile pencereye sığar (kaydırma gerekmez). Telefon düzenine dokunmaz --- */
 const DESK=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function fitHeights(){
   const de=document.documentElement;
-  if(!DESK.matches){de.style.removeProperty('--vh');return;}
-  const el=$('#grid').hidden?$('#views'):$('#grid');
-  const cur=el.getBoundingClientRect().height;
-  const ft=$('#foot'),pb=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
-  const bottom=(ft?ft.getBoundingClientRect().bottom:el.getBoundingClientRect().bottom)+pb;
-  const h=Math.max(160,Math.floor(cur-(bottom-innerHeight)));
-  if(Math.abs(cur-h)>1||!de.style.getPropertyValue('--vh'))de.style.setProperty('--vh',h+'px');
+  de.style.removeProperty('--vh');
+  if(DESK.matches&&typeof requestRender==='function')requestRender();
 }
 addEventListener('resize',fitHeights);addEventListener('load',fitHeights);
 if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>requestAnimationFrame(fitHeights));['.top','#toolrow','#adv','#foot','.probe'].forEach(s=>{const e=document.querySelector(s);if(e)ro.observe(e);});}

@@ -306,8 +306,11 @@ def cdp_eval(ws_url, synth_dir, port):
       const jBin = Uint8Array.from(atob(jUrl.split(',')[1]), c => c.charCodeAt(0));
       const jDec = jpegExtDecode(jBin);
       out.jpegOk = !!(jDec && jDec.w === 16 && jDec.h === 16 && jDec.data && jDec.data.length === 16*16*3);
+      /* Masaüstü tek ekran kaydırmasız & footer versiyon görünürlük kontrolü */
+      const ftR = (document.getElementById('foot')||{{getBoundingClientRect:()=>({{bottom:99999,height:0}})}}).getBoundingClientRect();
+      out.noScrollOk = (document.documentElement.scrollHeight <= window.innerHeight) && (ftR.height > 0 && ftR.bottom <= window.innerHeight + 1);
       out.status = (document.getElementById('status')||{{}}).textContent || '';
-      if(!(out.series >= 1 && out.rtSets >= 1 && out.docs >= 2 && out.regs >= 1 && out.hasGenAnonBtn && out.has3dBtn && out.hasDirBtn && out.hasSrBtn && out.hasSegBtn && out.winsOpen && out.jpegOk)){{
+      if(!(out.series >= 1 && out.rtSets >= 1 && out.docs >= 2 && out.regs >= 1 && out.hasGenAnonBtn && out.has3dBtn && out.hasDirBtn && out.hasSrBtn && out.hasSegBtn && out.winsOpen && out.jpegOk && out.noScrollOk)){{
         throw new Error('Doğrulama başarısız: ' + JSON.stringify(out));
       }}
       return out;
