@@ -1048,7 +1048,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.12.1';
+const VER='V.12.2';
 const BUILD_DATE='08.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -10129,60 +10129,77 @@ function makePhantom(){
 
     for(let j=0;j<ny;j++){
       const y0=(j+0.5)/ny*2-1,rOff=kOff+j*nx;
-      const inCouchY=!isPet&&y0>0.60&&y0<0.73;
+      const inCouchY=!isPet&&y0>0.58&&y0<0.74;
       const yAnt=y0<-0.30?sstep(-0.30,-0.55,y0):0;
       const yBack=y0>0.25?sstep(0.25,0.55,y0):0;
       const lungTop=0.78-0.18*y0*y0;
       const zLungTop=1-sstep(lungTop-0.04,lungTop+0.04,z);
-      const wy0=0.015*Math.sin(y0*4.3+sinZ3)+0.008*Math.cos(y0*7.1-cosZ27);
+      const wy0=0.014*Math.sin(y0*4.3+sinZ3)+0.007*Math.cos(y0*7.1-cosZ27);
 
       for(let i=0;i<nx;i++){
         const x0=(i+0.5)/nx*2-1;
-        /* Kesintisiz kavisli karbon-fiber BT masası */
-        if(inCouchY&&Math.abs(x0)<0.68){
-          const cy=0.630+0.036*(x0*x0)/0.46,dt=y0-cy;
-          if(dt>=0&&dt<=0.082){
-            const edgeX=sstep(0.64,0.68,Math.abs(x0));
-            const topRim=1-sstep(0.016,0.024,dt);
-            const botRim=sstep(0.058,0.066,dt);
+        /* Kesintisiz kavisli çift cidarlı karbon-fiber BT masası + ince köpük ped */
+        if(inCouchY&&Math.abs(x0)<0.69){
+          const cy=0.625+0.038*(x0*x0)/0.47,dt=y0-cy;
+          if(dt>=-0.022&&dt<0&&Math.abs(x0)<0.62){
+            arr[rOff+i]=-820; /* ince masa sünger pedi */
+            continue;
+          }
+          if(dt>=0&&dt<=0.084){
+            const edgeX=sstep(0.64,0.685,Math.abs(x0));
+            const topRim=1-sstep(0.011,0.018,dt);
+            const botRim=sstep(0.064,0.072,dt);
             const shell=Math.max(topRim,botRim,edgeX);
-            const vC=lerp(-420,240,shell);
-            arr[rOff+i]=lerp(vC,-1000,sstep(0.072,0.082,dt)*Math.max(0,1-edgeX));
+            const vC=lerp(-820,-140,shell);
+            arr[rOff+i]=lerp(vC,-1000,sstep(0.076,0.084,dt)*Math.max(0,1-edgeX));
             continue;
           }
         }
         /* Hızlı dış kutu atlama */
-        const backGroove=yBack?0.052*Math.exp(-x0*x0/0.020)*yBack:0;
-        const antFlat=yAnt?0.030*Math.exp(-x0*x0/0.14)*yAnt:0;
+        const backGroove=yBack?0.056*Math.exp(-x0*x0/0.020)*yBack:0;
+        const antFlat=yAnt?0.032*Math.exp(-x0*x0/0.14)*yAnt:0;
         const bx0=x0*invSX,by0=(y0+backGroove-antFlat)*invSY;
         const br20=bx0*bx0+by0*by0;
-        if(br20>1.16){arr[rOff+i]=isPet?0:-1000;continue;}
+        if(br20>1.15){arr[rOff+i]=isPet?0:-1000;continue;}
 
         /* Hızlı BT & PET ortak 3B organik koordinat bükmesi (sıfır elipsoid görüntüsü + piksel piksel eşleşik füzyon) */
-        const x=x0+wy0+0.011*Math.sin(x0*4.7+y0*3.3+z*2.9);
-        const y=y0+0.014*Math.cos(x0*4.1-y0*3.6+sinZ5)+0.007*Math.sin(x0*7.5+z*4.2);
+        const x=x0+wy0+0.010*Math.sin(x0*4.7+y0*3.3+z*2.9);
+        const y=y0+0.013*Math.cos(x0*4.1-y0*3.6+sinZ5)+0.006*Math.sin(x0*7.5+z*4.2);
         const bx=x*invSX,by=(y+backGroove-antFlat)*invSY;
         const br2=bx*bx+by*by;
         if(br2>1.10){arr[rOff+i]=isPet?0:-1000;continue;}
 
         const bodyR=Math.sqrt(br2);
-        const inBody=1-sstep(0.97,1.02,bodyR);
+        const inBody=1-sstep(0.978,1.012,bodyR);
         let hu=-1000,suv=0;
-        const fatT=1-sstep(0.83,0.94,bodyR);
-        const skinRing=sstep(0.955,0.978,bodyR)*(1-sstep(0.990,1.015,bodyR));
-        const pec=y<-0.14?Math.max(1-sstep(0.84,1.08,eDist(x,y,z,-0.34,-0.38,0.22,0.33,0.11,0.48)),
-                                   1-sstep(0.84,1.08,eDist(x,y,z, 0.34,-0.38,0.22,0.33,0.11,0.48))):0;
-        const para=y>0.22?Math.max(1-sstep(0.78,1.06,eDist(x,y,z,-0.16,0.40,0,0.13,0.11,1.3)),
-                                   1-sstep(0.78,1.06,eDist(x,y,z, 0.16,0.40,0,0.13,0.11,1.3))):0;
-        const psoas=inLowAbd&&y>0.12&&y<0.40?Math.max(1-sstep(0.78,1.05,eDist(x,y,z,-0.16,0.25,-0.80,0.08,0.08,0.32)),
-                                                     1-sstep(0.78,1.05,eDist(x,y,z, 0.16,0.25,-0.80,0.08,0.08,0.32))):0;
-        const wallMuscle=Math.max(pec,para,psoas,sstep(0.75,0.82,bodyR)*(1-sstep(0.855,0.905,bodyR)));
+        const fatT=1-sstep(0.83,0.93,bodyR);
+        const skinRing=sstep(0.962,0.978,bodyR)*(1-sstep(0.992,1.010,bodyR));
+        /* Ayrı ayrı anatomik kas grupları (aralarında ince yağ düzlemleri) */
+        const pec=y<-0.16&&z>-0.18?Math.max(
+          1-sstep(0.82,1.03,eDist(x,y,z,-0.32,-0.41-0.06*Math.abs(x+0.32),0.22,0.28,0.065,0.44)),
+          1-sstep(0.82,1.03,eDist(x,y,z, 0.32,-0.41-0.06*Math.abs(x-0.32),0.22,0.28,0.065,0.44))):0;
+        const para=y>0.24?Math.max(
+          1-sstep(0.76,1.03,eDist(x,y,z,-0.145,0.41,0,0.105,0.088,1.3)),
+          1-sstep(0.76,1.03,eDist(x,y,z, 0.145,0.41,0,0.105,0.088,1.3))):0;
+        const latDorsi=y>0.05&&bodyR>0.78&&bodyR<0.93?Math.max(
+          1-sstep(0.76,1.03,eDist(x,y,z,-0.56,0.28,0.18,0.14,0.18,0.56)),
+          1-sstep(0.76,1.03,eDist(x,y,z, 0.56,0.28,0.18,0.14,0.18,0.56))):0;
+        const psoas=inLowAbd&&y>0.12&&y<0.40?Math.max(
+          1-sstep(0.78,1.04,eDist(x,y,z,-0.155,0.25,-0.80,0.072,0.074,0.32)),
+          1-sstep(0.78,1.04,eDist(x,y,z, 0.155,0.25,-0.80,0.072,0.074,0.32))):0;
+        const rectus=inAbd&&y<-0.30?Math.max(
+          1-sstep(0.75,1.03,eDist(x,y,z,-0.11,-0.44,-0.58,0.085,0.036,0.44)),
+          1-sstep(0.75,1.03,eDist(x,y,z, 0.11,-0.44,-0.58,0.085,0.036,0.44))):0;
+        const intercost=sstep(0.755,0.785,bodyR)*(1-sstep(0.835,0.862,bodyR));
+        const wallMuscle=Math.max(pec,para,latDorsi*0.92,psoas,rectus,intercost*0.88);
 
         if(!isPet){
-          const septa=0.5+0.5*Math.sin(x*38+y*29+z*17);
-          const baseInt=lerp(-108+septa*10,-86,fatT);
-          hu=lerp(baseInt,50,wallMuscle*0.92);
-          hu=lerp(hu,30,skinRing);
+          /* Subkutan yağ (-104 HU) + ince fibröz bağ dokusu septaları + fasya ayrımı + kas (+52 HU) + cilt (+24 HU) */
+          const septa=sstep(0.62,0.92,Math.sin(x*46+y*37+z*23)*Math.cos(x*29-y*41+z*19));
+          const baseInt=lerp(-104+septa*38,-92,fatT);
+          const mFib=48+8*Math.sin(x*32-y*26+z*14);
+          hu=lerp(baseInt,mFib,wallMuscle*0.94);
+          hu=lerp(hu,24,skinRing);
           hu=lerp(-1000,hu,inBody);
         }else{
           /* Gerçekçi FDG arka plan: subkutan yağ düşük (0.28), iskelet kası orta (0.80) */
@@ -10195,20 +10212,20 @@ function makePhantom(){
           }
         }
 
-        /* 1) Diyafram & Akciğerler (kalp çentiği + yerçekimi/perfüzyon gradyanı + bronkovasküler ağaç) */
+        /* 1) Diyafram & Akciğerler (kalp çentiği + yerçekimi gradyanı + 3B pulmoner damar/bronş ağacı + oblik fissür) */
         const zDiaphR=-0.24+0.12*Math.exp(-((x+0.34)*(x+0.34)/0.14+(y+0.02)*(y+0.02)/0.16));
         const zDiaphL=-0.30+0.10*Math.exp(-((x-0.34)*(x-0.34)/0.14+(y+0.02)*(y+0.02)/0.16));
         const rxH=x*0.95+y*0.31,ryH=y*0.95-x*0.31;
-        const heartMask=1-sstep(0.86,1.04,eDist(rxH,ryH,z,0.13,-0.15,-0.02,0.23,0.20,0.25));
+        const heartMask=1-sstep(0.87,1.03,eDist(rxH,ryH,z,0.13,-0.15,-0.02,0.23,0.20,0.25));
         let lung=0;
         if(z>zDiaphL-0.06&&zLungTop>0.01&&Math.abs(x)>0.055){
           const medCut=sstep(0.055,0.11,Math.abs(x));
           if(x<0){
             const lrD=eDist(x,y,z,-0.34,0.02,0.22,0.31,0.36,0.58);
-            lung=(1-sstep(0.90,1.02,lrD))*sstep(zDiaphR-0.04,zDiaphR+0.04,z)*zLungTop*medCut;
+            lung=(1-sstep(0.91,1.01,lrD))*sstep(zDiaphR-0.035,zDiaphR+0.035,z)*zLungTop*medCut;
           }else{
             const llD=eDist(x,y,z,0.34,0.03,0.23,0.30,0.35,0.57);
-            lung=(1-sstep(0.90,1.02,llD))*sstep(zDiaphL-0.04,zDiaphL+0.04,z)*zLungTop*medCut*(1-heartMask*0.95);
+            lung=(1-sstep(0.91,1.01,llD))*sstep(zDiaphL-0.035,zDiaphL+0.035,z)*zLungTop*medCut*(1-heartMask*0.95);
           }
         }
         if(lung>0.01){
@@ -10216,46 +10233,65 @@ function makePhantom(){
           const hr=Math.sqrt(dx*dx+dy*dy+dz*dz)+1e-4;
           const hilar=Math.exp(-hr*hr/0.008);
           if(!isPet){
-            const grav=-835+52*y;
+            const grav=-845+62*y;
             const ang=Math.atan2(dy,dx),angZ=Math.atan2(dz,Math.hypot(dx,dy));
-            const br1=Math.sin(ang*7+z*11+hr*8)*Math.cos(angZ*6+hr*22);
-            const br2=Math.sin(ang*15-y*16+z*18)*Math.cos(ang*9+x*19);
-            const vCore=sstep(0.66,0.92,br1)*Math.exp(-hr*2.2)+0.55*sstep(0.74,0.95,br2)*Math.exp(-hr*1.7);
-            hu=lerp(hu,grav+Math.min(1,vCore*0.82+hilar*0.72)*540,lung);
+            const br1=Math.sin(ang*8+z*12+hr*9)*Math.cos(angZ*7+hr*24);
+            const br2=Math.sin(ang*17-y*18+z*20)*Math.cos(ang*11+x*21);
+            const br3=Math.sin(ang*29+y*24-z*27)*Math.cos(angZ*15+hr*40);
+            const vCore=sstep(0.68,0.92,br1)*Math.exp(-hr*2.0)+0.62*sstep(0.74,0.95,br2)*Math.exp(-hr*1.5)+0.32*sstep(0.80,0.96,br3)*Math.exp(-hr*1.1);
+            /* İnce oblik fissür çizgisi */
+            const fiss=Math.exp(-Math.pow((z-(y*0.62+0.08))/0.014,2))*sstep(0.08,0.18,hr)*0.22;
+            hu=lerp(hu,grav+Math.min(1,vCore*0.88+hilar*0.82+fiss)*690,lung);
           }else{
-            /* Akciğer FDG: önde 0.28 -> posterior/bazal yerçekimi perfüzyonu 0.54 + hiler damarlar 0.95 */
             const lungSuv=0.38+0.15*y+0.06*(1-sstep(-0.2,0.5,z))+hilar*0.58;
             suv=lerp(suv,Math.max(0.18,lungSuv),lung);
           }
         }
 
-        /* 2) Trakea, Ana Bronşlar & Özofagus */
+        /* 2) Trakea (D-şeklinde ince duvarlı), Ana Bronşlar & Özofagus */
         if(inTrZ||inBrZ){
-          const inTr=inTrZ?(1-sstep(0.038,0.054,Math.hypot(x-0.01,y+0.02)))*sstep(0.28,0.33,z):0;
-          const brR=inBrZ?1-sstep(0.024,0.038,Math.hypot(x+(0.34-z)*0.85,y-0.01+(0.34-z)*0.12)):0;
-          const brL=inBrZ?1-sstep(0.024,0.038,Math.hypot(x-(0.34-z)*0.90,y-0.01+(0.34-z)*0.12)):0;
+          const trR=Math.hypot(x-0.01,(y+0.02)*1.08);
+          const inTr=inTrZ?(1-sstep(0.036,0.048,trR))*sstep(0.28,0.33,z):0;
+          const trWall=!isPet&&inTrZ?sstep(0.038,0.048,trR)*(1-sstep(0.052,0.062,trR))*sstep(0.28,0.33,z):0;
+          const brR=inBrZ?1-sstep(0.022,0.034,Math.hypot(x+(0.34-z)*0.85,y-0.01+(0.34-z)*0.12)):0;
+          const brL=inBrZ?1-sstep(0.022,0.034,Math.hypot(x-(0.34-z)*0.90,y-0.01+(0.34-z)*0.12)):0;
           const airway=Math.max(inTr,brR,brL);
-          if(airway>0.01){if(!isPet)hu=lerp(hu,-960,airway);else suv=lerp(suv,0.10,airway);}
+          if(trWall>0.01)hu=lerp(hu,45,trWall);
+          if(airway>0.01){if(!isPet)hu=lerp(hu,-965,airway);else suv=lerp(suv,0.10,airway);}
         }
-        if(isPet&&z>-0.32&&z<0.85&&Math.abs(x-0.01)<0.06&&Math.abs(y-0.08)<0.06){
-          const eso=1-sstep(0.020,0.036,Math.hypot(x-0.01+0.02*Math.sin(z*3),y-0.08));
-          if(eso>0.01)suv=Math.max(suv,eso*1.35);
+        if(z>-0.32&&z<0.85&&Math.abs(x-0.01)<0.06&&Math.abs(y-0.08)<0.06){
+          const esR=Math.hypot(x-0.01+0.02*Math.sin(z*3),y-0.08);
+          const eso=1-sstep(0.022,0.036,esR);
+          if(eso>0.01){
+            if(!isPet){const esAir=1-sstep(0.008,0.015,esR);hu=lerp(hu,lerp(42,-780,esAir),eso);}
+            else suv=Math.max(suv,eso*1.35);
+          }
         }
 
-        /* 3) Kalp (Klinik at nalı sol ventrikül miyokardı + sağ ventrikül + kan havuzu) & Büyük Damarlar */
+        /* 3) Kalp (4 odacık: LV, RV, LA, RA + interventriküler septum + perikardiyal yağ) & Kontrastlı Büyük Damarlar */
         if(heartMask>0.01){
           const hx=rxH-0.13,hy=ryH+0.15,hz=z+0.02;
           const lvD=eDist(hx,hy,hz,0.055,0.015,-0.01,0.118,0.108,0.148);
-          const rvD=eDist(hx,hy,hz,-0.08,-0.05,-0.02,0.105,0.085,0.135);
+          const rvD=eDist(hx,hy,hz,-0.072,-0.065,-0.01,0.102,0.072,0.132);
+          const laD=eDist(hx,hy,hz,0.015,0.095,0.06,0.095,0.068,0.095);
+          const raD=eDist(hx,hy,hz,-0.105,0.035,0.02,0.078,0.082,0.105);
           const myoRing=sstep(0.54,0.70,lvD)*(1-sstep(0.92,1.06,lvD));
           const rvWall=sstep(0.76,0.88,rvD)*(1-sstep(0.96,1.08,rvD));
-          const inChamb=Math.max(1-sstep(0.54,0.68,lvD),1-sstep(0.64,0.80,rvD));
+          const inLV=1-sstep(0.56,0.70,lvD);
+          const inRV=1-sstep(0.72,0.86,rvD);
+          const inLA=1-sstep(0.72,0.86,laD);
+          const inRA=1-sstep(0.70,0.86,raD);
           if(!isPet){
-            let hHu=lerp(48,132,inChamb);
-            hHu=lerp(hHu,52,myoRing*0.85);
+            /* Gerçekçi venöz faz BT kalp: perikardiyal yağ (-88 HU) + miyokard (+58 HU) + odacıklar (+145/+120 HU) */
+            const periFat=sstep(0.84,0.96,eDist(rxH,ryH,z,0.13,-0.15,-0.02,0.23,0.20,0.25));
+            let hHu=lerp(56,-84,periFat*0.85);
+            const chL=Math.max(inLV,inLA);
+            const chR=Math.max(inRV,inRA);
+            hHu=lerp(hHu,124,chR);
+            hHu=lerp(hHu,152,chL);
+            hHu=lerp(hHu,58,myoRing*0.92);
             hu=lerp(hu,hHu,heartMask);
           }else{
-            /* Sol ventrikül açık at nalı (U-şeklinde) fizyolojik FDG tutulumu — mitral taban açık, anterolateral yoğun */
             const baseOpen=sstep(-0.045,0.025,hx*0.72-hy*0.58-hz*0.30);
             const latBias=0.62+0.38*sstep(-0.08,0.10,hx-hy*0.45);
             const apexFade=0.82+0.18*sstep(-0.14,0.06,hz);
@@ -10263,103 +10299,158 @@ function makePhantom(){
             suv=lerp(suv,Math.max(lvSuv,rvWall*2.15*baseOpen),heartMask);
           }
         }
-        const ascAo=inAscZ?1-sstep(0.058,0.074,Math.hypot(x-0.02,y+0.11)):0;
-        const archAo=Math.abs(z-0.45)<0.10?1-sstep(0.82,1.04,eDist(x,y,z,0.04,0.05,0.45,0.09,0.15,0.07)):0;
-        const descAo=inDescZ?1-sstep(0.048,0.064,Math.hypot(x-0.075,y-0.21)):0;
-        const svc=inSvcZ?1-sstep(0.038,0.052,Math.hypot(x+0.11,y+0.09)):0;
-        const pa=inPaZ?1-sstep(0.048,0.064,Math.hypot(x-0.08,y+0.09)):0;
-        const vessel=Math.max(ascAo,archAo,descAo,svc,pa);
-        if(vessel>0.01){if(!isPet)hu=lerp(hu,155,vessel);else suv=lerp(suv,1.72,vessel);}
+        const ascAo=inAscZ?1-sstep(0.056,0.070,Math.hypot(x-0.02,y+0.11)):0;
+        const archAo=Math.abs(z-0.45)<0.10?1-sstep(0.82,1.03,eDist(x,y,z,0.04,0.05,0.45,0.09,0.15,0.07)):0;
+        const descAoR=inDescZ?Math.hypot(x-0.075,y-0.21):1;
+        const descAo=inDescZ?1-sstep(0.046,0.060,descAoR):0;
+        const svc=inSvcZ?1-sstep(0.036,0.048,Math.hypot(x+0.11,y+0.09)):0;
+        const ivc=inAbd?1-sstep(0.042,0.056,Math.hypot(x+0.085,y-0.16)):0;
+        const pa=inPaZ?1-sstep(0.046,0.062,Math.hypot(x-0.08,y+0.09)):0;
+        const azg=!isPet&&inDescZ&&z>-0.1?1-sstep(0.016,0.026,Math.hypot(x+0.055,y-0.23)):0;
+        const vessel=Math.max(ascAo,archAo,descAo,svc,ivc,pa,azg);
+        if(vessel>0.01){
+          if(!isPet){
+            /* Portal/venöz faz kontrastlı damar (+165 HU) + inen aort duvarında fokal kalsifik plak (+580 HU) */
+            const art=Math.max(ascAo,archAo,descAo,pa);
+            const calc=descAo>0.1&&descAoR>0.040&&descAoR<0.054&&x>0.09&&Math.sin(z*19)>0.65?1:0;
+            const vHu=calc?580:(art>0.2?168:(svc>0.2?185:132));
+            hu=lerp(hu,vHu,vessel);
+          }else suv=lerp(suv,1.72,vessel);
+        }
 
-        /* 4) Üst & Alt Batın (Karaciğer sağ+sol lob, Dalak, Mide duvarı, Böbrek korteks + sıcak renal pelvis/kaliks + üreterler + bağırsak) */
+        /* 4) Üst & Alt Batın (Karaciğer + portal/hepatik venler + safra kesesi, Dalak, Mide, Pankreas, Böbrek kortikomedüller + sinüs yağı + bağırsak) */
         if(inAbd){
-          const livR=1-sstep(0.88,1.02,eDist(x,y,z,-0.28,-0.02,-0.50,0.42,0.34,0.36));
-          const livL=1-sstep(0.84,1.02,eDist(x,y,z,0.04,-0.22,-0.46,0.22,0.14,0.22));
+          const livR=1-sstep(0.89,1.01,eDist(x,y,z,-0.28,-0.02,-0.50,0.42,0.34,0.36));
+          const livL=1-sstep(0.85,1.01,eDist(x,y,z,0.04,-0.22,-0.46,0.22,0.14,0.22));
           const liv=Math.max(livR*(1-sstep(0.14,0.26,x)),livL*0.95)*(1-sstep(zDiaphR-0.03,zDiaphR+0.04,z))*fatT;
           if(liv>0.01){
-            const pv=Math.exp(-Math.pow(Math.hypot(x+0.24,y-0.01,z+0.50)-0.08,2)/0.0005)*0.45;
-            if(!isPet)hu=lerp(hu,62+pv*52,liv);
+            const pv1=Math.exp(-Math.pow(Math.hypot(x+0.24,y-0.01,z+0.50)-0.08,2)/0.00045);
+            const pv2=Math.exp(-Math.pow(Math.hypot(x+0.36,y+0.04,z+0.44)-0.06,2)/0.00035);
+            const pv=Math.min(1,pv1*0.6+pv2*0.45);
+            if(!isPet)hu=lerp(hu,102+pv*72,liv);
             else suv=lerp(suv,2.55-pv*0.55,liv);
           }
-          const spl=(1-sstep(0.86,1.02,eDist(x,y,z,0.46,0.14,-0.46,0.17,0.19,0.20)))*(1-sstep(zDiaphL-0.03,zDiaphL+0.04,z))*fatT;
-          if(spl>0.01){if(!isPet)hu=lerp(hu,56,spl);else suv=lerp(suv,2.05,spl);}
+          /* Safra kesesi (BT'de karaciğer altında koyu oval sıvı kesesi +10 HU) */
+          if(!isPet&&z<-0.52&&z>-0.76&&x<-0.06&&x>-0.26&&y<-0.10&&y>-0.32){
+            const gb=1-sstep(0.82,1.02,eDist(x,y,z,-0.16,-0.21,-0.64,0.055,0.062,0.085));
+            if(gb>0.01)hu=lerp(hu,10,gb);
+          }
+          const spl=(1-sstep(0.87,1.01,eDist(x,y,z,0.46,0.14,-0.46,0.17,0.19,0.20)))*(1-sstep(zDiaphL-0.03,zDiaphL+0.04,z))*fatT;
+          if(spl>0.01){if(!isPet)hu=lerp(hu,114,spl);else suv=lerp(suv,2.05,spl);}
+          /* Pankreas (mide arkasında, aort/VCI önünde lobüle +78 HU) */
+          if(!isPet&&z<-0.54&&z>-0.76&&y>-0.14&&y<0.12&&Math.abs(x-0.06)<0.32){
+            const px=x-0.04,py=y+0.02-0.18*px,pz=z+0.64;
+            const lob=1+0.10*Math.sin(px*48+pz*30);
+            const panc=1-sstep(0.80*lob,1.02*lob,eDist(px,py,pz,0,0,0,0.22,0.048,0.065));
+            if(panc>0.01)hu=lerp(hu,78,panc);
+          }
           const stD=eDist(x,y,z,0.22,-0.16,-0.50,0.17,0.14,0.16);
           const stom=1-sstep(0.86,1.02,stD);
           if(stom>0.01){
-            const airLvl=1-sstep(-0.19,-0.15,y);
-            const stWall=sstep(0.68,0.84,stD)*stom;
-            if(!isPet)hu=lerp(hu,lerp(12,-935,airLvl),stom);
+            const airLvl=1-sstep(-0.185,-0.155,y);
+            const stWall=sstep(0.72,0.88,stD)*stom;
+            if(!isPet)hu=lerp(hu,Math.max(lerp(12,-940,airLvl),stWall*52),stom);
             else suv=lerp(suv,Math.max(lerp(0.65,0.10,airLvl),stWall*2.35),stom);
           }
           if(inLowAbd){
-            /* Böbrek korteksi + parlak FDG idrar toplayıcı renal pelvis/kaliks + üreterler */
+            /* Böbrek: kortikomedüller kontrastlanma (+195 korteks / +78 piramit / -85 sinüs yağı / +260 pelvis) */
             const kDR=eDist(x,y,z,-0.28,0.19,-0.79,0.115,0.125,0.175);
             const kDL=eDist(x,y,z, 0.28,0.19,-0.75,0.115,0.125,0.175);
             const kD=Math.min(kDR,kDL);
-            const kid=1-sstep(0.86,1.02,kD);
+            const kid=1-sstep(0.87,1.01,kD);
             if(kid>0.01){
-              const cortex=sstep(0.48,0.72,kD);
+              const cortex=sstep(0.60,0.80,kD);
+              const sinus=1-sstep(0.32,0.52,kD);
               const pelvR=1-sstep(0.60,1.02,eDist(x,y,z,-0.22,0.18,-0.79,0.055,0.052,0.072));
               const pelvL=1-sstep(0.60,1.02,eDist(x,y,z, 0.22,0.18,-0.75,0.055,0.052,0.072));
               const pelv=Math.max(pelvR,pelvL);
-              if(!isPet)hu=lerp(hu,lerp(36,148,cortex),kid);
-              else suv=lerp(suv,Math.max(lerp(3.6,2.85,cortex),pelv*13.8),kid);
+              if(!isPet){
+                let kHu=lerp(82,195,cortex);
+                kHu=lerp(kHu,-78,sinus*0.85);
+                kHu=lerp(kHu,255,pelv*0.75);
+                hu=lerp(hu,kHu,kid);
+              }else suv=lerp(suv,Math.max(lerp(3.6,2.85,cortex),pelv*13.8),kid);
             }
-            /* İnen üreterler (böbrek hilusundan aşağıya ince FDG atılım hattı) */
             if(isPet&&z<-0.78){
               const urR=1-sstep(0.016,0.032,Math.hypot(x+0.19-0.03*(z+0.78),y-0.16-0.02*(z+0.78)));
               const urL=1-sstep(0.016,0.032,Math.hypot(x-0.19+0.03*(z+0.78),y-0.16-0.02*(z+0.78)));
               const ur=Math.max(urR,urL);
               if(ur>0.01)suv=Math.max(suv,ur*4.6);
             }
-            /* Alt batın bağırsak kıvrımları (fizyolojik dalgalı FDG duvar tutulumu + BT hava/yumuşak doku) */
-            if(z<-0.60&&y<0.12&&fatT>0.2){
+            /* Alt batın bağırsak kıvrımları (yalnız mezenterik yağda: karaciğer/dalak/böbrek/mide dışına kısıtlı) */
+            if(z<-0.58&&y<0.14&&fatT>0.18&&liv<0.05&&spl<0.05&&stom<0.05&&kid<0.05){
               const bWave=Math.sin(x*16+Math.cos(y*14+z*15))*Math.cos(y*15-z*17);
-              const bTube=sstep(0.22,0.65,bWave)*(1-sstep(0.82,1.0,Math.hypot(x/0.54,(y+0.12)/0.28)));
+              const bEnv=(1-sstep(0.80,1.0,Math.hypot(x/0.55,(y+0.12)/0.29)))*(1-liv)*(1-spl)*(1-stom)*(1-kid);
+              const bTube=sstep(0.24,0.65,bWave)*bEnv;
               if(bTube>0.02){
-                if(!isPet)hu=lerp(hu,bWave>0.55?-320:28,bTube*0.75);
-                else suv=Math.max(suv,bTube*(1.85+1.35*sstep(0.35,0.75,Math.sin(x*24-y*19+z*21))));
+                if(!isPet){
+                  const bWall=sstep(0.20,0.34,bWave)*(1-sstep(0.40,0.52,bWave))*bEnv;
+                  const bFill=bWave>0.58?-760:(bWave>0.46?-160:18);
+                  hu=lerp(hu,bWall>0.3?44:bFill,Math.max(bTube*0.85,bWall));
+                }else suv=Math.max(suv,bTube*(1.85+1.35*sstep(0.35,0.75,Math.sin(x*24-y*19+z*21))));
               }
             }
           }
         }
 
-        /* 5) Kemikler: Kortikal/Trabeküler Omurga + Segmental Kemik İliği + Spinal Kanal + Kaburgalar + Sternum + Skapula */
-        if(y>0.22&&Math.abs(x)<0.26){
-          const vbD=Math.hypot(x/0.102,(y-0.34)/0.084);
-          const vBody=1-sstep(0.86,1.02,vbD);
-          const canalD=Math.hypot(x/0.050,(y-0.432)/0.042);
-          const canal=1-sstep(0.80,1.04,canalD);
-          const arch=sstep(0.86,1.04,canalD)*(1-sstep(1.36,1.58,canalD));
-          const spinous=1-sstep(0.78,1.04,Math.hypot(x/0.025,(y-0.515)/0.072));
-          const transv=(1-sstep(0.78,1.04,Math.hypot((x+0.125)/0.060,(y-0.415)/0.022)))+(1-sstep(0.78,1.04,Math.hypot((x-0.125)/0.060,(y-0.415)/0.022)));
+        /* 5) Kemikler: Kortikal/Trabeküler Omurga + Spinal Kord/BOS + İnce Gerçekçi 3B Kaburgalar + Sternum + Skapula + Klavikula */
+        if(y>0.22&&Math.abs(x)<0.27){
+          const vbD=Math.hypot(x/0.098,(y-0.34)/0.080);
+          const vBody=1-sstep(0.88,1.01,vbD);
+          const canalD=Math.hypot(x/0.048,(y-0.432)/0.040);
+          const canal=1-sstep(0.82,1.02,canalD);
+          const arch=sstep(0.88,1.02,canalD)*(1-sstep(1.32,1.52,canalD));
+          const spinous=1-sstep(0.76,1.02,Math.hypot(x/0.020,(y-0.515)/0.070));
+          const transv=(1-sstep(0.76,1.02,Math.hypot((x+0.125)/0.062,(y-0.415)/0.019)))+(1-sstep(0.76,1.02,Math.hypot((x-0.125)/0.062,(y-0.415)/0.019)));
           const spineBone=Math.min(1,Math.max(vBody*(0.30+0.70*discBone),arch,spinous,transv));
           if(spineBone>0.01){
             if(!isPet){
-              const cort=Math.max(sstep(0.74,0.92,vbD)*vBody,arch*0.80,spinous*0.75);
-              const bHu=lerp(185,760,cort);
-              hu=lerp(hu,vBody>0.5?lerp(72,bHu,discBone):bHu,spineBone);
+              const cort=Math.max(sstep(0.78,0.94,vbD)*vBody,arch*0.85,spinous*0.80,transv*0.78);
+              const trab=210+gRnd()*32;
+              const bHu=lerp(trab,880,cort);
+              hu=lerp(hu,vBody>0.5?lerp(68,bHu,discBone):bHu,spineBone);
             }else{
-              /* Segmental vertebral kemik iliği (korpuslarda 1.85, disklerde 0.42 -> sagittalde gerçekçi merdiven) */
               const marrow=vBody>0.35?lerp(0.42,1.88,discBone):0.92;
               suv=lerp(suv,marrow,spineBone);
             }
           }
-          if(canal>0.01){if(!isPet)hu=lerp(hu,18,canal);else suv=lerp(suv,0.45,canal);}
+          if(canal>0.01){
+            if(!isPet){
+              const cord=1-sstep(0.45,0.65,canalD);
+              hu=lerp(hu,lerp(10,38,cord),canal);
+            }else suv=lerp(suv,0.45,canal);
+          }
         }
         if(y<-0.42&&Math.abs(x)<0.10){
-          const stern=1-sstep(0.80,1.02,eDist(x,y,z,0,-0.485,0.24,0.068,0.024,0.42));
-          if(stern>0.01){if(!isPet)hu=lerp(hu,520,stern);else suv=lerp(suv,1.42,stern);}
+          const stD=eDist(x,y,z,0,-0.485,0.24,0.064,0.020,0.42);
+          const stern=1-sstep(0.82,1.01,stD);
+          if(stern>0.01){
+            if(!isPet)hu=lerp(hu,lerp(240,860,sstep(0.65,0.90,stD)),stern);
+            else suv=lerp(suv,1.42,stern);
+          }
         }
-        if(inRibZ&&bodyR>0.75&&bodyR<0.86&&Math.abs(x)>0.12&&y<0.46){
-          const ribBand=sstep(0.765,0.792,bodyR)*(1-sstep(0.818,0.845,bodyR));
-          const rib=ribBand*sstep(0.68,0.92,Math.cos(z*38+y*13.5));
-          if(rib>0.01){if(!isPet)hu=lerp(hu,680,rib);else suv=Math.max(suv,rib*0.95);}
+        /* İnce, ayrık, kortikal+trabeküler 3B eğimli kaburgalar (gerçek BT kesitleri) */
+        if(inRibZ&&bodyR>0.755&&bodyR<0.845&&Math.abs(x)>0.10&&y<0.47){
+          const ribBand=sstep(0.772,0.790,bodyR)*(1-sstep(0.812,0.830,bodyR));
+          const ribPhase=Math.cos(z*44+y*16.5+Math.abs(x)*6.0);
+          const rib=ribBand*sstep(0.72,0.93,ribPhase);
+          if(rib>0.01){
+            if(!isPet){
+              const rCort=sstep(0.45,0.85,rib);
+              hu=lerp(hu,lerp(280,880,rCort),rib);
+            }else suv=Math.max(suv,rib*0.95);
+          }
         }
-        if(inScapZ&&y>0.36&&Math.abs(x)>0.32){
-          const sc=x<0?1-sstep(0.76,1.02,eDist(x,y,z,-0.52,0.44-0.12*(x+0.52),0.40,0.16,0.018,0.32))
-                      :1-sstep(0.76,1.02,eDist(x,y,z, 0.52,0.44+0.12*(x-0.52),0.40,0.16,0.018,0.32));
-          if(sc>0.01){if(!isPet)hu=lerp(hu,660,sc);else suv=Math.max(suv,sc*1.02);}
+        /* İnce skapulalar (arka omuz kemikleri) + üstte klavikulalar */
+        if(inScapZ&&y>0.36&&Math.abs(x)>0.30){
+          const sc=x<0?1-sstep(0.76,1.01,eDist(x,y,z,-0.52,0.44-0.12*(x+0.52),0.40,0.16,0.014,0.32))
+                      :1-sstep(0.76,1.01,eDist(x,y,z, 0.52,0.44+0.12*(x-0.52),0.40,0.16,0.014,0.32));
+          if(sc>0.01){if(!isPet)hu=lerp(hu,820,sc);else suv=Math.max(suv,sc*1.02);}
+        }
+        if(!isPet&&z>0.64&&z<0.78&&y<-0.18&&Math.abs(x)>0.06&&Math.abs(x)<0.64){
+          const clY=-0.38+0.14*Math.abs(x)+0.03*Math.sin(Math.abs(x)*8);
+          const cl=1-sstep(0.018,0.030,Math.hypot(y-clY,(z-0.71)*1.4));
+          if(cl>0.01)hu=lerp(hu,860,cl);
         }
 
         /* 6) Klinik Hipermetabolik Lezyonlar (Spiküle Primer Akciğer + Hiler/Subkarinal LN + Karaciğer & Vertebra Metastazı) */
@@ -10370,25 +10461,29 @@ function makePhantom(){
           if(nod>0.01){
             const core=1-sstep(0.0,0.038,lr);
             const het=0.88+0.18*Math.sin(lx*70+ly*60-lz*55);
-            if(!isPet)hu=lerp(hu,lerp(48,16,core*0.74),nod);
+            if(!isPet)hu=lerp(hu,lerp(52,16,core*0.74),nod);
             else suv=lerp(suv,lerp(13.2*het,6.2,core*0.58),nod);
           }
         }
         if(inHlnZ&&x<-0.09&&x>-0.27&&Math.abs(y-0.04)<0.10){
           const hln=1-sstep(0.74,1.06,eDist(x,y,z,-0.18,0.04,0.04,0.050,0.046,0.055));
-          if(hln>0.01){if(!isPet)hu=lerp(hu,48,hln);else suv=Math.max(suv,lerp(suv,7.6,hln));}
+          if(hln>0.01){if(!isPet)hu=lerp(hu,52,hln);else suv=Math.max(suv,lerp(suv,7.6,hln));}
         }
         if(inSubcZ&&Math.abs(x+0.03)<0.09&&Math.abs(y-0.02)<0.09){
           const subc=1-sstep(0.72,1.06,eDist(x,y,z,-0.03,0.02,0.16,0.042,0.038,0.048));
-          if(subc>0.01){if(!isPet)hu=lerp(hu,44,subc);else suv=Math.max(suv,lerp(suv,6.4,subc));}
+          if(subc>0.01){if(!isPet)hu=lerp(hu,48,subc);else suv=Math.max(suv,lerp(suv,6.4,subc));}
         }
         if(inMetZ&&x<-0.20&&x>-0.48&&Math.abs(y-0.08)<0.12){
-          const met=1-sstep(0.76,1.06,eDist(x,y,z,-0.34,0.08,-0.46,0.068,0.064,0.072));
-          if(met>0.01){if(!isPet)hu=lerp(hu,32,met);else suv=Math.max(suv,lerp(suv,9.8,met));}
+          const mD=eDist(x,y,z,-0.34,0.08,-0.46,0.068,0.064,0.072);
+          const met=1-sstep(0.76,1.06,mD);
+          if(met>0.01){
+            if(!isPet){const rim=sstep(0.68,0.92,mD);hu=lerp(hu,lerp(36,128,rim*0.55),met);}
+            else suv=Math.max(suv,lerp(suv,9.8,met));
+          }
         }
         if(inBmetZ&&Math.abs(x)<0.10&&Math.abs(y-0.34)<0.08){
           const bmet=1-sstep(0.72,1.06,eDist(x,y,z,-0.02,0.34,0.26,0.054,0.048,0.045));
-          if(bmet>0.01){if(!isPet)hu=lerp(hu,115,bmet*0.7);else suv=Math.max(suv,lerp(suv,7.4,bmet));}
+          if(bmet>0.01){if(!isPet)hu=lerp(hu,88,bmet*0.78);else suv=Math.max(suv,lerp(suv,7.4,bmet));}
         }
 
         arr[rOff+i]=isPet?suv:hu;
@@ -10396,15 +10491,25 @@ function makePhantom(){
     }
   }
 
-  /* BT Hacmi: 192×192×96 (1,67×1,67×3,0 mm) — önce PSF kenar yumuşatma, sonra gerçekçi BT B30f kuantum greni */
-  const cNx=192,cNy=192,cNz=96,cNxy=cNx*cNy;
-  const ctF=new Float32Array(cNxy*cNz);
+  /* BT Hacmi: 224×224×96 (1,43×1,43×3,0 mm) — keskin anatomik sınırlar + gerçekçi BT B30f korelasyonlu kuantum greni */
+  const cNx=224,cNy=224,cNz=96,cNxy=cNx*cNy,cLen=cNxy*cNz;
+  const ctF=new Float32Array(cLen);
   for(let k=0;k<cNz;k++)evalSlice(ctF,cNx,cNy,k,(k+0.5)/cNz*2-1,false);
-  blur3(ctF,cNx,cNy,cNz,1);
-  const ctData=new Int16Array(ctF.length);
-  for(let i=0;i<ctF.length;i++){
-    const v=ctF[i],g=v>-970?(rnd()+rnd())*16:rnd()*6;
-    ctData[i]=Math.max(-1024,Math.min(3071,Math.round(v+g)));
+  /* Hafif 2D korelasyonlu BT B30f kuantum gürültüsü (sadece doku içinde, kemikte hafif artış, havada düşük) */
+  const ctData=new Int16Array(cLen);
+  for(let k=0;k<cNz;k++){
+    const kOff=k*cNxy;
+    for(let j=0;j<cNy;j++){
+      const rOff=kOff+j*cNx;
+      let prevG=0;
+      for(let i=0;i<cNx;i++){
+        const v=ctF[rOff+i];
+        const raw=gRnd();
+        const corr=prevG*0.35+raw*0.65;prevG=raw;
+        const amp=v>-970?(v>300?26:19):5;
+        ctData[rOff+i]=Math.max(-1024,Math.min(3071,Math.round(v+corr*amp)));
+      }
+    }
   }
   const ct=phantomVol(cNx,cNy,cNz,320/cNx,320/cNy,3,[0,0],ctData,1,'CT','Örnek BT (yapay veri)',40,400);
 

@@ -195,6 +195,7 @@ def run_chrome_tests(synth_dir):
     with tempfile.TemporaryDirectory() as udir:
         proc = subprocess.Popen([
             chrome, '--headless=new', '--no-sandbox', '--disable-gpu',
+            '--window-size=1600,920',
             f'--remote-debugging-port={dbg_port}', f'--user-data-dir={udir}',
             f'http://127.0.0.1:{port}/index.html'
         ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -205,7 +206,7 @@ def run_chrome_tests(synth_dir):
                     tabs = [x for x in json.loads(urllib.request.urlopen(f'http://127.0.0.1:{dbg_port}/json').read()) if x.get('type') == 'page' and 'webSocketDebuggerUrl' in x and '127.0.0.1' in x.get('url', '')]
                     if tabs:
                         ws_url = tabs[0]['webSocketDebuggerUrl']
-                        time.sleep(0.8)
+                        time.sleep(2.2)
                         break
                 except Exception:
                     time.sleep(0.15)
@@ -315,6 +316,19 @@ def cdp_eval(ws_url, synth_dir, port):
       }}
       return out;
     }})()"""
+
+    # Sayfa scriptleri tamamen yüklenene kadar bekle
+    for rid in range(100, 180):
+        send_ws(json.dumps({'id': rid, 'method': 'Runtime.evaluate', 'params': {'expression': "typeof loadFiles==='function' && S.series && S.series.length>=2", 'returnByValue': True}}))
+        while True:
+            m0 = json.loads(recv_ws())
+            if m0.get('id') == rid:
+                if m0.get('result', {}).get('result', {}).get('value') is True:
+                    rid = -1
+                break
+        if rid == -1:
+            break
+        time.sleep(0.15)
 
     send_ws(json.dumps({'id': 1, 'method': 'Runtime.evaluate', 'params': {'expression': js, 'awaitPromise': True, 'returnByValue': True}}))
     while True:
