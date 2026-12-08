@@ -732,11 +732,10 @@ fitHeights();
   btn.addEventListener('click',()=>set(!document.body.classList.contains('sideOpen')));
   $('#sideX').addEventListener('click',()=>set(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sideOpen')&&[...document.querySelectorAll('.welcome')].every(w=>w.hidden))set(false);});
-  /* tüm işaretler listesi masaüstünde panelin içine taşınır, telefonda eski yerinde kalır */
+  /* tüm işaretler listesi panelin içinde durur (masaüstü ve telefonda çekmece içinde) */
   const place=()=>{
     if(!all)return;
-    if(DESK.matches){if(all.parentNode!==$('#tabMarks'))$('#tabMarks').appendChild(all);}
-    else{set(false);if(all.parentNode!==home)home.insertBefore(all,after);}
+    if(all.parentNode!==$('#tabMarks'))$('#tabMarks').appendChild(all);
     fitHeights();
   };
   (DESK.addEventListener?DESK.addEventListener('change',place):DESK.addListener(place));place();

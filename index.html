@@ -601,6 +601,32 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
   html.mob-ios .pane.mini,html.mob-samsung .pane.mini,html.mob-android .pane.mini{grid-column:2;grid-row:auto}
   html.mob-ios #moreMenu,html.mob-samsung #moreMenu,html.mob-android #moreMenu{left:8px!important;right:8px!important;bottom:calc(54px + env(safe-area-inset-bottom))!important;top:auto!important;display:grid;grid-template-columns:repeat(3,1fr);max-width:none;max-height:66dvh;overflow-y:auto}
 }
+/* ---- V.12.0.3: Tüm telefonlarda (iPhone, Samsung, Xiaomi, Huawei, Oppo, Realme, Poco — dikey & yatay) tek ekran kaydırmasız 100dvh flex ---- */
+@media(max-width:720px),(pointer:coarse) and (max-height:520px){
+  html{height:100%}
+  body{height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overflow:hidden;gap:4px}
+  .top,footer,.studies,.probe{flex:0 0 auto}
+  .shell{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+  .shell>.work{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3px;height:100%}
+  .views,.grid{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important}
+  .views{grid-template-rows:minmax(0,1.75fr) minmax(0,1fr)!important}
+  .views.full{grid-template-rows:minmax(0,1fr)!important}
+  .probe{min-height:14px;padding:0 4px;font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mkBtn{display:inline-flex;align-items:center;white-space:nowrap}
+  .side{position:fixed;top:8px;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:65;overflow:auto;box-shadow:0 -10px 36px rgba(0,0,0,.72);display:none}
+  body.sideOpen .side{display:flex}
+  .sideX{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;min-height:32px;padding:0;font-size:18px}
+  footer{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;font-size:10.5px;line-height:1.2}
+  footer .foot-msg{display:none}
+  footer .credit{flex:1 1 auto;min-width:0;width:auto;padding-top:0;border-top:0;font-size:10.5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  footer .credit a.mail{display:none}
+}
+@media(pointer:coarse) and (max-height:520px){
+  .views{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important}
+  .pane.main{grid-column:1!important;grid-row:1/span 2!important}
+  .pane.mini{grid-column:2!important;grid-row:auto!important}
+  .side{bottom:calc(52px + env(safe-area-inset-bottom))}
+}
 /* ---- Konsey / Temiz Ekran Modu (F) ---- */
 #zenBtn{padding:0 8px;min-width:30px;font-size:14px;line-height:1}
 #newWinBtn,#zipLbl,#cdBtn,#dirLbl{text-transform:uppercase}
@@ -1022,7 +1048,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.12.0.2';
+const VER='V.12.0.3';
 const BUILD_DATE='08.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -12447,11 +12473,10 @@ fitHeights();
   btn.addEventListener('click',()=>set(!document.body.classList.contains('sideOpen')));
   $('#sideX').addEventListener('click',()=>set(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('sideOpen')&&[...document.querySelectorAll('.welcome')].every(w=>w.hidden))set(false);});
-  /* tüm işaretler listesi masaüstünde panelin içine taşınır, telefonda eski yerinde kalır */
+  /* tüm işaretler listesi panelin içinde durur (masaüstü ve telefonda çekmece içinde) */
   const place=()=>{
     if(!all)return;
-    if(DESK.matches){if(all.parentNode!==$('#tabMarks'))$('#tabMarks').appendChild(all);}
-    else{set(false);if(all.parentNode!==home)home.insertBefore(all,after);}
+    if(all.parentNode!==$('#tabMarks'))$('#tabMarks').appendChild(all);
     fitHeights();
   };
   (DESK.addEventListener?DESK.addEventListener('change',place):DESK.addListener(place));place();
