@@ -619,6 +619,7 @@ async function initStudies(msg,opt){
 function loadSample(){
   /* önceki hastanın tüm RT, plan, DVH, anahtar görüntü ve karşılaştırma bilgisi silinir */
   if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.active=null;S.rt.doseSi=-1;}
+  if(typeof hideRtTip==='function')hideRtTip();
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;

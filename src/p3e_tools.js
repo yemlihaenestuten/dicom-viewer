@@ -240,6 +240,105 @@ function drawStructs(v,ctx,vol,g,T,dpr){
     }
   }
 }
+/* --- RTSTRUCT kontur hover etiketi: çizgiye veya içine gelip ~1 sn bekleyince organ adını gösterir --- */
+let _rtTipT=0,_rtTipEl=null,_rtTipPos=null;
+function hideRtTip(){
+  if(_rtTipT){clearTimeout(_rtTipT);_rtTipT=0;}
+  if(_rtTipEl)_rtTipEl.hidden=true;
+  _rtTipPos=null;
+}
+function rtHoverHits(v,clientX,clientY){
+  if(!S.cur||!S.cur.vol||!v||!v.g||!v.g.T||!S.rt||!S.rt.sets.length)return [];
+  const vol=S.cur.vol;if(!vol.geom||!vol.geom.hasPos||vol.color)return [];
+  const sets=structsFor(vol);if(!sets.length)return [];
+  const rect=v.cv.getBoundingClientRect();
+  if(!rect.width||!rect.height||clientX<rect.left||clientX>rect.right||clientY<rect.top||clientY>rect.bottom)return [];
+  const k=v.cv.width/rect.width,X=(clientX-rect.left)*k,Y=(clientY-rect.top)*k;
+  const dpr=v.dpr||1,tol=9*dpr,P=v.g.T.P,[uF,wF]=v.g.T.inv(X,Y);
+  const hits=[];
+  sets.forEach((st,si)=>{
+    for(const r of st.rois){
+      if(!r.show)continue;
+      const cs=roiVox(r,vol);
+      let bestEdge=1e9,inside=false,bestArea=1e18;
+      if(v.id==='ax'){
+        for(const ct of cs){
+          if(ct.k!==S.c[2]||ct.pts.length<2)continue;
+          const Pp=ct.pts.map(q=>P(q[0]+.5,q[1]+.5)),n=Pp.length;
+          let inn=false,near=1e9,area2=0;
+          for(let i=0,j=n-1;i<n;j=i++){
+            const a=Pp[i],b=Pp[j];
+            if((a[1]>Y)!==(b[1]>Y)&&X<(b[0]-a[0])*(Y-a[1])/(b[1]-a[1])+a[0])inn=!inn;
+            near=Math.min(near,segDist(X,Y,a[0],a[1],b[0],b[1]));
+            area2+=a[0]*b[1]-b[0]*a[1];
+          }
+          if(near<bestEdge)bestEdge=near;
+          if(inn){inside=true;bestArea=Math.min(bestArea,Math.abs(area2)*0.5);}
+        }
+      }else{
+        const plane=v.id==='co'?S.c[1]+.0:S.c[0]+.0,ax=v.id==='co'?1:0,ot=v.id==='co'?0:1;
+        for(const ct of cs){
+          if(ct.k<0||ct.k>=vol.nz)continue;
+          const Q=ct.pts,n=Q.length,wy=vol.nz-1-ct.k,us=[];
+          for(let i=0;i<n;i++){
+            const a=Q[i],b=Q[(i+1)%n];
+            if((a[ax]<=plane)===(b[ax]<=plane))continue;
+            const t=(plane-a[ax])/(b[ax]-a[ax]),u=a[ot]+t*(b[ot]-a[ot]);
+            us.push(u);
+            const p1=P(u+.5,wy),p2=P(u+.5,wy+1);
+            bestEdge=Math.min(bestEdge,segDist(X,Y,p1[0],p1[1],p2[0],p2[1]));
+          }
+          if(us.length>=2&&Math.abs(wy+0.5-wF)<=1.15){
+            us.sort((a,b)=>a-b);
+            for(let m=0;m+1<us.length;m+=2){
+              if(uF>=us[m]-0.4&&uF<=us[m+1]+1.4){inside=true;bestArea=Math.min(bestArea,Math.max(1,us[m+1]-us[m]));}
+            }
+          }
+        }
+      }
+      const onEdge=bestEdge<=tol;
+      if(onEdge||inside)hits.push({r,si,multi:sets.length>1,edge:onEdge,dist:bestEdge,area:bestArea});
+    }
+  });
+  hits.sort((a,b)=>(b.edge-a.edge)||(a.edge?a.dist-b.dist:a.area-b.area));
+  return hits;
+}
+function showRtTip(hits,clientX,clientY){
+  if(!hits||!hits.length){hideRtTip();return;}
+  if(!_rtTipEl){_rtTipEl=document.createElement('div');_rtTipEl.id='rtTip';_rtTipEl.className='tip';_rtTipEl.setAttribute('data-nt','');_rtTipEl.hidden=true;document.body.appendChild(_rtTipEl);}
+  _rtTipEl.innerHTML='';
+  const maxShow=5;
+  hits.slice(0,maxShow).forEach(h=>{
+    const row=document.createElement('div');row.className='rttip-row';
+    const sw=document.createElement('span');sw.className='rttip-sw';sw.style.background=h.r.css;
+    const nm=document.createElement('span');nm.className='rttip-nm';nm.textContent=h.r.name||'ROI';
+    row.appendChild(sw);row.appendChild(nm);
+    if(h.multi){const tg=document.createElement('span');tg.className='rttip-tag';tg.textContent='S'+(h.si+1);row.appendChild(tg);}
+    _rtTipEl.appendChild(row);
+  });
+  if(hits.length>maxShow){
+    const more=document.createElement('div');more.className='rttip-tag';more.style.marginLeft='17px';more.textContent=`+${hits.length-maxShow}`;
+    _rtTipEl.appendChild(more);
+  }
+  _rtTipEl.hidden=false;
+  const r=_rtTipEl.getBoundingClientRect();
+  const lx=Math.min(Math.max(8,clientX+14),Math.max(8,innerWidth-r.width-8));
+  const ty=(clientY+18+r.height<=innerHeight-8)?clientY+18:Math.max(8,clientY-r.height-12);
+  _rtTipEl.style.left=lx+'px';_rtTipEl.style.top=ty+'px';
+  _rtTipPos=[clientX,clientY];
+}
+function rtHoverMove(v,e){
+  if(e.pointerType==='touch'||!S.rt||!S.rt.sets.length){hideRtTip();return;}
+  const cx=e.clientX,cy=e.clientY;
+  if(_rtTipPos&&Math.hypot(cx-_rtTipPos[0],cy-_rtTipPos[1])>6)hideRtTip();
+  if(_rtTipT)clearTimeout(_rtTipT);
+  _rtTipT=setTimeout(()=>{
+    _rtTipT=0;
+    if(S.mode!=='mpr')return;
+    const hits=rtHoverHits(v,cx,cy);
+    if(hits.length)showRtTip(hits,cx,cy);else hideRtTip();
+  },1000);
+}
 /* renderRT: p3f_rt2.js içinde */
 $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));renderRT();requestRender();};
 $('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};

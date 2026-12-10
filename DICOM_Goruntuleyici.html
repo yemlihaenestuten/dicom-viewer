@@ -195,6 +195,11 @@ footer{display:flex;flex-direction:column;gap:6px}
 .wsign{padding:0 18px 10px;color:var(--mute);font-size:12px}
 .tip{position:fixed;z-index:9999;max-width:270px;padding:6px 9px;border-radius:6px;background:#1c232d;color:#e8eef5;border:1px solid #3b4756;font-size:12px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.45);pointer-events:none}
 .tip[hidden]{display:none}
+#rtTip{max-width:280px;padding:6px 10px;display:flex;flex-direction:column;gap:3px;border-color:rgba(76,194,176,.55)}
+.rttip-row{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:1.3;white-space:nowrap}
+.rttip-sw{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid rgba(255,255,255,.35)}
+.rttip-nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.rttip-tag{font-size:10.5px;color:var(--mute);margin-left:auto}
 .wsign a{color:var(--acc,#7aa2ff);text-decoration:underline}
 #welcome .wbox{width:min(960px,100%)}
 .wel-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--bg)),var(--bg));border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:12px;padding:11px 14px;margin:6px 0 10px}
@@ -1048,8 +1053,8 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.12.2';
-const BUILD_DATE='08.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const VER='V.12.3';
+const BUILD_DATE='10.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
@@ -11103,6 +11108,7 @@ VIEWS.forEach(v=>{
   const pdist=()=>{const a=[...ptrs.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);};
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('pointerdown',e=>{
+    if(typeof hideRtTip==='function')hideRtTip();
     if(!S.cur)return;S.active=v.id;
     /* çizimlerin yanındaki × düğmesi */
     if(e.button===0&&v.hits&&v.hits.length){const [X,Y]=cvXY(v,e),h=v.hits.find(o=>X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1);if(h){h.del();requestRender();e.preventDefault();return;}}
@@ -11134,6 +11140,7 @@ VIEWS.forEach(v=>{
     if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(drag&&drag.mode==='pinch'){if(ptrs.size===2){const z=clamp(drag.z0*pdist()/drag.d0,.5,24);zoomAt(v,z/v.zoom,v.cv.width/2,v.cv.height/2);}return;}
     if(drag){
+      if(typeof hideRtTip==='function')hideRtTip();
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y,k=v.cv.width/v.cv.getBoundingClientRect().width,vol=S.cur.vol;
       if(drag.mode==='cross')pointAction(v,e,false);
       else if(drag.mode==='scroll'){const n=dims3()[v.d],per=clamp(v.cv.getBoundingClientRect().height/n,1.5,14);S.c[v.d]=clamp(drag.sl+Math.round(dy/per),0,n-1);syncUI();requestRender();}
@@ -11157,11 +11164,13 @@ VIEWS.forEach(v=>{
     if(v.rtmp&&(S.tool==='ang'||S.tool==='cobb'))radMove(v,e,false);
     {const [X,Y]=cvXY(v,e);el.style.cursor=(v.hits||[]).some(o=>X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1)?'pointer':S.tool==='erase'?'cell':'';}
     const p=pick(v,e);
-    if(!p){$('#probe').textContent='';return;}
+    if(!p){$('#probe').textContent='';if(typeof hideRtTip==='function')hideRtTip();return;}
     const ov=ovValueAt(p.c);
     const extra=typeof multiProbeText==='function'?multiProbeText(p.c):'';
     $('#probe').textContent=`${v.name}  ·  x ${p.c[0]}  y ${p.c[1]}  kesit ${p.c[2]+1}  ·  ${S.cur.vol.color?'parlaklık':'değer'} ${fmt(volAt(S.cur.vol,p.c))}${unitOf(S.cur.vol)}${ov==null?'':'  ·  bindirme '+fmt(ov)+unitOf(S.ov.vol)}${extra}`;
+    if(typeof rtHoverMove==='function')rtHoverMove(v,e);
   });
+  el.addEventListener('pointerleave',()=>{if(typeof hideRtTip==='function')hideRtTip();});
   const up=e=>{
     if(drag&&drag.mode==='ruler'&&v.tmp){
       if(rulerLen(v.id,S.cur.vol,v.tmp)>0.3){S.cur.rulers.push(v.tmp);renderRulers();}
@@ -11175,11 +11184,12 @@ VIEWS.forEach(v=>{
     ptrs.delete(e.pointerId);if(!ptrs.size||(drag&&drag.mode==='pinch'))drag=null;};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   el.addEventListener('wheel',e=>{
+    if(typeof hideRtTip==='function')hideRtTip();
     if(!S.cur)return;e.preventDefault();S.active=v.id;
     if(e.ctrlKey||e.metaKey){const r=el.getBoundingClientRect(),k=el.width/r.width;zoomAt(v,e.deltaY<0?1.15:1/1.15,(e.clientX-r.left)*k,(e.clientY-r.top)*k);}
     else step(v,e.deltaY>0?1:-1);
   },{passive:false});
-  $('#rg-'+v.id).oninput=e=>{S.c[v.d]=+e.target.value;syncUI();requestRender();};
+  $('#rg-'+v.id).oninput=e=>{if(typeof hideRtTip==='function')hideRtTip();S.c[v.d]=+e.target.value;syncUI();requestRender();};
 });
 function setTool(t){
   S.tool=t;document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
@@ -12551,6 +12561,7 @@ async function initStudies(msg,opt){
 function loadSample(){
   /* önceki hastanın tüm RT, plan, DVH, anahtar görüntü ve karşılaştırma bilgisi silinir */
   if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.active=null;S.rt.doseSi=-1;}
+  if(typeof hideRtTip==='function')hideRtTip();
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
@@ -12926,6 +12937,105 @@ function drawStructs(v,ctx,vol,g,T,dpr){
       ctx.stroke();
     }
   }
+}
+/* --- RTSTRUCT kontur hover etiketi: çizgiye veya içine gelip ~1 sn bekleyince organ adını gösterir --- */
+let _rtTipT=0,_rtTipEl=null,_rtTipPos=null;
+function hideRtTip(){
+  if(_rtTipT){clearTimeout(_rtTipT);_rtTipT=0;}
+  if(_rtTipEl)_rtTipEl.hidden=true;
+  _rtTipPos=null;
+}
+function rtHoverHits(v,clientX,clientY){
+  if(!S.cur||!S.cur.vol||!v||!v.g||!v.g.T||!S.rt||!S.rt.sets.length)return [];
+  const vol=S.cur.vol;if(!vol.geom||!vol.geom.hasPos||vol.color)return [];
+  const sets=structsFor(vol);if(!sets.length)return [];
+  const rect=v.cv.getBoundingClientRect();
+  if(!rect.width||!rect.height||clientX<rect.left||clientX>rect.right||clientY<rect.top||clientY>rect.bottom)return [];
+  const k=v.cv.width/rect.width,X=(clientX-rect.left)*k,Y=(clientY-rect.top)*k;
+  const dpr=v.dpr||1,tol=9*dpr,P=v.g.T.P,[uF,wF]=v.g.T.inv(X,Y);
+  const hits=[];
+  sets.forEach((st,si)=>{
+    for(const r of st.rois){
+      if(!r.show)continue;
+      const cs=roiVox(r,vol);
+      let bestEdge=1e9,inside=false,bestArea=1e18;
+      if(v.id==='ax'){
+        for(const ct of cs){
+          if(ct.k!==S.c[2]||ct.pts.length<2)continue;
+          const Pp=ct.pts.map(q=>P(q[0]+.5,q[1]+.5)),n=Pp.length;
+          let inn=false,near=1e9,area2=0;
+          for(let i=0,j=n-1;i<n;j=i++){
+            const a=Pp[i],b=Pp[j];
+            if((a[1]>Y)!==(b[1]>Y)&&X<(b[0]-a[0])*(Y-a[1])/(b[1]-a[1])+a[0])inn=!inn;
+            near=Math.min(near,segDist(X,Y,a[0],a[1],b[0],b[1]));
+            area2+=a[0]*b[1]-b[0]*a[1];
+          }
+          if(near<bestEdge)bestEdge=near;
+          if(inn){inside=true;bestArea=Math.min(bestArea,Math.abs(area2)*0.5);}
+        }
+      }else{
+        const plane=v.id==='co'?S.c[1]+.0:S.c[0]+.0,ax=v.id==='co'?1:0,ot=v.id==='co'?0:1;
+        for(const ct of cs){
+          if(ct.k<0||ct.k>=vol.nz)continue;
+          const Q=ct.pts,n=Q.length,wy=vol.nz-1-ct.k,us=[];
+          for(let i=0;i<n;i++){
+            const a=Q[i],b=Q[(i+1)%n];
+            if((a[ax]<=plane)===(b[ax]<=plane))continue;
+            const t=(plane-a[ax])/(b[ax]-a[ax]),u=a[ot]+t*(b[ot]-a[ot]);
+            us.push(u);
+            const p1=P(u+.5,wy),p2=P(u+.5,wy+1);
+            bestEdge=Math.min(bestEdge,segDist(X,Y,p1[0],p1[1],p2[0],p2[1]));
+          }
+          if(us.length>=2&&Math.abs(wy+0.5-wF)<=1.15){
+            us.sort((a,b)=>a-b);
+            for(let m=0;m+1<us.length;m+=2){
+              if(uF>=us[m]-0.4&&uF<=us[m+1]+1.4){inside=true;bestArea=Math.min(bestArea,Math.max(1,us[m+1]-us[m]));}
+            }
+          }
+        }
+      }
+      const onEdge=bestEdge<=tol;
+      if(onEdge||inside)hits.push({r,si,multi:sets.length>1,edge:onEdge,dist:bestEdge,area:bestArea});
+    }
+  });
+  hits.sort((a,b)=>(b.edge-a.edge)||(a.edge?a.dist-b.dist:a.area-b.area));
+  return hits;
+}
+function showRtTip(hits,clientX,clientY){
+  if(!hits||!hits.length){hideRtTip();return;}
+  if(!_rtTipEl){_rtTipEl=document.createElement('div');_rtTipEl.id='rtTip';_rtTipEl.className='tip';_rtTipEl.setAttribute('data-nt','');_rtTipEl.hidden=true;document.body.appendChild(_rtTipEl);}
+  _rtTipEl.innerHTML='';
+  const maxShow=5;
+  hits.slice(0,maxShow).forEach(h=>{
+    const row=document.createElement('div');row.className='rttip-row';
+    const sw=document.createElement('span');sw.className='rttip-sw';sw.style.background=h.r.css;
+    const nm=document.createElement('span');nm.className='rttip-nm';nm.textContent=h.r.name||'ROI';
+    row.appendChild(sw);row.appendChild(nm);
+    if(h.multi){const tg=document.createElement('span');tg.className='rttip-tag';tg.textContent='S'+(h.si+1);row.appendChild(tg);}
+    _rtTipEl.appendChild(row);
+  });
+  if(hits.length>maxShow){
+    const more=document.createElement('div');more.className='rttip-tag';more.style.marginLeft='17px';more.textContent=`+${hits.length-maxShow}`;
+    _rtTipEl.appendChild(more);
+  }
+  _rtTipEl.hidden=false;
+  const r=_rtTipEl.getBoundingClientRect();
+  const lx=Math.min(Math.max(8,clientX+14),Math.max(8,innerWidth-r.width-8));
+  const ty=(clientY+18+r.height<=innerHeight-8)?clientY+18:Math.max(8,clientY-r.height-12);
+  _rtTipEl.style.left=lx+'px';_rtTipEl.style.top=ty+'px';
+  _rtTipPos=[clientX,clientY];
+}
+function rtHoverMove(v,e){
+  if(e.pointerType==='touch'||!S.rt||!S.rt.sets.length){hideRtTip();return;}
+  const cx=e.clientX,cy=e.clientY;
+  if(_rtTipPos&&Math.hypot(cx-_rtTipPos[0],cy-_rtTipPos[1])>6)hideRtTip();
+  if(_rtTipT)clearTimeout(_rtTipT);
+  _rtTipT=setTimeout(()=>{
+    _rtTipT=0;
+    if(S.mode!=='mpr')return;
+    const hits=rtHoverHits(v,cx,cy);
+    if(hits.length)showRtTip(hits,cx,cy);else hideRtTip();
+  },1000);
 }
 /* renderRT: p3f_rt2.js içinde */
 $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));renderRT();requestRender();};
