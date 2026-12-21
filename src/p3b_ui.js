@@ -594,8 +594,13 @@ const dcmPool=(()=>{
       const t=q.shift();
       s.busy=true;s.curId=t.id;
       inflight.set(t.id,t);
-      try{s.w.postMessage({id:t.id,buf:t.buf,lite:t.lite},[t.buf]);t.buf=null;}
-      catch(_){
+      try{
+        if(t.op==='frame'){
+          s.w.postMessage({id:t.id,op:'frame',buf:t.buf,info:t.info,ts:t.ts},[t.buf]);t.buf=null;
+        }else{
+          s.w.postMessage({id:t.id,buf:t.buf,lite:t.lite},[t.buf]);t.buf=null;
+        }
+      }catch(_){
         s.busy=false;s.curId=0;inflight.delete(t.id);
         t.res({fallback:true});
         failAll();return;
@@ -612,7 +617,7 @@ const dcmPool=(()=>{
     const cores=navigator.hardwareConcurrency||4;
     const mob=typeof DESK!=='undefined'?!DESK.matches:matchMedia('(max-width:720px)').matches;
     const n=Math.max(2,Math.min(mob?4:6,cores>2?cores-1:2));
-    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
+    const boot=`\nself.onmessage=async e=>{\n  const {id,op,buf,lite,info,ts}=e.data;\n  try{\n    if(op==='frame'){\n      const f=await decodeOneCompressedFrame(new Uint8Array(buf),info,ts);\n      const xf=(f&&f.buffer instanceof ArrayBuffer)?[f.buffer]:[];\n      self.postMessage({id,ok:true,frame:f},xf);\n      return;\n    }\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.rawVol&&m.rawVol.buffer instanceof ArrayBuffer)xfer.add(m.rawVol.buffer);\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
     try{
       url=URL.createObjectURL(new Blob([el.textContent,boot],{type:'text/javascript'}));
       for(let i=0;i<n;i++){
@@ -634,6 +639,29 @@ const dcmPool=(()=>{
       failAll();return false;
     }
   }
+  async function decodeFrame(bytes,info,ts){
+    /* Katman 2: Yedekli paralel kare çözücü — Worker hata verirse ana iş parçacığına düşer */
+    const rawCopy=bytes.slice();
+    if(ensure()){
+      try{
+        clearIdle();
+        const id=nextId++;
+        const ab=bytes.buffer.byteLength===bytes.byteLength&&bytes.byteOffset===0?bytes.buffer:bytes.slice().buffer;
+        const r=await new Promise(res=>{q.push({op:'frame',id,buf:ab,info,ts,res});pump();});
+        if(r&&r.ok&&r.frame){window.__dcmWorkerStats.parallelFrames=(window.__dcmWorkerStats.parallelFrames||0)+1;return r.frame;}
+      }catch(_){}
+    }
+    return decodeOneCompressedFrame(rawCopy,info,ts);
+  }
+  async function finishDeferred(m,liteOn){
+    if(m&&m.pendingFrags&&m.pendingFrags.length){
+      const frags=m.pendingFrags;m.pendingFrags=null;
+      const decoded=await Promise.all(frags.map(fb=>decodeFrame(fb,m.info,m.ts)));
+      for(const f of decoded)m.frames.push(f);
+    }
+    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
+    return {m,liteApplied};
+  }
   async function parse(entry,liteOn,useWorker){
     const buf=await entry.read();
     if(useWorker&&ensure()){
@@ -643,26 +671,23 @@ const dcmPool=(()=>{
       if(r&&r.ok){window.__dcmWorkerStats.workerParsed++;return {m:r.m,liteApplied:!!r.liteApplied};}
       if(r&&r.needMain&&r.buf){
         window.__dcmWorkerStats.mainParsed++;
-        const m=await parseDicom(r.buf);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
-        return {m,liteApplied};
+        const m=await parseDicom(r.buf,{deferFrames:false});
+        return finishDeferred(m,liteOn);
       }
       if(r&&r.fallback){
         /* Worker güvenlik/CSP engeli: veriyi kaybetmeden ana iş parçacığında yeniden oku ve çöz */
         const b2=await entry.read();
         window.__dcmWorkerStats.mainParsed++;
-        const m=await parseDicom(b2);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
-        return {m,liteApplied};
+        const m=await parseDicom(b2,{deferFrames:false});
+        return finishDeferred(m,liteOn);
       }
       throw new Error((r&&r.err)||'DICOM dosyası okunamadı');
     }
     window.__dcmWorkerStats.mainParsed++;
-    const m=await parseDicom(buf);
-    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
-    return {m,liteApplied};
+    const m=await parseDicom(buf,{deferFrames:!disabled&&ensure()});
+    return finishDeferred(m,liteOn);
   }
-  return {parse,count:()=>workers.length,canUse:()=>!disabled,shutdown};
+  return {parse,decodeFrame,count:()=>workers.length,canUse:()=>!disabled,shutdown};
 })();
 
 async function loadFiles(list,opts){
@@ -807,8 +832,11 @@ async function loadFiles(list,opts){
     if(inFlight.size)await Promise.all(inFlight);
     setStatus(`${done} / ${files.length} dosya okundu`);
   }else{
-    const conc=Math.min(files.length,useW?Math.max(8,(navigator.hardwareConcurrency||4)*2):6);
-    const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}}};
+    /* Katman 5: Kontrollü eşzamanlı akış + büyük klasörlerde (>=60 dosya) ilk önizlemeyi anında göster */
+    const conc=Math.min(files.length,useW?Math.max(6,Math.min(12,(navigator.hardwareConcurrency||4)*2)):6);
+    const fastPrev=files.length>=250;
+    let prevFlushed=false;
+    const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}if(fastPrev&&!prevFlushed&&all.length>=16){prevFlushed=true;try{await flushCDPreview();}catch(_){}}}};
     await Promise.all(Array.from({length:conc},worker));
   }
   void dicomdir;

@@ -794,6 +794,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
     <button type="button" role="menuitem" data-a="gsps">GSPS (Sunum Durumu)</button>
     <button type="button" role="menuitem" data-a="tagedit">DICOM Etiket Düzenleyici</button>
     <button type="button" role="menuitem" data-a="pixgrid">Piksel Değer Izgarası (Aç/Kapat)</button>
+    <button type="button" role="menuitem" data-a="gpuaccel">GPU Hızlandırma (WebGL2 Aç/Kapat)</button>
     <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
     <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
     <button type="button" role="menuitem" data-a="lmreg">3B Landmark hizalama</button>
@@ -1056,7 +1057,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.12.4';
+const VER='V.12.5';
 const BUILD_DATE='21.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -4065,18 +4066,29 @@ function decodeRLE(b,n,bpp,spp){
   return out;
 }
 
-/* ---------- JPEG baseline (tarayıcı çözer; Worker içinde OffscreenCanvas kullanır) ---------- */
+/* ---------- JPEG baseline (tarayıcı çözer; Worker içinde OffscreenCanvas + saf JS yedekli) ---------- */
 async function jpegDecode(bytes,color){
-  const bmp=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));
-  let cv;
-  if(typeof document!=='undefined'){cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;}
-  else if(typeof OffscreenCanvas!=='undefined'){cv=new OffscreenCanvas(bmp.width,bmp.height);}
-  else{try{bmp.close&&bmp.close();}catch(_){}throw new Error('__NEED_MAIN__');}
-  const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0);
-  try{bmp.close&&bmp.close();}catch(_){}
-  const d=x.getImageData(0,0,bmp.width,bmp.height).data,n=bmp.width*bmp.height;
-  if(color){const o=new Uint8Array(n*3);for(let i=0;i<n;i++){o[3*i]=d[4*i];o[3*i+1]=d[4*i+1];o[3*i+2]=d[4*i+2];}return o;}
-  const o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=d[4*i];return o;
+  try{
+    const bmp=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}));
+    let cv;
+    if(typeof document!=='undefined'){cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;}
+    else if(typeof OffscreenCanvas!=='undefined'){cv=new OffscreenCanvas(bmp.width,bmp.height);}
+    else{try{bmp.close&&bmp.close();}catch(_){}throw new Error('__NEED_MAIN__');}
+    const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0);
+    try{bmp.close&&bmp.close();}catch(_){}
+    const d=x.getImageData(0,0,bmp.width,bmp.height).data,n=bmp.width*bmp.height;
+    if(color){const o=new Uint8Array(n*3);for(let i=0;i<n;i++){o[3*i]=d[4*i];o[3*i+1]=d[4*i+1];o[3*i+2]=d[4*i+2];}return o;}
+    const o=new Uint8Array(n);for(let i=0;i<n;i++)o[i]=d[4*i];return o;
+  }catch(err){
+    if(err&&err.message==='__NEED_MAIN__')throw err;
+    /* Yedek yol: tarayıcı createImageBitmap başarısız olursa saf JS JPEG çözücü */
+    if(typeof jpegExtDecode==='function'){
+      const r=jpegExtDecode(bytes);
+      if(color)return r.data instanceof Uint8Array?r.data:new Uint8Array(r.data);
+      const o=new Uint8Array(r.w*r.h);for(let i=0;i<o.length;i++)o[i]=r.data[i]&255;return o;
+    }
+    throw err;
+  }
 }
 
 /* ---------- JPEG kayıpsız (SOF3, Huffman) ---------- */
@@ -4179,7 +4191,40 @@ function nativeFrame(buf,off,info,le,planar){
   }
   return o;
 }
-async function getFrames(c,info,ts,le){
+/* Tek bir sıkıştırılmış DICOM karesini çözer (hem ana iş parçacığı hem paralel Web Worker kullanır) */
+async function decodeOneCompressedFrame(bytes,info,ts){
+  const {rows,cols,spp,bits}=info,n=rows*cols;
+  let out;
+  if(ts===TS.RLE){
+    out=nativeFrame(decodeRLE(bytes,n,bits/8,spp).buffer,0,info,true,true);
+  }else if(ts===TS.JPB||ts===TS.JPE){
+    if(ts===TS.JPE||bits>8){
+      const r=jpegExtDecode(bytes);
+      if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
+      out=r.Nf===1?packMono(r.data,info,r.P,false):r.data;
+    }else out=await jpegDecode(bytes,spp===3);
+  }else if(ts===TS.HTJ2K1||ts===TS.HTJ2K2||ts===TS.HTJ2K3){
+    const r=htj2kDecode(bytes,spp===3);
+    if(r.w*r.h!==n)throw new Error('HTJ2K boyutu etiketle uyuşmuyor');
+    out=spp===3?r.data:packMono(r.data,info,r.precision,r.isSigned);
+  }else if(ts===TS.JPL||ts===TS.JPL1){
+    const r=jpegLossless(bytes);
+    if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
+    if(r.Nf===1)out=packMono(r.data,info,r.P);
+    else{const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];out=o;}
+  }else if(ts===TS.JLS||ts===TS.JLS2){
+    const r=jlsDecode(bytes);
+    if(r.w*r.h!==n)throw new Error('JPEG-LS boyutu etiketle uyuşmuyor');
+    if(r.Nf===1)out=packMono(r.data,info,r.P,false);
+    else{if(r.Nf!==3||spp!==3)throw new Error('JPEG-LS renk bileşeni eksik');const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];out=o;}
+  }else if(ts===TS.J2K||ts===TS.J2K2||ts===TS.J2KM||ts===TS.J2KM2){
+    const r=jpxDecode(bytes,spp===3);
+    if(r.w*r.h!==n)throw new Error('JPEG 2000 boyutu etiketle uyuşmuyor');
+    out=spp===3?r.data:packMono(r.data,info,r.precision,r.isSigned);
+  }else throw new Error('Sıkıştırma desteklenmiyor: '+(TSNAME[ts]||ts)+'. Bu dosyayı sıkıştırılmamış (decompressed) dışa aktarın');
+  return info.pal?applyPal(out,info.pal):out;
+}
+async function getFrames(c,info,ts,le,opts){
   const {rows,cols,spp,bits,nf}=info,n=rows*cols;
   if(bits!==1&&bits!==8&&bits!==16&&bits!==32)throw new Error('Desteklenmeyen piksel biti: '+bits);
   if(spp!==1&&!(spp===3&&bits===8))throw new Error('Desteklenmeyen örnek sayısı: '+spp);
@@ -4196,6 +4241,31 @@ async function getFrames(c,info,ts,le){
       }
       if(!frames.length)throw new Error('Piksel verisi eksik');
       return frames;
+    }
+    /* Katman 1: Yedekli Zero-Copy 16-bit LE hızlı yol (540 MB çok-kareli dosyalarda 0 kopya, 3x düşük RAM) */
+    if(le&&spp===1&&bits===16&&!info.pal&&(c.pixel.start%2===0)){
+      try{
+        const cnt=Math.min(nf,Math.floor((c.buf.byteLength-c.pixel.start)/(n*2)));
+        if(cnt>0){
+          const A=info.pr?Int16Array:Uint16Array;
+          const rawVol=new A(c.buf,c.pixel.start,n*cnt);
+          const st=info.stored;
+          if(st>0&&st<16){
+            const hiMask=~((1<<st)-1)&0xFFFF;
+            let needMask=false;
+            const step=Math.max(1,Math.floor(rawVol.length/256));
+            for(let i=0;i<rawVol.length;i+=step){if((rawVol[i]&hiMask)!==0){needMask=true;break;}}
+            if(needMask){
+              const M=(1<<st)-1,H=1<<(st-1),F=1<<st;
+              if(info.pr){for(let i=0;i<rawVol.length;i++){let v=rawVol[i]&M;if(v>=H)v-=F;rawVol[i]=v;}}
+              else{for(let i=0;i<rawVol.length;i++)rawVol[i]&=M;}
+            }
+          }
+          for(let f=0;f<cnt;f++)frames.push(rawVol.subarray(f*n,(f+1)*n));
+          c._rawVol=rawVol;
+          return frames;
+        }
+      }catch(_){frames=[];c._rawVol=null;}
     }
     const per=n*spp*bits/8;
     for(let f=0;f<nf;f++){
@@ -4221,43 +4291,20 @@ async function getFrames(c,info,ts,le){
       if(ts!==TS.RLE&&g.length===nf)groups=g;
     }
     if(!groups||groups.some(x=>!x.length))throw new Error('Çok kareli sıkıştırılmış veri desteklenmiyor');
-    for(const g of groups){
-      const bytes=cat(g);
-      if(ts===TS.RLE){
-        frames.push(nativeFrame(decodeRLE(bytes,n,bits/8,spp).buffer,0,info,true,true));
-      }else if(ts===TS.JPB||ts===TS.JPE){
-        if(ts===TS.JPE||bits>8){
-          const r=jpegExtDecode(bytes);
-          if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
-          if(r.Nf===1)frames.push(packMono(r.data,info,r.P,false));
-          else frames.push(r.data);
-        }else frames.push(await jpegDecode(bytes,spp===3));
-      }else if(ts===TS.HTJ2K1||ts===TS.HTJ2K2||ts===TS.HTJ2K3){
-        const r=htj2kDecode(bytes,spp===3);
-        if(r.w*r.h!==n)throw new Error('HTJ2K boyutu etiketle uyuşmuyor');
-        frames.push(spp===3?r.data:packMono(r.data,info,r.precision,r.isSigned));
-      }else if(ts===TS.JPL||ts===TS.JPL1){
-        const r=jpegLossless(bytes);
-        if(r.w*r.h!==n)throw new Error('JPEG boyutu etiketle uyuşmuyor');
-        if(r.Nf===1)frames.push(packMono(r.data,info,r.P));
-        else{const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];frames.push(o);}
-      }else if(ts===TS.JLS||ts===TS.JLS2){
-        const r=jlsDecode(bytes);
-        if(r.w*r.h!==n)throw new Error('JPEG-LS boyutu etiketle uyuşmuyor');
-        if(r.Nf===1)frames.push(packMono(r.data,info,r.P,false));
-        else{if(r.Nf!==3||spp!==3)throw new Error('JPEG-LS renk bileşeni eksik');const o=new Uint8Array(n*3);for(let i=0;i<n*3;i++)o[i]=r.data[i];frames.push(o);}
-      }else if(ts===TS.J2K||ts===TS.J2K2||ts===TS.J2KM||ts===TS.J2KM2){
-        const r=jpxDecode(bytes,spp===3);
-        if(r.w*r.h!==n)throw new Error('JPEG 2000 boyutu etiketle uyuşmuyor');
-        frames.push(spp===3?r.data:packMono(r.data,info,r.precision,r.isSigned));
-      }else throw new Error('Sıkıştırma desteklenmiyor: '+(TSNAME[ts]||ts)+'. Bu dosyayı sıkıştırılmamış (decompressed) dışa aktarın');
+    /* Katman 2: Çok kareli sıkıştırılmış DICOM'da paralel worker dağıtımı için ilk kareyi çöz, kalanını ham döndür */
+    if(opts&&opts.deferFrames&&groups.length>=4){
+      frames.push(await decodeOneCompressedFrame(cat(groups[0]),info,ts));
+      c._pendingFrags=groups.slice(1).map(g=>cat(g));
+      return frames;
     }
+    for(const g of groups)frames.push(await decodeOneCompressedFrame(cat(g),info,ts));
+    return frames;
   }
   if(info.pal)frames=frames.map(f=>applyPal(f,info.pal));
   return frames;
 }
 
-async function parseDicom(buf){
+async function parseDicom(buf,opts){
   const c={dv:new DataView(buf),u8:new Uint8Array(buf),le:true,dec:new TextDecoder('iso-8859-1'),pixel:null,frags:null,buf};
   const tags=new Map();let p=0,ts=TS.IMPL,explicit=false;
   const u8=c.u8,has=buf.byteLength>132&&u8[128]===68&&u8[129]===73&&u8[130]===67&&u8[131]===77;
@@ -4294,7 +4341,7 @@ async function parseDicom(buf){
     if(d&&R&&G&&B)info.pal={first:d.v[1]|0,lr:R.v,lg:G.v,lb:B.v,shift:d.v[2]===16?8:0};
   }
   info.color=info.spp===3||!!info.pal;
-  const frames=await getFrames(c,info,ts,c.le);
+  const frames=await getFrames(c,info,ts,c.le,opts);
   if(mod0==='SEG'||sop==='1.2.840.10008.5.1.4.1.1.66.4')return {seg:parseSEG(tags,info,frames),tags,mod:'SEG'};
   /* Portal Dozimetri (EPID): CALCULATED_DOSE (hesaplanan) ya da ACQUIRED_DOSE (ölçülen) RTIMAGE */
   if(mod0==='RTIMAGE'&&!info.color){
@@ -4364,7 +4411,7 @@ async function parseDicom(buf){
   /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
   const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
-  return {frames,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
+  return {frames,rawVol:c._rawVol||null,pendingFrags:c._pendingFrags||null,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
     thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),sopUid:str(0x00080018,''),forUid:str(T.for),
     wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
     enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,
@@ -9996,13 +10043,37 @@ function buildVolume(entries){
     const rng=hi-lo||1;slope=rng/65535;icpt=lo;data=new Uint16Array(nxy*nz);
     list.forEach((e,k)=>{const d=e.data,s=e.m.slope,o=e.m.icpt,b=k*nxy;for(let i=0;i<nxy;i++)data[b+i]=Math.round(((d[i]*s+o)-lo)/rng*65535);});
   }else{
-    data=new (list[0].data.constructor)(nxy*stride*nz);
-    list.forEach((e,k)=>data.set(e.data,k*nxy*stride));
+    /* Katman 1: Yedekli Zero-Copy tek dosya çok-kareli hacim (0 kopya, 3x düşük RAM) */
+    let zeroOk=false;
+    try{
+      if(!color&&m0.rawVol&&m0.rawVol.length===nxy*nz&&list.every((e,k)=>e.m===m0&&e.fi===k)){
+        data=m0.rawVol;zeroOk=true;
+      }
+    }catch(_){zeroOk=false;}
+    if(!zeroOk){
+      data=new (list[0].data.constructor)(nxy*stride*nz);
+      list.forEach((e,k)=>data.set(e.data,k*nxy*stride));
+    }
   }
+  /* Dev hacimlerde (>4M piksel) yedekli hızlı örneklemeli min/max ve histogram */
+  const hStep=data.length>4000000?Math.max(1,Math.min(8,Math.floor(data.length/2000000))):1;
   let mn=Infinity,mx=-Infinity;
-  for(let i=0;i<data.length;i++){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
-  let hist=null;
-  if(!color){hist=new Uint32Array(mx-mn+1);for(let i=0;i<data.length;i++)hist[data[i]-mn]++;}
+  for(let i=0;i<data.length;i+=hStep){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
+  if(!Number.isFinite(mn)){mn=0;mx=1;}
+  let hist=null,histTotal=0;
+  if(!color){
+    try{
+      hist=new Uint32Array(mx-mn+1);
+      for(let i=0;i<data.length;i+=hStep){
+        const idx=data[i]-mn;
+        if(idx>=0&&idx<hist.length){hist[idx]++;histTotal++;}
+      }
+    }catch(_){
+      mn=Infinity;mx=-Infinity;for(let i=0;i<data.length;i++){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
+      hist=new Uint32Array(mx-mn+1);histTotal=data.length;
+      for(let i=0;i<data.length;i++)hist[data[i]-mn]++;
+    }
+  }
   /* PET: Bq/ml -> SUVbw (çarpan tüm kesitlerde aynıysa) */
   let units=m0.units;
   const sf=m0.suv&&m0.suv.f&&list.every(e=>e.m.suv&&e.m.suv.f&&Math.abs(e.m.suv.f-m0.suv.f)<=1e-6*m0.suv.f)?m0.suv.f:null;
@@ -10011,7 +10082,7 @@ function buildVolume(entries){
   if(sf)units='SUVbw';
   const hA=mn*slope+icpt,hB=mx*slope+icpt;
   const e0=list[0],O0=hasPos?e0.m.ipp.map((x,i)=>x+nrm[i]*(e0.pos-dot(e0.m.ipp,nrm))):[0,0,0];
-  return {id:++volCounter,nx,ny,nz,sx:m0.ps[1],sy:m0.ps[0],sz:Math.abs(sz)||1,data,color,stride,min:mn,max:mx,slope,icpt,hist,
+  return {id:++volCounter,nx,ny,nz,sx:m0.ps[1],sy:m0.ps[0],sz:Math.abs(sz)||1,data,color,stride,min:mn,max:mx,slope,icpt,hist,histTotal:histTotal||(nx*ny*nz),
     psKnown:m0.psKnown,hmin:Math.min(hA,hB),hmax:Math.max(hA,hB),mono1:m0.info.photo==='MONOCHROME1',wc:sf&&m0.wc!=null?m0.wc*sf:m0.wc,ww:sf&&m0.ww!=null?m0.ww*sf:m0.ww,uniform,mod:m0.mod,units,suv:!!sf,suvF:sf||1,suvPerKg,forUid:m0.forUid,
     geom:{O:O0,r,c:cc,n:nrm,hasPos},
     std:Math.abs(r[0]-1)<.05&&Math.abs(cc[1]-1)<.05&&nrm[2]>.95,sliceTags:list.map(e=>e.m.tags),lut:null,lutKey:''};
@@ -10021,7 +10092,7 @@ function ensureVol(s){if(!s.vol){s.vol=buildVolume(s.entries);s.entries=null;}re
 /* yüzde dilimi (histogramdan), fiziksel değer döndürür */
 function pct(vol,p){
   if(!vol.hist)return vol.hmin;
-  const target=vol.nx*vol.ny*vol.nz*p/100;let acc=0;
+  const target=(vol.histTotal||vol.nx*vol.ny*vol.nz)*p/100;let acc=0;
   for(let i=0;i<vol.hist.length;i++){acc+=vol.hist[i];if(acc>=target)return (i+vol.min)*vol.slope+vol.icpt;}
   return vol.hmax;
 }
@@ -10778,7 +10849,11 @@ function renderSlice(v,vol,g){
   }
   if(ss>1)fillSupersampledSlice(px,d,lut,mn,nx,ny,nz,v.id,i0,j0,k0,g.w,g.h,ss);
   else if(obl)renderOblique(v,vol,g,px);
-  else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
+  else if(v.id==='ax'){
+    /* Katman 4: Yedekli WebGL2 GPU Fragment Shader hızlı yolu (hata/desteksizlikte otomatik Canvas 2D CPU'ya düşer) */
+    if(!vol.color&&!S.ov&&(!S.filtMode||S.filtMode==='none')&&!(S.sharp>0)&&(S.slab||1)<=1&&typeof gpuRenderAxial==='function'&&gpuRenderAxial(v,vol,k0))return;
+    const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);
+  }
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
   if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(v.img.data,ow,oh,S.filtMode);
@@ -11481,8 +11556,13 @@ const dcmPool=(()=>{
       const t=q.shift();
       s.busy=true;s.curId=t.id;
       inflight.set(t.id,t);
-      try{s.w.postMessage({id:t.id,buf:t.buf,lite:t.lite},[t.buf]);t.buf=null;}
-      catch(_){
+      try{
+        if(t.op==='frame'){
+          s.w.postMessage({id:t.id,op:'frame',buf:t.buf,info:t.info,ts:t.ts},[t.buf]);t.buf=null;
+        }else{
+          s.w.postMessage({id:t.id,buf:t.buf,lite:t.lite},[t.buf]);t.buf=null;
+        }
+      }catch(_){
         s.busy=false;s.curId=0;inflight.delete(t.id);
         t.res({fallback:true});
         failAll();return;
@@ -11499,7 +11579,7 @@ const dcmPool=(()=>{
     const cores=navigator.hardwareConcurrency||4;
     const mob=typeof DESK!=='undefined'?!DESK.matches:matchMedia('(max-width:720px)').matches;
     const n=Math.max(2,Math.min(mob?4:6,cores>2?cores-1:2));
-    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
+    const boot=`\nself.onmessage=async e=>{\n  const {id,op,buf,lite,info,ts}=e.data;\n  try{\n    if(op==='frame'){\n      const f=await decodeOneCompressedFrame(new Uint8Array(buf),info,ts);\n      const xf=(f&&f.buffer instanceof ArrayBuffer)?[f.buffer]:[];\n      self.postMessage({id,ok:true,frame:f},xf);\n      return;\n    }\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.rawVol&&m.rawVol.buffer instanceof ArrayBuffer)xfer.add(m.rawVol.buffer);\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
     try{
       url=URL.createObjectURL(new Blob([el.textContent,boot],{type:'text/javascript'}));
       for(let i=0;i<n;i++){
@@ -11521,6 +11601,29 @@ const dcmPool=(()=>{
       failAll();return false;
     }
   }
+  async function decodeFrame(bytes,info,ts){
+    /* Katman 2: Yedekli paralel kare çözücü — Worker hata verirse ana iş parçacığına düşer */
+    const rawCopy=bytes.slice();
+    if(ensure()){
+      try{
+        clearIdle();
+        const id=nextId++;
+        const ab=bytes.buffer.byteLength===bytes.byteLength&&bytes.byteOffset===0?bytes.buffer:bytes.slice().buffer;
+        const r=await new Promise(res=>{q.push({op:'frame',id,buf:ab,info,ts,res});pump();});
+        if(r&&r.ok&&r.frame){window.__dcmWorkerStats.parallelFrames=(window.__dcmWorkerStats.parallelFrames||0)+1;return r.frame;}
+      }catch(_){}
+    }
+    return decodeOneCompressedFrame(rawCopy,info,ts);
+  }
+  async function finishDeferred(m,liteOn){
+    if(m&&m.pendingFrags&&m.pendingFrags.length){
+      const frags=m.pendingFrags;m.pendingFrags=null;
+      const decoded=await Promise.all(frags.map(fb=>decodeFrame(fb,m.info,m.ts)));
+      for(const f of decoded)m.frames.push(f);
+    }
+    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
+    return {m,liteApplied};
+  }
   async function parse(entry,liteOn,useWorker){
     const buf=await entry.read();
     if(useWorker&&ensure()){
@@ -11530,26 +11633,23 @@ const dcmPool=(()=>{
       if(r&&r.ok){window.__dcmWorkerStats.workerParsed++;return {m:r.m,liteApplied:!!r.liteApplied};}
       if(r&&r.needMain&&r.buf){
         window.__dcmWorkerStats.mainParsed++;
-        const m=await parseDicom(r.buf);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
-        return {m,liteApplied};
+        const m=await parseDicom(r.buf,{deferFrames:false});
+        return finishDeferred(m,liteOn);
       }
       if(r&&r.fallback){
         /* Worker güvenlik/CSP engeli: veriyi kaybetmeden ana iş parçacığında yeniden oku ve çöz */
         const b2=await entry.read();
         window.__dcmWorkerStats.mainParsed++;
-        const m=await parseDicom(b2);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
-        return {m,liteApplied};
+        const m=await parseDicom(b2,{deferFrames:false});
+        return finishDeferred(m,liteOn);
       }
       throw new Error((r&&r.err)||'DICOM dosyası okunamadı');
     }
     window.__dcmWorkerStats.mainParsed++;
-    const m=await parseDicom(buf);
-    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
-    return {m,liteApplied};
+    const m=await parseDicom(buf,{deferFrames:!disabled&&ensure()});
+    return finishDeferred(m,liteOn);
   }
-  return {parse,count:()=>workers.length,canUse:()=>!disabled,shutdown};
+  return {parse,decodeFrame,count:()=>workers.length,canUse:()=>!disabled,shutdown};
 })();
 
 async function loadFiles(list,opts){
@@ -11694,8 +11794,11 @@ async function loadFiles(list,opts){
     if(inFlight.size)await Promise.all(inFlight);
     setStatus(`${done} / ${files.length} dosya okundu`);
   }else{
-    const conc=Math.min(files.length,useW?Math.max(8,(navigator.hardwareConcurrency||4)*2):6);
-    const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}}};
+    /* Katman 5: Kontrollü eşzamanlı akış + büyük klasörlerde (>=60 dosya) ilk önizlemeyi anında göster */
+    const conc=Math.min(files.length,useW?Math.max(6,Math.min(12,(navigator.hardwareConcurrency||4)*2)):6);
+    const fastPrev=files.length>=250;
+    let prevFlushed=false;
+    const worker=async()=>{for(;;){const i=next++;if(i>=files.length)return;await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}if(fastPrev&&!prevFlushed&&all.length>=16){prevFlushed=true;try{await flushCDPreview();}catch(_){}}}};
     await Promise.all(Array.from({length:conc},worker));
   }
   void dicomdir;
@@ -14900,7 +15003,7 @@ function fullAnonWin(){
     menu.style.top=top+'px';menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';};
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target))close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)close();});
-  const act={cprof:()=>colorProfWin(),hp:()=>hpWin(),gif:()=>exportGifWin(),plancmp:()=>planCmpWin(),lmreg:()=>landmarkRegWin(),thresh:()=>threshSegWin(),roiops:()=>roiOpsWin(),rtsexp:()=>exportRTStruct(),tpsharm:()=>tpsHarmWin(),bev:()=>bevWin(),percist:()=>percistWin(),dynpet:()=>dynPetWin(),sirt:()=>sirtWin(),thera:()=>theranosticsWin(),suldeau:()=>sulDeauvilleWin(),nmqc:()=>nmCameraQcWin(),planarnm:()=>planarNmWin(),hotlab:()=>hotLabWin(),thyroid:()=>thyroidI131Win(),neuronm:()=>neuroNmWin(),lungvq:()=>lungVqWin(),cardiac:()=>cardiacPolarWin(),voxthera:()=>voxelTheraWin(),imgqc:()=>imgQcWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon(),anonfull:()=>fullAnonWin(),genanon:()=>genAnonWin(),view3d:()=>view3dWin(),dirreg:()=>dirRegWin(),srpdf:()=>srPdfWin(),segexp:()=>exportDicomSeg(),gsps:()=>gspsWin(),tagedit:()=>tagEditWin(),pixgrid:()=>togglePixGrid()};
+  const act={cprof:()=>colorProfWin(),hp:()=>hpWin(),gif:()=>exportGifWin(),plancmp:()=>planCmpWin(),lmreg:()=>landmarkRegWin(),thresh:()=>threshSegWin(),roiops:()=>roiOpsWin(),rtsexp:()=>exportRTStruct(),tpsharm:()=>tpsHarmWin(),bev:()=>bevWin(),percist:()=>percistWin(),dynpet:()=>dynPetWin(),sirt:()=>sirtWin(),thera:()=>theranosticsWin(),suldeau:()=>sulDeauvilleWin(),nmqc:()=>nmCameraQcWin(),planarnm:()=>planarNmWin(),hotlab:()=>hotLabWin(),thyroid:()=>thyroidI131Win(),neuronm:()=>neuroNmWin(),lungvq:()=>lungVqWin(),cardiac:()=>cardiacPolarWin(),voxthera:()=>voxelTheraWin(),imgqc:()=>imgQcWin(),dsum:()=>sumWin(),ct4d:()=>ct4dWin(),qa:()=>qaWin(),portal:()=>portalWin(),film:()=>filmWin(),guide:()=>guideWin(),sessSave:()=>sessionSave(),sessLoad:()=>sessionLoad(),mip:()=>startMIP(),key:addKey,keydl:()=>{if(!S.keys.length){setStatus('Henüz anahtar görüntü yok.',true);return;}keysPNG();},cmp:startCompare,align:alignCompare,sub:makeSubtraction,cal:calibrate,calc:calcWin,anon:()=>exportAnon(),anonfull:()=>fullAnonWin(),genanon:()=>genAnonWin(),view3d:()=>view3dWin(),dirreg:()=>dirRegWin(),srpdf:()=>srPdfWin(),segexp:()=>exportDicomSeg(),gsps:()=>gspsWin(),tagedit:()=>tagEditWin(),pixgrid:()=>togglePixGrid(),gpuaccel:()=>toggleGpuAccel()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
   const rtBtns={rtPlanCmpBtn:()=>planCmpWin(),rtBevBtn:()=>bevWin(),rtRoiOpsBtn:()=>roiOpsWin(),rtThreshBtn:()=>threshSegWin(),rtExpRtsBtn:()=>exportRTStruct(),rtTpsHarmBtn:()=>tpsHarmWin()};
   Object.keys(rtBtns).forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>{try{const r=rtBtns[id]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}};});
@@ -22514,6 +22617,122 @@ if(document.getElementById('tagEditBtn'))document.getElementById('tagEditBtn').o
 document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='t'&&e.shiftKey){e.preventDefault();tagEditWin();}
 });
+
+/* ============================================================================
+   V.12.5 — Katman 4: Yedekli WebGL2 GPU Fragment Shader Hızlandırması
+   (WebGL2 yoksa / context lost olursa / herhangi bir hatada sessizce Canvas 2D'ye düşer)
+   ============================================================================ */
+S.gpuAccel=true;
+const _glState={ok:null,cv:null,gl:null,prog:null,texImg:null,texLut:null,loc:null,lastSliceKey:'',lastLutKey:'',w:0,h:0,lutU8:new Uint8Array(256*4)};
+function toggleGpuAccel(){
+  S.gpuAccel=!S.gpuAccel;
+  VIEWS.forEach(v=>{v.key='';});
+  requestRender();
+  setStatus(S.gpuAccel?(_glState.ok===false?TX('GPU (WebGL2) bu tarayıcıda desteklenmiyor; güvenli CPU (Canvas 2D) kullanılıyor.'):TX('GPU Hızlandırma (WebGL2) açık (otomatik CPU yedekli).')):TX('GPU Hızlandırma kapalı (Canvas 2D CPU).'));
+}
+function _glInit(){
+  if(_glState.ok!==null)return _glState.ok;
+  try{
+    const cv=document.createElement('canvas');
+    cv.addEventListener('webglcontextlost',e=>{try{e.preventDefault();}catch(_){}_glState.ok=false;},false);
+    const gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+    if(!gl){_glState.ok=false;return false;}
+    const vsSrc=`#version 300 es
+      in vec2 aPos; out vec2 vUv;
+      void main(){ vUv=vec2(aPos.x*0.5+0.5, 0.5-aPos.y*0.5); gl_Position=vec4(aPos,0.0,1.0); }`;
+    const fsSrc=`#version 300 es
+      precision highp float;
+      uniform sampler2D uImg; uniform sampler2D uLut;
+      uniform float uSlope, uIcpt, uLo, uWw, uSigned;
+      in vec2 vUv; out vec4 outCol;
+      void main(){
+        vec2 rg = texture(uImg, vUv).rg;
+        float raw = floor(rg.r*255.0 + 0.5) + floor(rg.g*255.0 + 0.5)*256.0;
+        if(uSigned > 0.5 && raw >= 32768.0) raw -= 65536.0;
+        float t = clamp((raw*uSlope + uIcpt - uLo) / max(1e-6, uWw), 0.0, 1.0);
+        outCol = texture(uLut, vec2(t, 0.5));
+      }`;
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');return s;};
+    const prog=gl.createProgram();
+    gl.attachShader(prog,sh(gl.VERTEX_SHADER,vsSrc));
+    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fsSrc));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');
+    gl.useProgram(prog);
+    const buf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const aPos=gl.getAttribLocation(prog,'aPos');
+    gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+    const mkTex=unit=>{
+      const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      return tx;
+    };
+    const texImg=mkTex(0),texLut=mkTex(1);
+    gl.uniform1i(gl.getUniformLocation(prog,'uImg'),0);
+    gl.uniform1i(gl.getUniformLocation(prog,'uLut'),1);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    _glState.cv=cv;_glState.gl=gl;_glState.prog=prog;_glState.texImg=texImg;_glState.texLut=texLut;
+    _glState.loc={
+      slope:gl.getUniformLocation(prog,'uSlope'),
+      icpt:gl.getUniformLocation(prog,'uIcpt'),
+      lo:gl.getUniformLocation(prog,'uLo'),
+      ww:gl.getUniformLocation(prog,'uWw'),
+      signed:gl.getUniformLocation(prog,'uSigned')
+    };
+    _glState.ok=true;
+    return true;
+  }catch(_){
+    _glState.ok=false;return false;
+  }
+}
+function gpuRenderAxial(v,vol,k0){
+  if(!S.gpuAccel||!vol||vol.color||!(vol.data instanceof Int16Array||vol.data instanceof Uint16Array))return false;
+  if(!_glInit())return false;
+  try{
+    const gl=_glState.gl,cv=_glState.cv,nx=vol.nx,ny=vol.ny;
+    if(gl.isContextLost()){_glState.ok=false;return false;}
+    const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096;
+    if(nx>maxTex||ny>maxTex)return false;
+    if(_glState.w!==nx||_glState.h!==ny){cv.width=nx;cv.height=ny;_glState.w=nx;_glState.h=ny;gl.viewport(0,0,nx,ny);_glState.lastSliceKey='';}
+    const sk=`${vol.id}|${k0}`;
+    if(_glState.lastSliceKey!==sk){
+      const nxy=nx*ny,byteOff=vol.data.byteOffset+k0*nxy*2;
+      const bytes=new Uint8Array(vol.data.buffer,byteOff,nxy*2);
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,_glState.texImg);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,nx,ny,0,gl.RG,gl.UNSIGNED_BYTE,bytes);
+      _glState.lastSliceKey=sk;
+    }
+    const lk=`${S.invert!==vol.mono1}|${S.gamma}|${S.curve}|${S.cmap}|${S.cmapRev}`;
+    if(_glState.lastLutKey!==lk){
+      const inv=S.invert!==vol.mono1,cm=getCmap(S.cmap),crv=S.curve||'linear',gm=S.gamma,out=_glState.lutU8;
+      for(let i=0;i<256;i++){
+        let t=i/255;if(crv!=='linear'||gm!==1)t=applyCurve(t,crv,gm);
+        let g=Math.round(t*255);if(inv)g=255-g;
+        const c=cm[g];
+        out[4*i]=c&255;out[4*i+1]=(c>>8)&255;out[4*i+2]=(c>>16)&255;out[4*i+3]=255;
+      }
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,_glState.texLut);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,out);
+      _glState.lastLutKey=lk;
+    }
+    gl.uniform1f(_glState.loc.slope,vol.slope||1);
+    gl.uniform1f(_glState.loc.icpt,vol.icpt||0);
+    gl.uniform1f(_glState.loc.lo,S.wl-S.ww/2);
+    gl.uniform1f(_glState.loc.ww,Math.max(1e-6,S.ww));
+    gl.uniform1f(_glState.loc.signed,vol.data instanceof Int16Array?1.0:0.0);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    v.octx.drawImage(cv,0,0,nx,ny);
+    window.__gpuFrames=(window.__gpuFrames||0)+1;
+    return true;
+  }catch(_){
+    _glState.ok=false;return false;
+  }
+}
 
 /* V.12 İngilizce geri düşüş anahtarları */
 (function(){

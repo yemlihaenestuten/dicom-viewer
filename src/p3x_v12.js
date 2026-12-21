@@ -1152,6 +1152,122 @@ document.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='t'&&e.shiftKey){e.preventDefault();tagEditWin();}
 });
 
+/* ============================================================================
+   V.12.5 — Katman 4: Yedekli WebGL2 GPU Fragment Shader Hızlandırması
+   (WebGL2 yoksa / context lost olursa / herhangi bir hatada sessizce Canvas 2D'ye düşer)
+   ============================================================================ */
+S.gpuAccel=true;
+const _glState={ok:null,cv:null,gl:null,prog:null,texImg:null,texLut:null,loc:null,lastSliceKey:'',lastLutKey:'',w:0,h:0,lutU8:new Uint8Array(256*4)};
+function toggleGpuAccel(){
+  S.gpuAccel=!S.gpuAccel;
+  VIEWS.forEach(v=>{v.key='';});
+  requestRender();
+  setStatus(S.gpuAccel?(_glState.ok===false?TX('GPU (WebGL2) bu tarayıcıda desteklenmiyor; güvenli CPU (Canvas 2D) kullanılıyor.'):TX('GPU Hızlandırma (WebGL2) açık (otomatik CPU yedekli).')):TX('GPU Hızlandırma kapalı (Canvas 2D CPU).'));
+}
+function _glInit(){
+  if(_glState.ok!==null)return _glState.ok;
+  try{
+    const cv=document.createElement('canvas');
+    cv.addEventListener('webglcontextlost',e=>{try{e.preventDefault();}catch(_){}_glState.ok=false;},false);
+    const gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+    if(!gl){_glState.ok=false;return false;}
+    const vsSrc=`#version 300 es
+      in vec2 aPos; out vec2 vUv;
+      void main(){ vUv=vec2(aPos.x*0.5+0.5, 0.5-aPos.y*0.5); gl_Position=vec4(aPos,0.0,1.0); }`;
+    const fsSrc=`#version 300 es
+      precision highp float;
+      uniform sampler2D uImg; uniform sampler2D uLut;
+      uniform float uSlope, uIcpt, uLo, uWw, uSigned;
+      in vec2 vUv; out vec4 outCol;
+      void main(){
+        vec2 rg = texture(uImg, vUv).rg;
+        float raw = floor(rg.r*255.0 + 0.5) + floor(rg.g*255.0 + 0.5)*256.0;
+        if(uSigned > 0.5 && raw >= 32768.0) raw -= 65536.0;
+        float t = clamp((raw*uSlope + uIcpt - uLo) / max(1e-6, uWw), 0.0, 1.0);
+        outCol = texture(uLut, vec2(t, 0.5));
+      }`;
+    const sh=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s)||'shader');return s;};
+    const prog=gl.createProgram();
+    gl.attachShader(prog,sh(gl.VERTEX_SHADER,vsSrc));
+    gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fsSrc));
+    gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('link');
+    gl.useProgram(prog);
+    const buf=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+    const aPos=gl.getAttribLocation(prog,'aPos');
+    gl.enableVertexAttribArray(aPos);gl.vertexAttribPointer(aPos,2,gl.FLOAT,false,0,0);
+    const mkTex=unit=>{
+      const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tx);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      return tx;
+    };
+    const texImg=mkTex(0),texLut=mkTex(1);
+    gl.uniform1i(gl.getUniformLocation(prog,'uImg'),0);
+    gl.uniform1i(gl.getUniformLocation(prog,'uLut'),1);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    _glState.cv=cv;_glState.gl=gl;_glState.prog=prog;_glState.texImg=texImg;_glState.texLut=texLut;
+    _glState.loc={
+      slope:gl.getUniformLocation(prog,'uSlope'),
+      icpt:gl.getUniformLocation(prog,'uIcpt'),
+      lo:gl.getUniformLocation(prog,'uLo'),
+      ww:gl.getUniformLocation(prog,'uWw'),
+      signed:gl.getUniformLocation(prog,'uSigned')
+    };
+    _glState.ok=true;
+    return true;
+  }catch(_){
+    _glState.ok=false;return false;
+  }
+}
+function gpuRenderAxial(v,vol,k0){
+  if(!S.gpuAccel||!vol||vol.color||!(vol.data instanceof Int16Array||vol.data instanceof Uint16Array))return false;
+  if(!_glInit())return false;
+  try{
+    const gl=_glState.gl,cv=_glState.cv,nx=vol.nx,ny=vol.ny;
+    if(gl.isContextLost()){_glState.ok=false;return false;}
+    const maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE)||4096;
+    if(nx>maxTex||ny>maxTex)return false;
+    if(_glState.w!==nx||_glState.h!==ny){cv.width=nx;cv.height=ny;_glState.w=nx;_glState.h=ny;gl.viewport(0,0,nx,ny);_glState.lastSliceKey='';}
+    const sk=`${vol.id}|${k0}`;
+    if(_glState.lastSliceKey!==sk){
+      const nxy=nx*ny,byteOff=vol.data.byteOffset+k0*nxy*2;
+      const bytes=new Uint8Array(vol.data.buffer,byteOff,nxy*2);
+      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,_glState.texImg);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,nx,ny,0,gl.RG,gl.UNSIGNED_BYTE,bytes);
+      _glState.lastSliceKey=sk;
+    }
+    const lk=`${S.invert!==vol.mono1}|${S.gamma}|${S.curve}|${S.cmap}|${S.cmapRev}`;
+    if(_glState.lastLutKey!==lk){
+      const inv=S.invert!==vol.mono1,cm=getCmap(S.cmap),crv=S.curve||'linear',gm=S.gamma,out=_glState.lutU8;
+      for(let i=0;i<256;i++){
+        let t=i/255;if(crv!=='linear'||gm!==1)t=applyCurve(t,crv,gm);
+        let g=Math.round(t*255);if(inv)g=255-g;
+        const c=cm[g];
+        out[4*i]=c&255;out[4*i+1]=(c>>8)&255;out[4*i+2]=(c>>16)&255;out[4*i+3]=255;
+      }
+      gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,_glState.texLut);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,out);
+      _glState.lastLutKey=lk;
+    }
+    gl.uniform1f(_glState.loc.slope,vol.slope||1);
+    gl.uniform1f(_glState.loc.icpt,vol.icpt||0);
+    gl.uniform1f(_glState.loc.lo,S.wl-S.ww/2);
+    gl.uniform1f(_glState.loc.ww,Math.max(1e-6,S.ww));
+    gl.uniform1f(_glState.loc.signed,vol.data instanceof Int16Array?1.0:0.0);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    v.octx.drawImage(cv,0,0,nx,ny);
+    window.__gpuFrames=(window.__gpuFrames||0)+1;
+    return true;
+  }catch(_){
+    _glState.ok=false;return false;
+  }
+}
+
 /* V.12 İngilizce geri düşüş anahtarları */
 (function(){
   if(typeof EXACT==='undefined'||!EXACT.en)return;

@@ -158,7 +158,11 @@ function renderSlice(v,vol,g){
   }
   if(ss>1)fillSupersampledSlice(px,d,lut,mn,nx,ny,nz,v.id,i0,j0,k0,g.w,g.h,ss);
   else if(obl)renderOblique(v,vol,g,px);
-  else if(v.id==='ax'){const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);}
+  else if(v.id==='ax'){
+    /* Katman 4: Yedekli WebGL2 GPU Fragment Shader hızlı yolu (hata/desteksizlikte otomatik Canvas 2D CPU'ya düşer) */
+    if(!vol.color&&!S.ov&&(!S.filtMode||S.filtMode==='none')&&!(S.sharp>0)&&(S.slab||1)<=1&&typeof gpuRenderAxial==='function'&&gpuRenderAxial(v,vol,k0))return;
+    const b=k0*nxy;for(let n=0;n<nxy;n++)put(b+n);
+  }
   else if(v.id==='co'){for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+j0*nx;for(let u=0;u<nx;u++)put(b+u);}}
   else{for(let r=0;r<nz;r++){const b=(nz-1-r)*nxy+i0;for(let u=0;u<ny;u++)put(b+u*nx);}}
   if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(v.img.data,ow,oh,S.filtMode);

@@ -29,13 +29,37 @@ function buildVolume(entries){
     const rng=hi-lo||1;slope=rng/65535;icpt=lo;data=new Uint16Array(nxy*nz);
     list.forEach((e,k)=>{const d=e.data,s=e.m.slope,o=e.m.icpt,b=k*nxy;for(let i=0;i<nxy;i++)data[b+i]=Math.round(((d[i]*s+o)-lo)/rng*65535);});
   }else{
-    data=new (list[0].data.constructor)(nxy*stride*nz);
-    list.forEach((e,k)=>data.set(e.data,k*nxy*stride));
+    /* Katman 1: Yedekli Zero-Copy tek dosya çok-kareli hacim (0 kopya, 3x düşük RAM) */
+    let zeroOk=false;
+    try{
+      if(!color&&m0.rawVol&&m0.rawVol.length===nxy*nz&&list.every((e,k)=>e.m===m0&&e.fi===k)){
+        data=m0.rawVol;zeroOk=true;
+      }
+    }catch(_){zeroOk=false;}
+    if(!zeroOk){
+      data=new (list[0].data.constructor)(nxy*stride*nz);
+      list.forEach((e,k)=>data.set(e.data,k*nxy*stride));
+    }
   }
+  /* Dev hacimlerde (>4M piksel) yedekli hızlı örneklemeli min/max ve histogram */
+  const hStep=data.length>4000000?Math.max(1,Math.min(8,Math.floor(data.length/2000000))):1;
   let mn=Infinity,mx=-Infinity;
-  for(let i=0;i<data.length;i++){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
-  let hist=null;
-  if(!color){hist=new Uint32Array(mx-mn+1);for(let i=0;i<data.length;i++)hist[data[i]-mn]++;}
+  for(let i=0;i<data.length;i+=hStep){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
+  if(!Number.isFinite(mn)){mn=0;mx=1;}
+  let hist=null,histTotal=0;
+  if(!color){
+    try{
+      hist=new Uint32Array(mx-mn+1);
+      for(let i=0;i<data.length;i+=hStep){
+        const idx=data[i]-mn;
+        if(idx>=0&&idx<hist.length){hist[idx]++;histTotal++;}
+      }
+    }catch(_){
+      mn=Infinity;mx=-Infinity;for(let i=0;i<data.length;i++){const v=data[i];if(v<mn)mn=v;if(v>mx)mx=v;}
+      hist=new Uint32Array(mx-mn+1);histTotal=data.length;
+      for(let i=0;i<data.length;i++)hist[data[i]-mn]++;
+    }
+  }
   /* PET: Bq/ml -> SUVbw (çarpan tüm kesitlerde aynıysa) */
   let units=m0.units;
   const sf=m0.suv&&m0.suv.f&&list.every(e=>e.m.suv&&e.m.suv.f&&Math.abs(e.m.suv.f-m0.suv.f)<=1e-6*m0.suv.f)?m0.suv.f:null;
@@ -44,7 +68,7 @@ function buildVolume(entries){
   if(sf)units='SUVbw';
   const hA=mn*slope+icpt,hB=mx*slope+icpt;
   const e0=list[0],O0=hasPos?e0.m.ipp.map((x,i)=>x+nrm[i]*(e0.pos-dot(e0.m.ipp,nrm))):[0,0,0];
-  return {id:++volCounter,nx,ny,nz,sx:m0.ps[1],sy:m0.ps[0],sz:Math.abs(sz)||1,data,color,stride,min:mn,max:mx,slope,icpt,hist,
+  return {id:++volCounter,nx,ny,nz,sx:m0.ps[1],sy:m0.ps[0],sz:Math.abs(sz)||1,data,color,stride,min:mn,max:mx,slope,icpt,hist,histTotal:histTotal||(nx*ny*nz),
     psKnown:m0.psKnown,hmin:Math.min(hA,hB),hmax:Math.max(hA,hB),mono1:m0.info.photo==='MONOCHROME1',wc:sf&&m0.wc!=null?m0.wc*sf:m0.wc,ww:sf&&m0.ww!=null?m0.ww*sf:m0.ww,uniform,mod:m0.mod,units,suv:!!sf,suvF:sf||1,suvPerKg,forUid:m0.forUid,
     geom:{O:O0,r,c:cc,n:nrm,hasPos},
     std:Math.abs(r[0]-1)<.05&&Math.abs(cc[1]-1)<.05&&nrm[2]>.95,sliceTags:list.map(e=>e.m.tags),lut:null,lutKey:''};
@@ -54,7 +78,7 @@ function ensureVol(s){if(!s.vol){s.vol=buildVolume(s.entries);s.entries=null;}re
 /* yüzde dilimi (histogramdan), fiziksel değer döndürür */
 function pct(vol,p){
   if(!vol.hist)return vol.hmin;
-  const target=vol.nx*vol.ny*vol.nz*p/100;let acc=0;
+  const target=(vol.histTotal||vol.nx*vol.ny*vol.nz)*p/100;let acc=0;
   for(let i=0;i<vol.hist.length;i++){acc+=vol.hist[i];if(acc>=target)return (i+vol.min)*vol.slope+vol.icpt;}
   return vol.hmax;
 }
