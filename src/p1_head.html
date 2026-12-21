@@ -791,6 +791,9 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
     <button type="button" role="menuitem" data-a="view3d">3B Hacim &amp; Yüzey Görselleştirici</button>
     <button type="button" role="menuitem" data-a="dirreg">DICOM REG / Deformable Hizalama</button>
     <button type="button" role="menuitem" data-a="srpdf">DICOM SR / PDF Raporları</button>
+    <button type="button" role="menuitem" data-a="gsps">GSPS (Sunum Durumu)</button>
+    <button type="button" role="menuitem" data-a="tagedit">DICOM Etiket Düzenleyici</button>
+    <button type="button" role="menuitem" data-a="pixgrid">Piksel Değer Izgarası (Aç/Kapat)</button>
     <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
     <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
     <button type="button" role="menuitem" data-a="lmreg">3B Landmark hizalama</button>
@@ -921,7 +924,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
       <textarea id="csvBox" readonly hidden aria-label="CSV"></textarea>
     </div>
     <div id="tabTags" hidden>
-      <div class="row"><select id="tagGrp" style="flex:1;min-width:0" aria-label="Etiket grubu"></select><button class="btn" id="tagGrpEdit" type="button" title="Özel QC etiket grubu oluştur veya düzenle">Grup…</button><button class="btn" id="tagCmpBtn" type="button" title="İki serinin DICOM etiketlerini boylamsal QC için yan yana karşılaştır">Karşılaştır</button></div>
+      <div class="row"><select id="tagGrp" style="flex:1;min-width:0" aria-label="Etiket grubu"></select><button class="btn" id="tagGrpEdit" type="button" title="Özel QC etiket grubu oluştur veya düzenle">Grup…</button><button class="btn" id="tagCmpBtn" type="button" title="İki serinin DICOM etiketlerini boylamsal QC için yan yana karşılaştır">Karşılaştır</button><button class="btn" id="tagEditBtn" type="button" title="Seçili kesitin veya serinin DICOM etiketlerini düzenleyip yeni DICOM olarak indir">Düzenle</button></div>
       <div class="row" style="margin-top:6px"><input id="tagQ" style="flex:1" type="search" placeholder="Etiket ara (kod, ad veya değer)" aria-label="Etiket ara"><button class="btn" id="tagCopy" type="button">Kopyala</button></div>
       <div class="row" style="margin:6px 0;justify-content:space-between">
         <label class="chk"><input id="hidePHI" type="checkbox" checked> Hasta bilgilerini gizle</label>

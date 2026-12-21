@@ -815,6 +815,343 @@ function genAnonWin(){
   const rd=b.querySelector('#gaRunDir');if(rd)rd.onclick=()=>runExport(true);
 }
 
+/* ============================================================================
+   V.12.4 — GSPS (Sunum Durumu), Piksel Değer Izgarası, DICOM Etiket Düzenleyici
+   ============================================================================ */
+
+/* 1) Piksel Değer Izgarası (Pixel-Value Grid — yüksek yakınlaştırmada her pikselde ham değer) */
+S.pixGrid=true;
+function togglePixGrid(){
+  S.pixGrid=!S.pixGrid;
+  setStatus(S.pixGrid?TX('Piksel değer ızgarası açık (yüksek yakınlaştırmada görünür).'):TX('Piksel değer ızgarası kapalı.'));
+  requestRender();
+}
+function drawPixelGrid(v,ctx,vol,g,T,dpr){
+  if(!S.pixGrid||!vol||!g||!T)return;
+  const pxW=Math.hypot(T.a,T.b),pxH=Math.hypot(T.c,T.d);
+  if(Math.min(pxW,pxH)<26*dpr)return;
+  const [uA,wA]=T.inv(0,0),[uB,wB]=T.inv(v.cv.width,0),[uC,wC]=T.inv(0,v.cv.height),[uD,wD]=T.inv(v.cv.width,v.cv.height);
+  const u0=Math.max(0,Math.floor(Math.min(uA,uB,uC,uD))),u1=Math.min(g.w-1,Math.ceil(Math.max(uA,uB,uC,uD)));
+  const w0=Math.max(0,Math.floor(Math.min(wA,wB,wC,wD))),w1=Math.min(g.h-1,Math.ceil(Math.max(wA,wB,wC,wD)));
+  if((u1-u0+1)*(w1-w0+1)>1400)return;
+  const P=T.P,fs=clamp(Math.floor(Math.min(pxW,pxH)*0.27),8*dpr,14*dpr);
+  ctx.save();
+  ctx.strokeStyle='rgba(76,194,176,0.28)';ctx.lineWidth=Math.max(1,0.8*dpr);
+  ctx.beginPath();
+  for(let u=u0;u<=u1+1;u++){const p1=P(u,w0),p2=P(u,w1+1);ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);}
+  for(let w=w0;w<=w1+1;w++){const p1=P(u0,w),p2=P(u1+1,w);ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);}
+  ctx.stroke();
+  ctx.font=`600 ${fs}px ${getComputedStyle(document.documentElement).getPropertyValue('--mono')||'monospace'}`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  const lo=S.wl-S.ww/2,ww=Math.max(1e-6,S.ww),inv=S.invert!==vol.mono1;
+  const isFloat=vol.mod==='PT'||vol.mod==='RTDOSE'||(vol.slope&&Math.abs(vol.slope-Math.round(vol.slope))>1e-4);
+  for(let w=w0;w<=w1;w++){
+    for(let u=u0;u<=u1;u++){
+      const c=fromUV(v.id,u,w,S.c,vol);
+      const val=volAt(vol,c);
+      let t=(val-lo)/ww;if(t<0)t=0;else if(t>1)t=1;
+      if(inv)t=1-t;
+      const [cx,cy]=P(u+0.5,w+0.5);
+      ctx.fillStyle=t>0.55?'rgba(10,14,18,0.92)':'rgba(240,246,252,0.92)';
+      const txt=isFloat?(Math.abs(val)>=100?val.toFixed(0):val.toFixed(1)):String(Math.round(val));
+      ctx.fillText(txt,cx,cy);
+    }
+  }
+  ctx.restore();
+}
+
+/* 2) GSPS (Grayscale Softcopy Presentation State) Katman Çizimi ve Yönetim Penceresi */
+function gspsForCur(vol){
+  const list=S.gsps||[];if(!list.length||!vol)return [];
+  const tags=vol.sliceTags&&vol.sliceTags[S.c[2]];
+  const suid=tags&&tags.get(0x0020000E)&&tags.get(0x0020000E).v?String(tags.get(0x0020000E).v[0]).trim():'';
+  const sop=tags&&tags.get(0x00080018)&&tags.get(0x00080018).v?String(tags.get(0x00080018).v[0]).trim():'';
+  return list.filter(g=>{
+    if(!g.show)return false;
+    if(!g.refSeries.length&&!g.refSops.length)return true;
+    if(suid&&g.refSeries.includes(suid))return true;
+    if(sop&&g.refSops.includes(sop))return true;
+    return !suid&&!sop;
+  });
+}
+function drawGSPS(v,ctx,vol,g,T,dpr){
+  if(v.id!=='ax'||!S.gsps||!S.gsps.length)return;
+  const list=gspsForCur(vol);if(!list.length)return;
+  const tags=vol.sliceTags&&vol.sliceTags[S.c[2]];
+  const curSop=tags&&tags.get(0x00080018)&&tags.get(0x00080018).v?String(tags.get(0x00080018).v[0]).trim():'';
+  const P=T.P;
+  const toPt=(pt,units)=>units==='DISPLAY'?P(pt[0]*g.w,pt[1]*g.h):P(pt[0],pt[1]);
+  ctx.save();
+  ctx.strokeStyle='#ffd447';ctx.fillStyle='rgba(255,212,71,0.16)';ctx.lineWidth=1.8*dpr;
+  for(const gs of list){
+    for(const an of gs.annots){
+      if(an.sops.length&&curSop&&!an.sops.includes(curSop))continue;
+      for(const gr of an.graphics){
+        const pts=gr.pts.map(p=>toPt(p,gr.units));
+        if(!pts.length)continue;
+        ctx.beginPath();
+        if(gr.type==='POINT'){
+          const [x,y]=pts[0];ctx.arc(x,y,4*dpr,0,Math.PI*2);ctx.stroke();
+        }else if(gr.type==='CIRCLE'&&pts.length>=2){
+          const [cx,cy]=pts[0],r=Math.hypot(pts[1][0]-cx,pts[1][1]-cy);
+          ctx.arc(cx,cy,Math.max(1,r),0,Math.PI*2);if(gr.filled)ctx.fill();ctx.stroke();
+        }else if(gr.type==='ELLIPSE'&&pts.length>=4){
+          const cx=(pts[0][0]+pts[1][0])/2,cy=(pts[0][1]+pts[1][1])/2;
+          const rx=Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1])/2;
+          const ry=Math.hypot(pts[3][0]-pts[2][0],pts[3][1]-pts[2][1])/2;
+          const rot=Math.atan2(pts[1][1]-pts[0][1],pts[1][0]-pts[0][0]);
+          ctx.ellipse(cx,cy,Math.max(1,rx),Math.max(1,ry),rot,0,Math.PI*2);if(gr.filled)ctx.fill();ctx.stroke();
+        }else{
+          pts.forEach(([x,y],i)=>{i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+          if(gr.filled){ctx.closePath();ctx.fill();}
+          ctx.stroke();
+        }
+      }
+      for(const tx of an.texts){
+        const anc=tx.anchor?toPt(tx.anchor,tx.anchorUnits):null;
+        const box=tx.tl?toPt(tx.tl,tx.bbUnits):(anc?[anc[0]+14*dpr,anc[1]-14*dpr]:null);
+        if(!box)continue;
+        if(anc&&tx.anchorVis){
+          ctx.beginPath();ctx.moveTo(box[0],box[1]);ctx.lineTo(anc[0],anc[1]);ctx.stroke();
+          ctx.beginPath();ctx.arc(anc[0],anc[1],3*dpr,0,Math.PI*2);ctx.fillStyle='#ffd447';ctx.fill();ctx.fillStyle='rgba(255,212,71,0.16)';
+        }
+        labelAt(ctx,tx.text,box[0],box[1],'#ffd447',dpr);
+      }
+    }
+  }
+  ctx.restore();
+}
+function applyGSPS(gs){
+  if(!gs)return;
+  if(gs.ww!=null&&gs.wl!=null){setWL(gs.ww,gs.wl);}
+  else if(gs.ww!=null&&gs.wc!=null){setWL(gs.ww,gs.wc);}
+  S.invert=!!gs.invert;if($('#inv'))$('#inv').checked=S.invert;
+  const v=VIEWS[0];
+  if(v&&v.o){
+    v.o.rot=((gs.rot||0)/90)&3;
+    v.o.fx=!!gs.flipH;v.o.fy=false;
+  }
+  gs.show=true;
+  syncUI();requestRender();
+  setStatus(`${TX('GSPS uygulandı')}: ${gs.label}`);
+}
+function gspsWin(){
+  const w=mkWin('gspsWin',TX('GSPS (Sunum Durumu)'),760);
+  w._redraw=()=>gspsWin();
+  w.querySelector('h2').textContent=TX('GSPS (Sunum Durumu)');
+  w.querySelector('.sub').textContent=TX('Grayscale Softcopy Presentation State (PR): W/L, yönelim, grafik çizimler ve metin notları');
+  const b=w.querySelector('.wbody');w.hidden=false;
+  const list=S.gsps||[];
+  if(!list.length){
+    b.innerHTML=`<p class="hint">${esc(TX('Yüklü GSPS (PR) sunum durumu dosyası yok. .dcm GSPS dosyalarını klasör veya ZIP ile görüntülerin yanında yükleyin.'))}</p>`;
+    return;
+  }
+  b.innerHTML=list.map((g,i)=>{
+    const nG=g.annots.reduce((a,x)=>a+x.graphics.length,0),nT=g.annots.reduce((a,x)=>a+x.texts.length,0);
+    return `<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+      <div style="min-width:220px;flex:1">
+        <b>${esc(g.label)}</b>${g.desc?` · <span style="color:var(--mute)">${esc(g.desc)}</span>`:''}
+        <div style="font-size:11.5px;color:var(--mute);margin-top:3px">
+          ${g.wc!=null&&g.ww!=null?`W/L: ${g.ww}/${g.wc} · `:''}${g.invert?'INVERSE · ':''}${g.rot?`Rot ${g.rot}° · `:''}${g.flipH?'FlipH · ':''}${nG} grafik · ${nT} metin${g.creator?` · ${esc(g.creator)}`:''}
+        </div>
+      </div>
+      <div class="row" style="align-items:center">
+        <label class="chk"><input type="checkbox" data-gs-show="${i}" ${g.show?'checked':''}> ${esc(TX('Katmanı göster'))}</label>
+        <button class="btn go" type="button" data-gs-apply="${i}">${esc(TX('Sunumu uygula'))}</button>
+      </div>
+    </div>`;
+  }).join('');
+  b.querySelectorAll('input[data-gs-show]').forEach(ch=>ch.onchange=()=>{list[+ch.dataset.gsShow].show=ch.checked;requestRender();});
+  b.querySelectorAll('button[data-gs-apply]').forEach(bt=>bt.onclick=()=>applyGSPS(list[+bt.dataset.gsApply]));
+}
+
+/* 3) DICOM Etiket Düzenleyici (Tag Editor — tek kesit .dcm veya tüm seri .zip olarak dışa aktarma) */
+function buildEditedDicomSlice(vol,k,edits,removed){
+  const u16=v=>new Uint8Array([v&255,(v>>8)&255]);
+  const u32=v=>new Uint8Array([v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255]);
+  const enc=s=>new TextEncoder().encode(String(s||''));
+  const cat=parts=>{let tot=0;parts.forEach(p=>tot+=p.length);const o=new Uint8Array(tot);let off=0;parts.forEach(p=>{o.set(p,off);off+=p.length;});return o;};
+  const longVR=new Set(['OB','OW','OF','OD','SQ','UC','UN','UR','UT']);
+  const mkEl=(tag,vr,valBytes)=>{
+    let vb=valBytes;
+    if(vb.length&1){const p=new Uint8Array(vb.length+1);p.set(vb);p[vb.length]=(vr==='UI'||vr==='OB'||vr==='OW')?0:32;vb=p;}
+    const g=(tag>>>16)&0xFFFF,e=tag&0xFFFF;
+    if(longVR.has(vr))return cat([u16(g),u16(e),enc(vr),new Uint8Array([0,0]),u32(vb.length),vb]);
+    return cat([u16(g),u16(e),enc(vr),u16(vb.length),vb]);
+  };
+  const baseTags=new Map(vol.sliceTags&&vol.sliceTags[k]?vol.sliceTags[k]:[]);
+  const mod=vol.mod||'OT';
+  const sopClass=mod==='CT'?'1.2.840.10008.5.1.4.1.1.2':mod==='MR'?'1.2.840.10008.5.1.4.1.1.4':mod==='PT'?'1.2.840.10008.5.1.4.1.1.128':mod==='RTDOSE'?'1.2.840.10008.5.1.4.1.1.481.2':'1.2.840.10008.5.1.4.1.1.7';
+  const sopUid=(baseTags.get(0x00080018)&&baseTags.get(0x00080018).v&&baseTags.get(0x00080018).v[0])||`2.25.${Date.now()}${Math.floor(Math.random()*1e6)}.${k+1}`;
+  /* Temel piksel & geometri etiketlerini hazırla */
+  const map=new Map();
+  baseTags.forEach((o,tag)=>{
+    if(tag<0x00080000||tag===0x7FE00010||o.vr==='SQ'||o.v==null)return;
+    if(removed&&removed.has(tag))return;
+    map.set(tag,{vr:o.vr==='UN'?'LO':o.vr,val:Array.isArray(o.v)?o.v.join('\\'):String(o.v)});
+  });
+  /* Düzenlenen ve yeni eklenen etiketleri uygula */
+  (edits||[]).forEach(ed=>{
+    if(ed.tag<0x00080000||ed.tag===0x7FE00010)return;
+    if(removed&&removed.has(ed.tag))return;
+    map.set(ed.tag,{vr:ed.vr||'LO',val:String(ed.val??'')});
+  });
+  const setDef=(tag,vr,val)=>{if(!map.has(tag)&&!(removed&&removed.has(tag)))map.set(tag,{vr,val:String(val)});};
+  setDef(0x00080005,'CS','ISO_IR 192');
+  setDef(0x00080016,'UI',sopClass);
+  setDef(0x00080018,'UI',sopUid);
+  setDef(0x00080060,'CS',mod);
+  setDef(0x00200013,'IS',String(k+1));
+  const G=vol.geom;
+  if(G&&G.hasPos){
+    setDef(0x00200032,'DS',[G.O[0]+G.n[0]*vol.sz*k,G.O[1]+G.n[1]*vol.sz*k,G.O[2]+G.n[2]*vol.sz*k].map(x=>x.toFixed(4)).join('\\'));
+    setDef(0x00200037,'DS',[...G.r,...G.c].map(x=>x.toFixed(5)).join('\\'));
+  }
+  setDef(0x00280030,'DS',`${vol.sy.toFixed(4)}\\${vol.sx.toFixed(4)}`);
+  setDef(0x00180050,'DS',vol.sz.toFixed(4));
+  /* Piksel verisi (16-bit int/uint, mevcut slope/icpt korunur) */
+  const nxy=vol.nx*vol.ny,off=k*nxy*vol.stride;
+  const signed=vol.min<0;
+  const px=signed?new Int16Array(nxy):new Uint16Array(nxy);
+  for(let i=0;i<nxy;i++)px[i]=vol.data[off+i*vol.stride];
+  map.set(0x00280002,{vr:'US',val:'1'});
+  map.set(0x00280004,{vr:'CS',val:vol.mono1?'MONOCHROME1':'MONOCHROME2'});
+  map.set(0x00280010,{vr:'US',val:String(vol.ny)});
+  map.set(0x00280011,{vr:'US',val:String(vol.nx)});
+  map.set(0x00280100,{vr:'US',val:'16'});
+  map.set(0x00280101,{vr:'US',val:'16'});
+  map.set(0x00280102,{vr:'US',val:'15'});
+  map.set(0x00280103,{vr:'US',val:signed?'1':'0'});
+  if(!map.has(0x00281052))map.set(0x00281052,{vr:'DS',val:String(vol.icpt||0)});
+  if(!map.has(0x00281053))map.set(0x00281053,{vr:'DS',val:String(vol.slope||1)});
+  const sorted=[...map.entries()].sort((a,b)=>a[0]-b[0]);
+  const dsParts=[];
+  for(const [tag,{vr,val}] of sorted){
+    let vb;
+    if(vr==='US'){const a=val.split('\\').map(x=>parseInt(x,10)||0);vb=cat(a.map(u16));}
+    else if(vr==='SS'){const a=val.split('\\').map(x=>parseInt(x,10)||0);const dv=new DataView(new ArrayBuffer(a.length*2));a.forEach((v,i)=>dv.setInt16(i*2,v,true));vb=new Uint8Array(dv.buffer);}
+    else if(vr==='UL'){const a=val.split('\\').map(x=>parseInt(x,10)>>>0);vb=cat(a.map(u32));}
+    else if(vr==='SL'){const a=val.split('\\').map(x=>parseInt(x,10)|0);const dv=new DataView(new ArrayBuffer(a.length*4));a.forEach((v,i)=>dv.setInt32(i*4,v,true));vb=new Uint8Array(dv.buffer);}
+    else if(vr==='FL'){const a=val.split('\\').map(Number);const dv=new DataView(new ArrayBuffer(a.length*4));a.forEach((v,i)=>dv.setFloat32(i*4,Number.isFinite(v)?v:0,true));vb=new Uint8Array(dv.buffer);}
+    else if(vr==='FD'){const a=val.split('\\').map(Number);const dv=new DataView(new ArrayBuffer(a.length*8));a.forEach((v,i)=>dv.setFloat64(i*8,Number.isFinite(v)?v:0,true));vb=new Uint8Array(dv.buffer);}
+    else vb=enc(val);
+    dsParts.push(mkEl(tag,vr,vb));
+  }
+  dsParts.push(mkEl(0x7FE00010,'OW',new Uint8Array(px.buffer)));
+  const ds=cat(dsParts);
+  const outSop=(map.get(0x00080018)&&map.get(0x00080018).val)||sopUid;
+  const fmi=cat([
+    mkEl(0x00020001,'OB',new Uint8Array([0,1])),
+    mkEl(0x00020002,'UI',(map.get(0x00080016)&&map.get(0x00080016).val)||sopClass),
+    mkEl(0x00020003,'UI',outSop),
+    mkEl(0x00020010,'UI','1.2.840.10008.1.2.1'),
+    mkEl(0x00020012,'UI','1.2.826.0.1.3680043.10.511')
+  ]);
+  const pre=new Uint8Array(132);pre[128]=68;pre[129]=73;pre[130]=67;pre[131]=77;
+  return cat([pre,mkEl(0x00020000,'UL',u32(fmi.length)),fmi,ds]);
+}
+function tagEditWin(){
+  const ser=S.mode==='grid'?(S.grid.cells[S.grid.sel]||{}).series:S.cur;
+  if(!ser||!ser.vol){setStatus(TX('Etiket düzenlemek için bir seri açık olmalı.'),true);return;}
+  const vol=ser.vol,k=S.mode==='grid'?(S.grid.cells[S.grid.sel].k||0):(S.c[2]||0);
+  const w=mkWin('tagEditWin',TX('DICOM Etiket Düzenleyici'),860);
+  w._redraw=()=>tagEditWin();
+  w.querySelector('h2').textContent=TX('DICOM Etiket Düzenleyici');
+  w.querySelector('.sub').textContent=`${shortName(ser)} · ${TX('kesit')} ${k+1}/${vol.nz} · ${TX('Orijinal dosyalara dokunulmaz, yeni DICOM olarak indirilir')}`;
+  const b=w.querySelector('.wbody');w.hidden=false;
+  const _tHex=t=>`(${((t>>>16)&0xFFFF).toString(16).padStart(4,'0').toUpperCase()},${(t&0xFFFF).toString(16).padStart(4,'0').toUpperCase()})`;
+  const srcTags=vol.sliceTags&&vol.sliceTags[k]?vol.sliceTags[k]:new Map();
+  const rows=[];
+  const lockTags=new Set([0x00280002,0x00280010,0x00280011,0x00280100,0x00280101,0x00280102,0x00280103,0x7FE00010]);
+  [...srcTags.entries()].sort((a,b)=>a[0]-b[0]).forEach(([tag,o])=>{
+    if(tag<0x00080000||o.vr==='SQ'||o.v==null||lockTags.has(tag))return;
+    rows.push({tag,hex:_tHex(tag),vr:o.vr==='UN'?'LO':o.vr,name:(typeof NAMES!=='undefined'&&NAMES[tag])||'',val:Array.isArray(o.v)?o.v.join('\\'):String(o.v),orig:Array.isArray(o.v)?o.v.join('\\'):String(o.v),del:false});
+  });
+  b.innerHTML=`<div class="row" style="align-items:center;margin-bottom:8px">
+    <input id="teQ" type="search" placeholder="${esc(TX('Etiket ara (kod, ad veya değer)'))}" style="flex:1;min-width:180px">
+    <input id="teNewTag" type="text" placeholder="0010,0010" style="width:96px;font-family:var(--mono)" title="Grup,Öğe (hex)">
+    <select id="teNewVr" style="width:68px">${['LO','SH','PN','CS','DA','TM','DS','IS','UI','ST','UT','US'].map(v=>`<option>${v}</option>`).join('')}</select>
+    <input id="teNewVal" type="text" placeholder="${esc(TX('Yeni değer'))}" style="width:150px">
+    <button class="btn" id="teAdd" type="button">+ ${esc(TX('Ekle'))}</button>
+  </div>
+  <div class="tagwrap" style="max-height:360px"><table id="teTbl" style="width:100%;border-collapse:collapse;font:12px var(--mono)"></table></div>
+  <div class="row" style="margin-top:10px;align-items:center">
+    <button class="btn" id="teApplyMem" type="button">${esc(TX('Bellekte uygula'))}</button>
+    <button class="btn go" id="teDlOne" type="button">${esc(TX('Bu kesiti indir (.dcm)'))}</button>
+    <button class="btn go" id="teDlSer" type="button">${esc(TX('Tüm seriyi indir (.zip)'))}</button>
+    <span id="teMsg" style="font-size:12px;color:var(--accent);margin-left:auto"></span>
+  </div>`;
+  const renderTbl=()=>{
+    const q=(b.querySelector('#teQ').value||'').toLowerCase().trim();
+    const tb=b.querySelector('#teTbl');
+    tb.innerHTML=`<tr style="text-align:left;color:var(--mute);border-bottom:1px solid var(--line)"><th style="padding:4px 6px">Tag</th><th>VR</th><th>${esc(TX('Ad'))}</th><th style="width:45%">${esc(TX('Değer'))}</th><th></th></tr>`;
+    rows.forEach((r,idx)=>{
+      if(q&&!`${r.hex} ${r.name} ${r.val}`.toLowerCase().includes(q))return;
+      const tr=document.createElement('tr');
+      tr.style.borderBottom='1px solid var(--line)';
+      if(r.del)tr.style.opacity='0.4';
+      else if(r.val!==r.orig)tr.style.background='rgba(76,194,176,0.12)';
+      tr.innerHTML=`<td style="padding:3px 6px;white-space:nowrap">${r.hex}</td><td style="color:var(--mute)">${esc(r.vr)}</td><td style="font-family:var(--font);font-size:12px">${esc(r.name)}</td><td style="padding:2px 4px"><input data-te-i="${idx}" type="text" value="${esc(r.val)}" ${r.del?'disabled':''} style="width:100%;min-height:26px;padding:2px 6px;font:12px var(--mono)"></td><td><button class="btn" data-te-d="${idx}" type="button" style="min-height:24px;padding:0 7px">${r.del?'↺':'×'}</button></td>`;
+      tb.appendChild(tr);
+    });
+    tb.querySelectorAll('input[data-te-i]').forEach(inp=>inp.oninput=()=>{rows[+inp.dataset.teI].val=inp.value;});
+    tb.querySelectorAll('button[data-te-d]').forEach(bt=>bt.onclick=()=>{const r=rows[+bt.dataset.teD];r.del=!r.del;renderTbl();});
+  };
+  b.querySelector('#teQ').oninput=renderTbl;
+  b.querySelector('#teAdd').onclick=()=>{
+    const m=(b.querySelector('#teNewTag').value||'').replace(/[() ]/g,'').match(/^([0-9a-fA-F]{4})[,:]?([0-9a-fA-F]{4})$/);
+    if(!m){b.querySelector('#teMsg').textContent=TX('Geçersiz etiket kodu (ör. 0010,0010)');return;}
+    const tag=((parseInt(m[1],16)<<16)|parseInt(m[2],16))>>>0;
+    const vr=b.querySelector('#teNewVr').value,val=b.querySelector('#teNewVal').value;
+    const ex=rows.find(r=>r.tag===tag);
+    if(ex){ex.vr=vr;ex.val=val;ex.del=false;}
+    else rows.push({tag,hex:_tHex(tag),vr,name:(typeof NAMES!=='undefined'&&NAMES[tag])||'',val,orig:'',del:false});
+    rows.sort((a,b)=>a.tag-b.tag);
+    b.querySelector('#teNewTag').value='';b.querySelector('#teNewVal').value='';
+    renderTbl();
+  };
+  const collect=()=>{
+    const edits=rows.filter(r=>!r.del&&(r.val!==r.orig||r.orig==='')).map(r=>({tag:r.tag,vr:r.vr,val:r.val}));
+    const removed=new Set(rows.filter(r=>r.del).map(r=>r.tag));
+    return {edits,removed};
+  };
+  b.querySelector('#teApplyMem').onclick=()=>{
+    const {edits,removed}=collect();
+    if(vol.sliceTags){
+      const perSlice=new Set([0x00080018,0x00200013,0x00200032,0x00201041]);
+      vol.sliceTags.forEach((m,ki)=>{
+        if(!m)return;
+        removed.forEach(t=>m.delete(t));
+        edits.forEach(e=>{if(ki===k||!perSlice.has(e.tag))m.set(e.tag,{vr:e.vr,v:e.val.split('\\')});});
+      });
+    }
+    if(typeof renderTags==='function')renderTags();
+    b.querySelector('#teMsg').textContent=TX('Değişiklikler bellekte uygulandı.');
+  };
+  b.querySelector('#teDlOne').onclick=()=>{
+    const {edits,removed}=collect();
+    const bytes=buildEditedDicomSlice(vol,k,edits,removed);
+    download(URL.createObjectURL(new Blob([bytes],{type:'application/dicom'})),`edited_slice_${k+1}_${stamp()}.dcm`);
+    b.querySelector('#teMsg').textContent=TX('Düzenlenen DICOM kesiti indirildi.');
+  };
+  b.querySelector('#teDlSer').onclick=()=>{
+    const {edits,removed}=collect();
+    const perSlice=new Set([0x00080018,0x00200013,0x00200032,0x00201041]);
+    const files=[];
+    for(let ki=0;ki<vol.nz;ki++){
+      const e2=edits.filter(e=>ki===k||!perSlice.has(e.tag));
+      files.push({name:`IMG${String(ki+1).padStart(4,'0')}.dcm`,data:buildEditedDicomSlice(vol,ki,e2,removed)});
+    }
+    download(URL.createObjectURL(zipStore(files)),`edited_series_${stamp()}.zip`);
+    b.querySelector('#teMsg').textContent=`${files.length} ${TX('DICOM kesiti ZIP olarak indirildi.')}`;
+  };
+  renderTbl();
+}
+if(document.getElementById('tagEditBtn'))document.getElementById('tagEditBtn').onclick=tagEditWin;
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&e.key.toLowerCase()==='t'&&e.shiftKey){e.preventDefault();tagEditWin();}
+});
+
 /* V.12 İngilizce geri düşüş anahtarları */
 (function(){
   if(typeof EXACT==='undefined'||!EXACT.en)return;
@@ -823,6 +1160,11 @@ function genAnonWin(){
     '3B Hacim & Yüzey Görselleştirici':'3D Volume & Surface Viewer',
     'DICOM REG / Deformable Hizalama':'DICOM REG / Deformable Registration',
     'DICOM SR / PDF Raporları':'DICOM SR / PDF Reports',
+    'GSPS (Sunum Durumu)':'GSPS (Presentation State)',
+    'DICOM Etiket Düzenleyici':'DICOM Tag Editor',
+    'Piksel Değer Izgarası (Aç/Kapat)':'Pixel-Value Grid (Toggle)',
+    'Bant genişliği':'Band width',
+    '1B FFT Frekans Spektrumu (lp/mm)':'1D FFT Frequency Spectrum (lp/mm)',
     'DICOM SEG indir':'Export DICOM SEG',
     'DICOM SEG dışa aktarıldı':'DICOM SEG exported',
     'DICOM SR / PDF raporu yüklendi.':'DICOM SR / PDF report(s) loaded.',

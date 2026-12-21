@@ -624,7 +624,7 @@ function loadSample(){
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(typeof dvhHide!=='undefined')dvhHide.clear();
-  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];
+  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];S.gsps=[];
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;QAST.scale=1;QAST.autoFx=0;QAST.userScale=false;}
   if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}
@@ -635,7 +635,7 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';S._jumpMark=null;
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','tagEditWin','gspsWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}

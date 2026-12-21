@@ -10,20 +10,20 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F]);
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110]);
 /* örtük VR'de uzun olabilecek metin ve sayısal dizi değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281054:'LO',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700080:'CS',0x00700081:'LO',0x0070030C:'CS'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281050:'DS',0x00281051:'DS',0x00281054:'LO',0x20500020:'CS',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700002:'CS',0x00700003:'CS',0x00700004:'CS',0x00700005:'CS',0x00700006:'ST',0x00700010:'FL',0x00700011:'FL',0x00700012:'CS',0x00700014:'FL',0x00700015:'CS',0x00700020:'US',0x00700021:'UL',0x00700022:'FL',0x00700023:'CS',0x00700024:'CS',0x00700041:'CS',0x00700042:'US',0x00700052:'SL',0x00700053:'SL',0x00700080:'CS',0x00700081:'LO',0x00700082:'DA',0x00700084:'PN',0x0070030C:'CS'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
   const {dv,u8,le}=c;
-  const arr=(sz,f)=>{const n=Math.min(Math.floor(len/sz),64),a=[];for(let i=0;i<n;i++)a.push(f(p+i*sz));return a;};
+  const arr=(sz,f,mx=64)=>{const n=Math.min(Math.floor(len/sz),mx),a=[];for(let i=0;i<n;i++)a.push(f(p+i*sz));return a;};
   switch(vr){
     case 'US':return arr(2,q=>dv.getUint16(q,le));
     case 'SS':return arr(2,q=>dv.getInt16(q,le));
     case 'UL':return arr(4,q=>dv.getUint32(q,le));
     case 'SL':return arr(4,q=>dv.getInt32(q,le));
-    case 'FL':return arr(4,q=>+dv.getFloat32(q,le).toPrecision(6));
+    case 'FL':return arr(4,q=>+dv.getFloat32(q,le).toPrecision(6),4096);
     case 'FD':return arr(8,q=>+dv.getFloat64(q,le).toPrecision(10));
     case 'OB':case 'OW':case 'OF':case 'OD':case 'OL':case 'OV':case 'SQ':case 'AT':return null;
     case 'UN':
@@ -359,6 +359,7 @@ async function parseDicom(buf){
     if(sop==='1.2.840.10008.5.1.4.1.1.104.1'||tags.has(0x00420011))return {pdf:parseEncapPDF(tags),tags,mod:'DOC'};
     if(mod0==='SR'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.88\./.test(sop))return {sr:parseSR(tags),tags,mod:'SR'};
     if(mod0==='REG'||sop==='1.2.840.10008.5.1.4.1.1.66.1'||sop==='1.2.840.10008.5.1.4.1.1.66.3')return {reg:parseREG(tags),tags,mod:'REG'};
+    if(mod0==='PR'||sop==='1.2.840.10008.5.1.4.1.1.11.1'||sop==='1.2.840.10008.5.1.4.1.1.11.2')return {gsps:parseGSPS(tags),tags,mod:'PR'};
     throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
   }
   if(info.photo==='PALETTE COLOR'){
@@ -749,4 +750,71 @@ function parseDicomDir(buf){
   const clean=studies.map(st=>Object.assign({},st,{series:st.series.filter(s=>s.files.length)})).filter(st=>st.series.length);
   if(!clean.length||!totalFiles)return null;
   return {studies:clean,totalFiles};
+}
+
+/* ---------- V.12.4: DICOM GSPS (Grayscale Softcopy Presentation State, PR) ayrıştırıcı ---------- */
+function parseGSPS(tags){
+  const gv=(m,t,d='')=>{const e=m&&m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]).trim():d;};
+  const gn=(m,t,d=null)=>{const e=m&&m.get(t);const n=e&&e.v&&e.v[0]!=null?Number(e.v[0]):NaN;return Number.isFinite(n)?n:d;};
+  const ga=(m,t)=>{const e=m&&m.get(t);return e&&e.v?e.v.map(Number).filter(Number.isFinite):null;};
+  const refSeries=[],refSops=[];
+  const rs=tags.get(0x00081115);
+  if(rs&&rs.items)rs.items.forEach(si=>{
+    const su=gv(si,0x0020000E);if(su)refSeries.push(su);
+    const ri=si.get(0x00081140);
+    if(ri&&ri.items)ri.items.forEach(ii=>{const u=gv(ii,0x00081155);if(u)refSops.push(u);});
+  });
+  let wc=gn(tags,0x00281050,null),ww=gn(tags,0x00281051,null);
+  const voi=tags.get(0x00283110);
+  if((wc==null||ww==null)&&voi&&voi.items&&voi.items[0]){
+    if(wc==null)wc=gn(voi.items[0],0x00281050,null);
+    if(ww==null)ww=gn(voi.items[0],0x00281051,null);
+  }
+  const invert=gv(tags,0x20500020,'').toUpperCase()==='INVERSE';
+  const rot=((gn(tags,0x00700042,0)||0)%360+360)%360;
+  const flipH=gv(tags,0x00700041,'N').toUpperCase()==='Y';
+  const annots=[];
+  const gas=tags.get(0x00700001);
+  if(gas&&gas.items)gas.items.forEach(it=>{
+    const sops=[];
+    const ri=it.get(0x00081140);
+    if(ri&&ri.items)ri.items.forEach(ii=>{const u=gv(ii,0x00081155);if(u)sops.push(u);});
+    const layer=gv(it,0x00700002,'');
+    const graphics=[],texts=[];
+    const gos=it.get(0x00700009);
+    if(gos&&gos.items)gos.items.forEach(g=>{
+      const d=ga(g,0x00700022);if(!d||d.length<2)return;
+      const pts=[];for(let i=0;i+1<d.length;i+=2)pts.push([d[i],d[i+1]]);
+      graphics.push({
+        type:gv(g,0x00700023,'POLYLINE').toUpperCase(),
+        units:gv(g,0x00700005,'PIXEL').toUpperCase(),
+        filled:gv(g,0x00700024,'N').toUpperCase()==='Y',
+        pts
+      });
+    });
+    const tos=it.get(0x00700008);
+    if(tos&&tos.items)tos.items.forEach(tx=>{
+      const txt=gv(tx,0x00700006,'');if(!txt)return;
+      const anc=ga(tx,0x00700014),tl=ga(tx,0x00700010),br=ga(tx,0x00700011);
+      texts.push({
+        text:txt,
+        anchor:anc&&anc.length>=2?[anc[0],anc[1]]:null,
+        anchorVis:gv(tx,0x00700015,'Y').toUpperCase()!=='N',
+        anchorUnits:gv(tx,0x00700004,'PIXEL').toUpperCase(),
+        tl:tl&&tl.length>=2?[tl[0],tl[1]]:null,
+        br:br&&br.length>=2?[br[0],br[1]]:null,
+        bbUnits:gv(tx,0x00700003,'PIXEL').toUpperCase()
+      });
+    });
+    if(graphics.length||texts.length)annots.push({layer,sops,graphics,texts});
+  });
+  return {
+    sopUid:gv(tags,0x00080018,''),
+    label:gv(tags,0x00700080,'')||gv(tags,0x0008103E,'GSPS'),
+    desc:gv(tags,0x00700081,''),
+    creator:gv(tags,0x00700084,'').replace(/\^+/g,' ').trim(),
+    date:gv(tags,0x00700082,gv(tags,0x00080020,'')),
+    patient:gv(tags,0x00100010,'').replace(/\^+/g,' ').trim(),
+    refSeries,refSops,wc,ww,invert,rot,flipH,annots,show:true
+  };
 }

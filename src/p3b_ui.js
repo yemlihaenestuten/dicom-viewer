@@ -612,7 +612,7 @@ const dcmPool=(()=>{
     const cores=navigator.hardwareConcurrency||4;
     const mob=typeof DESK!=='undefined'?!DESK.matches:matchMedia('(max-width:720px)').matches;
     const n=Math.max(2,Math.min(mob?4:6,cores>2?cores-1:2));
-    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
+    const boot=`\nself.onmessage=async e=>{\n  const {id,buf,lite}=e.data;\n  try{\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
     try{
       url=URL.createObjectURL(new Blob([el.textContent,boot],{type:'text/javascript'}));
       for(let i=0;i<n;i++){
@@ -644,7 +644,7 @@ const dcmPool=(()=>{
       if(r&&r.needMain&&r.buf){
         window.__dcmWorkerStats.mainParsed++;
         const m=await parseDicom(r.buf);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
+        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
         return {m,liteApplied};
       }
       if(r&&r.fallback){
@@ -652,7 +652,7 @@ const dcmPool=(()=>{
         const b2=await entry.read();
         window.__dcmWorkerStats.mainParsed++;
         const m=await parseDicom(b2);
-        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&downsample2(m));
+        const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
         return {m,liteApplied};
       }
       throw new Error((r&&r.err)||'DICOM dosyası okunamadı');
@@ -722,6 +722,7 @@ async function loadFiles(list,opts){
     if(m.sr){S.docs=S.docs||[];S.docs.push({type:'sr',...m.sr});ndoc++;ok++;return;}
     if(m.reg){S.regs=S.regs||[];S.regs.push(m.reg);nreg++;ok++;return;}
     if(m.seg){if(typeof addSegSet==='function'&&addSegSet(m.seg))nrt++;ok++;return;}
+    if(m.gsps){S.gsps=S.gsps||[];S.gsps.push(m.gsps);ndoc++;ok++;return;}
     if(liteApplied)lite++;
     /* Enhanced Multi-Frame: kare başına geometri/ölçek/pencerelemeyi klasik tek-kareli dilim kayıtlarına aç */
     if(m.enhanced&&m.perFrame&&m.frames.length>=1&&m.mod!=='RTDOSE'){

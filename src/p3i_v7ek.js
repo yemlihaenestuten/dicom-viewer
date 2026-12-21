@@ -36,20 +36,62 @@ function planeVal(vol,id,depth,u,w){
   const v=(a,b)=>volAt(vol,fromUV(id,a,b,base,vol));
   return (v(u0,w0)*(1-fu)+v(u1,w0)*fu)*(1-fw)+(v(u0,w1)*(1-fu)+v(u1,w1)*fu)*fw;
 }
-function profileOf(s,r){
+function profileOf(s,r,bandPx=1){
   const vol=s.vol,g=geo[r.id](vol),du=r.b[0]-r.a[0],dw=r.b[1]-r.a[1],Lmm=Math.hypot(du*g.pw,dw*g.ph);
-  const n=clamp(Math.ceil(Math.hypot(du,dw)*4),8,2000),pts=[],ov=[];
+  const Lpx=Math.hypot(du,dw)||1,nu=-dw/Lpx,nw=du/Lpx,bw=Math.max(1,Math.min(21,bandPx|0)),half=(bw-1)/2;
+  const n=clamp(Math.ceil(Lpx*4),8,2000),pts=[],ov=[];
   const d=VIEWS.find(x=>x.id===r.id).d;
-  for(let i=0;i<=n;i++){const t=i/n,u=r.a[0]+du*t,w=r.a[1]+dw*t;pts.push([Lmm*t,planeVal(vol,r.id,r.depth,u,w)]);
-    if(S.ov){const base=[0,0,0];base[d]=r.depth;const c=fromUV(r.id,clamp(Math.floor(u),0,g.w-1),clamp(Math.floor(w),0,g.h-1),base,vol);const o=ovValueAt(c);ov.push([Lmm*t,o==null?null:o]);}}
+  for(let i=0;i<=n;i++){
+    const t=i/n,u=r.a[0]+du*t,w=r.a[1]+dw*t;
+    let val=0;
+    if(bw<=1){val=planeVal(vol,r.id,r.depth,u,w);}
+    else{
+      let sum=0,cnt=0;
+      for(let b=-half;b<=half;b++){
+        const ub=clamp(u+nu*b,0,g.w-1),wb=clamp(w+nw*b,0,g.h-1);
+        sum+=planeVal(vol,r.id,r.depth,ub,wb);cnt++;
+      }
+      val=cnt?sum/cnt:0;
+    }
+    pts.push([Lmm*t,val]);
+    if(S.ov){const base=[0,0,0];base[d]=r.depth;const c=fromUV(r.id,clamp(Math.floor(u),0,g.w-1),clamp(Math.floor(w),0,g.h-1),base,vol);const o=ovValueAt(c);ov.push([Lmm*t,o==null?null:o]);}
+  }
   /* kaplama dizisi pts ile aynı sırada, hacim dışında null */
-  return {pts,ov:ov.some(p=>p[1]!=null)?ov:[],L:Lmm};
+  return {pts,ov:ov.some(p=>p[1]!=null)?ov:[],L:Lmm,band:bw};
+}
+/* Radix-2 1B FFT büyüklük spektrumu (Hann pencereli, DC çıkarılmış, lp/mm frekans ekseni) */
+function profileFFT(pts,Lmm){
+  const m=pts.length;if(m<8||!(Lmm>0))return [];
+  let N=1;while(N<m&&N<1024)N<<=1;if(N>m)N>>=1;if(N<8)return [];
+  const re=new Float64Array(N),im=new Float64Array(N);
+  let mean=0;
+  for(let i=0;i<N;i++){const idx=Math.min(m-1,Math.round(i*(m-1)/(N-1)));re[i]=pts[idx][1];mean+=re[i];}
+  mean/=N;
+  for(let i=0;i<N;i++){const hann=0.5*(1-Math.cos(2*Math.PI*i/(N-1)));re[i]=(re[i]-mean)*hann;}
+  for(let i=1,j=0;i<N;i++){let bit=N>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){const tr=re[i];re[i]=re[j];re[j]=tr;}}
+  for(let len=2;len<=N;len<<=1){
+    const ang=-2*Math.PI/len,wR=Math.cos(ang),wI=Math.sin(ang);
+    for(let i=0;i<N;i+=len){
+      let cR=1,cI=0;
+      for(let j=0;j<len/2;j++){
+        const uR=re[i+j],uI=im[i+j],k=i+j+len/2;
+        const vR=re[k]*cR-im[k]*cI,vI=re[k]*cI+im[k]*cR;
+        re[i+j]=uR+vR;im[i+j]=uI+vI;re[k]=uR-vR;im[k]=uI-vI;
+        const nR=cR*wR-cI*wI;cI=cR*wI+cI*wR;cR=nR;
+      }
+    }
+  }
+  const dx=Lmm/(N-1),out=[];
+  for(let k=1;k<N/2;k++)out.push([k/(N*dx),Math.hypot(re[k],im[k])*2/N]);
+  return out;
 }
 /* düzeyi geçtiği noktayı doğrusal ara değerle bulur (i0'dan dir yönünde) */
 function crossAt(pts,i0,dir,lv){for(let i=i0;i+dir>=0&&i+dir<pts.length;i+=dir){const a=pts[i],b=pts[i+dir];if((a[1]-lv)*(b[1]-lv)<=0&&a[1]!==b[1])return a[0]+(lv-a[1])/(b[1]-a[1])*(b[0]-a[0]);}return null;}
 function profileStats(pts){
   let mi=0,ni=0,sum=0;pts.forEach((p,i)=>{if(p[1]>pts[mi][1])mi=i;if(p[1]<pts[ni][1])ni=i;sum+=p[1];});
-  const mx=pts[mi][1],mn=pts[ni][1],st={max:mx,min:mn,mean:sum/pts.length,maxAt:pts[mi][0]};
+  const mx=pts[mi][1],mn=pts[ni][1],mean=sum/pts.length;
+  let sq=0;pts.forEach(p=>{const d=p[1]-mean;sq+=d*d;});
+  const st={max:mx,min:mn,mean,sd:Math.sqrt(sq/pts.length),maxAt:pts[mi][0]};
   /* tepe profili (doz, PET, yoğun lezyon): taban en düşük değer kabul edilir */
   const lv=p=>mn+(mx-mn)*p;
   if(mi>0&&mi<pts.length-1&&mx>mn){
@@ -62,15 +104,35 @@ function profileStats(pts){
   }
   return st;
 }
-function showProfile(s,r,title0){
+function showProfile(s,r,title0,bandPx=1){
   const title=typeof title0==='function'?title0():title0;
-  const pr=profileOf(s,r),st=profileStats(pr.pts),u=unitOf(s.vol);
-  const w=mkWin('profWin','Profil',760);w.querySelector('h2').textContent=TX('Profil');w.querySelector('.sub').textContent=title+` · ${pr.L.toFixed(1)} mm`;
+  const pr=profileOf(s,r,bandPx),st=profileStats(pr.pts),u=unitOf(s.vol),fft=profileFFT(pr.pts,pr.L);
+  const w=mkWin('profWin','Profil',780);w.querySelector('h2').textContent=TX('Profil');w.querySelector('.sub').textContent=title+` · ${pr.L.toFixed(1)} mm`+(pr.band>1?` · ${TX('Bant')} ${pr.band} px`:'');
   const b=w.querySelector('.wbody');
-  b.innerHTML=`<canvas width="720" height="280" class="histcv" aria-label="Profil"></canvas><div class="tagwrap"><table class="dvhtbl"></table></div><div class="row"><button class="btn" type="button" id="profCsv">${esc(TX('CSV kopyala'))}</button></div>`;
+  b.innerHTML=`<div class="row" style="align-items:center;margin-bottom:6px;font-size:12.5px">
+    <label style="display:inline-flex;align-items:center;gap:6px">${esc(TX('Bant genişliği'))}:
+      <select id="profBand">${[1,3,5,9,15,21].map(v=>`<option value="${v}"${v===pr.band?' selected':''}>${v} px</option>`).join('')}</select>
+    </label>
+    <span id="profFftInfo" style="margin-left:auto;color:var(--mute);font:11.5px var(--mono)"></span>
+  </div>
+  <canvas id="profCv" width="720" height="240" class="histcv" aria-label="Profil"></canvas>
+  ${fft.length?`<div style="font-size:11.5px;color:var(--mute);margin:6px 0 2px">${esc(TX('1B FFT Frekans Spektrumu (lp/mm)'))}</div><canvas id="profFftCv" width="720" height="140" class="histcv" aria-label="FFT"></canvas>`:''}
+  <div class="tagwrap"><table class="dvhtbl"></table></div>
+  <div class="row"><button class="btn" type="button" id="profCsv">${esc(TX('CSV kopyala'))}</button></div>`;
   const ser=[{pts:pr.pts,col:'#4cc2b0'}];if(pr.ov.length)ser.push({pts:pr.ov,col:'#ff8c1a',dash:true,ax:2});
-  lineChart(b.querySelector('canvas'),ser,{xl:TX('Uzaklık (mm)'),yl:TX('Değer')+(u?' ('+u.trim()+')':''),marks:[{x:st.maxAt}]});
-  const rows=[[TX('Uzunluk'),pr.L.toFixed(1)+' mm'],[TX('En düşük')+' · '+TX('En yüksek'),`${fmt(st.min)} · ${fmt(st.max)}${u}`],[TX('Ortalama'),fmt(st.mean)+u]];
+  lineChart(b.querySelector('#profCv'),ser,{xl:TX('Uzaklık (mm)'),yl:TX('Değer')+(u?' ('+u.trim()+')':''),marks:[{x:st.maxAt}]});
+  const fftCv=b.querySelector('#profFftCv');
+  if(fftCv&&fft.length){
+    let pk=fft[0];fft.forEach(p=>{if(p[1]>pk[1])pk=p;});
+    lineChart(fftCv,[{pts:fft,col:'#7aa2ff'}],{xl:'Frekans (lp/mm)',yl:'Genlik',marks:[{x:pk[0]}]});
+    b.querySelector('#profFftInfo').textContent=`FFT tepe: ${pk[0].toFixed(3)} lp/mm (${fmt(pk[1])})`;
+    fftCv.onpointermove=e=>{
+      const rc=fftCv.getBoundingClientRect(),t=clamp((e.clientX-rc.left-54)/Math.max(1,rc.width-70),0,1);
+      const p=fft[Math.min(fft.length-1,Math.round(t*(fft.length-1)))];
+      if(p)b.querySelector('#profFftInfo').textContent=`f = ${p[0].toFixed(3)} lp/mm · |FFT| = ${fmt(p[1])}`;
+    };
+  }
+  const rows=[[TX('Uzunluk'),pr.L.toFixed(1)+' mm'+(pr.band>1?` (${TX('Bant')} ${pr.band} px)`:'')],[TX('En düşük')+' · '+TX('En yüksek'),`${fmt(st.min)} · ${fmt(st.max)}${u}`],[TX('Ortalama')+' ± SD',`${fmt(st.mean)} ± ${fmt(st.sd)}${u}`]];
   /* hava içeren BT profilinde (en düşük < −100 HU) tepe ölçüleri anlamsızdır, gösterilmez */
   if(s.vol.mod==='CT'&&st.min<-100){delete st.fwhm;delete st.penL;delete st.penR;}
   if(st.fwhm!=null)rows.push(['FWHM',st.fwhm.toFixed(2)+' mm']);
@@ -78,9 +140,10 @@ function showProfile(s,r,title0){
   if(st.flat!=null)rows.push([TX('Düzlük (orta %80)'),st.flat.toFixed(2)+' %']);
   if(pr.ov.length)rows.push([TX('Turuncu kesikli çizgi: füzyon kaplaması (sağ eksen)'),'']);
   b.querySelector('table').innerHTML=tblRows(rows);
+  b.querySelector('#profBand').onchange=e=>showProfile(s,r,title0,+e.target.value||1);
   b.querySelector('#profCsv').onclick=async()=>{const t=['# '+SIGN.full+' · '+VER,'mm,deger'+(pr.ov.length?',kaplama':''),...pr.pts.map((p,i)=>`${p[0].toFixed(3)},${p[1]}${pr.ov.length?','+(pr.ov[i]&&pr.ov[i][1]!=null?pr.ov[i][1]:''):''}`)].join('\n');
     try{await navigator.clipboard.writeText(t);setStatus(TX('Profil panoya kopyalandı.'));}catch(_){setStatus('Pano erişimi reddedildi. Metni kutudan elle kopyalayın.',true);}};
-  w._redraw=()=>showProfile(s,r,title0);w.hidden=false;
+  w._redraw=()=>showProfile(s,r,title0,pr.band);w.hidden=false;
 }
 /* cetvel listesindeki satıra Profil düğmesi */
 function rulerExtraBtn(li,s,r,i){

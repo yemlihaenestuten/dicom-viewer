@@ -126,8 +126,10 @@ function drawExtras(v,ctx,vol,g,T,dpr,obl){
   }
   if(v.id===S.main)drawPatInfo(ctx,S.cur,v.cv.width,v.cv.height,dpr);
   if(obl){ctx.restore();return;}
-  /* RT yapı konturları, plan alanları, kalem çizimi */
+  /* RT yapı konturları, GSPS sunum katmanı, plan alanları, kalem çizimi ve yüksek zoom piksel değer ızgarası */
+  if(typeof drawPixelGrid==='function')drawPixelGrid(v,ctx,vol,g,T,dpr);
   drawStructs(v,ctx,vol,g,T,dpr);
+  if(typeof drawGSPS==='function')drawGSPS(v,ctx,vol,g,T,dpr);
   drawPlan(v,ctx,vol,g,T,dpr);
   drawPenTmp(v,ctx,T,dpr);
   /* etiket sağa sığmıyorsa şeklin soluna yazılır (× düğmesi de görünür kalır) */
