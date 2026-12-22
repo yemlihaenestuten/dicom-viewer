@@ -628,7 +628,7 @@ function loadSample(){
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(typeof dvhHide!=='undefined')dvhHide.clear();
-  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];S.gsps=[];
+  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];S.gsps=[];S.waves=[];S.videos=[];S.meshes=[];S.kos=[];
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;QAST.scale=1;QAST.autoFx=0;QAST.userScale=false;}
   if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}
@@ -643,7 +643,12 @@ function loadSample(){
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
-  const [ct,pet]=makePhantom();ct.sample=pet.sample=true;ct.color=pet.color=false;
+  if(!window._sampleCache){
+    const [ct0,pet0]=makePhantom();ct0.sample=pet0.sample=true;ct0.color=pet0.color=false;
+    window._sampleCache=[ct0,pet0];
+  }
+  const [ct,pet]=window._sampleCache;
+  ct.markers=[];ct.rulers=[];pet.markers=[];pet.rulers=[];
   S.series=[ct,pet];S.offs={};S.ov=null;S.cur=null;
   return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.').then(()=>{
     try{renderRulers();}catch(_){}
@@ -653,10 +658,14 @@ function loadSample(){
 let clearArm=0;
 $('#clearBtn').onclick=()=>{
   const b=$('#clearBtn');
-  if(!clearArm){b.textContent='Emin misiniz?';clearArm=setTimeout(()=>{clearArm=0;b.textContent='Görüntüleri kaldır';},3500);return;}
-  clearTimeout(clearArm);clearArm=0;b.textContent='Görüntüleri kaldır';
-  S.series.forEach(s=>{if(typeof wsiDispose==='function')wsiDispose(s);s.vol=null;s.entries=null;});S.closed.forEach(s=>{if(typeof wsiDispose==='function')wsiDispose(s);s.vol=null;s.entries=null;});S.closed=[];S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;
-  loadSample();
+  if(!clearArm){b.textContent=TX('Emin misiniz?');clearArm=setTimeout(()=>{clearArm=0;b.textContent=TX('Görüntüleri kaldır');},3500);return;}
+  clearTimeout(clearArm);clearArm=0;b.textContent=TX('Görüntüleri kaldır');b.hidden=true;
+  requestAnimationFrame(()=>{
+    S.series.forEach(s=>{if(!s.sample){if(typeof wsiDispose==='function')wsiDispose(s);s.vol=null;s.entries=null;}});
+    S.closed.forEach(s=>{if(!s.sample){if(typeof wsiDispose==='function')wsiDispose(s);s.vol=null;s.entries=null;}});
+    S.closed=[];S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;
+    loadSample();
+  });
 };
 
 /* --- seri kapatma ve tüm işaretlerin alt listesi --- */
