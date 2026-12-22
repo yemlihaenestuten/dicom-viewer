@@ -873,7 +873,7 @@ async function loadFiles(list,opts){
           stackId:pf.stackId||'',tempPos:pf.tempPos,bval:pf.bval,echo:pf.echo,frameType:pf.frameType||'',
           fromEnhanced:true,perFrame:null
         });
-        all.push({data:d,m:fm,fi:0});
+        all.push({data:d,m:fm,fi});
       });
       ok++;return;
     }

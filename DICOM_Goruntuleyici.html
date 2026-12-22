@@ -1062,8 +1062,8 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.13.0.1';
-const BUILD_DATE='22.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
+const VER='V.13.0.2';
+const BUILD_DATE='23.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
 const LANGS=['en','de','ko','ja','ru','es','fr','pt','it','zh','ar','fa','az','uk','pl','hi'];
@@ -11984,7 +11984,7 @@ async function loadFiles(list,opts){
           stackId:pf.stackId||'',tempPos:pf.tempPos,bval:pf.bval,echo:pf.echo,frameType:pf.frameType||'',
           fromEnhanced:true,perFrame:null
         });
-        all.push({data:d,m:fm,fi:0});
+        all.push({data:d,m:fm,fi});
       });
       ok++;return;
     }
