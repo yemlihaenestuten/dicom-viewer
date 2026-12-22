@@ -1062,7 +1062,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.13.0.3';
+const VER='V.13.0.4';
 const BUILD_DATE='23.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -3944,9 +3944,9 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x00081199,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x0040A375,0x00409096,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110,0x54000100,0x003A0200,0x003A0208,0x003A0211]);
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x00081199,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x30080020,0x300A0206,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x0040A375,0x00409096,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110,0x54000100,0x003A0200,0x003A0208,0x003A0211]);
 /* örtük VR'de uzun olabilecek metin ve sayısal dizi değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281050:'DS',0x00281051:'DS',0x00281054:'LO',0x20500020:'CS',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700002:'CS',0x00700003:'CS',0x00700004:'CS',0x00700005:'CS',0x00700006:'ST',0x00700010:'FL',0x00700011:'FL',0x00700012:'CS',0x00700014:'FL',0x00700015:'CS',0x00700020:'US',0x00700021:'UL',0x00700022:'FL',0x00700023:'CS',0x00700024:'CS',0x00700041:'CS',0x00700042:'US',0x00700052:'SL',0x00700053:'SL',0x00700080:'CS',0x00700081:'LO',0x00700082:'DA',0x00700084:'PN',0x0070030C:'CS'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281050:'DS',0x00281051:'DS',0x00281054:'LO',0x20500020:'CS',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x30080022:'IS',0x3008002A:'CS',0x3008002C:'CS',0x3008003B:'DS',0x30080250:'DA',0x30080251:'TM',0x300A0002:'SH',0x300A0003:'LO',0x300A0006:'DA',0x300A000A:'CS',0x300A000C:'CS',0x300A0026:'DS',0x300A0055:'CS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700002:'CS',0x00700003:'CS',0x00700004:'CS',0x00700005:'CS',0x00700006:'ST',0x00700010:'FL',0x00700011:'FL',0x00700012:'CS',0x00700014:'FL',0x00700015:'CS',0x00700020:'US',0x00700021:'UL',0x00700022:'FL',0x00700023:'CS',0x00700024:'CS',0x00700041:'CS',0x00700042:'US',0x00700052:'SL',0x00700053:'SL',0x00700080:'CS',0x00700081:'LO',0x00700082:'DA',0x00700084:'PN',0x0070030C:'CS'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -4317,7 +4317,7 @@ async function getFrames(c,info,ts,le,opts){
     }
     if(!groups||groups.some(x=>!x.length))throw new Error('Çok kareli sıkıştırılmış veri desteklenmiyor');
     /* Katman 2: Çok kareli sıkıştırılmış DICOM'da paralel worker dağıtımı için ilk kareyi çöz, kalanını ham döndür */
-    if(opts&&opts.deferFrames&&groups.length>=4){
+    if(opts&&opts.deferFrames&&!info.pal&&groups.length>=4){
       frames.push(await decodeOneCompressedFrame(cat(groups[0]),info,ts));
       c._pendingFrags=groups.slice(1).map(g=>cat(g));
       return frames;
@@ -4338,8 +4338,14 @@ async function parseDicom(buf,opts){
   if(has)p=132;
   if(has||g0===2){
     p=readElements(c,p,buf.byteLength,true,tags,2).pos;
-    const t=tags.get(T.ts);ts=t&&t.v&&t.v[0]?t.v[0]:TS.EXPL;explicit=ts!==TS.IMPL;
+    const t=tags.get(T.ts),tsRaw=t&&t.v&&t.v[0]?t.v[0]:'';
+    if(tsRaw){ts=tsRaw;explicit=ts!==TS.IMPL;}
+    else{
+      const exGuess=p+5<buf.byteLength&&u8[p+4]>=65&&u8[p+4]<=90&&u8[p+5]>=65&&u8[p+5]<=90;
+      explicit=exGuess;ts=explicit?TS.EXPL:TS.IMPL;
+    }
   }else if(g0===8){explicit=u8[4]>=65&&u8[4]<=90&&u8[5]>=65&&u8[5]<=90;}
+  else if(c.dv.getUint16(0,false)===8&&u8[4]>=65&&u8[4]<=90&&u8[5]>=65&&u8[5]<=90){ts=TS.BE;explicit=true;}
   else throw new Error('DICOM dosyası değil');
   if(ts===TS.DEFL){
     const rest=await inflate(buf.slice(p));
@@ -4366,6 +4372,7 @@ async function parseDicom(buf,opts){
   if(!info.rows||!info.cols){
     if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
     if(mod0==='RTPLAN'||sop==='1.2.840.10008.5.1.4.1.1.481.5')return {rtplan:parseRTPlan(tags),tags,mod:'RTPLAN'};
+    if(mod0==='RTRECORD'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.481\.(4|6|7|8|9)$/.test(sop))return {rtrecord:parseRTRecord(tags),tags,mod:'RTRECORD'};
     if(sop==='1.2.840.10008.5.1.4.1.1.104.3'||sop==='1.2.840.10008.5.1.4.1.1.104.4'){
       const enc=tags.get(0x00420011);
       if(enc&&enc.raw)return {mesh:{fmt:sop.endsWith('.4')?'obj':'stl',raw:enc.raw,title:str(0x00420010,str(T.desc,'DICOM 3B Model')),patient:str(0x00100010,'').replace(/\^+/g,' ').trim()},tags,mod:'M3D'};
@@ -4376,6 +4383,7 @@ async function parseDicom(buf,opts){
     if(mod0==='SR'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.88\./.test(sop))return {sr:parseSR(tags),tags,mod:'SR'};
     if(mod0==='REG'||sop==='1.2.840.10008.5.1.4.1.1.66.1'||sop==='1.2.840.10008.5.1.4.1.1.66.3')return {reg:parseREG(tags),tags,mod:'REG'};
     if(mod0==='PR'||sop==='1.2.840.10008.5.1.4.1.1.11.1'||sop==='1.2.840.10008.5.1.4.1.1.11.2')return {gsps:parseGSPS(tags),tags,mod:'PR'};
+    if(mod0==='MOTIONMTPROTOCOL'||mod0==='MOTIONMTWAVEFORM'||/^1\.2\.246\.352\.70\.1\./.test(sop)||mod0==='RWV'||mod0==='FID'||mod0==='RAW'||mod0==='AU'||sop==='1.2.840.10008.5.1.4.1.1.67'||sop==='1.2.840.10008.5.1.4.1.1.66.2')return {sr:parseMetaDoc(tags,mod0,sop),tags,mod:mod0||'DOC'};
     throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
   }
   if(info.photo==='PALETTE COLOR'){
@@ -4497,10 +4505,13 @@ function suvFactor(tags,str,num){
 function parseRTStruct(tags){
   const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
   const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
-  const names=new Map(),rois=[];let forUid='';
+  const names=new Map(),rois=[];let forUid='',refSeries='';
   const gens=new Set();
   sq(tags,0x30060020).forEach(it=>{names.set(sv(it,0x30060022),sv(it,0x30060026,'?'));if(!forUid)forUid=sv(it,0x30060024);const g=sv(it,0x30060036,'');if(g)gens.add(g.toUpperCase());});
-  if(!forUid){const r=sq(tags,0x30060010)[0];if(r)forUid=sv(r,0x00200052);}
+  sq(tags,0x30060010).forEach(rf=>{
+    if(!forUid)forUid=sv(rf,0x00200052);
+    sq(rf,0x30060012).forEach(rs=>sq(rs,0x30060014).forEach(sr=>{if(!refSeries)refSeries=sv(sr,0x0020000E);}));
+  });
   sq(tags,0x30060039).forEach(it=>{
     const no=sv(it,0x30060084),ce=it.get(0x3006002A),col=ce&&ce.v&&ce.v.length>=3?ce.v.slice(0,3).map(Number):null;
     const contours=[];
@@ -4514,7 +4525,7 @@ function parseRTStruct(tags){
   /* yapay zekâ/otomatik kontur: ART-Plan gibi açıklama ya da AUTOMATIC/SEMIAUTOMATIC üretim algoritması */
   const desc=sv(tags,0x0008103E,''),appr=sv(tags,0x300E0002,'').toUpperCase();
   const auto=/ART[- ]?Plan|auto|deep|AI\b/i.test(desc)||[...gens].some(g=>/AUTOMATIC/.test(g));
-  return {label:sv(tags,0x30060002,'RTSTRUCT'),desc,appr,auto,forUid,rois};
+  return {sop:sv(tags,0x00080018),refSeries,label:sv(tags,0x30060002,'RTSTRUCT'),desc,appr,auto,forUid,rois};
 }
 
 /* ---------- RT plan (RTPLAN): alanlar, açılar, MU, reçete ---------- */
@@ -4522,7 +4533,9 @@ function parseRTPlan(tags){
   const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
   const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const nv=(m,t)=>{const v=parseFloat(sv(m,t,''));return Number.isFinite(v)?v:null;};
-  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),sop:sv(tags,0x00080018),appr:sv(tags,0x300E0002,'').toUpperCase(),pos:'HFS',rx:null,fx:null,beams:[]};
+  const intent=sv(tags,0x300A000A,'').toUpperCase(),geomType=sv(tags,0x300A000C,'').toUpperCase();
+  const rsIt=sq(tags,0x300C0060)[0],rpIt=sq(tags,0x300C0002)[0];
+  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),sop:sv(tags,0x00080018),appr:sv(tags,0x300E0002,'').toUpperCase(),date:sv(tags,0x300A0006,sv(tags,0x00080020,'')),intent,geomType,isVerif:intent==='VERIFICATION'||geomType==='TREATMENT_DEVICE',refStruct:rsIt?sv(rsIt,0x00081155,''):'',refPlan:rpIt?sv(rpIt,0x00081155,''):'',pos:'HFS',rx:null,fx:null,beams:[]};
   const ps=sq(tags,0x300A0180)[0];if(ps)plan.pos=(sv(ps,0x00185100,'HFS')||'HFS').toUpperCase();
   for(const d of sq(tags,0x300A0010)){const v=nv(d,0x300A0026);if(v!=null){plan.rx=v;break;}}
   const fg=sq(tags,0x300A0070)[0],mu=new Map();
@@ -4567,6 +4580,37 @@ function parseRTPlan(tags){
       iso:isoE?isoE.v.slice(0,3).map(Number):null,mu:mu.has(num)?mu.get(num):null,mlcBounds,mlcType,cps:cpList});
   });
   return plan;
+}
+
+/* ---------- RT tedavi kaydı (RTRECORD) & piksel dışı DICOM üstveri nesneleri ---------- */
+function parseRTRecord(tags){
+  const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
+  const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const nv=(m,t)=>{const v=parseFloat(sv(m,t,''));return Number.isFinite(v)?v:null;};
+  const rpIt=sq(tags,0x300C0002)[0],tmIt=sq(tags,0x300A0206)[0],bsIt=sq(tags,0x30080020)[0];
+  return {
+    sop:sv(tags,0x00080018,''),
+    date:sv(tags,0x30080250,sv(tags,0x00080020,'')),
+    time:sv(tags,0x30080251,''),
+    plannedFx:nv(tags,0x300A0078),
+    refPlan:rpIt?sv(rpIt,0x00081155,''):'',
+    machine:tmIt?sv(tmIt,0x300A00B2,sv(tags,0x00081090,'')):sv(tags,0x00081090,''),
+    curFx:bsIt?nv(bsIt,0x30080022):null,
+    status:bsIt?sv(bsIt,0x3008002A,''):''
+  };
+}
+function parseMetaDoc(tags,mod0,sop){
+  const sv=(t,d='')=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const desc=sv(0x0008103E,''),title=(mod0||'DICOM')+(desc?' · '+desc:'');
+  const fields=[
+    ['Modality',mod0||sv(0x00080060,'')],['Manufacturer',sv(0x00080070,'')],['Model',sv(0x00081090,'')],
+    ['Station',sv(0x00081010,'')],['Study ID',sv(0x00200010,'')],['Series Description',desc],['SOP Class',sop]
+  ].filter(x=>x[1]);
+  return {
+    title,patient:sv(0x00100010,'').replace(/\^+/g,' ').trim(),date:sv(0x00080020,sv(0x00080021,'')),
+    completion:'COMPLETE',verification:'',sop:sv(0x00080018,''),
+    root:{vt:'CONTAINER',nm:mod0||'DICOM',val:'',children:fields.map(([nm,val])=>({vt:'TEXT',nm,val,children:[]}))}
+  };
 }
 
 /* --- V.12: Encapsulated PDF, DICOM SR, DICOM REG/DVF ve DICOM SEG ayrıştırıcıları --- */
@@ -11730,7 +11774,7 @@ const dcmPool=(()=>{
     const cores=navigator.hardwareConcurrency||4;
     const mob=typeof DESK!=='undefined'?!DESK.matches:matchMedia('(max-width:720px)').matches;
     const n=Math.max(2,Math.min(mob?4:6,cores>2?cores-1:2));
-    const boot=`\nself.onmessage=async e=>{\n  const {id,op,buf,lite,info,ts}=e.data;\n  try{\n    if(op==='frame'){\n      const f=await decodeOneCompressedFrame(new Uint8Array(buf),info,ts);\n      const xf=(f&&f.buffer instanceof ArrayBuffer)?[f.buffer]:[];\n      self.postMessage({id,ok:true,frame:f},xf);\n      return;\n    }\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.rawVol&&m.rawVol.buffer instanceof ArrayBuffer)xfer.add(m.rawVol.buffer);\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
+    const boot=`\nself.onmessage=async e=>{\n  const {id,op,buf,lite,info,ts}=e.data;\n  try{\n    if(op==='frame'){\n      const f=await decodeOneCompressedFrame(new Uint8Array(buf),info,ts);\n      const xf=(f&&f.buffer instanceof ArrayBuffer)?[f.buffer]:[];\n      self.postMessage({id,ok:true,frame:f},xf);\n      return;\n    }\n    const m=await parseDicom(buf);\n    let liteApplied=false;\n    if(lite&&!m.rtstruct&&!m.rtplan&&!m.rtrecord&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&!m.waveform&&!m.video&&!m.mesh&&!m.ko&&downsample2(m))liteApplied=true;\n    const xfer=new Set();\n    if(m.rawVol&&m.rawVol.buffer instanceof ArrayBuffer)xfer.add(m.rawVol.buffer);\n    if(m.frames)m.frames.forEach(f=>{if(f&&f.buffer instanceof ArrayBuffer)xfer.add(f.buffer);});\n    if(m.portal&&m.portal.data&&m.portal.data.buffer instanceof ArrayBuffer)xfer.add(m.portal.data.buffer);\n    if(m.pdf&&m.pdf.bytes&&m.pdf.bytes.buffer instanceof ArrayBuffer)xfer.add(m.pdf.bytes.buffer);\n    self.postMessage({id,ok:true,m,liteApplied},[...xfer]);\n  }catch(err){\n    const msg=err&&err.message?err.message:String(err);\n    if(msg==='__NEED_MAIN__')self.postMessage({id,ok:false,needMain:true,buf},[buf]);\n    else self.postMessage({id,ok:false,err:msg});\n  }\n};\n`;
     try{
       url=URL.createObjectURL(new Blob([el.textContent,boot],{type:'text/javascript'}));
       for(let i=0;i<n;i++){
@@ -11772,7 +11816,7 @@ const dcmPool=(()=>{
       const decoded=await Promise.all(frags.map(fb=>decodeFrame(fb,m.info,m.ts)));
       for(const f of decoded)m.frames.push(f);
     }
-    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&downsample2(m));
+    const liteApplied=!!(liteOn&&!m.rtstruct&&!m.rtplan&&!m.rtrecord&&!m.portal&&!m.pdf&&!m.sr&&!m.reg&&!m.seg&&!m.gsps&&!m.waveform&&!m.video&&!m.mesh&&!m.ko&&downsample2(m));
     return {m,liteApplied};
   }
   async function parse(entry,liteOn,useWorker){
@@ -11936,7 +11980,7 @@ async function loadFiles(list,opts){
       }
     }
   }
-  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0,ndoc=0,nreg=0,nwave=0,nvid=0,nmesh=0,nko=0;
+  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nrec=0,nqa=0,nfilm=0,nport=0,ndoc=0,nreg=0,nwave=0,nvid=0,nmesh=0,nko=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   /* paralel okuma + çok çekirdekli Web Worker çözme; optik CD/DVD'de okuma sıralı (1) kalır */
   const liteOn=!!$('#lite').checked;
@@ -11945,16 +11989,17 @@ async function loadFiles(list,opts){
   const handleParsed=(m,liteApplied)=>{
     if(m.rtstruct){if(addStructSet(m.rtstruct))nrt++;ok++;return;}
     if(m.rtplan){if(addPlan(m.rtplan))nplan++;ok++;return;}
+    if(m.rtrecord){if(typeof addRTRecord==='function'&&addRTRecord(m.rtrecord))nrec++;ok++;return;}
     if(m.portal){if(typeof portalAdd==='function'&&portalAdd(m.portal))nport++;ok++;return;}
-    if(m.pdf){S.docs=S.docs||[];S.docs.push({type:'pdf',...m.pdf});ndoc++;ok++;return;}
-    if(m.sr){S.docs=S.docs||[];S.docs.push({type:'sr',...m.sr});ndoc++;ok++;return;}
-    if(m.reg){S.regs=S.regs||[];S.regs.push(m.reg);nreg++;ok++;return;}
+    if(m.pdf){S.docs=S.docs||[];if(!m.pdf.sop||!S.docs.some(x=>x.sop===m.pdf.sop)){S.docs.push({type:'pdf',...m.pdf});ndoc++;}ok++;return;}
+    if(m.sr){S.docs=S.docs||[];if(!m.sr.sop||!S.docs.some(x=>x.sop===m.sr.sop)){S.docs.push({type:'sr',...m.sr});ndoc++;}ok++;return;}
+    if(m.reg){S.regs=S.regs||[];if(!m.reg.sop||!S.regs.some(x=>x.sop===m.reg.sop)){S.regs.push(m.reg);nreg++;}ok++;return;}
     if(m.seg){if(typeof addSegSet==='function'&&addSegSet(m.seg))nrt++;ok++;return;}
-    if(m.gsps){S.gsps=S.gsps||[];S.gsps.push(m.gsps);ndoc++;ok++;return;}
-    if(m.waveform){S.waves=S.waves||[];S.waves.push(m.waveform);nwave++;ok++;return;}
-    if(m.video){S.videos=S.videos||[];S.videos.push(m.video);nvid++;ok++;return;}
+    if(m.gsps){S.gsps=S.gsps||[];if(!m.gsps.sop||!S.gsps.some(x=>x.sop===m.gsps.sop)){S.gsps.push(m.gsps);ndoc++;}ok++;return;}
+    if(m.waveform){S.waves=S.waves||[];if(!m.waveform.sopUid||!S.waves.some(x=>x.sopUid===m.waveform.sopUid)){S.waves.push(m.waveform);nwave++;}ok++;return;}
+    if(m.video){S.videos=S.videos||[];if(!m.video.sopUid||!S.videos.some(x=>x.sopUid===m.video.sopUid)){S.videos.push(m.video);nvid++;}ok++;return;}
     if(m.mesh&&typeof parseMesh==='function'){S.meshes=S.meshes||[];S.meshes.push(parseMesh(m.mesh.raw,m.mesh.title,m.mesh.fmt));nmesh++;ok++;return;}
-    if(m.ko){S.kos=S.kos||[];S.kos.push(m.ko);nko++;ok++;return;}
+    if(m.ko){S.kos=S.kos||[];if(!m.ko.sop||!S.kos.some(x=>x.sop===m.ko.sop)){S.kos.push(m.ko);nko++;}ok++;return;}
     if(liteApplied)lite++;
     /* Enhanced Multi-Frame: kare başına geometri/ölçek/pencerelemeyi klasik tek-kareli dilim kayıtlarına aç */
     if(m.enhanced&&m.perFrame&&m.frames.length>=1&&m.mod!=='RTDOSE'){
@@ -12063,6 +12108,7 @@ async function loadFiles(list,opts){
   }
   void dicomdir;
   if(niftis.length){
+    const firstN=!S.series.some(s=>!s.sample&&!s._cdPart);
     if(S.series.length&&S.series.every(s=>s.sample))S.series=[];
     let maskRois=0;
     niftis.forEach(ns=>{
@@ -12070,16 +12116,21 @@ async function loadFiles(list,opts){
       if(ns.niftiLabels&&ns.niftiLabels.length&&typeof niftiMaskToRT==='function')maskRois+=niftiMaskToRT(ns);
     });
     if(!all.length){
-      refreshSeriesList();
-      if(S.series.length)goMPR(niftis[0]);
+      const fmtLab=[...new Set(niftis.map(x=>x.mod==='NRRD'?'NRRD':x.mod==='MHA'?'MetaImage':'NIfTI'))].join(' / ');
+      const nMsg=`${niftis.length} ${fmtLab} ${TX('yüklendi')}${maskRois?` · ${maskRois} ${TX('RT yapısı çıkarıldı')}`:''}${nmesh?` · ${nmesh} 3B model`:''}.`;
+      try{await initStudies(nMsg,{add:!firstN});}catch(_){refreshSeriesList();if(S.series.length)goMPR(niftis[0]);}
       if(maskRois)renderRT();
-      setStatus(`${niftis.length} NIfTI ${TX('yüklendi')}${maskRois?` · ${maskRois} ${TX('RT yapısı çıkarıldı')}`:''}.`);
+      if(nmesh&&typeof meshWin==='function')setTimeout(()=>{try{meshWin();}catch(_){}},50);
+      else if(nwave&&typeof waveformWin==='function')setTimeout(()=>{try{waveformWin();}catch(_){}},50);
+      else if(nvid&&typeof videoWin==='function')setTimeout(()=>{try{videoWin();}catch(_){}},50);
+      else if(nko&&typeof koWin==='function')setTimeout(()=>{try{koWin();}catch(_){}},50);
+      setStatus(nMsg);
       return;
     }
   }
   if(nport&&typeof portalRebuildPairs==='function')portalRebuildPairs();
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
-  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}${nwave?nwave+' EKG/EDF. ':''}${nvid?nvid+' video. ':''}${nmesh?nmesh+' 3B model. ':''}${nko?nko+' KO. ':''}`;
+  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nrec?nrec+' '+TX('tedavi kaydı')+'. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}${nwave?nwave+' EKG/EDF. ':''}${nvid?nvid+' video. ':''}${nmesh?nmesh+' 3B model. ':''}${nko?nko+' KO. ':''}`;
   if(!all.length&&nfilm){setTimeout(()=>{try{filmWin();}catch(_){}},50);setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setTimeout(()=>{try{qaWin();}catch(_){}},50);setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
   if(!all.length&&nport){if(nrt||nplan)renderRT();setTimeout(()=>{try{portalWin();}catch(_){}},50);setStatus(TX('Portal dozimetri dosyaları yüklendi. Portal QA penceresi açıldı.'));return;}
@@ -12089,7 +12140,7 @@ async function loadFiles(list,opts){
   if(!all.length&&nvid){setTimeout(()=>{try{if(typeof videoWin==='function')videoWin();}catch(_){}},50);setStatus(`${nvid} ${TX('DICOM video yüklendi.')}`);return;}
   if(!all.length&&nmesh){setTimeout(()=>{try{if(typeof meshWin==='function')meshWin();}catch(_){}},50);setStatus(`${nmesh} ${TX('3B yüzey modeli yüklendi.')}`);return;}
   if(!all.length&&nko){setTimeout(()=>{try{if(typeof koWin==='function')koWin();}catch(_){}},50);setStatus(`${nko} ${TX('DICOM Key Object (KO) yüklendi.')}`);return;}
-  if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
+  if(!all.length&&(nrt||nplan||nrec)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
   if(nrt||nplan)renderRT();
   const groups=new Map();
@@ -12101,7 +12152,7 @@ async function loadFiles(list,opts){
     const fromEnhanced=es.some(e=>e.m.fromEnhanced||e.m.enhanced);
     const eofRecovered=es.some(e=>e.m.eofRecovered);
     const srcTS=m.ts||'';
-    return {key,name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||'',srcTS,fromEnhanced,mixedOrient:!!es.mixedOrient,eofRecovered};})
+    return {key,suid:m.suid||'',name:`${m.mod||'?'} · ${m.desc||'Seri'}${lab} · ${es.length} kesit · ${m.info.cols}×${m.info.rows}${m.info.color?' · renkli':''}`,desc:(m.desc||'')+lab,snum:m.snum||0,sub:es.subOrder||0,n:es.length,entries:es,vol:null,markers:[],mod:m.mod,color:!!m.info.color,refPlan:m.refPlan||'',forUid:m.forUid||'',srcTS,fromEnhanced,mixedOrient:!!es.mixedOrient,eofRecovered};})
     .sort((a,b)=>(a.snum&&b.snum?a.snum-b.snum:0)||(a.key.split('|')[0]===b.key.split('|')[0]?a.sub-b.sub:0)||b.n-a.n);
   /* birikimli yükleme: önceki seriler kalır, örnek fantom ilk gerçek yüklemede kalkar */
   const old=S.series.filter(s=>!s.sample&&!s._cdPart),have=new Set(old.map(s=>s.key)),added=fresh.filter(s=>!have.has(s.key)),dup=fresh.length-added.length;
@@ -12116,16 +12167,22 @@ async function loadFiles(list,opts){
   try{applyRsDefaults();}catch(_){}
   try{renderRT();}catch(_){}
   try{if(typeof detect4D==='function'){const g4=detect4D();if(g4.length)setStatus(`${msg} ${TX('4D-CT algılandı')}: ${g4[0].phases.length} ${TX('faz')}. ${TX('Oynatmak için 4D-CT düğmesine basın.')}`);}}catch(_){}
-  /* BT/MR ile RTDOSE birlikte geldiyse ve PET yoksa doz kendiliğinden BT üzerinde gösterilir */
+  /* BT/MR ile RTDOSE birlikte geldiyse doz kendiliğinden eşleşen planlama BT'si üzerinde gösterilir */
   try{
-    const nd=added.find(s=>s.mod==='RTDOSE'),hasPet=S.series.some(s=>isPET(s.mod)&&!s.color);
-    if(nd&&!hasPet&&S.series.some(s=>isAnat(s.mod)&&!s.color)){
+    const addedDoses=added.filter(s=>s.mod==='RTDOSE');
+    if(addedDoses.length&&S.series.some(s=>isAnat(s.mod)&&!s.color)){
+      const nd=addedDoses.find(d=>{
+        const pl=d.refPlan?S.rt.plans.find(x=>x.sop===d.refPlan):null;
+        return (!pl||!pl.isVerif)&&S.series.some(s=>isAnat(s.mod)&&!s.color&&(!d.forUid||!s.forUid||s.forUid===d.forUid));
+      })||addedDoses[0];
       $('#rtDoseSel').value=String(S.series.indexOf(nd));renderRT();$('#rtDoseOv').click();
       const p=(nd.refPlan&&S.rt.plans.find(x=>x.sop===nd.refPlan&&x.rx>0))||(nd.forUid&&S.rt.plans.find(x=>x.forUid===nd.forUid&&x.rx>0))||S.rt.plans.find(x=>x.rx>0);
       const hasRS=S.rt.sets.some(st=>!st.user&&st.rois.length);
-      setStatus(()=>`${msg} ${TX(hasRS?'Doz BT üzerinde gösteriliyor.':'Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}`);
+      const nDoses=S.series.filter(s=>s.mod==='RTDOSE').length;
+      setStatus(()=>`${msg} ${TX(hasRS?'Doz BT üzerinde gösteriliyor.':'Doz BT üzerinde gösteriliyor. DVH için RT yapı seti (RTSTRUCT) gerekir.')}${p?' '+TX('Reçete')+': '+fmt(p.rx)+' Gy':''}${nDoses>1?` (${nDoses} plan dozu yüklü — RT sekmesinden plan değiştirebilirsiniz.)`:''}`);
     }
   }catch(_){}
+  if(added.some(s=>s.mod==='OPT')&&typeof octWin==='function')setTimeout(()=>{try{octWin();}catch(_){}},60);
   if(nqa)try{qaWin();}catch(_){}
   else if(nfilm)try{filmWin();}catch(_){}
 }
@@ -12145,8 +12202,9 @@ function showCDPicker(cat,resolveEntry,cdMode,label){
       let hasAnat=false,hasFunc=false;
       st.series.forEach((sr,ri)=>{
         const m=sr.mod;
-        if(!hasAnat&&/^(CT|MR|CR|DX|MG|XA|US)$/.test(m)&&sr.files.length>1){pre.add(`${si}:${ri}`);hasAnat=true;}
-        else if(!hasFunc&&/^(PT|NM|RTDOSE|RTSTRUCT|RTPLAN)$/.test(m)&&sr.files.length>1){pre.add(`${si}:${ri}`);hasFunc=true;}
+        if(/^(RTDOSE|RTSTRUCT|RTPLAN)$/.test(m)&&sr.files.length>=1){pre.add(`${si}:${ri}`);}
+        else if(!hasAnat&&/^(CT|MR|CR|DX|MG|XA|US|SM)$/.test(m)&&sr.files.length>=1){pre.add(`${si}:${ri}`);hasAnat=true;}
+        else if(!hasFunc&&/^(PT|NM)$/.test(m)&&sr.files.length>=1){pre.add(`${si}:${ri}`);hasFunc=true;}
       });
     });
     if(!pre.size&&flat.length)pre.add(flat[0].key);
@@ -12175,7 +12233,7 @@ function showCDPicker(cat,resolveEntry,cdMode,label){
   };
   $('#cdAll').onclick=()=>{flat.forEach(x=>pre.add(x.key));draw();};
   $('#cdNone').onclick=()=>{pre.clear();draw();};
-  $('#cdDiag').onclick=()=>{pre.clear();flat.forEach(x=>{if(/^(CT|MR|PT|NM|CR|DX|MG|XA|US|RTDOSE|RTSTRUCT|RTPLAN)$/.test(x.sr.mod)&&x.sr.files.length>1)pre.add(x.key);});if(!pre.size)flat.forEach(x=>pre.add(x.key));draw();};
+  $('#cdDiag').onclick=()=>{pre.clear();flat.forEach(x=>{if(/^(CT|MR|PT|NM|CR|DX|MG|XA|US|SM|RTDOSE|RTSTRUCT|RTPLAN)$/.test(x.sr.mod)&&x.sr.files.length>=1)pre.add(x.key);});if(!pre.size)flat.forEach(x=>pre.add(x.key));draw();};
   lite.onchange=()=>{$('#lite').checked=lite.checked;};
   $('#cdOpen').onclick=async()=>{
     const chosen=flat.filter(x=>pre.has(x.key));if(!chosen.length)return;
@@ -13006,7 +13064,7 @@ async function initStudies(msg,opt){
 /* --- başlangıç: örnek BT + PET fantomu --- */
 function loadSample(){
   /* önceki hastanın tüm RT, plan, DVH, anahtar görüntü ve karşılaştırma bilgisi silinir */
-  if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.active=null;S.rt.doseSi=-1;}
+  if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.records=[];S.rt.active=null;S.rt.doseSi=-1;}
   if(typeof hideRtTip==='function')hideRtTip();
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
@@ -13023,7 +13081,8 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';S._jumpMark=null;
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','tagEditWin','gspsWin','waveWin','videoWin','meshWin','octWin','koWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','fullAnonWin','pickWin2','tagEditWin','gspsWin','theraWin','sulDeauWin','nmQcWin','planarNmWin','hotLabWin','thyroidWin','neuroNmWin','lungVqWin','cardiacWin','voxTheraWin','waveWin','videoWin','meshWin','octWin','koWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  document.querySelectorAll('.welcome').forEach(w=>{if(w.id!=='updAsk'){w._onclose=null;w.hidden=true;}});
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
@@ -13350,6 +13409,7 @@ function isoPaths(vals,W,H,O){
 /* --- RT yapı setleri --- */
 function addStructSet(st){
   if(!st||!st.rois.length)return false;
+  if(st.sop&&S.rt.sets.some(x=>x.sop===st.sop))return false;
   st.rois.forEach((r,i)=>{r.show=true;r.vox={};if(!r.color)r.color=[[255,80,80],[80,200,255],[120,255,120],[255,220,60],[220,120,255],[255,160,60]][i%6];r.css=`rgb(${r.color.join(',')})`;});
   S.rt.sets.push(st);return true;
 }
@@ -13499,13 +13559,81 @@ $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));
 $('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};
 $('#doseMode').onchange=e=>{S.doseMode=e.target.value;requestRender();};
 $('#refDose').onchange=e=>{S.refDose=+e.target.value||0;if(typeof applyDoseQ==='function'&&$('#doseQ')&&$('#doseQ').value)applyDoseQ();else requestRender();};
+const serFor=s=>(s&&((s.vol&&s.vol.forUid)||s.forUid||(s.entries&&s.entries[0]&&s.entries[0].m.forUid)))||'';
+const serSuid=s=>(s&&(s.suid||(s.key&&s.key.split('|')[0])))||'';
+function findBaseForDose(dose){
+  const dFor=serFor(dose),plans=S.rt&&S.rt.plans?S.rt.plans:[];
+  const plan=(dose.refPlan&&plans.find(p=>p.sop===dose.refPlan))||(dFor&&plans.find(p=>!p.isVerif&&p.forUid===dFor))||null;
+  const rs=(plan&&plan.refStruct&&S.rt.sets.find(st=>st.sop===plan.refStruct))||(dFor&&S.rt.sets.find(st=>!st.user&&!st.auto&&st.forUid===dFor&&st.refSeries))||null;
+  if(rs&&rs.refSeries){
+    const exact=S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color&&serSuid(s)===rs.refSeries);
+    if(exact)return {base:exact,plan,rs};
+  }
+  if(S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)&&!S.cur.color&&(!dFor||serFor(S.cur)===dFor))return {base:S.cur,plan,rs};
+  const cts=S.series.filter(s=>s!==dose&&s.mod==='CT'&&!s.color&&(!dFor||serFor(s)===dFor));
+  if(cts.length){
+    const score=s=>{const d=s.desc||'';return (/average|avg/i.test(d)?2:/\b\d+\s*%/.test(d)?0:1)*1e5+s.n;};
+    cts.sort((a,b)=>score(b)-score(a));
+    return {base:cts[0],plan,rs};
+  }
+  const sameAnat=S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color&&(!dFor||serFor(s)===dFor));
+  if(sameAnat)return {base:sameAnat,plan,rs};
+  if(typeof regGet==='function'&&dFor){
+    const regAnat=S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color&&serFor(s)&&regGet(serFor(s),dFor));
+    if(regAnat)return {base:regAnat,plan,rs};
+  }
+  const fallback=(S.cur&&S.cur!==dose&&isAnat(S.cur.mod)&&!S.cur.color&&S.cur)||S.series.find(s=>s!==dose&&s.mod==='CT'&&!s.color)||S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color)||null;
+  return {base:fallback,plan,rs};
+}
+function focusDoseTarget(base,dose,plan){
+  if(!S.ov||S.cur!==base||!base.vol||!dose.vol)return;
+  const O=dose.vol,B=base.vol,hmax=O.hmax||0;
+  if(!(hmax>0))return;
+  const curV=ovValueAt(S.c);
+  if(curV!=null&&curV>=0.15*hmax)return;
+  const toBase=P=>typeof pat2vox==='function'?pat2vox(B,P):null;
+  if(plan&&plan.beams){
+    const bm=plan.beams.find(b=>b.iso&&b.iso.length>=3);
+    if(bm&&B.geom.hasPos){
+      const vb=toBase(bm.iso);
+      if(vb){
+        const c=[clamp(Math.round(vb[0]),0,B.nx-1),clamp(Math.round(vb[1]),0,B.ny-1),clamp(Math.round(vb[2]),0,B.nz-1)];
+        const iv=ovValueAt(c);
+        if(iv!=null&&iv>=0.02*hmax){S.c=c;syncUI();requestRender();return;}
+      }
+    }
+  }
+  const data=O.data,nxy=O.nx*O.ny;
+  let qMax=-1,vMax=-Infinity;
+  for(let q=0;q<data.length;q++){if(data[q]>vMax){vMax=data[q];qMax=q;}}
+  if(qMax>=0&&O.geom.hasPos&&B.geom.hasPos&&typeof vox2pat==='function'){
+    const kM=Math.floor(qMax/nxy),rem=qMax-kM*nxy,jM=Math.floor(rem/O.nx),iM=rem-jM*O.nx;
+    const vb=toBase(vox2pat(O,iM,jM,kM));
+    if(vb&&vb[0]>=-2&&vb[0]<=B.nx+1&&vb[1]>=-2&&vb[1]<=B.ny+1&&vb[2]>=-2&&vb[2]<=B.nz+1){
+      S.c=[clamp(Math.round(vb[0]),0,B.nx-1),clamp(Math.round(vb[1]),0,B.ny-1),clamp(Math.round(vb[2]),0,B.nz-1)];
+      syncUI();requestRender();
+    }
+  }
+}
+function showDoseOnBase(dose){
+  if(!dose)return false;
+  const {base,plan,rs}=findBaseForDose(dose);
+  if(!base){setStatus('Dozu göstermek için bir BT ya da MR serisi gerekli.',true);return false;}
+  try{
+    if(S.mode==='grid')S.lastGrid=[S.grid.r,S.grid.c];
+    goMPR(base);setOverlay(dose);focusDoseTarget(base,dose,plan);
+    if(rs&&rs.rois&&rs.rois.length&&!rs.rois.some(r=>r.show)){
+      rs.rois.forEach(r=>{if(!/couch|masa/i.test(r.name))r.show=true;});
+    }
+    if(typeof renderRT==='function')renderRT();
+    requestRender();
+    setStatus(`${shortName(base)} + ${shortName(dose)}`);
+    return true;
+  }catch(err){setStatus('Füzyon kurulamadı: '+err.message,true);return false;}
+}
 $('#rtDoseOv').onclick=()=>{
-  const si=$('#rtDoseSel').value;if(si==='')return;const dose=S.series[+si];
-  let base=S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)?S.cur:null;
-  if(!base)base=S.series.find(s=>isAnat(s.mod)&&!s.color&&(!s.vol||!dose.vol||!s.vol.forUid||s.vol.forUid===dose.vol.forUid))||S.series.find(s=>isAnat(s.mod)&&!s.color);
-  if(!base){setStatus('Dozu göstermek için bir BT ya da MR serisi gerekli.',true);return;}
-  try{if(S.mode==='grid')S.lastGrid=[S.grid.r,S.grid.c];goMPR(base);setOverlay(dose);setStatus(`${shortName(base)} + ${shortName(dose)}`);}
-  catch(err){setStatus('Füzyon kurulamadı: '+err.message,true);}
+  const si=$('#rtDoseSel').value;if(si==='')return;
+  showDoseOnBase(S.series[+si]);
 };
 
 /* --- DVH --- */
@@ -13632,7 +13760,7 @@ if(typeof MutationObserver!=='undefined'){const mo=new MutationObserver(()=>{cle
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 
 /* ---------- V.7: kalemle kontur, ara kesit doldurma, doz kısıtları, RT plan, doz karşılaştırma, PET MTV/TLG, PNG ve rapor, ad gizleme ---------- */
-S.rt.plans=[];S.rt.active=null;S.showBeams=true;S.mtvMode='p40';S.diffThr=0;
+S.rt.plans=[];S.rt.records=[];S.rt.active=null;S.showBeams=true;S.mtvMode='p40';S.diffThr=0;
 try{S.hideNames=localStorage.getItem('dicomHideNames')==='1';}catch(_){S.hideNames=false;}
 const ROI_COLORS=[[255,80,80],[80,200,255],[120,255,120],[255,220,60],[220,120,255],[255,160,60],[60,255,220],[255,120,200]];
 
@@ -13677,7 +13805,7 @@ function renderRT(){
   ['interpBtn','delSliceBtn','undoPenBtn','delStBtn'].forEach(id=>$('#'+id).disabled=!(us&&S.rt.active));
   renderPlan();
 }
-$('#rtDoseSel').onchange=()=>renderRT();
+$('#rtDoseSel').onchange=()=>{renderRT();if($('#rtDoseSel').value!=='')$('#rtDoseOv').click();};
 $('#rtDose2').onchange=()=>renderRT();
 
 /* --- kullanıcı yapısı: oluştur, sil, geri al --- */
@@ -13822,15 +13950,29 @@ $('#interpBtn').onclick=()=>{
 };
 
 /* --- RT plan --- */
-function addPlan(p){if(!p)return false;S.rt.plans.push(p);return true;}
+function addPlan(p){if(!p||(p.sop&&S.rt.plans.some(x=>x.sop===p.sop)))return false;S.rt.plans.push(p);return true;}
+function addRTRecord(r){if(!r)return false;S.rt.records=S.rt.records||[];if(r.sop&&S.rt.records.some(x=>x.sop===r.sop))return false;S.rt.records.push(r);return true;}
 function renderPlan(){
   const box=$('#planBox');if(!box)return;
   if(!S.rt.plans.length){box.innerHTML='<p class="hint">'+esc(TX('RT plan (RTPLAN) dosyası yüklenmedi.'))+'</p>';$('#beamLbl').hidden=true;return;}
   $('#beamLbl').hidden=false;
   const f=v=>v==null?'–':fmt(v);
-  box.innerHTML=S.rt.plans.map(p=>`<p class="pl"><b>${esc(p.label)}</b>${p.name?' · '+esc(p.name):''} · ${esc(TX('Reçete'))}: ${p.rx!=null?fmt(p.rx)+' Gy':'–'}${p.rxFromBeams&&p.rxRaw!=null?` (${esc(TX('planda yazan'))} ${fmt(p.rxRaw)} Gy)`:''} · ${esc(TX('Fraksiyon'))}: ${f(p.fx)} · ${esc(TX('Pozisyon'))}: ${esc(p.pos)}</p>
-<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Alan'))}</th><th>${esc(TX('Tür'))}</th><th>${esc(TX('Enerji'))}</th><th>${esc(TX('Gantri'))}</th><th>${esc(TX('Kolimatör'))}</th><th>${esc(TX('Masa'))}</th><th>MU</th></tr>
-${p.beams.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.type||'')}${b.treat?' '+esc(b.treat):''}</td><td>${f(b.energy)}</td><td>${f(b.gantry)}${b.gantryEnd!=null&&b.gantryEnd!==b.gantry?' → '+f(b.gantryEnd)+(b.dir&&b.dir!=='NONE'?' '+esc(b.dir):''):''}</td><td>${f(b.coll)}</td><td>${f(b.couch)}</td><td>${b.mu!=null?b.mu.toFixed(1):'–'}</td></tr>`).join('')}</table></div>`).join('');
+  const recsAll=S.rt.records||[];
+  box.innerHTML=S.rt.plans.map((p,idx)=>{
+    const di=S.series.findIndex(s=>s.mod==='RTDOSE'&&(s.refPlan===p.sop||(!s.refPlan&&!p.isVerif&&p.forUid&&((s.vol&&s.vol.forUid)||s.forUid)===p.forUid)));
+    const isShown=!!(di>=0&&S.ov&&S.ov.series===S.series[di]);
+    const recs=recsAll.filter(r=>r.refPlan===p.sop);
+    const fxDone=recs.length?(new Set(recs.map(r=>r.curFx||r.date).filter(Boolean)).size||recs.length):0;
+    const mach=recs.find(r=>r.machine);
+    const verTag=p.isVerif?' <span class="mtag">Portal QA</span>':'';
+    const doseBtn=di>=0?` <button class="btn${isShown?' go':''}" type="button" data-pldose="${di}" style="margin-left:6px;padding:1px 8px;font-size:11.5px">${esc(TX(isShown?'Ekranda':'Dozu göster'))}</button>`:'';
+    const recInfo=fxDone?` · ${esc(TX('Tedavi kaydı'))}: ${fxDone} ${esc(TX('seans'))}${mach?' ('+esc(mach.machine)+')':''}`:'';
+    const head=`<b>${esc(p.label)}</b>${verTag}${p.name?' · '+esc(p.name):''} · ${esc(TX('Reçete'))}: ${p.rx!=null?fmt(p.rx)+' Gy':'–'}${p.rxFromBeams&&p.rxRaw!=null?` (${esc(TX('planda yazan'))} ${fmt(p.rxRaw)} Gy)`:''} · ${esc(TX('Fraksiyon'))}: ${f(p.fx)} · ${esc(TX('Pozisyon'))}: ${esc(p.pos)}${recInfo}${doseBtn}`;
+    const tbl=`<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Alan'))}</th><th>${esc(TX('Tür'))}</th><th>${esc(TX('Enerji'))}</th><th>${esc(TX('Gantri'))}</th><th>${esc(TX('Kolimatör'))}</th><th>${esc(TX('Masa'))}</th><th>MU</th></tr>
+${p.beams.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.type||'')}${b.treat?' '+esc(b.treat):''}</td><td>${f(b.energy)}</td><td>${f(b.gantry)}${b.gantryEnd!=null&&b.gantryEnd!==b.gantry?' → '+f(b.gantryEnd)+(b.dir&&b.dir!=='NONE'?' '+esc(b.dir):''):''}</td><td>${f(b.coll)}</td><td>${f(b.couch)}</td><td>${b.mu!=null?b.mu.toFixed(1):'–'}</td></tr>`).join('')}</table></div>`;
+    return S.rt.plans.length>2?`<details${isShown||(!S.ov&&idx===0)?' open':''} style="margin-bottom:6px"><summary class="pl" style="cursor:pointer;list-style:revert">${head}</summary>${tbl}</details>`:`<p class="pl">${head}</p>${tbl}`;
+  }).join('');
+  box.querySelectorAll('[data-pldose]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();$('#rtDoseSel').value=btn.dataset.pldose;renderRT();$('#rtDoseOv').click();});
 }
 $('#beamChk').onchange=e=>{S.showBeams=e.target.checked;requestRender();};
 /* gantri açısından kaynak yönü (DICOM hasta koordinatı, IEC 61217) */
@@ -24443,7 +24585,12 @@ function koWin(){
     'Yüklü EKG / dalga formu yok. DICOM ECG (.dcm) veya EDF (.edf) dosyası açın.':'No waveform loaded. Open a DICOM ECG (.dcm) or EDF (.edf) file.',
     'Yüklü DICOM video yok. H.264, HEVC veya MPEG-2 gömülü DICOM dosyası açın.':'No DICOM video loaded. Open an H.264, HEVC, or MPEG-2 DICOM file.',
     'Yüklü DICOM OCT (OPT) serisi yok. Göz OCT (OPT) ve isteğe bağlı Fundus (OP) dosyalarını açın.':'No DICOM OCT (OPT) series loaded. Open OCT (OPT) and optional Fundus (OP) files.',
-    'Yüklü DICOM Key Object (KO) dosyası yok.':'No DICOM Key Object (KO) file loaded.'
+    'Yüklü DICOM Key Object (KO) dosyası yok.':'No DICOM Key Object (KO) file loaded.',
+    'Dozu göster':'Show dose',
+    'Ekranda':'Shown',
+    'tedavi kaydı':'treatment records',
+    'Tedavi kaydı':'Treatment record',
+    'seans':'sessions'
   };
   Object.keys(M).forEach(k=>{if(!EXACT.en[k])EXACT.en[k]=M[k];});
 })();

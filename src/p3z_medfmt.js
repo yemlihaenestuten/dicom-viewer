@@ -767,7 +767,12 @@ function koWin(){
     'Yüklü EKG / dalga formu yok. DICOM ECG (.dcm) veya EDF (.edf) dosyası açın.':'No waveform loaded. Open a DICOM ECG (.dcm) or EDF (.edf) file.',
     'Yüklü DICOM video yok. H.264, HEVC veya MPEG-2 gömülü DICOM dosyası açın.':'No DICOM video loaded. Open an H.264, HEVC, or MPEG-2 DICOM file.',
     'Yüklü DICOM OCT (OPT) serisi yok. Göz OCT (OPT) ve isteğe bağlı Fundus (OP) dosyalarını açın.':'No DICOM OCT (OPT) series loaded. Open OCT (OPT) and optional Fundus (OP) files.',
-    'Yüklü DICOM Key Object (KO) dosyası yok.':'No DICOM Key Object (KO) file loaded.'
+    'Yüklü DICOM Key Object (KO) dosyası yok.':'No DICOM Key Object (KO) file loaded.',
+    'Dozu göster':'Show dose',
+    'Ekranda':'Shown',
+    'tedavi kaydı':'treatment records',
+    'Tedavi kaydı':'Treatment record',
+    'seans':'sessions'
   };
   Object.keys(M).forEach(k=>{if(!EXACT.en[k])EXACT.en[k]=M[k];});
 })();

@@ -622,7 +622,7 @@ async function initStudies(msg,opt){
 /* --- başlangıç: örnek BT + PET fantomu --- */
 function loadSample(){
   /* önceki hastanın tüm RT, plan, DVH, anahtar görüntü ve karşılaştırma bilgisi silinir */
-  if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.active=null;S.rt.doseSi=-1;}
+  if(S.rt){S.rt.sets=[];S.rt.plans=[];S.rt.records=[];S.rt.active=null;S.rt.doseSi=-1;}
   if(typeof hideRtTip==='function')hideRtTip();
   if(typeof cineT!=='undefined'&&cineT)toggleCine();
   if(typeof penUndo!=='undefined')penUndo.length=0;
@@ -639,7 +639,8 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';S._jumpMark=null;
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','tagEditWin','gspsWin','waveWin','videoWin','meshWin','octWin','koWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','fullAnonWin','pickWin2','tagEditWin','gspsWin','theraWin','sulDeauWin','nmQcWin','planarNmWin','hotLabWin','thyroidWin','neuroNmWin','lungVqWin','cardiacWin','voxTheraWin','waveWin','videoWin','meshWin','octWin','koWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  document.querySelectorAll('.welcome').forEach(w=>{if(w.id!=='updAsk'){w._onclose=null;w.hidden=true;}});
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}

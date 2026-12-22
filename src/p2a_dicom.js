@@ -11,9 +11,9 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x00081199,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x0040A375,0x00409096,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110,0x54000100,0x003A0200,0x003A0208,0x003A0211]);
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x00081199,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x30080020,0x300A0206,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x0040A375,0x00409096,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110,0x54000100,0x003A0200,0x003A0208,0x003A0211]);
 /* örtük VR'de uzun olabilecek metin ve sayısal dizi değerleri */
-const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281050:'DS',0x00281051:'DS',0x00281054:'LO',0x20500020:'CS',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700002:'CS',0x00700003:'CS',0x00700004:'CS',0x00700005:'CS',0x00700006:'ST',0x00700010:'FL',0x00700011:'FL',0x00700012:'CS',0x00700014:'FL',0x00700015:'CS',0x00700020:'US',0x00700021:'UL',0x00700022:'FL',0x00700023:'CS',0x00700024:'CS',0x00700041:'CS',0x00700042:'US',0x00700052:'SL',0x00700053:'SL',0x00700080:'CS',0x00700081:'LO',0x00700082:'DA',0x00700084:'PN',0x0070030C:'CS'};
+const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281050:'DS',0x00281051:'DS',0x00281054:'LO',0x20500020:'CS',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x30080022:'IS',0x3008002A:'CS',0x3008002C:'CS',0x3008003B:'DS',0x30080250:'DA',0x30080251:'TM',0x300A0002:'SH',0x300A0003:'LO',0x300A0006:'DA',0x300A000A:'CS',0x300A000C:'CS',0x300A0026:'DS',0x300A0055:'CS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700002:'CS',0x00700003:'CS',0x00700004:'CS',0x00700005:'CS',0x00700006:'ST',0x00700010:'FL',0x00700011:'FL',0x00700012:'CS',0x00700014:'FL',0x00700015:'CS',0x00700020:'US',0x00700021:'UL',0x00700022:'FL',0x00700023:'CS',0x00700024:'CS',0x00700041:'CS',0x00700042:'US',0x00700052:'SL',0x00700053:'SL',0x00700080:'CS',0x00700081:'LO',0x00700082:'DA',0x00700084:'PN',0x0070030C:'CS'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
 
 function decodeVal(c,vr,p,len){
@@ -384,7 +384,7 @@ async function getFrames(c,info,ts,le,opts){
     }
     if(!groups||groups.some(x=>!x.length))throw new Error('Çok kareli sıkıştırılmış veri desteklenmiyor');
     /* Katman 2: Çok kareli sıkıştırılmış DICOM'da paralel worker dağıtımı için ilk kareyi çöz, kalanını ham döndür */
-    if(opts&&opts.deferFrames&&groups.length>=4){
+    if(opts&&opts.deferFrames&&!info.pal&&groups.length>=4){
       frames.push(await decodeOneCompressedFrame(cat(groups[0]),info,ts));
       c._pendingFrags=groups.slice(1).map(g=>cat(g));
       return frames;
@@ -405,8 +405,14 @@ async function parseDicom(buf,opts){
   if(has)p=132;
   if(has||g0===2){
     p=readElements(c,p,buf.byteLength,true,tags,2).pos;
-    const t=tags.get(T.ts);ts=t&&t.v&&t.v[0]?t.v[0]:TS.EXPL;explicit=ts!==TS.IMPL;
+    const t=tags.get(T.ts),tsRaw=t&&t.v&&t.v[0]?t.v[0]:'';
+    if(tsRaw){ts=tsRaw;explicit=ts!==TS.IMPL;}
+    else{
+      const exGuess=p+5<buf.byteLength&&u8[p+4]>=65&&u8[p+4]<=90&&u8[p+5]>=65&&u8[p+5]<=90;
+      explicit=exGuess;ts=explicit?TS.EXPL:TS.IMPL;
+    }
   }else if(g0===8){explicit=u8[4]>=65&&u8[4]<=90&&u8[5]>=65&&u8[5]<=90;}
+  else if(c.dv.getUint16(0,false)===8&&u8[4]>=65&&u8[4]<=90&&u8[5]>=65&&u8[5]<=90){ts=TS.BE;explicit=true;}
   else throw new Error('DICOM dosyası değil');
   if(ts===TS.DEFL){
     const rest=await inflate(buf.slice(p));
@@ -433,6 +439,7 @@ async function parseDicom(buf,opts){
   if(!info.rows||!info.cols){
     if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
     if(mod0==='RTPLAN'||sop==='1.2.840.10008.5.1.4.1.1.481.5')return {rtplan:parseRTPlan(tags),tags,mod:'RTPLAN'};
+    if(mod0==='RTRECORD'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.481\.(4|6|7|8|9)$/.test(sop))return {rtrecord:parseRTRecord(tags),tags,mod:'RTRECORD'};
     if(sop==='1.2.840.10008.5.1.4.1.1.104.3'||sop==='1.2.840.10008.5.1.4.1.1.104.4'){
       const enc=tags.get(0x00420011);
       if(enc&&enc.raw)return {mesh:{fmt:sop.endsWith('.4')?'obj':'stl',raw:enc.raw,title:str(0x00420010,str(T.desc,'DICOM 3B Model')),patient:str(0x00100010,'').replace(/\^+/g,' ').trim()},tags,mod:'M3D'};
@@ -443,6 +450,7 @@ async function parseDicom(buf,opts){
     if(mod0==='SR'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.88\./.test(sop))return {sr:parseSR(tags),tags,mod:'SR'};
     if(mod0==='REG'||sop==='1.2.840.10008.5.1.4.1.1.66.1'||sop==='1.2.840.10008.5.1.4.1.1.66.3')return {reg:parseREG(tags),tags,mod:'REG'};
     if(mod0==='PR'||sop==='1.2.840.10008.5.1.4.1.1.11.1'||sop==='1.2.840.10008.5.1.4.1.1.11.2')return {gsps:parseGSPS(tags),tags,mod:'PR'};
+    if(mod0==='MOTIONMTPROTOCOL'||mod0==='MOTIONMTWAVEFORM'||/^1\.2\.246\.352\.70\.1\./.test(sop)||mod0==='RWV'||mod0==='FID'||mod0==='RAW'||mod0==='AU'||sop==='1.2.840.10008.5.1.4.1.1.67'||sop==='1.2.840.10008.5.1.4.1.1.66.2')return {sr:parseMetaDoc(tags,mod0,sop),tags,mod:mod0||'DOC'};
     throw new Error('Görüntü verisi içermiyor (RT yapı, rapor vb. olabilir)');
   }
   if(info.photo==='PALETTE COLOR'){
@@ -564,10 +572,13 @@ function suvFactor(tags,str,num){
 function parseRTStruct(tags){
   const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
   const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
-  const names=new Map(),rois=[];let forUid='';
+  const names=new Map(),rois=[];let forUid='',refSeries='';
   const gens=new Set();
   sq(tags,0x30060020).forEach(it=>{names.set(sv(it,0x30060022),sv(it,0x30060026,'?'));if(!forUid)forUid=sv(it,0x30060024);const g=sv(it,0x30060036,'');if(g)gens.add(g.toUpperCase());});
-  if(!forUid){const r=sq(tags,0x30060010)[0];if(r)forUid=sv(r,0x00200052);}
+  sq(tags,0x30060010).forEach(rf=>{
+    if(!forUid)forUid=sv(rf,0x00200052);
+    sq(rf,0x30060012).forEach(rs=>sq(rs,0x30060014).forEach(sr=>{if(!refSeries)refSeries=sv(sr,0x0020000E);}));
+  });
   sq(tags,0x30060039).forEach(it=>{
     const no=sv(it,0x30060084),ce=it.get(0x3006002A),col=ce&&ce.v&&ce.v.length>=3?ce.v.slice(0,3).map(Number):null;
     const contours=[];
@@ -581,7 +592,7 @@ function parseRTStruct(tags){
   /* yapay zekâ/otomatik kontur: ART-Plan gibi açıklama ya da AUTOMATIC/SEMIAUTOMATIC üretim algoritması */
   const desc=sv(tags,0x0008103E,''),appr=sv(tags,0x300E0002,'').toUpperCase();
   const auto=/ART[- ]?Plan|auto|deep|AI\b/i.test(desc)||[...gens].some(g=>/AUTOMATIC/.test(g));
-  return {label:sv(tags,0x30060002,'RTSTRUCT'),desc,appr,auto,forUid,rois};
+  return {sop:sv(tags,0x00080018),refSeries,label:sv(tags,0x30060002,'RTSTRUCT'),desc,appr,auto,forUid,rois};
 }
 
 /* ---------- RT plan (RTPLAN): alanlar, açılar, MU, reçete ---------- */
@@ -589,7 +600,9 @@ function parseRTPlan(tags){
   const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
   const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const nv=(m,t)=>{const v=parseFloat(sv(m,t,''));return Number.isFinite(v)?v:null;};
-  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),sop:sv(tags,0x00080018),appr:sv(tags,0x300E0002,'').toUpperCase(),pos:'HFS',rx:null,fx:null,beams:[]};
+  const intent=sv(tags,0x300A000A,'').toUpperCase(),geomType=sv(tags,0x300A000C,'').toUpperCase();
+  const rsIt=sq(tags,0x300C0060)[0],rpIt=sq(tags,0x300C0002)[0];
+  const plan={label:sv(tags,0x300A0002,'RTPLAN'),name:sv(tags,0x300A0003,''),forUid:sv(tags,0x00200052),sop:sv(tags,0x00080018),appr:sv(tags,0x300E0002,'').toUpperCase(),date:sv(tags,0x300A0006,sv(tags,0x00080020,'')),intent,geomType,isVerif:intent==='VERIFICATION'||geomType==='TREATMENT_DEVICE',refStruct:rsIt?sv(rsIt,0x00081155,''):'',refPlan:rpIt?sv(rpIt,0x00081155,''):'',pos:'HFS',rx:null,fx:null,beams:[]};
   const ps=sq(tags,0x300A0180)[0];if(ps)plan.pos=(sv(ps,0x00185100,'HFS')||'HFS').toUpperCase();
   for(const d of sq(tags,0x300A0010)){const v=nv(d,0x300A0026);if(v!=null){plan.rx=v;break;}}
   const fg=sq(tags,0x300A0070)[0],mu=new Map();
@@ -634,6 +647,37 @@ function parseRTPlan(tags){
       iso:isoE?isoE.v.slice(0,3).map(Number):null,mu:mu.has(num)?mu.get(num):null,mlcBounds,mlcType,cps:cpList});
   });
   return plan;
+}
+
+/* ---------- RT tedavi kaydı (RTRECORD) & piksel dışı DICOM üstveri nesneleri ---------- */
+function parseRTRecord(tags){
+  const sq=(m,t)=>{const e=m.get(t);return e&&e.items?e.items:[];};
+  const sv=(m,t,d='')=>{const e=m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const nv=(m,t)=>{const v=parseFloat(sv(m,t,''));return Number.isFinite(v)?v:null;};
+  const rpIt=sq(tags,0x300C0002)[0],tmIt=sq(tags,0x300A0206)[0],bsIt=sq(tags,0x30080020)[0];
+  return {
+    sop:sv(tags,0x00080018,''),
+    date:sv(tags,0x30080250,sv(tags,0x00080020,'')),
+    time:sv(tags,0x30080251,''),
+    plannedFx:nv(tags,0x300A0078),
+    refPlan:rpIt?sv(rpIt,0x00081155,''):'',
+    machine:tmIt?sv(tmIt,0x300A00B2,sv(tags,0x00081090,'')):sv(tags,0x00081090,''),
+    curFx:bsIt?nv(bsIt,0x30080022):null,
+    status:bsIt?sv(bsIt,0x3008002A,''):''
+  };
+}
+function parseMetaDoc(tags,mod0,sop){
+  const sv=(t,d='')=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
+  const desc=sv(0x0008103E,''),title=(mod0||'DICOM')+(desc?' · '+desc:'');
+  const fields=[
+    ['Modality',mod0||sv(0x00080060,'')],['Manufacturer',sv(0x00080070,'')],['Model',sv(0x00081090,'')],
+    ['Station',sv(0x00081010,'')],['Study ID',sv(0x00200010,'')],['Series Description',desc],['SOP Class',sop]
+  ].filter(x=>x[1]);
+  return {
+    title,patient:sv(0x00100010,'').replace(/\^+/g,' ').trim(),date:sv(0x00080020,sv(0x00080021,'')),
+    completion:'COMPLETE',verification:'',sop:sv(0x00080018,''),
+    root:{vt:'CONTAINER',nm:mod0||'DICOM',val:'',children:fields.map(([nm,val])=>({vt:'TEXT',nm,val,children:[]}))}
+  };
 }
 
 /* --- V.12: Encapsulated PDF, DICOM SR, DICOM REG/DVF ve DICOM SEG ayrıştırıcıları --- */

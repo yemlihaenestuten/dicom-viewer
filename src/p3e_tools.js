@@ -197,6 +197,7 @@ function isoPaths(vals,W,H,O){
 /* --- RT yapı setleri --- */
 function addStructSet(st){
   if(!st||!st.rois.length)return false;
+  if(st.sop&&S.rt.sets.some(x=>x.sop===st.sop))return false;
   st.rois.forEach((r,i)=>{r.show=true;r.vox={};if(!r.color)r.color=[[255,80,80],[80,200,255],[120,255,120],[255,220,60],[220,120,255],[255,160,60]][i%6];r.css=`rgb(${r.color.join(',')})`;});
   S.rt.sets.push(st);return true;
 }
@@ -346,13 +347,81 @@ $('#rtAll').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=true));
 $('#rtNone').onclick=()=>{S.rt.sets.forEach(st=>st.rois.forEach(r=>r.show=false));renderRT();requestRender();};
 $('#doseMode').onchange=e=>{S.doseMode=e.target.value;requestRender();};
 $('#refDose').onchange=e=>{S.refDose=+e.target.value||0;if(typeof applyDoseQ==='function'&&$('#doseQ')&&$('#doseQ').value)applyDoseQ();else requestRender();};
+const serFor=s=>(s&&((s.vol&&s.vol.forUid)||s.forUid||(s.entries&&s.entries[0]&&s.entries[0].m.forUid)))||'';
+const serSuid=s=>(s&&(s.suid||(s.key&&s.key.split('|')[0])))||'';
+function findBaseForDose(dose){
+  const dFor=serFor(dose),plans=S.rt&&S.rt.plans?S.rt.plans:[];
+  const plan=(dose.refPlan&&plans.find(p=>p.sop===dose.refPlan))||(dFor&&plans.find(p=>!p.isVerif&&p.forUid===dFor))||null;
+  const rs=(plan&&plan.refStruct&&S.rt.sets.find(st=>st.sop===plan.refStruct))||(dFor&&S.rt.sets.find(st=>!st.user&&!st.auto&&st.forUid===dFor&&st.refSeries))||null;
+  if(rs&&rs.refSeries){
+    const exact=S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color&&serSuid(s)===rs.refSeries);
+    if(exact)return {base:exact,plan,rs};
+  }
+  if(S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)&&!S.cur.color&&(!dFor||serFor(S.cur)===dFor))return {base:S.cur,plan,rs};
+  const cts=S.series.filter(s=>s!==dose&&s.mod==='CT'&&!s.color&&(!dFor||serFor(s)===dFor));
+  if(cts.length){
+    const score=s=>{const d=s.desc||'';return (/average|avg/i.test(d)?2:/\b\d+\s*%/.test(d)?0:1)*1e5+s.n;};
+    cts.sort((a,b)=>score(b)-score(a));
+    return {base:cts[0],plan,rs};
+  }
+  const sameAnat=S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color&&(!dFor||serFor(s)===dFor));
+  if(sameAnat)return {base:sameAnat,plan,rs};
+  if(typeof regGet==='function'&&dFor){
+    const regAnat=S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color&&serFor(s)&&regGet(serFor(s),dFor));
+    if(regAnat)return {base:regAnat,plan,rs};
+  }
+  const fallback=(S.cur&&S.cur!==dose&&isAnat(S.cur.mod)&&!S.cur.color&&S.cur)||S.series.find(s=>s!==dose&&s.mod==='CT'&&!s.color)||S.series.find(s=>s!==dose&&isAnat(s.mod)&&!s.color)||null;
+  return {base:fallback,plan,rs};
+}
+function focusDoseTarget(base,dose,plan){
+  if(!S.ov||S.cur!==base||!base.vol||!dose.vol)return;
+  const O=dose.vol,B=base.vol,hmax=O.hmax||0;
+  if(!(hmax>0))return;
+  const curV=ovValueAt(S.c);
+  if(curV!=null&&curV>=0.15*hmax)return;
+  const toBase=P=>typeof pat2vox==='function'?pat2vox(B,P):null;
+  if(plan&&plan.beams){
+    const bm=plan.beams.find(b=>b.iso&&b.iso.length>=3);
+    if(bm&&B.geom.hasPos){
+      const vb=toBase(bm.iso);
+      if(vb){
+        const c=[clamp(Math.round(vb[0]),0,B.nx-1),clamp(Math.round(vb[1]),0,B.ny-1),clamp(Math.round(vb[2]),0,B.nz-1)];
+        const iv=ovValueAt(c);
+        if(iv!=null&&iv>=0.02*hmax){S.c=c;syncUI();requestRender();return;}
+      }
+    }
+  }
+  const data=O.data,nxy=O.nx*O.ny;
+  let qMax=-1,vMax=-Infinity;
+  for(let q=0;q<data.length;q++){if(data[q]>vMax){vMax=data[q];qMax=q;}}
+  if(qMax>=0&&O.geom.hasPos&&B.geom.hasPos&&typeof vox2pat==='function'){
+    const kM=Math.floor(qMax/nxy),rem=qMax-kM*nxy,jM=Math.floor(rem/O.nx),iM=rem-jM*O.nx;
+    const vb=toBase(vox2pat(O,iM,jM,kM));
+    if(vb&&vb[0]>=-2&&vb[0]<=B.nx+1&&vb[1]>=-2&&vb[1]<=B.ny+1&&vb[2]>=-2&&vb[2]<=B.nz+1){
+      S.c=[clamp(Math.round(vb[0]),0,B.nx-1),clamp(Math.round(vb[1]),0,B.ny-1),clamp(Math.round(vb[2]),0,B.nz-1)];
+      syncUI();requestRender();
+    }
+  }
+}
+function showDoseOnBase(dose){
+  if(!dose)return false;
+  const {base,plan,rs}=findBaseForDose(dose);
+  if(!base){setStatus('Dozu göstermek için bir BT ya da MR serisi gerekli.',true);return false;}
+  try{
+    if(S.mode==='grid')S.lastGrid=[S.grid.r,S.grid.c];
+    goMPR(base);setOverlay(dose);focusDoseTarget(base,dose,plan);
+    if(rs&&rs.rois&&rs.rois.length&&!rs.rois.some(r=>r.show)){
+      rs.rois.forEach(r=>{if(!/couch|masa/i.test(r.name))r.show=true;});
+    }
+    if(typeof renderRT==='function')renderRT();
+    requestRender();
+    setStatus(`${shortName(base)} + ${shortName(dose)}`);
+    return true;
+  }catch(err){setStatus('Füzyon kurulamadı: '+err.message,true);return false;}
+}
 $('#rtDoseOv').onclick=()=>{
-  const si=$('#rtDoseSel').value;if(si==='')return;const dose=S.series[+si];
-  let base=S.mode==='mpr'&&S.cur&&S.cur!==dose&&isAnat(S.cur.mod)?S.cur:null;
-  if(!base)base=S.series.find(s=>isAnat(s.mod)&&!s.color&&(!s.vol||!dose.vol||!s.vol.forUid||s.vol.forUid===dose.vol.forUid))||S.series.find(s=>isAnat(s.mod)&&!s.color);
-  if(!base){setStatus('Dozu göstermek için bir BT ya da MR serisi gerekli.',true);return;}
-  try{if(S.mode==='grid')S.lastGrid=[S.grid.r,S.grid.c];goMPR(base);setOverlay(dose);setStatus(`${shortName(base)} + ${shortName(dose)}`);}
-  catch(err){setStatus('Füzyon kurulamadı: '+err.message,true);}
+  const si=$('#rtDoseSel').value;if(si==='')return;
+  showDoseOnBase(S.series[+si]);
 };
 
 /* --- DVH --- */
