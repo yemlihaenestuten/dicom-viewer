@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 'use strict';
 /* ---------- DICOM ayrıştırıcı ---------- */
-const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPE:'1.2.840.10008.1.2.4.51',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70',JLS:'1.2.840.10008.1.2.4.80',JLS2:'1.2.840.10008.1.2.4.81',J2K:'1.2.840.10008.1.2.4.90',J2K2:'1.2.840.10008.1.2.4.91',J2KM:'1.2.840.10008.1.2.4.92',J2KM2:'1.2.840.10008.1.2.4.93',HTJ2K1:'1.2.840.10008.1.2.4.201',HTJ2K2:'1.2.840.10008.1.2.4.202',HTJ2K3:'1.2.840.10008.1.2.4.203'};
-const TSNAME={'1.2.840.10008.1.2.4.51':'JPEG genişletilmiş','1.2.840.10008.1.2.4.80':'JPEG-LS kayıpsız','1.2.840.10008.1.2.4.81':'JPEG-LS','1.2.840.10008.1.2.4.90':'JPEG 2000 kayıpsız','1.2.840.10008.1.2.4.91':'JPEG 2000','1.2.840.10008.1.2.4.201':'HTJ2K','1.2.840.10008.1.2.4.202':'HTJ2K','1.2.840.10008.1.2.4.203':'HTJ2K'};
+const TS={IMPL:'1.2.840.10008.1.2',EXPL:'1.2.840.10008.1.2.1',DEFL:'1.2.840.10008.1.2.1.99',BE:'1.2.840.10008.1.2.2',RLE:'1.2.840.10008.1.2.5',JPB:'1.2.840.10008.1.2.4.50',JPE:'1.2.840.10008.1.2.4.51',JPL1:'1.2.840.10008.1.2.4.57',JPL:'1.2.840.10008.1.2.4.70',JLS:'1.2.840.10008.1.2.4.80',JLS2:'1.2.840.10008.1.2.4.81',J2K:'1.2.840.10008.1.2.4.90',J2K2:'1.2.840.10008.1.2.4.91',J2KM:'1.2.840.10008.1.2.4.92',J2KM2:'1.2.840.10008.1.2.4.93',MPEG2_ML:'1.2.840.10008.1.2.4.100',MPEG2_HL:'1.2.840.10008.1.2.4.101',H264_HP:'1.2.840.10008.1.2.4.102',H264_BD:'1.2.840.10008.1.2.4.103',H264_HP2:'1.2.840.10008.1.2.4.104',H264_HP3:'1.2.840.10008.1.2.4.105',H264_ST:'1.2.840.10008.1.2.4.106',HEVC_M:'1.2.840.10008.1.2.4.107',HEVC_M10:'1.2.840.10008.1.2.4.108',HTJ2K1:'1.2.840.10008.1.2.4.201',HTJ2K2:'1.2.840.10008.1.2.4.202',HTJ2K3:'1.2.840.10008.1.2.4.203'};
+const VIDEO_TS=new Set([TS.MPEG2_ML,TS.MPEG2_HL,TS.H264_HP,TS.H264_BD,TS.H264_HP2,TS.H264_HP3,TS.H264_ST,TS.HEVC_M,TS.HEVC_M10]);
+const TSNAME={'1.2.840.10008.1.2.4.51':'JPEG genişletilmiş','1.2.840.10008.1.2.4.80':'JPEG-LS kayıpsız','1.2.840.10008.1.2.4.81':'JPEG-LS','1.2.840.10008.1.2.4.90':'JPEG 2000 kayıpsız','1.2.840.10008.1.2.4.91':'JPEG 2000','1.2.840.10008.1.2.4.100':'MPEG-2','1.2.840.10008.1.2.4.101':'MPEG-2 HL','1.2.840.10008.1.2.4.102':'MPEG-4 AVC/H.264','1.2.840.10008.1.2.4.103':'H.264 BD','1.2.840.10008.1.2.4.104':'H.264 4.2','1.2.840.10008.1.2.4.105':'H.264 4.2','1.2.840.10008.1.2.4.106':'H.264 Stereo','1.2.840.10008.1.2.4.107':'HEVC/H.265','1.2.840.10008.1.2.4.108':'HEVC 10-bit','1.2.840.10008.1.2.4.201':'HTJ2K','1.2.840.10008.1.2.4.202':'HTJ2K','1.2.840.10008.1.2.4.203':'HTJ2K'};
 const LONG_VR=new Set(['OB','OW','OF','OD','OL','OV','SQ','UC','UR','UT','UN']);
 const PAL_DESC=new Set([0x00281101,0x00281102,0x00281103]),PAL_DATA=new Set([0x00281201,0x00281202,0x00281203]);
 const US_TAGS=new Set([0x00280002,0x00280006,0x00280010,0x00280011,0x00280100,0x00280101,0x00280102,0x00280103,...PAL_DESC]);
@@ -10,7 +11,7 @@ const T={rows:0x00280010,cols:0x00280011,spp:0x00280002,photo:0x00280004,planar:
   wc:0x00281050,ww:0x00281051,icpt:0x00281052,slope:0x00281053,ipp:0x00200032,iop:0x00200037,inst:0x00200013,snum:0x00200011,suid:0x0020000E,for:0x00200052,
   thick:0x00180050,sbs:0x00180088,mod:0x00080060,desc:0x0008103E,ts:0x00020010,cs:0x00080005,units:0x00541001,pix:0x7FE00010};
 /* örtük VR'de dizi olduğu bilinen etiketler (RT, PET, Enhanced Multi-Frame ve DICOMDIR için gerekenler) */
-const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110]);
+const SQ_TAGS=new Set([0x00041220,0x00540016,0x30020030,0x30060010,0x30060012,0x30060014,0x30060016,0x30060020,0x30060039,0x30060040,0x30060080,0x300C0002,0x300C0060,0x00081115,0x00081140,0x00081199,0x300A0010,0x300A0070,0x300A00B0,0x300A00B6,0x300C0004,0x300A0111,0x300A011A,0x300A0180,0x52009229,0x52009230,0x00209113,0x00209116,0x00289110,0x00289145,0x00289132,0x00209111,0x00189117,0x00189114,0x00189226,0x00189227,0x0040A730,0x0040A043,0x0040A168,0x004008EA,0x0040A300,0x0040A375,0x00409096,0x00700308,0x00700309,0x0070030A,0x0070030D,0x00640002,0x00640005,0x0064000F,0x00640010,0x00620002,0x0062000A,0x00620003,0x0062000F,0x00700001,0x00700008,0x00700009,0x0070005A,0x00700060,0x00283110,0x54000100,0x003A0200,0x003A0208,0x003A0211]);
 /* örtük VR'de uzun olabilecek metin ve sayısal dizi değerleri */
 const IMPL_VR={0x00041200:'UL',0x00041400:'UL',0x00041410:'US',0x00041420:'UL',0x00041430:'CS',0x00041500:'CS',0x00041510:'UI',0x00080008:'CS',0x00080023:'DA',0x00080100:'SH',0x00080104:'LO',0x00081030:'LO',0x0008103E:'LO',0x00089007:'CS',0x00180015:'CS',0x00189082:'FD',0x00189087:'FD',0x00200011:'IS',0x0020000D:'UI',0x0020000E:'UI',0x00209056:'SH',0x00209057:'UL',0x00209128:'UL',0x00281050:'DS',0x00281051:'DS',0x00281054:'LO',0x20500020:'CS',0x30020002:'SH',0x30020004:'LO',0x30020011:'DS',0x30020012:'DS',0x30020022:'DS',0x30020026:'DS',0x30020032:'DS',0x00081155:'UI',0x300E0002:'CS',0x30060036:'CS',0x300600C6:'DS',0x00080018:'UI',0x30060050:'DS',0x3006002A:'IS',0x30060026:'LO',0x30060022:'IS',0x30060084:'IS',0x30060024:'UI',0x30060042:'CS',0x30060002:'SH',0x00181074:'DS',0x00181075:'DS',0x00181072:'TM',0x00181078:'DT',0x3004000C:'DS',0x3004000E:'DS',0x00101030:'DS',0x00541102:'CS',0x00541001:'CS',0x00080031:'TM',0x00080032:'TM',0x00080016:'UI',0x00080060:'CS',0x300A0002:'SH',0x300A0003:'LO',0x300A0026:'DS',0x300A0078:'IS',0x300A0086:'DS',0x300A0084:'DS',0x300C0006:'IS',0x300A00B8:'CS',0x300A00BE:'DS',0x300A00C0:'IS',0x300A00C2:'LO',0x300A00C3:'ST',0x300A00C6:'CS',0x300A00B2:'SH',0x300A0114:'DS',0x300A011C:'DS',0x300A011E:'DS',0x300A011F:'CS',0x300A0120:'DS',0x300A0122:'DS',0x300A012C:'DS',0x300A00CE:'CS',0x00185100:'CS',0x00200052:'UI',0x00100010:'PN',0x00100020:'LO',0x00100030:'DA',0x00080020:'DA',0x0040A040:'CS',0x0040A120:'DT',0x0040A121:'DA',0x0040A122:'TM',0x0040A123:'PN',0x0040A124:'UI',0x0040A160:'UT',0x0040A30A:'DS',0x0040A491:'CS',0x0040A493:'CS',0x00420010:'ST',0x00420012:'LO',0x00620001:'CS',0x00620004:'US',0x00620005:'LO',0x00620008:'CS',0x0062000B:'US',0x0062000D:'US',0x00640003:'UI',0x00640007:'UL',0x00640008:'FD',0x00700002:'CS',0x00700003:'CS',0x00700004:'CS',0x00700005:'CS',0x00700006:'ST',0x00700010:'FL',0x00700011:'FL',0x00700012:'CS',0x00700014:'FL',0x00700015:'CS',0x00700020:'US',0x00700021:'UL',0x00700022:'FL',0x00700023:'CS',0x00700024:'CS',0x00700041:'CS',0x00700042:'US',0x00700052:'SL',0x00700053:'SL',0x00700080:'CS',0x00700081:'LO',0x00700082:'DA',0x00700084:'PN',0x0070030C:'CS'};
 const CHARSETS={'ISO_IR 192':'utf-8','ISO_IR 148':'iso-8859-9','ISO_IR 100':'iso-8859-1','ISO_IR 144':'iso-8859-5','ISO_IR 126':'iso-8859-7'};
@@ -90,7 +91,12 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
       if(LONG_VR.has(vr)){if(p+12>end)break;len=dv.getUint32(p+8,le);hdr=12;}else{len=dv.getUint16(p+6,le);hdr=8;}
     }else{vr=US_TAGS.has(tag)?'US':(IMPL_VR[tag]||'UN');len=dv.getUint32(p+4,le);hdr=8;}
     const vs=p+hdr;
-    if(tag===T.pix&&!nested){
+    if((tag===T.pix||tag===0x7FE00008||tag===0x7FE00009)&&!nested){
+      if(tag===0x7FE00008||tag===0x7FE00009){
+        if(len>end-vs)c.eofRecovered=true;
+        c.floatPix={start:vs,len:Math.min(len,end-vs),dbl:tag===0x7FE00009};
+        return {pos:end};
+      }
       if(len===0xFFFFFFFF)c.frags=readFragments(c,vs,end).frags;
       else{if(len>end-vs)c.eofRecovered=true;c.pixel={start:vs,len:Math.min(len,end-vs)};}
       return {pos:end};
@@ -104,7 +110,7 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     if(out&&(vr==='SQ'||(!explicit&&SQ_TAGS.has(tag)))){out.set(tag,{vr:'SQ',v:null,items:readSeq(c,vs,vs+len,explicit).items});p=vs+len;continue;}
     if(out){
       if(PAL_DATA.has(tag)){const a=[];for(let i=0;i<(len>>1);i++)a.push(dv.getUint16(vs+2*i,le));out.set(tag,{vr:'OW',v:a});}
-      else if(tag===0x00420011||tag===0x00640009){out.set(tag,{vr,v:null,raw:u8.slice(vs,vs+len)});}
+      else if(tag===0x00420011||tag===0x00640009||tag===0x54001010){out.set(tag,{vr,v:null,raw:u8.slice(vs,vs+len)});}
       else{
         const v=decodeVal(c,vr,vs,len);out.set(tag,{vr,v});
         if(tag===T.cs&&v&&CHARSETS[v[v.length-1]]){try{c.dec=new TextDecoder(CHARSETS[v[v.length-1]]);}catch(_){}}
@@ -298,6 +304,19 @@ async function decodeOneCompressedFrame(bytes,info,ts){
 }
 async function getFrames(c,info,ts,le,opts){
   const {rows,cols,spp,bits,nf}=info,n=rows*cols;
+  if(c.floatPix){
+    const bpe=c.floatPix.dbl?8:4,per=n*bpe,frames=[];
+    for(let f=0;f<nf;f++){
+      const off=c.floatPix.start+f*per;
+      if(off+per>c.buf.byteLength)break;
+      const out=new Float32Array(n),dv=new DataView(c.buf,off,per);
+      if(c.floatPix.dbl){for(let i=0;i<n;i++)out[i]=dv.getFloat64(8*i,le);}
+      else{for(let i=0;i<n;i++)out[i]=dv.getFloat32(4*i,le);}
+      frames.push(out);
+    }
+    if(!frames.length)throw new Error('Kayan noktalı piksel verisi eksik');
+    return frames;
+  }
   if(bits!==1&&bits!==8&&bits!==16&&bits!==32)throw new Error('Desteklenmeyen piksel biti: '+bits);
   if(spp!==1&&!(spp===3&&bits===8))throw new Error('Desteklenmeyen örnek sayısı: '+spp);
   let frames=[];
@@ -361,6 +380,7 @@ async function getFrames(c,info,ts,le,opts){
       const isStart=f=>{const a=c.u8[f.start],b=c.u8[f.start+1];return (a===0xFF&&(b===0xD8||b===0x4F))||(c.u8[f.start+4]===0x6A&&c.u8[f.start+5]===0x50);};
       const g=[];for(const f of fr){if(isStart(f)||!g.length)g.push([f]);else g[g.length-1].push(f);}
       if(ts!==TS.RLE&&g.length===nf)groups=g;
+      else if(ts!==TS.RLE&&g.length>0&&g.length<nf){groups=g;c.eofRecovered=true;}
     }
     if(!groups||groups.some(x=>!x.length))throw new Error('Çok kareli sıkıştırılmış veri desteklenmiyor');
     /* Katman 2: Çok kareli sıkıştırılmış DICOM'da paralel worker dağıtımı için ilk kareyi çöz, kalanını ham döndür */
@@ -399,10 +419,27 @@ async function parseDicom(buf,opts){
   const str=(t,d='')=>{const e=tags.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]):d;};
   const info={rows:num(T.rows),cols:num(T.cols),spp:num(T.spp,0,1),bits:num(T.bits,0,16),stored:num(0x00280101,0,0),pr:num(T.pr,0,0),nf:num(T.nf,0,1)||1,planar:num(T.planar,0,0),photo:str(T.photo,'MONOCHROME2')};
   const sop=str(0x00080016),mod0=str(T.mod);
+  /* V.13: DICOM Video (MPEG-2 / H.264 / HEVC) */
+  if(VIDEO_TS.has(ts)&&(c.frags&&c.frags.length||c.pixel)){
+    let bytes;
+    if(c.frags&&c.frags.length){
+      let L=0;c.frags.forEach(f=>L+=f.len);bytes=new Uint8Array(L);
+      let q=0;c.frags.forEach(f=>{bytes.set(c.u8.subarray(f.start,f.start+f.len),q);q+=f.len;});
+    }else bytes=c.u8.slice(c.pixel.start,c.pixel.start+c.pixel.len);
+    const isMp2=ts===TS.MPEG2_ML||ts===TS.MPEG2_HL,isHevc=ts===TS.HEVC_M||ts===TS.HEVC_M10;
+    const mime=isMp2?'video/mpeg':(isHevc?'video/mp4':'video/mp4');
+    return {video:{bytes,ts,tsName:TSNAME[ts]||ts,mime,isMp2,isHevc,rows:info.rows||0,cols:info.cols||0,nf:info.nf||0,fps:num(0x00180040,0,0)||num(0x00181063,0,0)?(num(0x00180040,0,0)||(1000/num(0x00181063,0,33.3))):30,desc:str(T.desc,'DICOM Video'),patient:str(0x00100010,'').replace(/\^+/g,' ').trim(),mod:mod0||'VID',sopUid:str(0x00080018,'')},tags,mod:mod0||'VID'};
+  }
   if(!info.rows||!info.cols){
     if(mod0==='RTSTRUCT'||sop==='1.2.840.10008.5.1.4.1.1.481.3')return {rtstruct:parseRTStruct(tags),tags,mod:'RTSTRUCT'};
     if(mod0==='RTPLAN'||sop==='1.2.840.10008.5.1.4.1.1.481.5')return {rtplan:parseRTPlan(tags),tags,mod:'RTPLAN'};
+    if(sop==='1.2.840.10008.5.1.4.1.1.104.3'||sop==='1.2.840.10008.5.1.4.1.1.104.4'){
+      const enc=tags.get(0x00420011);
+      if(enc&&enc.raw)return {mesh:{fmt:sop.endsWith('.4')?'obj':'stl',raw:enc.raw,title:str(0x00420010,str(T.desc,'DICOM 3B Model')),patient:str(0x00100010,'').replace(/\^+/g,' ').trim()},tags,mod:'M3D'};
+    }
     if(sop==='1.2.840.10008.5.1.4.1.1.104.1'||tags.has(0x00420011))return {pdf:parseEncapPDF(tags),tags,mod:'DOC'};
+    if(tags.has(0x54000100)||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.9\./.test(sop))return {waveform:parseWaveform(tags),tags,mod:mod0||'ECG'};
+    if(mod0==='KO'||sop==='1.2.840.10008.5.1.4.1.1.88.59')return {ko:parseKO(tags),tags,mod:'KO'};
     if(mod0==='SR'||/^1\.2\.840\.10008\.5\.1\.4\.1\.1\.88\./.test(sop))return {sr:parseSR(tags),tags,mod:'SR'};
     if(mod0==='REG'||sop==='1.2.840.10008.5.1.4.1.1.66.1'||sop==='1.2.840.10008.5.1.4.1.1.66.3')return {reg:parseREG(tags),tags,mod:'REG'};
     if(mod0==='PR'||sop==='1.2.840.10008.5.1.4.1.1.11.1'||sop==='1.2.840.10008.5.1.4.1.1.11.2')return {gsps:parseGSPS(tags),tags,mod:'PR'};
@@ -477,16 +514,25 @@ async function parseDicom(buf,opts){
       });
     }
   }
+  /* V.13: Real World Value Mapping (0040,9096) — Parametric Map (PMAP) / ADC / SUV birimleri */
+  let rwvSlope=null,rwvIcpt=null,rwvUnits='';
+  const rwvSq=tags.get(0x00409096)||(shIt&&shIt.get(0x00409096))||(pfItems&&pfItems[0]&&pfItems[0].get(0x00409096));
+  if(rwvSq&&rwvSq.items&&rwvSq.items[0]){
+    const ri=rwvSq.items[0],gnR=t=>{const e=ri.get(t);const v=e&&e.v&&e.v[0]!=null?Number(e.v[0]):NaN;return Number.isFinite(v)?v:null;};
+    rwvSlope=gnR(0x00409225);rwvIcpt=gnR(0x00409224);
+    const uSq=ri.get(0x004008EA),uIt=uSq&&uSq.items&&uSq.items[0];
+    if(uIt){const c1=uIt.get(0x00080100),c2=uIt.get(0x00080104);rwvUnits=(c1&&c1.v&&c1.v[0])||(c2&&c2.v&&c2.v[0])||'';}
+  }
   const pf0=perFrame&&perFrame[0]?perFrame[0]:null;
   const psTag=nums(T.ps)||nums(0x00181164)||nums(0x00182010)||(pf0&&pf0.ps),ps=psTag||[1,1];
   const vec=(t,n)=>{const a=nums(t);return a&&a.length>=n?a:null;};
   /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
   const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
-  return {frames,rawVol:c._rawVol||null,pendingFrags:c._pendingFrags||null,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??num(T.icpt,0,0),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
+  return {frames,rawVol:c._rawVol||null,pendingFrags:c._pendingFrags||null,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||rwvSlope||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??(rwvIcpt!=null?rwvIcpt:num(T.icpt,0,0)),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
     thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),sopUid:str(0x00080018,''),forUid:str(T.for),
-    wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod),desc:str(T.desc),units:str(T.units),
-    enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,
+    wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod)||(c.floatPix?'PMAP':''),desc:str(T.desc),units:rwvUnits||str(T.units),
+    enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,isPmap:!!c.floatPix||sop==='1.2.840.10008.5.1.4.1.1.30',
     refPlan:mod0==='RTDOSE'?(()=>{const e=tags.get(0x300C0002),it=e&&e.items&&e.items[0],u=it&&it.get(0x00081155);return u&&u.v?String(u.v[0]):'';})():''};
 }
 
@@ -862,5 +908,98 @@ function parseGSPS(tags){
     date:gv(tags,0x00700082,gv(tags,0x00080020,'')),
     patient:gv(tags,0x00100010,'').replace(/\^+/g,' ').trim(),
     refSeries,refSops,wc,ww,invert,rot,flipH,annots,show:true
+  };
+}
+
+/* ---------- V.13: DICOM Waveform (ECG / HD / EEG) ayrıştırıcı ---------- */
+function parseWaveform(tags){
+  const gv=(m,t,d='')=>{const e=m&&m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]).trim():d;};
+  const gn=(m,t,d=0)=>{const e=m&&m.get(t);const n=e&&e.v&&e.v[0]!=null?Number(e.v[0]):NaN;return Number.isFinite(n)?n:d;};
+  const seq=tags.get(0x54000100),groups=[];
+  if(seq&&seq.items){
+    seq.items.forEach((it,gi)=>{
+      const nCh=gn(it,0x003A0005,0),nSamp=gn(it,0x003A0010,0),fs=gn(it,0x003A001A,500)||500;
+      const bits=gn(it,0x54001004,16)||16,interp=gv(it,0x54001006,'SS').toUpperCase();
+      const label=gv(it,0x003A0020,'Grup '+(gi+1));
+      const chSeq=it.get(0x003A0200),chDefs=[];
+      if(chSeq&&chSeq.items){
+        chSeq.items.forEach((cd,ci)=>{
+          const src=cd.get(0x003A0208),sIt=src&&src.items&&src.items[0];
+          const nm=gv(cd,0x003A0203,'')||(sIt&&gv(sIt,0x00080104,''))||('CH'+(ci+1));
+          const sens=gn(cd,0x003A0210,1)||1,cf=gn(cd,0x003A0212,1)||1,base=gn(cd,0x003A0213,0)||0;
+          const uSq=cd.get(0x003A0211),uIt=uSq&&uSq.items&&uSq.items[0];
+          const unit=(uIt&&gv(uIt,0x00080100,''))||'uV';
+          /* uV -> mV çevrimi */
+          const scale=unit==='uV'||unit==='µV'?(sens*cf/1000):(sens*cf);
+          chDefs.push({name:nm.replace(/^Lead\s+/i,''),scale,base,unit:unit==='uV'||unit==='µV'?'mV':unit});
+        });
+      }
+      const rawE=it.get(0x54001010),raw=rawE&&rawE.raw;
+      if(!raw||!nCh||!nSamp)return;
+      const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
+      const channels=[];
+      for(let c=0;c<nCh;c++){
+        const def=chDefs[c]||{name:'CH'+(c+1),scale:0.005,base:0,unit:'mV'};
+        const arr=new Float32Array(nSamp);
+        for(let s=0;s<nSamp;s++){
+          const idx=s*nCh+c;let v=0;
+          if(bits===16){if((idx+1)*2<=raw.byteLength)v=interp==='US'?dv.getUint16(idx*2,true):dv.getInt16(idx*2,true);}
+          else if(bits===8){if(idx<raw.byteLength)v=interp==='UB'?raw[idx]:(raw[idx]>127?raw[idx]-256:raw[idx]);}
+          else if(bits===32){if((idx+1)*4<=raw.byteLength)v=dv.getInt32(idx*4,true);}
+          arr[s]=(v-def.base)*def.scale;
+        }
+        channels.push({name:def.name,unit:def.unit,samples:arr});
+      }
+      groups.push({label,fs,nSamp,duration:nSamp/fs,channels});
+    });
+  }
+  return {
+    kind:'dicom',
+    title:gv(tags,0x0008103E,'')||gv(tags,0x00080060,'ECG')+' Dalga Formu',
+    patient:gv(tags,0x00100010,'').replace(/\^+/g,' ').trim(),
+    patId:gv(tags,0x00100020,''),
+    date:gv(tags,0x00080020,''),
+    mod:gv(tags,0x00080060,'ECG'),
+    groups
+  };
+}
+
+/* ---------- V.13: DICOM Key Object Selection (KO) ayrıştırıcı ---------- */
+function parseKO(tags){
+  const gv=(m,t,d='')=>{const e=m&&m.get(t);return e&&e.v&&e.v[0]!=null?String(e.v[0]).trim():d;};
+  const titleSq=tags.get(0x0040A043),tIt=titleSq&&titleSq.items&&titleSq.items[0];
+  const title=(tIt&&gv(tIt,0x00080104,''))||gv(tags,0x0008103E,'Key Object Selection');
+  const refs=[],notes=[];
+  const seen=new Set();
+  const addRef=(sop,ser,note='')=>{if(!sop||seen.has(sop))return;seen.add(sop);refs.push({sop,ser:ser||'',note});};
+  const ev=tags.get(0x0040A375);
+  if(ev&&ev.items)ev.items.forEach(st=>{
+    const rs=st.get(0x00081115);
+    if(rs&&rs.items)rs.items.forEach(si=>{
+      const su=gv(si,0x0020000E,'');
+      const ri=si.get(0x00081199)||si.get(0x00081140);
+      if(ri&&ri.items)ri.items.forEach(ii=>addRef(gv(ii,0x00081155,''),su));
+    });
+  });
+  const walk=sq=>{
+    if(!sq||!sq.items)return;
+    sq.items.forEach(it=>{
+      const vt=gv(it,0x0040A040,'');
+      if(vt==='TEXT'){const tx=gv(it,0x0040A160,'');if(tx)notes.push(tx);}
+      if(vt==='IMAGE'){
+        const ri=it.get(0x00081199);
+        if(ri&&ri.items)ri.items.forEach(ii=>addRef(gv(ii,0x00081155,''),''));
+      }
+      walk(it.get(0x0040A730));
+    });
+  };
+  walk(tags.get(0x0040A730));
+  return {
+    sopUid:gv(tags,0x00080018,''),
+    title,
+    desc:notes.join(' · ')||gv(tags,0x0008103E,''),
+    patient:gv(tags,0x00100010,'').replace(/\^+/g,' ').trim(),
+    date:gv(tags,0x00080023,gv(tags,0x00080020,'')),
+    refs
   };
 }

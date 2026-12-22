@@ -284,14 +284,29 @@ async function _wsiDecodeTile(lv,fi){
   const isJ2k=/^1\.2\.840\.10008\.1\.2\.4\.(90|91|92|93|201|202|203)$/.test(lv.ts);
   const sliceBlob=lv.file.slice(off,off+len);
   if(isJpeg){
-    /* Tarayıcının yerleşik donanım/C++ JPEG çözücüsü (~1-3 ms) */
+    /* Tarayıcının yerleşik donanım/C++ JPEG çözücüsü (~1-3 ms); BigTIFF/.svs JPEGTables birleştirme destekli */
     try{
-      const jb=new Blob([sliceBlob],{type:'image/jpeg'});
+      let jb;
+      if(lv.tiffJpegTables&&lv.tiffJpegTables.length>=4){
+        const tb=lv.tiffJpegTables;
+        const tEnd=(tb[tb.length-2]===0xFF&&tb[tb.length-1]===0xD9)?tb.length-2:tb.length;
+        const raw=new Uint8Array(await sliceBlob.arrayBuffer());
+        const rStart=(raw.length>=2&&raw[0]===0xFF&&raw[1]===0xD8)?2:0;
+        jb=new Blob([tb.subarray(0,tEnd),raw.subarray(rStart)],{type:'image/jpeg'});
+      }else{
+        jb=new Blob([sliceBlob],{type:'image/jpeg'});
+      }
       return await createImageBitmap(jb);
     }catch(_){}
   }
   const buf=await sliceBlob.arrayBuffer();
-  const u8=new Uint8Array(buf);
+  let u8=new Uint8Array(buf);
+  if(lv.tiffDeflate&&typeof DecompressionStream!=='undefined'){
+    try{
+      const ds=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate'));
+      u8=new Uint8Array(await new Response(ds).arrayBuffer());
+    }catch(_){}
+  }
   if(isJ2k){
     /* JPEG 2000 karosu: paralel Worker havuzu veya jpxDecode yedeği */
     let dec=null;

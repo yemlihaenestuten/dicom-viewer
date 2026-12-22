@@ -755,7 +755,8 @@ async function loadFiles(list,opts){
       if(probeAllInit){toProbe.push(...candIdx);}
       else{
         for(const i of candIdx){
-          if(files[i].rawFile instanceof File&&files[i].rawFile.size>=16*1024*1024)toProbe.push(i);
+          const nmI=files[i].name||'';
+          if(/\.(svs|btf|ome\.tiff?)$/i.test(nmI)||(files[i].rawFile instanceof File&&files[i].rawFile.size>=16*1024*1024))toProbe.push(i);
         }
         /* showDirectoryPicker klasöründe ilk 2 dosyayı da hızlı yokla (SM ise tümünü tara) */
         if(!toProbe.length&&typeof files[candIdx[0]].getFile==='function'){
@@ -763,20 +764,29 @@ async function loadFiles(list,opts){
           if(candIdx.length>1)toProbe.push(candIdx[1]);
         }
       }
+      const probeAnyWsi=async rf=>{
+        if(!rf)return null;
+        if(typeof probeBigTiffWsi==='function'&&/\.(svs|btf|tiff?)$/i.test(rf.name||'')){
+          const tLevels=await probeBigTiffWsi(rf);
+          if(tLevels&&tLevels.length)return tLevels;
+        }
+        const wm=await probeWsiFile(rf);
+        return wm?[wm]:null;
+      };
       const probedSet=new Set();
       let foundAnyWsi=false;
       for(const idx of toProbe){
         probedSet.add(idx);
         const rf=await getRaw(idx);
-        const wm=rf?await probeWsiFile(rf):null;
-        if(wm){wsiMetas.push({idx,wm});foundAnyWsi=true;}
+        const wms=await probeAnyWsi(rf);
+        if(wms&&wms.length){wms.forEach(wm=>wsiMetas.push({idx,wm}));foundAnyWsi=true;}
       }
       if(foundAnyWsi&&!probeAllInit){
         for(const idx of candIdx){
           if(probedSet.has(idx))continue;
           const rf=await getRaw(idx);
-          const wm=rf?await probeWsiFile(rf):null;
-          if(wm)wsiMetas.push({idx,wm});
+          const wms=await probeAnyWsi(rf);
+          if(wms&&wms.length)wms.forEach(wm=>wsiMetas.push({idx,wm}));
         }
       }
       if(wsiMetas.length){
@@ -803,7 +813,17 @@ async function loadFiles(list,opts){
       }
     }
   }
-  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0,ndoc=0,nreg=0;
+  /* V.13: MetaImage .mhd + .raw/.zraw eşleştirme (ham .raw dosyalarının hata vermemesi için) */
+  const rawSidecars=new Map();
+  if(files.some(f=>/\.mhd$/i.test(f.name))){
+    for(let i=files.length-1;i>=0;i--){
+      if(/\.(raw|zraw)$/i.test(files[i].name)){
+        rawSidecars.set(files[i].name.toLowerCase(),files[i]);
+        files.splice(i,1);
+      }
+    }
+  }
+  const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0,ndoc=0,nreg=0,nwave=0,nvid=0,nmesh=0,nko=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);
   /* paralel okuma + çok çekirdekli Web Worker çözme; optik CD/DVD'de okuma sıralı (1) kalır */
   const liteOn=!!$('#lite').checked;
@@ -818,6 +838,10 @@ async function loadFiles(list,opts){
     if(m.reg){S.regs=S.regs||[];S.regs.push(m.reg);nreg++;ok++;return;}
     if(m.seg){if(typeof addSegSet==='function'&&addSegSet(m.seg))nrt++;ok++;return;}
     if(m.gsps){S.gsps=S.gsps||[];S.gsps.push(m.gsps);ndoc++;ok++;return;}
+    if(m.waveform){S.waves=S.waves||[];S.waves.push(m.waveform);nwave++;ok++;return;}
+    if(m.video){S.videos=S.videos||[];S.videos.push(m.video);nvid++;ok++;return;}
+    if(m.mesh&&typeof parseMesh==='function'){S.meshes=S.meshes||[];S.meshes.push(parseMesh(m.mesh.raw,m.mesh.title,m.mesh.fmt));nmesh++;ok++;return;}
+    if(m.ko){S.kos=S.kos||[];S.kos.push(m.ko);nko++;ok++;return;}
     if(liteApplied)lite++;
     /* Enhanced Multi-Frame: kare başına geometri/ölçek/pencerelemeyi klasik tek-kareli dilim kayıtlarına aç */
     if(m.enhanced&&m.perFrame&&m.frames.length>=1&&m.mod!=='RTDOSE'){
@@ -856,6 +880,21 @@ async function loadFiles(list,opts){
   const one=async i=>{
     try{
       if(files[i].isNifti||/\.nii(\.gz)?$/i.test(files[i].name)){niftis.push(await parseNifti(await files[i].read(),files[i].name));ok++;return;}
+      if(/\.nrrd$/i.test(files[i].name)&&typeof parseNrrd==='function'){niftis.push(await parseNrrd(await files[i].read(),files[i].name));ok++;return;}
+      if(/\.(mha|mhd)$/i.test(files[i].name)&&typeof parseMha==='function'){
+        const b=await files[i].read();
+        let extRaw=null;
+        if(/\.mhd$/i.test(files[i].name)&&rawSidecars.size){
+          const txt=new TextDecoder('iso-8859-1').decode(new Uint8Array(b,0,Math.min(b.byteLength,4096)));
+          const dm=txt.match(/ElementDataFile\s*=\s*([^\r\n]+)/i);
+          const want=dm?dm[1].trim().split(/[\\/]/).pop().toLowerCase():'';
+          const sc=rawSidecars.get(want)||rawSidecars.get(files[i].name.replace(/\.mhd$/i,'.raw').toLowerCase())||rawSidecars.get(files[i].name.replace(/\.mhd$/i,'.zraw').toLowerCase());
+          if(sc)extRaw=await sc.read();
+        }
+        niftis.push(await parseMha(b,files[i].name,extRaw));ok++;return;
+      }
+      if(/\.(stl|obj)$/i.test(files[i].name)&&typeof parseMesh==='function'){S.meshes=S.meshes||[];S.meshes.push(parseMesh(await files[i].read(),files[i].name));nmesh++;ok++;return;}
+      if(/\.edf$/i.test(files[i].name)&&typeof parseEDF==='function'){S.waves=S.waves||[];S.waves.push(parseEDF(await files[i].read(),files[i].name));nwave++;ok++;return;}
       if(/\.mcc$/i.test(files[i].name)){qaAdd(files[i].name,await files[i].read());nqa++;ok++;return;}
       if(/\.tiff?$/i.test(files[i].name)){filmAdd(files[i].name,await files[i].read());nfilm++;ok++;return;}
       const {m,liteApplied}=await dcmPool.parse(files[i],liteOn,useW);
@@ -884,7 +923,7 @@ async function loadFiles(list,opts){
     const inFlight=new Set();
     for(let i=0;i<files.length;i++){
       const f=files[i];
-      if(/\.mcc$/i.test(f.name)||/\.tiff?$/i.test(f.name)){await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}continue;}
+      if(/\.(mcc|tiff?|nii(\.gz)?|nrrd|mha|mhd|stl|obj|edf)$/i.test(f.name)){await one(i);done++;if(done%stepN===0||done===files.length){setStatus(`${done} / ${files.length} dosya okundu`);await new Promise(r=>setTimeout(r));}continue;}
       if(useW&&dcmPool.canUse()){
         try{
           const buf=await f.read();let used=false;
@@ -927,12 +966,16 @@ async function loadFiles(list,opts){
   }
   if(nport&&typeof portalRebuildPairs==='function')portalRebuildPairs();
   const reason=[...why.entries()].sort((a,b)=>b[1]-a[1])[0];
-  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}`;
+  const rtMsg=`${nrt?nrt+' RT yapı seti yüklendi. ':''}${nplan?nplan+' RT plan yüklendi. ':''}${nport?nport+' '+TX('portal doz görüntüsü yüklendi')+'. ':''}${nwave?nwave+' EKG/EDF. ':''}${nvid?nvid+' video. ':''}${nmesh?nmesh+' 3B model. ':''}${nko?nko+' KO. ':''}`;
   if(!all.length&&nfilm){setTimeout(()=>{try{filmWin();}catch(_){}},50);setStatus(TX('Film taraması yüklendi. Film QA penceresi açıldı.'));return;}
   if(!all.length&&nqa){setTimeout(()=>{try{qaWin();}catch(_){}},50);setStatus(TX('Ölçüm dosyası yüklendi. Hasta QA penceresi açıldı.'));return;}
   if(!all.length&&nport){if(nrt||nplan)renderRT();setTimeout(()=>{try{portalWin();}catch(_){}},50);setStatus(TX('Portal dozimetri dosyaları yüklendi. Portal QA penceresi açıldı.'));return;}
   if(!all.length&&ndoc){setTimeout(()=>{try{if(typeof srPdfWin==='function')srPdfWin();}catch(_){}},50);setStatus(`${ndoc} ${TX('DICOM SR / PDF raporu yüklendi.')}`);return;}
   if(!all.length&&nreg){setTimeout(()=>{try{if(typeof dirRegWin==='function')dirRegWin();}catch(_){}},50);setStatus(`${nreg} ${TX('DICOM REG hizalama nesnesi yüklendi.')}`);return;}
+  if(!all.length&&nwave){setTimeout(()=>{try{if(typeof waveformWin==='function')waveformWin();}catch(_){}},50);setStatus(`${nwave} ${TX('EKG / dalga formu yüklendi.')}`);return;}
+  if(!all.length&&nvid){setTimeout(()=>{try{if(typeof videoWin==='function')videoWin();}catch(_){}},50);setStatus(`${nvid} ${TX('DICOM video yüklendi.')}`);return;}
+  if(!all.length&&nmesh){setTimeout(()=>{try{if(typeof meshWin==='function')meshWin();}catch(_){}},50);setStatus(`${nmesh} ${TX('3B yüzey modeli yüklendi.')}`);return;}
+  if(!all.length&&nko){setTimeout(()=>{try{if(typeof koWin==='function')koWin();}catch(_){}},50);setStatus(`${nko} ${TX('DICOM Key Object (KO) yüklendi.')}`);return;}
   if(!all.length&&(nrt||nplan)){renderRT();requestRender();setStatus(`${rtMsg}${TX('RT sekmesine bakın.')}`);return;}
   if(!all.length){setStatus(`Hiçbir dosya açılamadı.${reason?' '+reason[0]+'.':''}`,true);return;}
   if(nrt||nplan)renderRT();
