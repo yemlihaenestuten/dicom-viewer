@@ -1057,7 +1057,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.12.6';
+const VER='V.12.6.1';
 const BUILD_DATE='22.12.2026';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -22979,7 +22979,7 @@ async function probeWsiFile(file){
     const gridCols=Math.max(1,Math.ceil(totalCols/cols));
     const gridRows=Math.max(1,Math.ceil(totalRows/rows));
     const pffg=h.tags.get(0x52009230);
-    if(pffg&&pffg.items&&pffg.items.length===nf&&(dimOrg==='TILED_SPARSE'||nf!==gridCols*gridRows)){
+    if(pffg&&pffg.items&&pffg.items.length===nf){
       sparseMap=new Map();
       for(let fi=0;fi<nf;fi++){
         const pps=pffg.items[fi].get(0x0048021A);
@@ -23010,7 +23010,7 @@ async function probeWsiFile(file){
     }
     return {
       file,name:file.name,size:file.size,ts:h.ts,sop,mod:mod||'SM',desc,suid,stuid,
-      imgType,isOverview:imgType.includes('OVERVIEW')||imgType.includes('THUMBNAIL')||imgType.includes('LABEL')||imgType.includes('MACRO'),
+      imgType,isOverview:imgType.includes('OVERVIEW')||imgType.includes('THUMBNAIL')||imgType.includes('LABEL')||imgType.includes('MACRO')||imgType.includes('LOCALIZER'),
       isLabel:imgType.includes('LABEL')||imgType.includes('MACRO'),
       rows,cols,nf,totalCols,totalRows,gridCols,gridRows,spp,bits,photo,psX,psY,psKnown,
       encap,pixelDataOff:h.pixelDataOff,pixelDataLen:h.pixelDataLen,

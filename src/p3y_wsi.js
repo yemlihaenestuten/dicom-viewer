@@ -161,7 +161,7 @@ async function probeWsiFile(file){
     const gridCols=Math.max(1,Math.ceil(totalCols/cols));
     const gridRows=Math.max(1,Math.ceil(totalRows/rows));
     const pffg=h.tags.get(0x52009230);
-    if(pffg&&pffg.items&&pffg.items.length===nf&&(dimOrg==='TILED_SPARSE'||nf!==gridCols*gridRows)){
+    if(pffg&&pffg.items&&pffg.items.length===nf){
       sparseMap=new Map();
       for(let fi=0;fi<nf;fi++){
         const pps=pffg.items[fi].get(0x0048021A);
@@ -192,7 +192,7 @@ async function probeWsiFile(file){
     }
     return {
       file,name:file.name,size:file.size,ts:h.ts,sop,mod:mod||'SM',desc,suid,stuid,
-      imgType,isOverview:imgType.includes('OVERVIEW')||imgType.includes('THUMBNAIL')||imgType.includes('LABEL')||imgType.includes('MACRO'),
+      imgType,isOverview:imgType.includes('OVERVIEW')||imgType.includes('THUMBNAIL')||imgType.includes('LABEL')||imgType.includes('MACRO')||imgType.includes('LOCALIZER'),
       isLabel:imgType.includes('LABEL')||imgType.includes('MACRO'),
       rows,cols,nf,totalCols,totalRows,gridCols,gridRows,spp,bits,photo,psX,psY,psKnown,
       encap,pixelDataOff:h.pixelDataOff,pixelDataLen:h.pixelDataLen,
