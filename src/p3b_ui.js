@@ -735,25 +735,47 @@ async function loadFiles(list,opts){
     if(dicomdir&&!zipErr){setStatus(TX('DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.'),true);return;}
     setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;
   }
-  /* V.12.6: Streaming Tiled WSI (SM) sıfır-RAM ön-algılama (File.slice ile yalnız başlık) */
+  /* V.12.6.2: Streaming Tiled WSI (SM) sıfır-RAM ön-algılama (File + showDirectoryPicker getFile destekli) */
   const wsiMetas=[];
   if(typeof probeWsiFile==='function'){
-    const rawIdx=[];
-    for(let i=0;i<files.length;i++){if(files[i].rawFile instanceof File)rawIdx.push(i);}
-    if(rawIdx.length){
-      const probeAllInit=rawIdx.length<=25;
-      const toProbe=probeAllInit?rawIdx:rawIdx.filter(i=>files[i].rawFile.size>=16*1024*1024);
+    const candIdx=[];
+    for(let i=0;i<files.length;i++){
+      if(files[i].rawFile instanceof File||typeof files[i].getFile==='function')candIdx.push(i);
+    }
+    if(candIdx.length){
+      const getRaw=async idx=>{
+        if(files[idx].rawFile instanceof File)return files[idx].rawFile;
+        if(typeof files[idx].getFile==='function'){
+          try{const rf=await files[idx].getFile();files[idx].rawFile=rf;return rf;}catch(_){return null;}
+        }
+        return null;
+      };
+      const probeAllInit=candIdx.length<=25;
+      const toProbe=[];
+      if(probeAllInit){toProbe.push(...candIdx);}
+      else{
+        for(const i of candIdx){
+          if(files[i].rawFile instanceof File&&files[i].rawFile.size>=16*1024*1024)toProbe.push(i);
+        }
+        /* showDirectoryPicker klasöründe ilk 2 dosyayı da hızlı yokla (SM ise tümünü tara) */
+        if(!toProbe.length&&typeof files[candIdx[0]].getFile==='function'){
+          toProbe.push(candIdx[0]);
+          if(candIdx.length>1)toProbe.push(candIdx[1]);
+        }
+      }
       const probedSet=new Set();
       let foundAnyWsi=false;
       for(const idx of toProbe){
         probedSet.add(idx);
-        const wm=await probeWsiFile(files[idx].rawFile);
+        const rf=await getRaw(idx);
+        const wm=rf?await probeWsiFile(rf):null;
         if(wm){wsiMetas.push({idx,wm});foundAnyWsi=true;}
       }
       if(foundAnyWsi&&!probeAllInit){
-        for(const idx of rawIdx){
+        for(const idx of candIdx){
           if(probedSet.has(idx))continue;
-          const wm=await probeWsiFile(files[idx].rawFile);
+          const rf=await getRaw(idx);
+          const wm=rf?await probeWsiFile(rf):null;
           if(wm)wsiMetas.push({idx,wm});
         }
       }
@@ -1065,7 +1087,7 @@ async function handleDirFiles(list,fromCD){
       const series=[...byDir.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'})).map(([dir,fs],i)=>({mod:'DICOM',snum:i+1,desc:dir,uid:dir,files:fs.map(f=>relOf(f))}));
       const byPath=new Map(kept.map(f=>[relOf(f),f]));
       const rootName=relOf(kept[0]).split('/')[0]||'CD / DVD';
-      showCDPicker({studies:[{patient:'',date:'',desc:rootName,uid:'',series}],totalFiles:kept.length},rel=>{const f=byPath.get(rel);return f?{name:f.name,read:()=>readFileBuf(f)}:null;},true,rootName);
+      showCDPicker({studies:[{patient:'',date:'',desc:rootName,uid:'',series}],totalFiles:kept.length},rel=>{const f=byPath.get(rel);return f?{name:f.name,rawFile:f,read:()=>readFileBuf(f)}:null;},true,rootName);
       return;
     }
   }
@@ -1111,7 +1133,7 @@ async function openDirPicker(fromCD){
             }
             const m=await getMap(curKey,curH),fh=m.get(parts[parts.length-1].toLowerCase());
             if(!fh||fh.kind!=='file')return null;
-            return {name:fh.name,read:async()=>await (await fh.getFile()).arrayBuffer()};
+            return {name:fh.name,getFile:()=>fh.getFile(),read:async()=>await (await fh.getFile()).arrayBuffer()};
           };
           showCDPicker(cat,resolvePath,fromCD||cat.totalFiles>400,dir.name||(fromCD?'CD / DVD':'Klasör'));
           setStatus(TX('CD / DVD içeriği hazır. Açmak istediğiniz serileri seçin.'));
@@ -1126,7 +1148,7 @@ async function openDirPicker(fromCD){
           if(h.kind==='directory'){if(!SKIP_DIR.test(name))await walk(h,rel);}
           else if(h.kind==='file'){
             if(SKIP_META.test(rel)||SKIP_EXT.test(name))continue;
-            const en={name,rel,read:async()=>await (await h.getFile()).arrayBuffer()};
+            const en={name,rel,getFile:()=>h.getFile(),read:async()=>await (await h.getFile()).arrayBuffer()};
             all.push(en);
             const d=pref||'/';if(!byDir.has(d))byDir.set(d,[]);byDir.get(d).push(en);
           }
