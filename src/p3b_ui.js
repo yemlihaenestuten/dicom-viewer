@@ -713,6 +713,8 @@ async function loadFiles(list,opts){
       try{(await sevenZipEntries(await readFileBuf(f))).forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/'))files.push({name:en.name,read:en.read});});}
       catch(err){zipErr=`${f.name}: ${err.message}`;}
     }else if(/\.(rar|tar|tgz|tbz2?|txz|iso|cab|lha|lzh)$/i.test(f.name)||/\.tar\.(gz|bz2|xz|lzma)$/i.test(f.name)||(/\.(bz2|xz|lzma)$/i.test(f.name))){
+      /* 1.5 GB üstü arşivler tarayıcı ArrayBuffer sınırını aşar; önce diske çıkarılmalı */
+      if(f.size>1610612736){zipErr=`${f.name}: ${TX('Arşiv 1,5 GB sınırını aşıyor; önce klasöre çıkarıp klasörü açın.')}`;continue;}
       /* RAR, tar ve sıkıştırılmış tar: libarchive */
       try{setStatus(TX('Arşiv açılıyor')+': '+f.name);await tick();
         const es=await laEntries(await readFileBuf(f));let n=0;
@@ -1113,7 +1115,7 @@ async function handleDirFiles(list,fromCD){
           const nSer=filteredStudies.reduce((a,st)=>a+st.series.length,0);
           if(fromCD||nSer>=2||tot>80){
             const rootName=ddirRel.includes('/')?ddirRel.split('/')[0]:'CD / DVD';
-            showCDPicker({studies:filteredStudies,totalFiles:tot},rel=>{const f=match(rel);return f?{name:f.name,read:()=>readFileBuf(f)}:null;},fromCD||tot>400,rootName);
+            showCDPicker({studies:filteredStudies,totalFiles:tot},rel=>{const f=match(rel);return f?{name:f.name,rawFile:f,read:()=>readFileBuf(f)}:null;},fromCD||tot>400,rootName);
             return;
           }
         }
@@ -1191,6 +1193,9 @@ async function openDirPicker(fromCD){
           if(h.kind==='directory'){if(!SKIP_DIR.test(name))await walk(h,rel);}
           else if(h.kind==='file'){
             if(SKIP_META.test(rel)||SKIP_EXT.test(name))continue;
+            if(/\.(rar|tar|tgz|tbz2?|txz|iso|cab|lha|lzh)$/i.test(name)){
+              try{const rf=await h.getFile();if(rf.size>1610612736)continue;}catch(_){}
+            }
             const en={name,rel,getFile:()=>h.getFile(),read:async()=>await (await h.getFile()).arrayBuffer()};
             all.push(en);
             const d=pref||'/';if(!byDir.has(d))byDir.set(d,[]);byDir.get(d).push(en);
