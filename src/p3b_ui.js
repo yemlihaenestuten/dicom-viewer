@@ -195,6 +195,7 @@ if($('#cprofTopBtn'))$('#cprofTopBtn').onclick=()=>{if(typeof colorProfWin==='fu
 
 /* --- değer okuma --- */
 function volAt(vol,c){
+  if(vol.isWsi)return 0;
   const q=c[2]*vol.nx*vol.ny+c[1]*vol.nx+c[0];
   if(vol.color){const b=3*q,d=vol.data;return Math.round(.299*d[b]+.587*d[b+1]+.114*d[b+2]);}
   return vol.data[q]*vol.slope+vol.icpt;
@@ -281,7 +282,8 @@ function pickF(v,e){
   const [uf,wf]=g.T.inv(x,y);return {u:clamp(uf,0,g.w),w:clamp(wf,0,g.h)};
 }
 function zoomAt(v,f,x,y){
-  const z=clamp(v.zoom*f,.5,24),ff=z/v.zoom,W=v.cv.width,H=v.cv.height;
+  const maxZ=(S.cur&&S.cur.wsi)?Math.max(24,Math.ceil(Math.max(S.cur.vol.nx,S.cur.vol.ny)/128)):24;
+  const z=clamp(v.zoom*f,.5,maxZ),ff=z/v.zoom,W=v.cv.width,H=v.cv.height;
   v.panx=x-ff*(x-W/2-v.panx)-W/2;v.pany=y-ff*(y-H/2-v.pany)-H/2;v.zoom=z;requestRender();
 }
 function zoomAll(f){if(S.mode==='grid'){gridZoom(f);return;}VIEWS.forEach(v=>zoomAt(v,f,v.cv.width/2,v.cv.height/2));}
@@ -322,11 +324,11 @@ VIEWS.forEach(v=>{
   el.addEventListener('pointermove',e=>{
     if(!S.cur)return;
     if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(drag&&drag.mode==='pinch'){if(ptrs.size===2){const z=clamp(drag.z0*pdist()/drag.d0,.5,24);zoomAt(v,z/v.zoom,v.cv.width/2,v.cv.height/2);}return;}
+    if(drag&&drag.mode==='pinch'){if(ptrs.size===2){const maxZ=(S.cur&&S.cur.wsi)?Math.max(24,Math.ceil(Math.max(S.cur.vol.nx,S.cur.vol.ny)/128)):24;const z=clamp(drag.z0*pdist()/drag.d0,.5,maxZ);zoomAt(v,z/v.zoom,v.cv.width/2,v.cv.height/2);}return;}
     if(drag){
       if(typeof hideRtTip==='function')hideRtTip();
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y,k=v.cv.width/v.cv.getBoundingClientRect().width,vol=S.cur.vol;
-      if(drag.mode==='cross')pointAction(v,e,false);
+      if(drag.mode==='cross'){if(S.cur.wsi){v.panx=drag.px+dx*k;v.pany=drag.py+dy*k;requestRender();}else pointAction(v,e,false);}
       else if(drag.mode==='scroll'){const n=dims3()[v.d],per=clamp(v.cv.getBoundingClientRect().height/n,1.5,14);S.c[v.d]=clamp(drag.sl+Math.round(dy/per),0,n-1);syncUI();requestRender();}
       else if(drag.mode==='erase')eraseAt(v,e);
       else if(drag.mode==='obl')oblFromPointer(v,e);
@@ -370,7 +372,7 @@ VIEWS.forEach(v=>{
   el.addEventListener('wheel',e=>{
     if(typeof hideRtTip==='function')hideRtTip();
     if(!S.cur)return;e.preventDefault();S.active=v.id;
-    if(e.ctrlKey||e.metaKey){const r=el.getBoundingClientRect(),k=el.width/r.width;zoomAt(v,e.deltaY<0?1.15:1/1.15,(e.clientX-r.left)*k,(e.clientY-r.top)*k);}
+    if(e.ctrlKey||e.metaKey||S.cur.wsi){const r=el.getBoundingClientRect(),k=el.width/r.width;zoomAt(v,e.deltaY<0?1.2:1/1.2,(e.clientX-r.left)*k,(e.clientY-r.top)*k);}
     else step(v,e.deltaY>0?1:-1);
   },{passive:false});
   $('#rg-'+v.id).oninput=e=>{if(typeof hideRtTip==='function')hideRtTip();S.c[v.d]=+e.target.value;syncUI();requestRender();};
@@ -727,11 +729,57 @@ async function loadFiles(list,opts){
         else{const d=await gunzipBuf(buf);files.push({name:f.name.replace(/\.gz$/i,''),read:async()=>d});}}
       catch(err){zipErr=`${f.name}: ${TX(err.message)}`;}
     }else if(skipName(nm)){if(/(^|\/)DICOMDIR$/i.test(nm))dicomdir++;}
-    else files.push({name:f.name,read:()=>readFileBuf(f)});
+    else files.push({name:f.name,read:()=>readFileBuf(f),rawFile:f});
   }
   if(!files.length){
     if(dicomdir&&!zipErr){setStatus(TX('DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.'),true);return;}
     setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;
+  }
+  /* V.12.6: Streaming Tiled WSI (SM) sıfır-RAM ön-algılama (File.slice ile yalnız başlık) */
+  const wsiMetas=[];
+  if(typeof probeWsiFile==='function'){
+    const rawIdx=[];
+    for(let i=0;i<files.length;i++){if(files[i].rawFile instanceof File)rawIdx.push(i);}
+    if(rawIdx.length){
+      const probeAllInit=rawIdx.length<=25;
+      const toProbe=probeAllInit?rawIdx:rawIdx.filter(i=>files[i].rawFile.size>=16*1024*1024);
+      const probedSet=new Set();
+      let foundAnyWsi=false;
+      for(const idx of toProbe){
+        probedSet.add(idx);
+        const wm=await probeWsiFile(files[idx].rawFile);
+        if(wm){wsiMetas.push({idx,wm});foundAnyWsi=true;}
+      }
+      if(foundAnyWsi&&!probeAllInit){
+        for(const idx of rawIdx){
+          if(probedSet.has(idx))continue;
+          const wm=await probeWsiFile(files[idx].rawFile);
+          if(wm)wsiMetas.push({idx,wm});
+        }
+      }
+      if(wsiMetas.length){
+        const dropSet=new Set(wsiMetas.map(x=>x.idx));
+        for(let i=files.length-1;i>=0;i--)if(dropSet.has(i))files.splice(i,1);
+      }
+    }
+  }
+  if(wsiMetas.length&&typeof buildWsiSeriesList==='function'){
+    setStatus(TX('WSI piramit indeksi hazırlanıyor…'));
+    const wsiSeries=await buildWsiSeriesList(wsiMetas.map(x=>x.wm));
+    if(wsiSeries.length){
+      const old=S.series.filter(s=>!s.sample&&!s._cdPart),have=new Set(old.map(s=>s.key));
+      const added=wsiSeries.filter(s=>!have.has(s.key));
+      if(added.length){
+        const first=!old.length;
+        if(first){S.offs={};S.ov=null;}
+        S.series=[...old,...added];
+        if(!files.length){
+          const msg=`${added.length} WSI (SM) ${TX('serisi akışlı karo motoruyla açıldı')} (${wsiMetas.length} ${TX('dosya')}).`;
+          try{await initStudies(msg,{add:!first});}catch(err){setStatus('WSI açılamadı: '+err.message,true);}
+          return;
+        }
+      }
+    }
   }
   const all=[],why=new Map(),niftis=[];let ok=0,bad=0,lite=0,nrt=0,nplan=0,nqa=0,nfilm=0,nport=0,ndoc=0,nreg=0;
   setStatus(`0 / ${files.length} dosya okunuyor`);

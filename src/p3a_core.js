@@ -188,12 +188,17 @@ function renderView(v){
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   v.hits=[];v.shapes=[];
   if(v.id!=='ax'&&vol.nz<2){v.g=null;return;}
-  const obl=oblOn()&&v.id!=='ax';
-  const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${S.filtMode||'none'}|${obl?S.c.join(',')+'|'+S.obl:''}`;
-  if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
   const T=viewT(g.w,g.h,g.pw,g.ph,W,H,v.zoom,v.panx,v.pany,v.o),P=T.P;
-  const isDose=vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF'||(S.ov&&(S.ov.vol.mod==='RTDOSE'||S.ov.vol.mod==='DOSEDIFF'));
-  ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=isDose||T.s*Math.min(g.pw,g.ph)<3;if(ctx.imageSmoothingEnabled)ctx.imageSmoothingQuality='high';ctx.drawImage(v.off,0,0,g.w,g.h);ctx.restore();
+  if(vol.isWsi&&typeof renderWsiView==='function'){
+    renderWsiView(v,ctx,vol,W,H,dpr,T);
+  }else{
+    const obl=oblOn()&&v.id!=='ax';
+    const key=`${S.c[v.d]}|${vol.lutKey}|${vol.id}|${ovKey()}|${S.slab}|${S.slabMode}|${S.sharp}|${S.filtMode||'none'}|${obl?S.c.join(',')+'|'+S.obl:''}`;
+    if(key!==v.key){renderSlice(v,vol,g);v.key=key;}
+    const isDose=vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF'||(S.ov&&(S.ov.vol.mod==='RTDOSE'||S.ov.vol.mod==='DOSEDIFF'));
+    ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=isDose||T.s*Math.min(g.pw,g.ph)<3;if(ctx.imageSmoothingEnabled)ctx.imageSmoothingQuality='high';ctx.drawImage(v.off,0,0,g.w,g.h);ctx.restore();
+  }
+  const obl=!vol.isWsi&&oblOn()&&v.id!=='ax';
   v.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:g.w,h:g.h,T};
   const [u,w]=toUV(v.id,S.c,vol);
   if(vol.nz>1){

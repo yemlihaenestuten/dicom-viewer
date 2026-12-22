@@ -263,27 +263,31 @@ function renderTile(c){
     {const m=TX('Boş. Dokunup seri seçin');let fs=13*dpr;while(fs>8*dpr){ctx.font=`${fs}px sans-serif`;if(ctx.measureText(m).width<=W-10*dpr)break;fs-=dpr;}ctx.fillText(m,W/2,H/2);}ctx.textAlign='left';return;
   }
   const vol=c.vol,nx=vol.nx,ny=vol.ny,nxy=nx*ny;
-  cellLUT(c);
-  const key=`${vol.id}|${c.k}|${c.lutKey}|${c.sharp||0}|${S.filtMode||'none'}`;
-  if(key!==el.key){
-    const ss=doseSS(vol,vol.sx,vol.sy,nx,ny),ow=nx*ss,oh=ny*ss;
-    if(el.off.width!==ow||el.off.height!==oh){el.off.width=ow;el.off.height=oh;el.img=el.octx.createImageData(ow,oh);}
-    const px=new Uint32Array(el.img.data.buffer),d=vol.data,lut=c.lut,lg=c.lutG,mn=vol.min,b=c.k*nxy;
-    if(ss>1)fillSupersampledSlice(px,d,lut,mn,nx,ny,vol.nz,'ax',0,0,c.k,nx,ny,ss);
-    else if(vol.color){for(let n=0;n<nxy;n++){const q=3*(b+n);px[n]=0xFF000000|(lg[d[q+2]-mn]<<16)|(lg[d[q+1]-mn]<<8)|lg[d[q]-mn];}}
-    else for(let n=0;n<nxy;n++)px[n]=lut[d[b+n]-mn];
-    if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(el.img.data,ow,oh,S.filtMode);
-    if((c.sharp||0)>0)applySharp(el.img.data,ow,oh,c.sharp);
-    el.octx.putImageData(el.img,0,0);el.key=key;
-  }
   let effZ=c.zoom;
   if(S.grid.sameScale&&S.grid._sharedPxMm>0){
     const baseFit=Math.min(W/(nx*vol.sx),H/(ny*vol.sy));
     if(baseFit>0)effZ=c.zoom*(S.grid._sharedPxMm/baseFit);
   }
   const T=viewT(nx,ny,vol.sx,vol.sy,W,H,effZ,c.panx,c.pany,c.o),P=T.P;
-  const isDose=vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF';
-  ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=isDose||T.s*Math.min(vol.sx,vol.sy)<3;if(ctx.imageSmoothingEnabled)ctx.imageSmoothingQuality='high';ctx.drawImage(el.off,0,0,nx,ny);ctx.restore();
+  if(vol.isWsi&&typeof renderWsiView==='function'){
+    renderWsiView(c,ctx,vol,W,H,dpr,T);
+  }else{
+    cellLUT(c);
+    const key=`${vol.id}|${c.k}|${c.lutKey}|${c.sharp||0}|${S.filtMode||'none'}`;
+    if(key!==el.key){
+      const ss=doseSS(vol,vol.sx,vol.sy,nx,ny),ow=nx*ss,oh=ny*ss;
+      if(el.off.width!==ow||el.off.height!==oh){el.off.width=ow;el.off.height=oh;el.img=el.octx.createImageData(ow,oh);}
+      const px=new Uint32Array(el.img.data.buffer),d=vol.data,lut=c.lut,lg=c.lutG,mn=vol.min,b=c.k*nxy;
+      if(ss>1)fillSupersampledSlice(px,d,lut,mn,nx,ny,vol.nz,'ax',0,0,c.k,nx,ny,ss);
+      else if(vol.color){for(let n=0;n<nxy;n++){const q=3*(b+n);px[n]=0xFF000000|(lg[d[q+2]-mn]<<16)|(lg[d[q+1]-mn]<<8)|lg[d[q]-mn];}}
+      else for(let n=0;n<nxy;n++)px[n]=lut[d[b+n]-mn];
+      if(S.filtMode&&S.filtMode!=='none'&&typeof applyImgFilter==='function')applyImgFilter(el.img.data,ow,oh,S.filtMode);
+      if((c.sharp||0)>0)applySharp(el.img.data,ow,oh,c.sharp);
+      el.octx.putImageData(el.img,0,0);el.key=key;
+    }
+    const isDose=vol.mod==='RTDOSE'||vol.mod==='DOSEDIFF';
+    ctx.save();ctx.setTransform(T.a,T.b,T.c,T.d,T.e,T.f);ctx.imageSmoothingEnabled=isDose||T.s*Math.min(vol.sx,vol.sy)<3;if(ctx.imageSmoothingEnabled)ctx.imageSmoothingQuality='high';ctx.drawImage(el.off,0,0,nx,ny);ctx.restore();
+  }
   c.g={x0:T.x0,y0:T.y0,dw:T.dw,dh:T.dh,w:nx,h:ny,T};
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   if(S.refLines){const src=S.grid.cells[S.grid.sel];if(src&&src!==c&&src.vol)drawRefLine(c,src,ctx,c.g,dpr);}
@@ -651,7 +655,7 @@ $('#clearBtn').onclick=()=>{
   const b=$('#clearBtn');
   if(!clearArm){b.textContent='Emin misiniz?';clearArm=setTimeout(()=>{clearArm=0;b.textContent='Görüntüleri kaldır';},3500);return;}
   clearTimeout(clearArm);clearArm=0;b.textContent='Görüntüleri kaldır';
-  S.series.forEach(s=>{s.vol=null;s.entries=null;});S.closed.forEach(s=>{s.vol=null;s.entries=null;});S.closed=[];S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;
+  S.series.forEach(s=>{if(typeof wsiDispose==='function')wsiDispose(s);s.vol=null;s.entries=null;});S.closed.forEach(s=>{if(typeof wsiDispose==='function')wsiDispose(s);s.vol=null;s.entries=null;});S.closed=[];S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;
   loadSample();
 };
 
