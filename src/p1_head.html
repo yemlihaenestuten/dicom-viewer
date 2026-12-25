@@ -691,11 +691,39 @@ html[data-theme="light"] .scard.ov{background:#fef3c7;border-color:var(--mark)}
 html[data-theme="light"] *{scrollbar-color:#94a3b8 transparent}
 html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#cbd5e1}
 html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+/* ---- V.14: Görüntü üstü Plan HUD, Ctrl+K Komut Paleti, Seri Filtre Çipleri & Küçültülmüş Pencere Tepsisi ---- */
+.cvw{background:#000}
+.planhud{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:7;display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:999px;background:rgba(10,15,20,.82);border:1px solid rgba(76,194,176,.45);backdrop-filter:blur(6px);box-shadow:0 3px 12px rgba(0,0,0,.45);max-width:calc(100% - 64px);pointer-events:auto}
+.planhud[hidden]{display:none}
+.planhud .ph-b{padding:1px 6px;min-height:22px;font-size:11.5px;border-radius:999px;background:rgba(255,255,255,.06);color:#e2e8f0;border:1px solid rgba(255,255,255,.14)}
+.planhud .ph-b:hover{border-color:#4cc2b0;color:#fff}
+.planhud .ph-b.on{background:rgba(76,194,176,.22);border-color:#4cc2b0;color:#6ef3de}
+.planhud select{max-width:260px;min-height:22px;padding:1px 6px;font:600 11.5px/1.2 var(--mono);border-radius:999px;background:rgba(0,0,0,.45);color:#f8fafc;border:1px solid rgba(255,255,255,.16)}
+.stfilt{padding:5px 6px 4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.stfilt input{width:100%;padding:3px 7px;font-size:11.5px;border-radius:5px;border:1px solid var(--line)}
+.stchips{display:flex;flex-wrap:wrap;gap:3px}
+.stchip{padding:1px 6px;font:600 10.5px/16px var(--mono);border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.stchip:hover{border-color:var(--mute);color:var(--text)}
+.stchip[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent);color:var(--accent)}
+.wbox header{position:relative;padding-right:64px}
+.whbtns{position:absolute;top:10px;right:12px;display:inline-flex;gap:4px}
+.whbtns .btn{min-width:26px;height:24px;padding:0 6px;font:700 13px/1 var(--mono);display:inline-flex;align-items:center;justify-content:center}
+.wintray{position:fixed;right:10px;bottom:26px;z-index:85;display:flex;flex-wrap:wrap;gap:5px;max-width:min(92vw,760px);pointer-events:auto}
+.wintray[hidden]{display:none}
+.wtray-item{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--panel);color:var(--text);border:1px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.45);font-size:12px;cursor:pointer}
+.wtray-item:hover{background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
+.wtray-item .wtx{opacity:.7;font-weight:700;padding:0 2px}
+.wtray-item .wtx:hover{opacity:1;color:#ff6b6b}
+.cmd-list{max-height:min(54vh,420px);overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.cmd-it{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:7px 10px;border-radius:6px;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;font-size:12.5px}
+.cmd-it:hover,.cmd-it.act{background:color-mix(in srgb,var(--accent) 15%,var(--panel));border-color:var(--accent)}
+.cmd-cat{font:600 10.5px/1.2 var(--mono);color:var(--mute);padding:2px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
+html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{background:#e6f7f5}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><span class="ttl-top"><h1>DICOM GÖRÜNTÜLEYİCİ</h1></span><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><span class="ttl-top"><h1>DICOM GÖRÜNTÜLEYİCİ</h1></span><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="cmdBtn" type="button" title="Hızlı araç, pencere ve seri arama paleti (Ctrl+K / ⌘K)">🔍 Ara</button><button class="btn" id="themeTopBtn" type="button" aria-pressed="false" title="Açık (Sunum) / Koyu (PACS) arayüz teması geçişi">☀️</button><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <div class="fbar">
     <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
     <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
@@ -785,6 +813,8 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
 <div class="menu" id="moreMenu" role="menu" hidden>
   <div class="mgrp">
     <div class="mcat">🖥️ Görüntüleme &amp; Radyoloji</div>
+    <button type="button" role="menuitem" data-a="cmdpal">🔍 Hızlı Araç Arama (Ctrl+K)</button>
+    <button type="button" role="menuitem" data-a="themetog">☀️ Açık / Koyu Sunum Teması</button>
     <button type="button" role="menuitem" data-a="cprof">Renk &amp; kontrast profili</button>
     <button type="button" role="menuitem" data-a="hp">Ekran düzenleri (Hanging)</button>
     <button type="button" role="menuitem" data-a="mip">3B MIP (dönen)</button>
@@ -817,6 +847,8 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
     <button type="button" role="menuitem" data-a="ct4d">4D-CT (solunum fazları)</button>
     <button type="button" role="menuitem" data-a="thresh">Canlı eşikleme / Vücut konturu</button>
     <button type="button" role="menuitem" data-a="roiops">Kontur 3B marj / Boolean / DSC</button>
+    <button type="button" role="menuitem" data-a="eqd2map">Organ Bazlı α/β 3B EQD2 / BED Haritası</button>
+    <button type="button" role="menuitem" data-a="brachy">Brakiterapi Kateter &amp; TG-43 Doz</button>
     <button type="button" role="menuitem" data-a="rtsexp">DICOM RTSTRUCT indir</button>
     <button type="button" role="menuitem" data-a="segexp">DICOM SEG indir</button>
   </div>
@@ -836,6 +868,8 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
   </div>
   <div class="mgrp">
     <div class="mcat">✅ Fizik QC &amp; Sıcak Oda</div>
+    <button type="button" role="menuitem" data-a="linaclog">Linac Log Analizi (.bin / .dlg / .trf)</button>
+    <button type="button" role="menuitem" data-a="tg142">TG-142 Linac &amp; Catphan BT QA</button>
     <button type="button" role="menuitem" data-a="qa">Hasta QA (gamma analizi)</button>
     <button type="button" role="menuitem" data-a="portal">Portal QA (EPID gamma)</button>
     <button type="button" role="menuitem" data-a="film">Film QA (Tomoterapi)</button>
@@ -905,7 +939,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
 </section>
 
 <div class="shell nost" id="shell">
-<aside class="studies" id="studies" aria-label="Seriler"><div class="sthead"><b>Seriler</b><span id="stN"></span></div><div class="stlist" id="stList"></div><div class="st-res" id="stRes" aria-hidden="true"></div></aside>
+<aside class="studies" id="studies" aria-label="Seriler"><div class="sthead"><b>Seriler</b><span id="stN"></span></div><div class="stfilt" id="stFilt"><input id="stSearch" type="search" placeholder="Seri veya modalite ara…" aria-label="Seri ara"><div class="stchips" id="stChips"></div></div><div class="stlist" id="stList"></div><div class="st-res" id="stRes" aria-hidden="true"></div></aside>
 <main class="work">
   <div class="views" id="views"></div>
   <div class="grid" id="grid" hidden></div>
@@ -962,6 +996,10 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
         <button class="btn" id="rtPlanCmpBtn" type="button">Plan A | B yan yana</button>
         <button class="btn" id="rtDiffBtn" type="button">Fark haritası (A−B)</button>
         <button class="btn" id="rtSumBtn" type="button">Doz toplama</button>
+        <button class="btn" id="rtEqd2Btn" type="button">3B EQD2 / BED</button>
+        <button class="btn" id="rtBrachyBtn" type="button">Brakiterapi TG-43</button>
+        <button class="btn" id="rtLogQaBtn" type="button">Linac Log QA</button>
+        <button class="btn" id="rtTg142Btn" type="button">TG-142 / Catphan QA</button>
         <button class="btn" id="rt4dBtn" type="button">4D-CT</button>
         <button class="btn" id="rtQaBtn" type="button">Hasta QA (gamma)</button>
         <button class="btn" id="rtPortalBtn" type="button">Portal QA (EPID)</button>
@@ -1025,7 +1063,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
 </div>
 <div class="welcome" id="dvhWin" role="dialog" aria-modal="true" aria-labelledby="dvhTitle" hidden>
   <div class="wbox" style="width:min(980px,100%)">
-    <header><h2 id="dvhTitle">Doz-hacim histogramı (DVH)</h2><p class="sub" id="dvhSub"></p></header>
+    <header><h2 id="dvhTitle">Doz-hacim histogramı (DVH)</h2><p class="sub" id="dvhSub"></p><span class="whbtns"><button class="btn wmin" id="dvhMin" type="button" title="Pencereyi alt tepsiye küçült" aria-label="Küçült">—</button><button class="btn wx" id="dvhTopX" type="button" title="Kapat" aria-label="Kapat">×</button></span></header>
     <div class="wbody"><div id="dvhSets" class="dvhsets"></div><canvas id="dvhCv" width="900" height="420" aria-label="DVH grafiği"></canvas><div class="tagwrap"><table id="dvhTbl" class="dvhtbl"></table></div>
       <h3 class="dch">Doz kısıtları</h3>
       <p class="hint">Yapı adına göre otomatik eşleşir. Varsayılanlar QUANTEC ve yaygın konvansiyonel fraksiyonlama kılavuz değerleridir. Kendi kurumunuzun protokolüyle karşılaştırın.</p>
@@ -1053,5 +1091,6 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
     </div>
   </div>
 </div>
+<div id="winTray" class="wintray" hidden></div>
 <footer id="foot" data-nt><button id="updBtn" class="upd" type="button" hidden>Güncelle</button><label id="updOffLbl" class="updoff" hidden><input id="updOff" type="checkbox"><span id="updOffTx">Güncelleme</span></label><button id="guideTop" class="upd" type="button">📖 Kullanım kılavuzu</button><select id="themeSel" class="upd" aria-label="Tema" title="Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)"><option value="black" selected>Tam Siyah (OLED)</option><option value="dark">Koyu Antrasit</option><option value="navy">Klinik Gece (PACS)</option><option value="light">Aydınlık (Ofis)</option></select></footer>
 <script>

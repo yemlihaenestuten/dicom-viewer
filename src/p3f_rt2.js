@@ -45,6 +45,7 @@ function renderRT(){
   const us=S.rt.sets.find(x=>x.user);
   ['interpBtn','delSliceBtn','undoPenBtn','delStBtn'].forEach(id=>$('#'+id).disabled=!(us&&S.rt.active));
   renderPlan();
+  if(typeof syncPlanHud==='function')syncPlanHud();
 }
 $('#rtDoseSel').onchange=()=>{renderRT();if($('#rtDoseSel').value!=='')$('#rtDoseOv').click();};
 $('#rtDose2').onchange=()=>renderRT();
@@ -206,14 +207,17 @@ function renderPlan(){
     const fxDone=recs.length?(new Set(recs.map(r=>r.curFx||r.date).filter(Boolean)).size||recs.length):0;
     const mach=recs.find(r=>r.machine);
     const verTag=p.isVerif?' <span class="mtag">Portal QA</span>':'';
+    const brDwells=p.brachy?p.brachy.channels.reduce((a,c)=>a+c.dwells.length,0):0;
+    const brTag=p.brachy?` <span class="mtag" style="color:#f59e0b;border-color:#f59e0b">${esc(p.brachy.tech||'HDR')} ${esc(p.brachy.isotope||'Ir-192')} · ${p.brachy.channels.length} ${esc(TX('kanal'))} · ${brDwells} dwell</span> <button class="btn" type="button" data-brplan="${idx}" style="margin-left:4px;padding:1px 8px;font-size:11.5px">${esc(TX('Kateter / TG-43'))}</button>`:'';
     const doseBtn=di>=0?` <button class="btn${isShown?' go':''}" type="button" data-pldose="${di}" style="margin-left:6px;padding:1px 8px;font-size:11.5px">${esc(TX(isShown?'Ekranda':'Dozu göster'))}</button>`:'';
     const recInfo=fxDone?` · ${esc(TX('Tedavi kaydı'))}: ${fxDone} ${esc(TX('seans'))}${mach?' ('+esc(mach.machine)+')':''}`:'';
-    const head=`<b>${esc(p.label)}</b>${verTag}${p.name?' · '+esc(p.name):''} · ${esc(TX('Reçete'))}: ${p.rx!=null?fmt(p.rx)+' Gy':'–'}${p.rxFromBeams&&p.rxRaw!=null?` (${esc(TX('planda yazan'))} ${fmt(p.rxRaw)} Gy)`:''} · ${esc(TX('Fraksiyon'))}: ${f(p.fx)} · ${esc(TX('Pozisyon'))}: ${esc(p.pos)}${recInfo}${doseBtn}`;
+    const head=`<b>${esc(p.label)}</b>${verTag}${brTag}${p.name?' · '+esc(p.name):''} · ${esc(TX('Reçete'))}: ${p.rx!=null?fmt(p.rx)+' Gy':'–'}${p.rxFromBeams&&p.rxRaw!=null?` (${esc(TX('planda yazan'))} ${fmt(p.rxRaw)} Gy)`:''} · ${esc(TX('Fraksiyon'))}: ${f(p.fx)} · ${esc(TX('Pozisyon'))}: ${esc(p.pos)}${recInfo}${doseBtn}`;
     const tbl=`<div class="tagwrap"><table class="dvhtbl"><tr><th>${esc(TX('Alan'))}</th><th>${esc(TX('Tür'))}</th><th>${esc(TX('Enerji'))}</th><th>${esc(TX('Gantri'))}</th><th>${esc(TX('Kolimatör'))}</th><th>${esc(TX('Masa'))}</th><th>MU</th></tr>
 ${p.beams.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.type||'')}${b.treat?' '+esc(b.treat):''}</td><td>${f(b.energy)}</td><td>${f(b.gantry)}${b.gantryEnd!=null&&b.gantryEnd!==b.gantry?' → '+f(b.gantryEnd)+(b.dir&&b.dir!=='NONE'?' '+esc(b.dir):''):''}</td><td>${f(b.coll)}</td><td>${f(b.couch)}</td><td>${b.mu!=null?b.mu.toFixed(1):'–'}</td></tr>`).join('')}</table></div>`;
     return S.rt.plans.length>2?`<details${isShown||(!S.ov&&idx===0)?' open':''} style="margin-bottom:6px"><summary class="pl" style="cursor:pointer;list-style:revert">${head}</summary>${tbl}</details>`:`<p class="pl">${head}</p>${tbl}`;
   }).join('');
   box.querySelectorAll('[data-pldose]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();$('#rtDoseSel').value=btn.dataset.pldose;renderRT();$('#rtDoseOv').click();});
+  box.querySelectorAll('[data-brplan]').forEach(btn=>btn.onclick=e=>{e.stopPropagation();if(typeof brachyWin==='function')brachyWin(+btn.dataset.brplan);});
 }
 $('#beamChk').onchange=e=>{S.showBeams=e.target.checked;requestRender();};
 /* gantri açısından kaynak yönü (DICOM hasta koordinatı, IEC 61217) */

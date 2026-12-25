@@ -131,6 +131,7 @@ function drawExtras(v,ctx,vol,g,T,dpr,obl){
   drawStructs(v,ctx,vol,g,T,dpr);
   if(typeof drawGSPS==='function')drawGSPS(v,ctx,vol,g,T,dpr);
   drawPlan(v,ctx,vol,g,T,dpr);
+  if(typeof drawBrachyOverlay==='function')drawBrachyOverlay(v,ctx,vol,g,T,dpr);
   drawPenTmp(v,ctx,T,dpr);
   /* etiket sağa sığmıyorsa şeklin soluna yazılır (× düğmesi de görünür kalır) */
   const lx=(t,cx,rx)=>{const w=ctx.measureText(t).width+26*dpr;let x=cx+rx+6*dpr;if(x+w>v.cv.width-4*dpr)x=Math.max(4*dpr,cx-rx-6*dpr-w);return x;};

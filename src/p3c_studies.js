@@ -48,19 +48,38 @@ function makeThumb(s){
 }
 
 /* --- seriler paneli --- */
+function seriesMatchFilt(s){
+  const f=S.stModFilter||'ALL',m=(s.mod||'OT').toUpperCase();
+  if(f==='CT'&&m!=='CT')return false;
+  if(f==='MR'&&m!=='MR')return false;
+  if(f==='PET'&&m!=='PT'&&m!=='NM')return false;
+  if(f==='RTDOSE'&&m!=='RTDOSE'&&m!=='DOSEDIFF')return false;
+  if(f==='OTHER'&&/^(CT|MR|PT|NM|RTDOSE|DOSEDIFF)$/.test(m))return false;
+  const q=(S.stQuery||'').trim();
+  if(q){
+    const fold=x=>String(x||'').toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c');
+    const hay=fold(`${s.name||''} ${s.desc||''} ${s.mod||''} #${s.snum||''}`);
+    if(!fold(q).split(/\s+/).every(tok=>hay.includes(tok)))return false;
+  }
+  return true;
+}
 function renderStudies(){
   const L=$('#stList');L.innerHTML='';
+  if(typeof updateStudyChips==='function')updateStudyChips();
   /* hasta → tetkik → seri: birden çok hasta ya da tetkik varsa katlanabilir başlıklar */
   let order=S.series.map((_,i)=>i),heads=null;
+  const filtOn=!!((S.stModFilter&&S.stModFilter!=='ALL')||(S.stQuery&&S.stQuery.trim()));
   try{const P=studyGroups(),np=P.size,nst=[...P.values()].reduce((a,p)=>a+p.studies.size,0);
-    if(np>1||nst>1){order=[];heads=new Map();let pn=0;
+    if(!filtOn&&(np>1||nst>1)){order=[];heads=new Map();let pn=0;
       P.forEach((p,pk)=>{pn++;const pkey='p:'+pk,hp=np>1?groupHead('sgp',pkey,pk==='~'?TX('Örnek'):(S.hideNames?TX('Hasta')+' '+pn:([p.name,p.id].filter(Boolean).join(' · ')||TX('Hasta')+' '+pn)),[...p.studies.values()].reduce((a,x)=>a+x.list.length,0)):null;
         let first=true;p.studies.forEach((st,sk)=>{const skey='s:'+pk+'/'+sk,hs=groupHead('sgs',skey,[st.date,st.desc].filter(Boolean).join(' · ')||TX('Tetkik'),st.list.length);
           st.list.forEach((i,j)=>{order.push(i);if(j===0)heads.set(i,[first?hp:null,hs,pkey,skey]);});first=false;});});}}catch(_){order=S.series.map((_,i)=>i);heads=null;}
-  let hideP=false,hideS=false;
+  let hideP=false,hideS=false,shown=0;
   order.forEach(i=>{const s=S.series[i];
+    if(filtOn&&!seriesMatchFilt(s))return;
     if(heads&&heads.has(i)){const [hp,hs,pk,sk]=heads.get(i);if(hp){L.appendChild(hp);hideP=!!S.stFold[pk];}if(!hideP)L.appendChild(hs);hideS=hideP||!!S.stFold[sk];}
     if(hideS)return;
+    shown++;
     if(s.thumb===undefined)makeThumb(s);
     const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;b.dataset.mod=s.mod||'OT';
     b.innerHTML='<img alt=""><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
@@ -73,7 +92,7 @@ function renderStudies(){
     watchDrag(b,()=>({type:'series',si:i}));
     L.appendChild(b);
   });
-  $('#stN').textContent=S.series.length+' seri';
+  $('#stN').textContent=(filtOn?`${shown}/${S.series.length}`:S.series.length)+' '+TX('seri');
   $('#stBtn').hidden=S.series.length<2;
   $('#clearBtn').hidden=S.series.every(s=>s.sample)&&!S.closed.length;
   updateStPanel();markStudies();renderAllMarks();
@@ -628,7 +647,9 @@ function loadSample(){
   if(typeof penUndo!=='undefined')penUndo.length=0;
   if(typeof dvhRes!=='undefined')dvhRes=null;
   if(typeof dvhHide!=='undefined')dvhHide.clear();
-  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];S.gsps=[];S.waves=[];S.videos=[];S.meshes=[];S.kos=[];
+  if(S.keys)S.keys=[];S.cmp=null;S.xref=null;S.regT={};S.docs=[];S.regs=[];S.gsps=[];S.waves=[];S.videos=[];S.meshes=[];S.kos=[];S.linacLogs=[];S.brachyEdit=null;
+  S.obl=0;S.oblCor=0;S.oblSag=0;S.stModFilter='ALL';S.stQuery='';if($('#stSearch'))$('#stSearch').value='';
+  if(typeof clearMinWins==='function')clearMinWins();
   if(S.qa){S.qa.meas=[];S.qa.res=null;}
   if(typeof QAST!=='undefined'){QAST.p=null;QAST.mi=0;QAST.di=-1;QAST.rms=null;QAST.scale=1;QAST.autoFx=0;QAST.userScale=false;}
   if(typeof SUMST!=='undefined'){SUMST.target=null;SUMST.fx={};SUMST.use={};}
@@ -639,7 +660,7 @@ function loadSample(){
   S.doseQ=0;if($('#doseQ'))$('#doseQ').value='';S._jumpMark=null;
   /* açık MIP zamanlayıcısı durur, önceki hastaya ait analiz pencereleri kapanır */
   try{if(MIP&&MIP.t){clearInterval(MIP.t);MIP.t=0;}MIP=null;}catch(_){}
-  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','fullAnonWin','pickWin2','tagEditWin','gspsWin','theraWin','sulDeauWin','nmQcWin','planarNmWin','hotLabWin','thyroidWin','neuroNmWin','lungVqWin','cardiacWin','voxTheraWin','waveWin','videoWin','meshWin','octWin','koWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
+  ['mipWin','profWin','histWin','ticWin','dixWin','dvhWin','calcWin','sumWin','qaWin','filmWin','cdWin','ct4dWin','portalWin','cprofWin','tagCmpWin','tagGrpWin','planCmpWin','hpWin','gifWin','lmRegWin','threshWin','roiOpsWin','bevWin','percistWin','dynPetWin','sirtWin','imgQcWin','tpsHarmWin','srPdfWin','view3dWin','dirRegWin','genAnonWin','fullAnonWin','pickWin2','tagEditWin','gspsWin','theraWin','sulDeauWin','nmQcWin','planarNmWin','hotLabWin','thyroidWin','neuroNmWin','lungVqWin','cardiacWin','voxTheraWin','waveWin','videoWin','meshWin','octWin','koWin','cmdPal','linacLogWin','tg142Win','brachyWin','eqd2MapWin'].forEach(id=>{const w=document.getElementById(id);if(w){w._onclose=null;w.hidden=true;}});
   document.querySelectorAll('.welcome').forEach(w=>{if(w.id!=='updAsk'){w._onclose=null;w.hidden=true;}});
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
@@ -651,7 +672,9 @@ function loadSample(){
   const [ct,pet]=window._sampleCache;
   ct.markers=[];ct.rulers=[];pet.markers=[];pet.rulers=[];
   S.series=[ct,pet];S.offs={};S.ov=null;S.cur=null;
+  if(typeof syncPlanHud==='function')syncPlanHud();
   return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.').then(()=>{
+    if(typeof syncPlanHud==='function')syncPlanHud();
     try{renderRulers();}catch(_){}
     setStatus('Örnek fantom: BT ve PET ayrı gösteriliyor. Füzyon düğmesine basınca PET, BT üzerine biner. Kendi DICOM dosyalarınızı ya da bir ZIP dosyasını ZIP ekle ile, bir klasörü Klasör ekle ile seçin. İstediğiniz kadar dosya ekleyebilirsiniz. Masaüstünde sürükleyip bırakabilirsiniz.');
   });

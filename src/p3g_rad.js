@@ -50,7 +50,7 @@ function orientDo(f){
 }
 $('#rotL').onclick=()=>orientDo('l');$('#rotR').onclick=()=>orientDo('r');
 $('#flipH').onclick=()=>orientDo('h');$('#flipV').onclick=()=>orientDo('v');
-function resetOrient(){VIEWS.forEach(v=>{v.o=null;});(S.grid.cells||[]).forEach(c=>{c.o=null;});S.obl=0;}
+function resetOrient(){VIEWS.forEach(v=>{v.o=null;});(S.grid.cells||[]).forEach(c=>{c.o=null;});S.obl=0;S.oblCor=0;S.oblSag=0;}
 
 /* --- ortak çizim yardımcıları --- */
 function mmFmt(vol,d){return vol.psKnown?`${d.toFixed(1)} mm`:`${d.toFixed(1)} px`;}
@@ -338,17 +338,45 @@ function delUserRoi(r){
   renderRT();
 }
 
-/* --- eğik kesit: koronal ve sagittal düzlem, aksiyel düzlemde çapraz noktası etrafında döner (S.obl derece) --- */
-S.obl=0;
-const oblOn=()=>!!S.obl&&S.mode==='mpr'&&S.cur&&S.cur.vol.nz>1;
+/* --- V.14 Çift-Eğik (Double-Oblique) 3B Orthonormal MPR (S.obl aksiyel yaw, S.oblCor koronal roll, S.oblSag sagittal pitch) --- */
+S.obl=0;S.oblCor=0;S.oblSag=0;
+const oblOn=()=>!!(S.obl||S.oblCor||S.oblSag)&&S.mode==='mpr'&&S.cur&&S.cur.vol.nz>1;
+const viewIsObl=v=>!!(S.cur&&!S.cur.vol.isWsi&&oblOn()&&(v.id!=='ax'||S.oblCor||S.oblSag));
+function oblNormals(){
+  const rz=(S.obl||0)*Math.PI/180,ry=(S.oblCor||0)*Math.PI/180,rx=(S.oblSag||0)*Math.PI/180;
+  const cz=Math.cos(rz),sz=Math.sin(rz),cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+  /* R = Rz(obl) * Ry(oblCor) * Rx(oblSag) sütunları: eX (Sagittal normali), eY (Koronal normali), eZ (Aksiyel normali) */
+  return {
+    eX:[cz*cy, sz*cy, -sy],
+    eY:[cz*sy*sx-sz*cx, sz*sy*sx+cz*cx, cy*sx],
+    eZ:[cz*sy*cx+sz*sx, sz*sy*cx-cz*sx, cy*cx]
+  };
+}
+function oblBasis(id){
+  const {eX,eY,eZ}=oblNormals();
+  const cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const nm=a=>{const L=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/L,a[1]/L,a[2]/L];};
+  const pr=(ref,N,fb)=>{let p=[ref[0]-dt(ref,N)*N[0],ref[1]-dt(ref,N)*N[1],ref[2]-dt(ref,N)*N[2]];if(Math.hypot(p[0],p[1],p[2])<1e-4)p=[fb[0]-dt(fb,N)*N[0],fb[1]-dt(fb,N)*N[1],fb[2]-dt(fb,N)*N[2]];return nm(p);};
+  if(id==='ax'){const N=eZ,U=pr([1,0,0],N,[0,1,0]),W=nm(cr(N,U));return {U,W,N,n0:eX,n1:eY};}
+  if(id==='co'){const N=eY,W=pr([0,0,-1],N,[0,1,0]),U=nm(cr(W,N));return {U,W,N,n0:eX,n1:eZ};}
+  const N=eX,W=pr([0,0,-1],N,[1,0,0]),U=nm(cr(N,W));return {U,W,N,n0:eY,n1:eZ};
+}
 /* görünüm pikselinden (u,w) voksel indeksine doğrusal eşleme */
 function planeMap(v,vol){
   const [i0,j0,k0]=S.c,nz=vol.nz,m={ui:0,uj:0,uk:0,wi:0,wj:0,wk:0,bi:0,bj:0,bk:0};
-  if(v.id==='ax'){m.ui=1;m.wj=1;m.bk=k0;return m;}
-  m.wk=-1;m.bk=nz-1;
-  const t=oblOn()?S.obl*Math.PI/180:0,cs=Math.cos(t),sn=Math.sin(t);
-  if(v.id==='co'){m.ui=cs;m.uj=vol.sx*sn/vol.sy;m.bi=i0-i0*m.ui;m.bj=j0-i0*m.uj;}
-  else{m.ui=-vol.sy*sn/vol.sx;m.uj=cs;m.bi=i0-j0*m.ui;m.bj=j0-j0*m.uj;}
+  if(!viewIsObl(v)){
+    if(v.id==='ax'){m.ui=1;m.wj=1;m.bk=k0;return m;}
+    m.wk=-1;m.bk=nz-1;
+    if(v.id==='co'){m.ui=1;m.bj=j0;}else{m.uj=1;m.bi=i0;}
+    return m;
+  }
+  const {U,W}=oblBasis(v.id),g=geo[v.id](vol),[u0,w0]=toUV(v.id,S.c,vol);
+  m.ui=U[0]*g.pw/vol.sx; m.uj=U[1]*g.pw/vol.sy; m.uk=U[2]*g.pw/vol.sz;
+  m.wi=W[0]*g.ph/vol.sx; m.wj=W[1]*g.ph/vol.sy; m.wk=W[2]*g.ph/vol.sz;
+  m.bi=i0-u0*m.ui-w0*m.wi;
+  m.bj=j0-u0*m.uj-w0*m.wj;
+  m.bk=k0-u0*m.uk-w0*m.wk;
   return m;
 }
 function oblVox(v,vol,u,w){
@@ -356,32 +384,104 @@ function oblVox(v,vol,u,w){
   if(i<0||j<0||k<0||i>=vol.nx||j>=vol.ny||k>=vol.nz)return null;return [i,j,k];
 }
 function renderOblique(v,vol,g,px){
-  const m=planeMap(v,vol),{nx,ny,nz}=vol,nxy=nx*ny,d=vol.data,lut=vol.lut,lg=vol.lutG,mn=vol.min;let o=0;
+  const m=planeMap(v,vol),{nx,ny,nz}=vol,nxy=nx*ny,d=vol.data,lut=vol.lut,lg=vol.lutG,mn=vol.min,mx=vol.max;let o=0;
   for(let w=0;w<g.h;w++){
-    const k=Math.round(m.bk+m.wk*w);
+    const biw=m.bi+m.wi*w,bjw=m.bj+m.wj*w,bkw=m.bk+m.wk*w;
     for(let u=0;u<g.w;u++){
-      const i=Math.round(m.bi+m.ui*u),j=Math.round(m.bj+m.uj*u);
-      if(i<0||j<0||k<0||i>=nx||j>=ny||k>=nz){px[o++]=0xFF000000;continue;}
-      const q=k*nxy+j*nx+i;
-      if(vol.color){const b=3*q;px[o++]=0xFF000000|(lg[d[b+2]-mn]<<16)|(lg[d[b+1]-mn]<<8)|lg[d[b]-mn];}
-      else px[o++]=lut[d[q]-mn];
+      const fi=biw+m.ui*u,fj=bjw+m.uj*u,fk=bkw+m.uk*u;
+      if(vol.color){
+        const i=Math.round(fi),j=Math.round(fj),k=Math.round(fk);
+        if(i<0||j<0||k<0||i>=nx||j>=ny||k>=nz){px[o++]=0xFF000000;continue;}
+        const b=3*(k*nxy+j*nx+i);px[o++]=0xFF000000|(lg[d[b+2]-mn]<<16)|(lg[d[b+1]-mn]<<8)|lg[d[b]-mn];
+      }else{
+        const val=sampleVol(vol,fi,fj,fk);
+        if(val!==val){px[o++]=0xFF000000;continue;}
+        const iv=clamp(Math.round(val),mn,mx);
+        px[o++]=lut[iv-mn];
+      }
     }
   }
 }
-/* aksiyelde eğik düzlem izleri */
-function drawOblCross(v,ctx,vol,T,dpr){
-  const t=S.obl*Math.PI/180,cs=Math.cos(t),sn=Math.sin(t),c=[S.c[0]+.5,S.c[1]+.5],Lg=4*Math.max(vol.nx,vol.ny);
-  const tr=(dx,dy,col)=>{const n=Math.hypot(dx,dy)||1,ux=dx/n*Lg,uy=dy/n*Lg,a=T.P(c[0]-ux,c[1]-uy),b=T.P(c[0]+ux,c[1]+uy);ctx.strokeStyle=col;line(ctx,a[0],a[1],b[0],b[1]);};
+function placeRayHandle(v,ctx,cx,cy,ux,uy,rad,col,dpr,active){
+  const W=v.cv.width,H=v.cv.height,pad=14*dpr;
+  const L=Math.hypot(ux,uy);if(L<1e-6)return;
+  const dx=ux/L,dy=uy/L;
+  /* Çapraz merkezi kenara yakınsa tutamacı tuval sınırının içine kısalt */
+  let tMax=rad;
+  if(dx>1e-4)tMax=Math.min(tMax,(W-pad-cx)/dx);
+  else if(dx<-1e-4)tMax=Math.min(tMax,(pad-cx)/dx);
+  if(dy>1e-4)tMax=Math.min(tMax,(H-pad-cy)/dy);
+  else if(dy<-1e-4)tMax=Math.min(tMax,(pad-cy)/dy);
+  if(tMax<12*dpr)return;
+  const hx=cx+dx*tMax,hy=cy+dy*tMax;
+  if(hx<pad-1||hy<pad-1||hx>W-pad+1||hy>H-pad+1)return;
+  const r=(active?5.5:4.5)*dpr;
+  ctx.save();ctx.globalAlpha=active?.95:.78;
+  ctx.fillStyle='rgba(8,12,16,.85)';ctx.beginPath();ctx.arc(hx,hy,r,0,6.2832);ctx.fill();
+  ctx.strokeStyle=col;ctx.lineWidth=1.8*dpr;ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(hx,hy,1.6*dpr,0,6.2832);ctx.fill();
+  ctx.restore();
+  (v.oblHandles||(v.oblHandles=[])).push({x:hx,y:hy,r:12*dpr});
+}
+function drawOblHandles(v,ctx,vol,g,T,dpr,cu,cw){
+  const [cx,cy]=T.P(cu,cw),W=v.cv.width,H=v.cv.height;
+  const rad=clamp(Math.min(W,H)*.30,32*dpr,150*dpr);
+  const dirs=[[[0,-1],[0,1],CROSS[v.id][0]],[[-1,0],[1,0],CROSS[v.id][1]]];
+  dirs.forEach(([d1,d2,col])=>{
+    placeRayHandle(v,ctx,cx,cy,d1[0],d1[1],rad,col,dpr,false);
+    placeRayHandle(v,ctx,cx,cy,d2[0],d2[1],rad,col,dpr,false);
+  });
+}
+/* tüm 3 MPR görünümde çift-eğik düzlem izleri + döndürme tutamaçları */
+function drawOblCross(v,ctx,vol,T,dpr,gIn){
+  const g=gIn||geo[v.id](vol),[u0,w0]=toUV(v.id,S.c,vol),cu=u0+.5,cw=w0+.5;
+  const {U,W,n0,n1}=oblBasis(v.id),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const Lg=4*Math.max(g.w,g.h),[cx,cy]=T.P(cu,cw);
+  const rad=clamp(Math.min(v.cv.width,v.cv.height)*.30,32*dpr,150*dpr);
+  const tr=(Np,col)=>{
+    /* düzlem içi kesişim yönü: Np · (du_mm*U + dw_mm*W) = 0 => (du_mm, dw_mm) = (-Np·W, Np·U) */
+    const du=(-dt(Np,W))/g.pw,dw=(dt(Np,U))/g.ph,L=Math.hypot(du,dw);
+    if(L<1e-6)return;
+    const ux=du/L*Lg,uy=dw/L*Lg,a=T.P(cu-ux,cw-uy),b=T.P(cu+ux,cw+uy);
+    ctx.strokeStyle=col;line(ctx,a[0],a[1],b[0],b[1]);
+    const sx=b[0]-a[0],sy=b[1]-a[1];
+    placeRayHandle(v,ctx,cx,cy,sx,sy,rad,col,dpr,true);
+    placeRayHandle(v,ctx,cx,cy,-sx,-sy,rad,col,dpr,true);
+  };
   ctx.save();ctx.lineWidth=Math.max(1,dpr)*1.4;ctx.globalAlpha=.9;
-  tr(-sn/vol.sx,cs/vol.sy,CROSS.ax[0]);tr(cs/vol.sx,sn/vol.sy,CROSS.ax[1]);
-  ctx.globalAlpha=1;ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;labelAt(ctx,`${TX('Eğik')} ${S.obl.toFixed(1)}°`,8*dpr,v.cv.height-40*dpr,'#ffd54a',dpr);
+  tr(n0,CROSS[v.id][0]);tr(n1,CROSS[v.id][1]);
+  const ang=v.id==='ax'?S.obl:v.id==='co'?(S.oblCor||0):(S.oblSag||0);
+  if(oblOn()){
+    ctx.globalAlpha=1;ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
+    const txt=`${TX('Eğik')} ${ang.toFixed(1)}° ↺`;
+    const lx=8*dpr,ly=v.cv.height-40*dpr,tw=ctx.measureText(txt).width;
+    labelAt(ctx,txt,lx,ly,'#ffd54a',dpr);
+    v.hits.push({x0:lx-4*dpr,y0:ly-14*dpr,x1:lx+tw+8*dpr,y1:ly+6*dpr,del:()=>{S.obl=0;S.oblCor=0;S.oblSag=0;requestRender();}});
+  }
   ctx.restore();
 }
-function oblFromPointer(v,e){
-  if(v.id!=='ax'||!v.g)return;
-  const [X,Y]=cvXY(v,e),[u,w]=v.g.T.inv(X,Y),vol=S.cur.vol,dx=(u-S.c[0]-.5)*vol.sx,dy=(w-S.c[1]-.5)*vol.sy;
+function oblFromPointer(v,e,drag){
+  if(!v.g||!S.cur)return;
+  const [X,Y]=cvXY(v,e),[u,w]=v.g.T.inv(X,Y),vol=S.cur.vol,g=geo[v.id](vol),[u0,w0]=toUV(v.id,S.c,vol);
+  const dx=(u-u0-.5)*g.pw,dy=(w-w0-.5)*g.ph;
   if(Math.hypot(dx,dy)<3)return;
-  let a=Math.atan2(dy,dx)*180/Math.PI;if(a>90)a-=180;if(a<=-90)a+=180;
-  S.obl=Math.round(a*2)/2;if(Math.abs(S.obl)<.5)S.obl=0;requestRender();
+  const curA=Math.atan2(dy,dx)*180/Math.PI;
+  const key=v.id==='ax'?'obl':v.id==='co'?'oblCor':'oblSag';
+  if(drag){
+    if(drag._oblA0==null){drag._oblA0=curA;drag._oblV0=S[key]||0;}
+    let da=curA-drag._oblA0;
+    while(da>180)da-=360;while(da<-180)da+=360;
+    /* ekran dönüşümü aynalıysa açı yönünü koru */
+    const det=v.g.T.a*v.g.T.d-v.g.T.b*v.g.T.c;
+    if(det<0)da=-da;
+    if(v.id==='co')da=-da;
+    let nv=drag._oblV0+da;
+    while(nv>90)nv-=180;while(nv<=-90)nv+=180;
+    nv=Math.round(nv*2)/2;if(Math.abs(nv)<.5)nv=0;
+    S[key]=nv;requestRender();return;
+  }
+  let a=curA;if(a>90)a-=180;if(a<=-90)a+=180;
+  a=Math.round(a*2)/2;if(Math.abs(a)<.5)a=0;
+  S[key]=a;requestRender();
 }
 const RAD_DRAW=['ruler','ell','ang','cobb','rec','note'];
