@@ -22,7 +22,7 @@
 
 | 🖥️ Görüntüleme · Viewing | 🔬 Patoloji, Optik & Bilim | 🎯 Radyoterapi, Braki & TPS | ☢️ Nükleer Tıp & Fizik QA |
 |---|---|---|---|
-| **Anlık Açılış (`119 ms` → Worker `224³`)**, **7 sütun kaydırmasız menü**, **`4'lü MPR + 3B Cut-Open`**, **`DRR` & Sanal US**, **`NMI` BT↔MR**, **`WHO/RANO` & `Undo/Redo`**, **`ROI W/L` & `Sparkline`**, **`Body Map` + `SHA-256`**, **`6000,3000` Overlay**, **Sıfır-RAM `UDF / ISO / ISZ / CSO` CD**, **`IndexedDB` & `.webm`**, **`Ctrl+K` Palet** | **Akışlı WSI (`SM` + `.svs`/`.ome.tif` BigTIFF)**, **`H-DAB` / `H&E` / IHC / `Tissue Wand` / Seri WSI**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / CRF**, **`EDF` Focus Stacking & `ISO 25178`**, **`Richardson–Lucy` / Kolokalizasyon / FRAP / Jel**, **`.json/.py/.ijm` Reçete**, **Eğri Uydurma**, **Kopya/Splice Tarayıcı**, **ECG / `.edf`**, **OCT + Fundus**, **STL / OBJ** | **Görüntü Üstü Hızlı Plan HUD**, **Brakiterapi (`RTPLAN` Kateter + AAPM TG-43 3B `RTDOSE`)**, **Organ Bazlı `α/β` 3B Voksel `EQD2 / BED` Haritası**, **4D-CT (4D-MIP/AIP)**, **Plan A \| B yan yana**, **BEV & 60 çift MLC**, **TG-101/HyTEC/Timmerman**, **3B Marj/Boolean/DSC**, **TPS İçin Hazırla (Eclipse / Monaco)** | **Linac Log QA (`.bin` `VOSTL` · `.dlg` · `.trf` + 2B Akı Gamma)**, **AAPM TG-142 (Winston-Lutz 3B · Picket Fence · Star-Shot) & Catphan BT MTF**, **Portal QA** (EPID TG-218), **Hasta QA Gamma** (`.mcc` ↔ RTDOSE), **Tomoterapi Film QA** (TG-148), **PERCIST 1.0 / Patlak / SIRT Y-90 / MIRD**, **PS3.15 Anonimleştirici** |
+| **Anlık Açılış (`119 ms` → Worker `224³`)**, **7 sütun kaydırmasız menü**, **`4'lü MPR + 3B Cut-Open`**, **`DRR` & Sanal US**, **`NMI` BT↔MR**, **`WHO/RANO` & `Undo/Redo`**, **`ROI W/L` & `Sparkline`**, **`Body Map` + `SHA-256`**, **`6000,3000` Overlay**, **Sıfır-RAM `UDF / ISO / ISZ / CSO` CD**, **`IndexedDB` & `.webm`**, **`Ctrl+K` Palet** | **Akışlı WSI (`SM` + `.svs`/`.ome.tif` BigTIFF)**, **`H-DAB` / `H&E` / IHC / `Tissue Wand` / Seri WSI**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / CRF**, **`EDF` Focus Stacking & `ISO 25178`**, **`Richardson–Lucy` / Kolokalizasyon / FRAP / Jel**, **`.json/.py/.ijm` Reçete**, **Eğri Uydurma**, **Kopya/Splice Tarayıcı**, **ECG / `.edf`**, **OCT + Fundus**, **STL / OBJ** | **Görüntü Üstü Hızlı Plan HUD**, **Brakiterapi (`RTPLAN` Kateter + AAPM TG-43 3B `RTDOSE`)**, **Organ Bazlı `α/β` 3B Voksel `EQD2 / BED` Haritası**, **4D-CT (4D-MIP/AIP)**, **Plan A / B yan yana**, **BEV & 60 çift MLC**, **TG-101/HyTEC/Timmerman**, **3B Marj/Boolean/DSC**, **TPS İçin Hazırla (Eclipse / Monaco)** | **Linac Log QA (`.bin` `VOSTL` · `.dlg` · `.trf` + 2B Akı Gamma)**, **AAPM TG-142 (Winston-Lutz 3B · Picket Fence · Star-Shot) & Catphan BT MTF**, **Portal QA** (EPID TG-218), **Hasta QA Gamma** (`.mcc` ↔ RTDOSE), **Tomoterapi Film QA** (TG-148), **PERCIST 1.0 / Patlak / SIRT Y-90 / MIRD**, **PS3.15 Anonimleştirici** |
 
 ---
 
@@ -45,61 +45,48 @@ Bilgisayarlı tomografi (BT), manyetik rezonans (MR), röntgen, PET ve radyotera
 
 | Veri | Program ne yapar |
 |---|---|
-| **BT, CBCT, MR, röntgen** | 3 kesit (MPR), ızgara (1×1–6×6, aynı fiziksel ölçek mm=mm), 22 tıbbi LUT & canlı yan/alt Renk/Profil çekmecesi, canlı Colorbar, eğik kesit, Gauss/Medyan/Netlik, kayıtlı Ekran Düzenleri (Hanging Protocols), dinamik MR TIC, Dixon yağ oranı, hareketli GIF |
-| **PET / BT & Nükleer Tıp** | SUV (SUVbw / SUL / SUVbsa), **Deauville 1–5**, PET/BT füzyonu, PERCIST 1.0 & TMTV/TLG, **Teranostik MIRD & 3B Voksel DVK→RTDOSE (`Lu-177 / I-131 / Y-90`)**, **Tiroid I-131 Marinelli–Quimby & %RAIU**, **Sıcak Oda QC (Kalibratör Doğrusallık/Sabitlik, Mo-99 Kırılma, HVL Zırhlama)**, **Gama Kamera NEMA Uniformite/COR/FWHM & PET EARL 1–2**, **DaTscan SBR & Beyin SUVr**, **Akciğer V/Q & PPO-FEV1**, **Kardiyak 17-Segment AHA Bull's Eye (SSS/SRS/SDS)**, **Planar Renogram & Mide Boşalma**, **EANM Pediatrik / Taburcu / PVC**, Dinamik Patlak, SIRT Y-90, 3B MIP |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturlar, standart DICOM RTSTRUCT dışa aktarma, canlı eşikleme + otomatik BODY, 3B marj / Boolean / DSC-HD95, doz & izodoz, Plan A | B yan yana kıyaslama, BEV & dinamik 60 çift MLC yaprak oynatıcı, tıklanabilir DVH, QUANTEC + TG-101/HyTEC/Timmerman (1–8 fx, CV), 🎯 Dmax / ❄ Soğuk atlama, doz toplama (EQD2 + rijit/3B Landmark füzyon), Gap & Re-RT hesaplayıcılar |
-| **4D-CT & Portal / Hasta / Film QA** | Otomatik 4D-CT (3 düzlem oynatma, hareket ölçümü, 4D-MIP/AIP/MinIP), Varian EPID Portal Dozimetri QA (TG-218 2B gamma), PTW VeriSoft .mcc ↔ RTDOSE 3B/2B gamma QA, Tomoterapi TG-148 Film QA (TIFF), Fantom & Görüntü Fizik QC (NEMA IEC, 2B FFT NPS, AAPM TG-220 CT SSDE & yoğunluk haritası) |
-| **TPS İçin Hazırla (Eclipse / Monaco)** | Enhanced Multi-Frame (5200,9229/9230) tek dilime bölme, karışık yönelim (IOP)/StackID ayırma, sıkıştırılmamış 16-bit Explicit VR LE dönüşüm, PS3.16 Ek L (0018,0015) temizleme, eksik MR/BT Tip 1 tamamlama, RTSTRUCT yeniden bağlama, düşük RAM (doğrudan klasöre yazma / seri seri ZIP), Siemens EOF kurtarma |
-| **Arşiv, NIfTI & DICOM QC** | ZIP, 7z, RAR, tar.gz, klasör, CD/DVD DICOMDIR, NIfTI-1 (.nii/.nii.gz) + maske→RTSTRUCT. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate. Tam DICOM Dökümü (iç içe SQ + private), özel QC etiket grupları ve Boylamsal QC Karşılaştırma |
+| **BT, CBCT, MR, Röntgen & 3B** | 3 kesit (MPR), Çift-Eğik 3B MPR, 4'lü MPR + Canlı 3B Cut-Open (7 doku profili), 1×1–6×6 ızgara (mm=mm), 22 LUT & canlı Renk/Profil çekmecesi, GSPS, Piksel Izgarası, 6000,3000 Overlay, DRR & Sanal US, WebGL2 GPU, dinamik MR TIC / Dixon |
+| **PET / BT & Nükleer Tıp (11 modül)** | SUV (SUVbw/SUL/SUVbsa), Deauville 1–5, PET/BT füzyonu, PERCIST 1.0 & TMTV/TLG, Teranostik MIRD & 3B Voksel DVK→RTDOSE, Tiroid I-131, SIRT Y-90, Dinamik Patlak, Planar Renogram, DaTscan SBR, Akciğer V/Q, Kardiyak 17-segment Bull's Eye, Sıcak Oda & NEMA/EARL 1–2 QC |
+| **Radyoterapi, Brakiterapi & TPS** | Hızlı Plan HUD, RTSTRUCT/RTDOSE/RTPLAN, Plan A / B yan yana, BEV & 60 çift MLC, DVH (QUANTEC / TG-101 / HyTEC / Timmerman), 3B Marj / Boolean / DSC-HD95, Brakiterapi (TG-43 3B RTDOSE), Organ α/β 3B EQD2/BED, Eclipse/Monaco TPS Hazırlayıcı |
+| **Linac / BT / Portal / Tomo / Film QA** | Linac Log (.bin VOSTL / .dlg / .trf + 2B Akı Gamma), AAPM TG-142 (Winston-Lutz 3B · Picket Fence · Star-Shot) & Catphan BT MTF, Portal QA (EPID TG-218), Hasta QA (.mcc ↔ RTDOSE 3B/2B gamma), Tomoterapi TG-148 Film QA, NEMA IEC / 2B FFT NPS / CT SSDE |
+| **Patoloji (WSI), Optik & Bilim** | Akışlı WSI (DICOM SM / BigTIFF / .svs / .ome.tif), H-DAB/H&E/Masson boya ayrıştırma & IHC (Ki-67/H-Score/HER2), Smart Tissue Wand, seri WSI hizalama, Fiji .roi & QuPath .geojson, Slanted-Edge MTF50/LCA/CRF, Focus Stacking (EDF) & ISO 25178, Richardson–Lucy, kolokalizasyon, FRAP/FISH/Jel, eğri uydurma, figür kopya/splice tarayıcısı |
+| **Optik Disk, Arşiv & Klinik Formatlar** | Sıfır-RAM UDF 1.02–2.60 / ISO-9660 / Joliet / RockRidge / .isz / .cso / .iso.gz CD okuyucu + uzantısız/gzip "File" DICOM, ZIP/7z/RAR/tar.gz, 12-kanal ECG/EEG + .edf, DICOM Video (H.264/HEVC/MPEG-2), OCT+Fundus, NIfTI/NRRD/MHA, STL/OBJ, PMAP, KO, SEG/SR/PDF/REG |
 
 ### Özellikler
 
-#### Görüntüleme & Renk Profili
+#### 1. Görüntüleme, Renk & Hız
 
-- BT, MR, röntgen, PET, RT DICOM, Enhanced Multi-Frame (5200,9229/9230) ve NIfTI-1 (.nii / .nii.gz) dosyaları. ZIP, 7z, RAR, tar.gz ve klasör yükleme. Sıkıştırılmış JPEG, JPEG-LS, JPEG 2000 ve kesilmiş Siemens EOF kurtarma
-- Aksiyel, koronal ve sagittal kesitler bir arada (MPR). 1×1'den 6×6'ya ızgara düzeni (aynı fiziksel ölçek mm=mm), küçük resimli seri paneli ve kayıtlı ekran düzenleri (Hanging Protocols)
-- 22 tıbbi renk haritası, 5 VOI LUT eğrisi, canlı yan/alt renk çekmecesi, canlı Colorbar, ekran katmanı Gauss/Medyan/Netlik, perde (Split-Curtain) ve dama tahtası füzyon modları
+- **Anlık açılış & sıfır kaydırma:** Örnek BT/PET `~119 ms` açılır, arka plan Web Worker'da `224×224×96` BT / `144×144×80` PET'e yükselir; `Diğer ▾` menüsü 7 saf sütunda (ayrı *Patoloji & Bilim* sütunu) 84 aracın tamamını kaydırmasız gösterir.
+- **MPR, 3B & Sanal Görüntüleme:** Çift-eğik (Double-Oblique) 3B MPR, `4'lü MPR + Canlı 3B Cut-Open` (7 doku profili), canlı sanal röntgen (`DRR`, Web Worker), sanal ultrason probu, dönen 3B MIP, 3B DVR ve `1×1–6×6` ızgara (`mm=mm`).
+- **Renk, Arayüz & GPU:** 22 tıbbi LUT, 5 VOI eğrisi, canlı yan/alt renk çekmecesi, Colorbar, `Ctrl+K` Komut Paleti, tek tık Açık/Koyu tema, küçültülmüş pencere tepsisi, `GSPS (PR)`, Piksel Değer Izgarası ve yedekli `WebGL2` GPU hızlandırma.
 
-#### Ölçüm, Radyoloji & Kontur
+#### 2. Ölçüm, Takip & Akıllı Hizalama
 
-- Cetvel, işaret, elips ve küre ölçümü (ortalama, standart sapma, en düşük, en yüksek, alan, hacim, 1 cm³ PERCIST SUVpeak, TMTV/TLG)
-- Radyoloji & Nükleer Tıp araçları: döndürme/aynalama, açı/Cobb, RECIST 1.1, PERCIST 1.0, Dinamik PET Patlak (Ki/V0) & Bozunma/Teff, SIRT Y-90 LDM dozimetri (3B RTDOSE), Fantom QC (NEMA IEC, 2B FFT NPS, CT SSDE)
-- Diğer menüsü: BT/CBCT/MR/PET pencere kısayolları (1–6), 3B Landmark rijit hizalama (Kabsch), çıkarma, kalibrasyon, anahtar görüntü, önceki tetkikle karşılaştırma, hesaplayıcılar (Gap, Re-RT EQD2, Fleischner, Lung-RADS, TI-RADS, Bosniak), anonim DICOM (ZIP) ve hareketli GIF dışa aktarma
-- **Profil, 3B imleç, eğriler:** cetvel boyunca profil grafiği, ızgarada 3B imleç (aynı referans çerçevesindeki kutular aynı noktaya gider), dinamik MR zaman-yoğunluk eğrisi (Tip I/II/III), Dixon yağ oranı, dönen 3B MIP, PSA dansitesi, ACR TI-RADS ve Bosniak 2019 hesaplayıcıları
+- **Etkileşimli Ölçümler:** Cetvel, profil + 1B FFT, elips/küre (`SUVpeak`/MTV/TLG), açı/Cobb, `RECIST 1.1`, **Bölgeden Otomatik W/L**, tek tık **`WHO/RANO` çift-çap**, **ölçüm ucu sürükleme + `Undo/Redo` (`Ctrl+Z/Y`)** ve **Lezyon Takip Grafiği (`J` eş nokta)**.
+- **Akıllı Hizalama & 3B Büyütme:** 6-eksen **`NMI` otomatik BT↔MR (Web Worker)**, 3B Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, perde/dama füzyon, sürükleyerek canlı eşikli **3B Tümör Büyütme**, 4B `Sparkline` ve `Body Map` (`SHA-256` parmak izli `.map.json`).
 
-#### Nükleer Tıp & PET
+#### 3. Radyoterapi, Brakiterapi & TPS
 
-- PET/BT füzyonu, elle/3B hizalama, tam DICOM dökümü (SQ + private), özel QC etiket grupları ve boylamsal QC karşılaştırma
+- **Plan İnceleme & Kontur:** Görüntü üstü Hızlı Plan HUD, `Plan A / B` yan yana fark kıyaslama, `BEV` & dinamik 60 çift `MLC` oynatıcı, `4D-CT` (4D-MIP/AIP/MinIP), canlı eşikleme + otomatik `BODY`, 3B marj, Boolean ve `DSC/Jaccard/HD95`.
+- **Dozimetri & Biyoloji:** DVH (`QUANTEC`, `AAPM TG-101`, `HyTEC`, `Timmerman`, `CV`, `Dmax`/soğuk nokta sıçrama, CI/HI/GI), doz toplama, **Brakiterapi (`RTPLAN` Kateter + AAPM TG-43 3B `RTDOSE`)** ve **Organ bazlı `α/β` 3B Voksel `EQD2/BED`**.
+- **TPS Hazırlayıcı (Eclipse / Monaco):** `Enhanced Multi-Frame` bölme, karışık yönelim ayırma, `PS3.16 Ek L` temizleme, 16-bit Explicit VR LE dönüşüm, eksik Tip 1 MR/BT tamamlama, `RTSTRUCT` yeniden bağlama ve düşük RAM klasöre/ayrı ZIP dışa aktarma.
 
-#### Radyoterapi, TPS & Medikal Fizik QA
+#### 4. Nükleer Tıp, Fizik QA, Patoloji & Bilim
 
-- **V.15 · İleri Radyoloji, Canlı 3B Cut-Open/DRR/NMI & Patoloji/Optik Paketi (Tembel / Web Worker)**: **Bölgeden Otomatik W/L**, tek tık **WHO/RANO çift-çap**, **ölçüm ucu sürükleme + `Undo/Redo`**, **Lezyon Takip Grafiği (`J` eş nokta)**, **`4'lü MPR + Canlı 3B Cut-Open`** (7 hazır doku profili), **6-eksen `NMI` otomatik BT↔MR hizalama (Worker)**, **Canlı Eşikli 3B Tümör Büyütme**, **4B `Sparkline`**, **`6000,3000` DICOM Overlay**, **`Body Map` + `SHA-256` kayıt**, **Canlı Sanal Röntgen (`DRR`, Worker)**, **Sanal US Probu**, **`.webm/.mp4` video kaydı**, **yerel `IndexedDB` deposu**; **`H-DAB` boya ayrıştırma / IHC / `Tissue Wand` / seri WSI**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / Distorsiyon / CRF**, **Odak İstifleme (`EDF`, Worker) & `ISO 25178`**, **Kolokalizasyon / `Richardson–Lucy` (Worker) / Jel / FRAP**, **`.json/.py/.ijm` Reçete**, **Eğri Uydurma (`SigCurve`)** ve **Figür Kopya/Splice Tarayıcısı (Worker)**.
-- **V.14 · Linac Log QA, AAPM TG-142 & Catphan BT QA, Brakiterapi TG-43, Organ α/β 3B EQD2/BED & Yeni Klinik Arayüz**: **Linac Log Analizi** (Varian Trajectory Log `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — MLC yaprak RMS/maks hata, gantri/kolimatör/MU, `RTPLAN` çapraz kontrol ve 2B akı gamma); **AAPM TG-142 & Catphan BT Fizik QA** (Winston-Lutz 3B en küçük kareler izomerkez `ΔX/ΔY/ΔZ`, Picket Fence MLC, Star-Shot min teğet çember, Catphan tekdüzelik, HU doğrusallığı `R²` ve aşırı-örneklemeli kenar `MTF50/MTF10`); **Brakiterapi (`RTPLAN` Kateter & Dwell Time + AAPM TG-43 3B `RTDOSE`)** (`Ir-192 / Co-60 / Cs-137 / I-125`, Nokta A & ICRU Mesane/Rektum); **Organ Bazlı `α/β` 3B Voksel `EQD2 / BED` Haritası** & biyolojik DVH; **Çift-Eğik (Double-Oblique) 3B MPR** tutamaçları, görüntü üstü **Hızlı Plan Değiştirici HUD**, **`Ctrl+K` Komut Paleti**, **Seri Modalite Çipleri + Arama**, tek tık **Açık Sunum Teması** ve **Küçültülmüş Pencere Tepsisi**.
-- **V.13 · 6 Yeni Sağlık Görüntüleme Formatı (0 Harici Kütüphane)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** piramit patoloji WSI (sıfır-RAM `File.slice()` → WSI karo motoru); **DICOM Waveform (`12`-derivasyonlu `ECG` / `HD` / `EEG`) + `.edf`/`.edf+`** (milimetrik kırmızı EKG kâğıdı, hız/kazanç & iki noktalı `ms/bpm/mV` kaliper); **DICOM Video (`H.264 / HEVC / MPEG-2`)** oynatıcı (kare-kare ileri/geri, PNG yakalama, MPEG-2 indirme yedeği) + **BTO** çok-kareli kurtarma; **DICOM `OCT (OPT)` + `Fundus (OP)`** senkron görünüm & **µm retina kalınlık cetveli**; **`NRRD` (`.nrrd` gzip), `MetaImage` (`.mha` / `.mhd`+`.raw` zlib)** 3B hacimleri + **3B Yüzey Ağı (`.stl`, `.obj`, DICOM Encapsulated STL/OBJ)**; **DICOM `PMAP`** (`Float32/64` + `RealWorldValueMappingSequence`) ve **Key Object Selection (`KO`)** yer imleri.
-- **V.12–V.12.6 · Akışlı Patoloji WSI, DICOM SEG/SR/PDF/REG/GSPS, 3B Hacim, Etiket Düzenleyici & WebGL2 GPU**: Sıfır-RAM `File.slice()` **Streaming Tiled DICOM WSI (`SM`)** motoru (EOT/BOT/akışlı tarama, çok katmanlı piramit, `250` karoluk LRU, komşu ön-yükleme, minimap); **5 katmanlı yedekli hızlandırma** (Zero-Copy 16-bit LE, paralel Web Worker çok-kareli çözme, **WebGL2 GPU** fragment shader); **DICOM SEG** içe/dışa aktarma, **SR / gömülü PDF** görüntüleyici, etkileşimli **3B Hacim & Yüzey (MIP/DVR)**, **DICOM REG / DVF**, **Genel Amaçlı PS3.15 Anonimleştirici**, **GSPS (`PR`)** sunum durumu, **DICOM Etiket Düzenleyici (`Ctrl+Shift+T`)**, yüksek zoom **Piksel Değer Izgarası** ve **Bantlı Profil + 1B FFT** spektrumu.
-- **V.11–V.11.2 · İleri Radyoterapi, Nükleer Tıp, Fizik QC & TPS Harmonizer (Eclipse / Monaco)**: Canlı **Colorbar** (HU/SUV/Gy), çoklu seri fiziksel imleç probu, ızgarada **aynı fiziksel ölçek (`mm=mm`)**, **Perde (Split-Curtain)** & **Dama Tahtası** füzyon, **Plan A | B Yan Yana** senkron doz kıyaslama, kayıtlı **Ekran Düzenleri (Hanging Protocols)**, ekran katmanı **Gauss/Medyan**, saf JS **Hareketli GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + maske→RTSTRUCT, standart **DICOM RTSTRUCT (`.dcm`) dışa aktarma**, 3–4 nokta **3B Landmark Kabsch/SVD** hizalama, canlı eşikleme + otomatik **BODY**, **3B Marj / Boolean / DSC-HD95-MSD**; fraksiyona duyarlı **AAPM TG-101 / HyTEC / Timmerman** OAR şablonları (`CV` dahil) + tek tıkla **`🎯 Dmax` / `❄ Soğuk`** sıçrama, **BEV & dinamik 60 çift MLC yaprak oynatıcı**, **Gap & Re-RT EQD2** hesaplayıcıları; boylamsal **PERCIST 1.0 & TMTV/TLG**, **Dinamik PET Patlak (`Ki/V0/R²`) & İzotop Bozunma/`Teff`**, **SIRT Y-90 LDM (3B RTDOSE)**, **NEMA IEC / 2B FFT NPS / AAPM TG-220 CT SSDE**; **TPS İçin Hazırla** (Enhanced Multi-Frame `5200,9229/9230`, karışık yönelim ayırma, PS3.16 Ek L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` yeniden bağlama, düşük RAM klasöre/ayrı ZIP yazma, Siemens EOF kurtarma) ve yüksek çözünürlüklü 3B anatomik açılış BT/PET fantomu.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Canlı Renk/Profil Çekmecesi, PERCIST SUVpeak & Tam DICOM QC**: Solunum fazlı **4D-CT** (3 düzlem + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dozimetri QA** (AAPM TG-218 2B gamma); **CD/DVD DICOMDIR** seçici & **Yeni Sekme**; çok çekirdekli **Web Worker** (otomatik yedekli); iPhone/Samsung Galaxy mobil arayüzü; görüntüyü kapatmayan canlı yan/alt **Renk / Profil** çekmecesi (**22 tıbbi LUT**, **5 VOI eğrisi**, **Netlik**, **BT/CBCT/MR/PET 1–6 kısayolları**, özel profil); PET kürede PERCIST **1 cm³ SUVpeak** (`< 1 cm³` küçük lezyon notuyla); iç içe `SQ` & private etiketli **Tam DICOM Dökümü**, özelleştirilebilir **QC etiket grupları** (PET/EARL, BT/CBCT, MR + özel) ve **Boylamsal QC Etiket Karşılaştırması**.
-- **V.9 · Film QA (Tomoterapi)**: TG-148 film testleri TIFF taramasından analiz edilir: ışın düzlemi ve çene dönmesi (Beam Planarity / Jaw Twist), alan merkezi ve çene ayarı (Field Center vs Jaw Setting), MLC dönmesi ve dönme merkezi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser). TG-148 toleranslarıyla geçti/kaldı, film üzerinde işaret tıklama (işarete yapıştırma ve büyüteçle), RIT benzeri rapor. RIT ile karşılaştırmada fark ışın düzleminde ±0,1 mm, MLC ve alan merkezinde 0,03-0,06 mm.
-- **V.8 radyoterapi:** hasta QA gamma analizi (PTW VeriSoft .mcc ölçümü ↔ RTDOSE, otomatik eşleştirme, ayarlanabilir kriterler, VeriSoft benzeri rapor), doz toplama (aynı ve farklı BT, otomatik rijit füzyon, EQD2), DVH düğmesi ve eğriye tıklayınca yapının doz/hacim değeri, VMAT arkları, yazılan dozu gösterme, bölüm bölüm kullanım kılavuzu
-- RT yapı (RTSTRUCT) okuma & standart .dcm dışa aktarma, TPS İçin Hazırla (Varian Eclipse & Elekta Monaco 16-bit Explicit VR LE + RTSTRUCT yeniden bağlama + düşük RAM klasöre/ayrı ZIP yazma), RTDOSE, RTPLAN + BEV & dinamik MLC oynatıcı, 4D-CT ve Portal/Tomo/Film QA
-- Kalemle kontur çizimi, ara değerleme, canlı eşikleme (BT/PET ikili + otomatik BODY), 3B marj, Boolean (A∪B/A∩B/A−B) ve DSC/HD95/MSD kontur karşılaştırma
-- DVH (QUANTEC + fraksiyona duyarlı AAPM TG-101/HyTEC/Timmerman şablonları, CV metriği, tek tıkla Dmax/Coldspot sıçrama), Plan A|B yan yana senkron kıyaslama ve doz toplama (fiziksel/EQD2)
-- Varian ve Elekta açı skalası
-- **Plan kalitesi:** DVH penceresinde CI RTOG, CI Paddick, HI (ICRU 83), GI Paddick; EQD2/BED hesaplayıcı; profilde FWHM, %20-%80 penumbra ve düzlük
+- **Nükleer Tıp & Fizik QA:** 11 NM/Teranostik modülü (`PERCIST`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`), **Linac Log (`.bin/.dlg/.trf`)**, **AAPM TG-142 & Catphan MTF**, Portal EPID (`TG-218`), Tomo 3B gamma (`.mcc`), Film QA (`TG-148`), NEMA/EARL/Sıcak Oda/`NPS`/`SSDE`.
+- **Patoloji, Optik & Bilim (Tembel / Worker):** `H-DAB/H&E/Masson` ayrıştırma, IHC (`Ki-67 %`, `H-Score`, `HER2`), `Smart Tissue Wand`, seri WSI hizalama, Fiji `.roi` / QuPath `.geojson`, **`Slanted-Edge MTF50`/LCA/CRF**, **`EDF` Focus Stacking (Worker) & `ISO 25178`**, **`Richardson–Lucy` (Worker)**, kolokalizasyon, `FRAP/FISH`/Jel, `.json/.py/.ijm` reçete, eğri uydurma ve **Figür Kopya/`Splice` Tarayıcısı (Worker)**.
 
-#### Kullanım & Formatlar
+#### 5. Formatlar, Gizlilik & Dışa Aktarma
 
-- PNG olarak kaydetme, yazdırılabilir rapor, hasta adını gizleme, etiket ve DVH tablosunu CSV olarak kopyalama
-- İlk açılıştan sonra internetsiz çalışma, arka plan ağ sorgusu olmadan isteğe bağlı tıklayınca güncelleme ve %100 ağsız (güncellemesiz / Air-Gapped) ayrı sürüm
-- 17 dilde arayüz. Arapça ve Farsçada sağdan sola yerleşim
-- **Oturum ve düzen:** ölçümler, işaretler ve çizilen yapılar JSON olarak kaydedilip geri yüklenir; seri panelinde hasta ve tetkik gruplaması
+- **Evrensel Giriş & Optik Disk:** Akışlı WSI (`SM`, `.svs`, `.ome.tif`, `BigTIFF`), `UDF 1.02–2.60 / ISO-9660 / Joliet / RockRidge / .isz / .cso / .iso.gz` CD + uzantısız/gzip `"File"` DICOM, `ECG/EEG (.edf)`, Video, `OCT+Fundus`, `NIfTI/NRRD/MHA`, `STL/OBJ`, `PMAP/KO`, `6000,3000` Overlay.
+- **Çıktı, Gizlilik & Dil:** `RTSTRUCT`/`SEG` indirme, Tam DICOM Dökümü & Etiket Düzenleyici (`Ctrl+Shift+T`), PS3.15 Anonimleştirici, `.webm/.mp4` video, GIF, `IndexedDB` yerel depo, oturum JSON, **17 dil + güncel Kullanım Kılavuzu** (bağımsız sol/sağ kaydırma), sıfır sunucu / Air-Gapped sürüm.
 
 ### Gerçek veriyle doğrulama
 
-- **Portal Dozimetri QA (Varian EPID):** 5 hastanın 15 gerçek 6X/6XFFF alanında (SRS, SBRT, Ependimoma, Serviks, Sürrenal) AAPM TG-218 3%/2 mm geçme oranları %98,30–%100,00 (bağımsız Python hesabıyla %0,00 fark).
-- **Hasta QA (Gamma 3B):** 16 gerçek Tomoterapi Octavius 729 ölçümünde değerlendirilen nokta sayısı VeriSoft 6.1 ile birebir eşleşti; geçme oranı 8 vakada aynı, 7 vakada en çok 1,2 puan farklı.
-- **Doz toplama, BEV/MLC & RTSTRUCT:** Gerçek Eclipse RT planlarında aynı BT toplamı 0,00025 Gy içinde; 180 kontrol noktalı gerçek VMAT arklarında 60 çift (120 yaprak) Millennium MLC ayrıştırması, 8,77 MB DICOM RTSTRUCT geri-okuma ve yeni UID'lere RTSTRUCT yeniden bağlama doğrulandı.
-- **4D-CT, Film QA (TG-148) & PET/BT/MR:** Gerçek 10 fazlı Siemens 4D-CT (3.575 kesit), Tomoterapi filmleri (RIT ile ±0,1 mm / 0,03–0,06 mm), 2.769 dosyalık çoklu MR (6 Web Worker ile 6 sn) ve gerçek PET/BT (SUVbw, PERCIST 1 cm³ SUVpeak, tam SQ dökümü) tarayıcıda doğrulandı.
+- **Portal, Tomo & Film QA:** 5 hastanın 15 gerçek Varian EPID alanında `TG-218` %98,30–%100,00 (bağımsız Python ile %0,00 fark); 16 gerçek Tomo Octavius 729 ölçümünde VeriSoft 6.1 ile birebir nokta eşleşmesi; TG-148 filmlerinde RIT ile ±0,1 mm / 0,03–0,06 mm.
+- **RT, Linac Log & TG-142/Catphan:** 155 serili / 8 `RTDOSE` planlı klinik hasta, 180 kontrol noktalı VMAT ark + 8,77 MB `RTSTRUCT` geri-okuma, TrueBeam `.bin/.dlg/.trf` loglar, Winston-Lutz (Δ3B ≤ 0,05 mm), Picket Fence (maks 0,18 mm), Star-Shot (0,44 mm) ve Catphan (`R² = 0,99999999`, `MTF50 = 3,88 lp/cm`).
+- **WSI, Çoklu Format & CD/DVD:** Gerçek `108K×84K` (`9,1 GP`) Leica WSI (`433 ms`), `22,7 GP` 64-bit `EOT` (`128 ms`), 69 kesit `BTO`, 2.769 dosyalık MR (`6 sn`), `9/9` gerçek `UDF / ISO-9660 / .isz / .cso / .iso.gz` & uzantısız CD testi (`0` atlanan DICOM).
+- **V.15 Hız, Worker & UI Doğrulaması:** 5 tembel Web Worker (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18 pencere CDP testi (`0` JS hatası), açılış **`2098 ms → 119 ms` (`17,6×`)**, `5/5` masaüstü ekranda 7 sütun **kaydırmasız** `Diğer ▾` (`412 px`) ve `17/17` dil bağımsız kaydırmalı Kullanım Kılavuzu.
 
 ### Ekran görüntüleri
 
@@ -158,61 +145,48 @@ A free, single-file viewer that opens computed tomography (CT), magnetic resonan
 
 | Data | What the program does |
 |---|---|
-| **CT, CBCT, MR, X-ray** | 3 planes (MPR), grid (1×1–6×6, same physical scale mm=mm), 22 medical LUTs & live non-blocking Color/Profile drawer, live Colorbar, oblique slices, Gaussian/Median/Clarity, saved Hanging Protocols, dynamic MR TIC, Dixon fat fraction, animated GIF export |
-| **PET / CT & Nuclear Medicine** | SUV (SUVbw / SUL / SUVbsa), **Deauville 1–5**, PET/CT fusion, PERCIST 1.0 & TMTV/TLG, **Theranostic MIRD & 3D Voxel DVK→RTDOSE (`Lu-177 / I-131 / Y-90`)**, **Thyroid I-131 Marinelli–Quimby & %RAIU**, **Hot Lab QC (Calibrator Linearity/Constancy, Mo-99 Breakthrough, HVL Shielding)**, **Gamma Camera NEMA Uniformity/COR/FWHM & PET EARL 1–2**, **DaTscan SBR & Brain SUVr**, **Lung V/Q & PPO-FEV1**, **Cardiac 17-Segment AHA Bull's Eye (SSS/SRS/SDS)**, **Planar Renogram & Gastric Emptying**, **EANM Paediatric / Release / PVC**, Dynamic Patlak, SIRT Y-90, rotating 3D MIP |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contours, standards-compliant DICOM RTSTRUCT export, live thresholding + auto BODY, 3D margin / Boolean / DSC-HD95, dose wash & isodoses, Plan A | B side-by-side sync comparison, BEV & dynamic 60-pair MLC leaf player, clickable DVH, QUANTEC + TG-101/HyTEC/Timmerman (1–8 fx, CV), 🎯 Dmax / ❄ Coldspot 3D jump, dose summation (EQD2 + rigid/3D Landmark registration), Gap & Re-RT calculators |
-| **4D-CT & Portal / Patient / Film QA** | Auto 4D-CT (3-plane cine, 3D motion measurement, 4D-MIP/AIP/MinIP), Varian EPID Portal Dosimetry QA (TG-218 2D gamma), PTW VeriSoft .mcc ↔ RTDOSE 3D/2D gamma QA, TomoTherapy TG-148 Film QA (TIFF), Phantom & Image Physics QC (NEMA IEC, 2D FFT NPS, AAPM TG-220 CT SSDE & mass density map) |
-| **Prepare for TPS (Eclipse / Monaco)** | Enhanced Multi-Frame (5200,9229/9230) splitting, mixed orientation (IOP)/StackID separation, uncompressed 16-bit Explicit VR LE conversion, PS3.16 Annex L (0018,0015) sanitizing, missing MR/CT Type 1 completion, RTSTRUCT relinking, low-RAM export (direct folder streaming / separate per-series ZIP), Siemens EOF recovery |
-| **Archives, NIfTI & DICOM QC** | ZIP, 7z, RAR, tar.gz, folders, CD/DVD DICOMDIR, NIfTI-1 (.nii/.nii.gz) + mask→RTSTRUCT. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate. Full DICOM Dump (nested SQ + private tags), custom QC tag groups, and Longitudinal QC Tag Comparison |
+| **CT, CBCT, MR, X-Ray & 3D** | 3-plane MPR, Double-Oblique 3D MPR, 4-Up MPR + Live 3D Cut-Open (7 looks), 1×1–6×6 grid (mm=mm), 22 LUTs & live Color/Profile drawer, GSPS, Pixel Value Grid, 6000,3000 Overlay, DRR & Virtual US, WebGL2 GPU, dynamic MR TIC / Dixon |
+| **PET / CT & Nuclear Medicine (11 tools)** | SUV (SUVbw/SUL/SUVbsa), Deauville 1–5, PET/CT fusion, PERCIST 1.0 & TMTV/TLG, Theranostic MIRD & 3D Voxel DVK→RTDOSE, Thyroid I-131, SIRT Y-90, Dynamic Patlak, Planar Renogram, DaTscan SBR, Lung V/Q, Cardiac 17-segment Bull's Eye, Hot Lab & NEMA/EARL 1–2 QC |
+| **Radiotherapy, Brachytherapy & TPS** | Quick Plan HUD, RTSTRUCT/RTDOSE/RTPLAN, Plan A / B side-by-side, BEV & 60-pair MLC, DVH (QUANTEC / TG-101 / HyTEC / Timmerman), 3D Margin / Boolean / DSC-HD95, Brachytherapy (TG-43 3D RTDOSE), Organ-α/β 3D EQD2/BED, Eclipse/Monaco TPS Harmonizer |
+| **Linac / CT / Portal / Tomo / Film QA** | Linac Log (.bin VOSTL / .dlg / .trf + 2D Fluence Gamma), AAPM TG-142 (Winston-Lutz 3D · Picket Fence · Star-Shot) & Catphan CT MTF, Portal QA (EPID TG-218), Patient QA (.mcc ↔ RTDOSE 3D/2B gamma), TomoTherapy TG-148 Film QA, NEMA IEC / 2D FFT NPS / CT SSDE |
+| **Pathology (WSI), Optics & Science** | Streaming WSI (DICOM SM / BigTIFF / .svs / .ome.tif), H-DAB/H&E/Masson stain deconvolution & IHC (Ki-67/H-Score/HER2), Smart Tissue Wand, serial WSI alignment, Fiji .roi & QuPath .geojson, Slanted-Edge MTF50/LCA/CRF, Focus Stacking (EDF) & ISO 25178, Richardson–Lucy, colocalization, FRAP/FISH/Gel, curve fitting, duplicate/splice scanner |
+| **Optical Discs, Archives & Clinical Formats** | Zero-RAM UDF 1.02–2.60 / ISO-9660 / Joliet / RockRidge / .isz / .cso / .iso.gz CD reader + extensionless/gzip "File" DICOM, ZIP/7z/RAR/tar.gz, 12-lead ECG/EEG + .edf, DICOM Video (H.264/HEVC/MPEG-2), OCT+Fundus, NIfTI/NRRD/MHA, STL/OBJ, PMAP, KO, SEG/SR/PDF/REG |
 
 ### Features
 
-#### Viewing & Color Profiles
+#### 1. Viewing, Color & Speed
 
-- CT, MR, X-ray, PET, RT DICOM, Enhanced Multi-Frame (5200,9229/9230) and NIfTI-1 (.nii / .nii.gz) files. Loading from ZIP, 7z, RAR, tar.gz and folders. Compressed JPEG, JPEG-LS, JPEG 2000 and truncated Siemens EOF recovery
-- Axial, coronal and sagittal planes together (MPR). Grid layouts from 1×1 to 6×6 (same physical scale mm=mm), thumbnail series panel and saved Hanging Protocols
-- 22 medical LUTs, 5 VOI LUT tone curves, live side/bottom Color Profile drawer, live Colorbar, display-layer Gaussian/Median/Clarity, Split-Curtain & Checkerboard fusion modes
+- **Instant startup & zero scroll:** Sample CT/PET opens in `~119 ms` and upgrades to `224×224×96` CT / `144×144×80` PET in a background Web Worker; `More ▾` shows all 84 tools across 7 pure, zero-scroll columns (dedicated *Pathology & Science* column).
+- **MPR, 3D & Virtual Imaging:** Double-Oblique 3D MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), live virtual X-ray (`DRR`, Web Worker), virtual ultrasound probe, rotating 3D MIP, 3D DVR and `1×1–6×6` grid (`mm=mm`).
+- **Color, UX & GPU:** 22 medical LUTs, 5 VOI curves, live Color/Profile drawer, Colorbar, `Ctrl+K` Command Palette, 1-click Light/Dark theme, minimized window tray, `GSPS (PR)`, Pixel Value Grid and fallback `WebGL2` GPU acceleration.
 
-#### Measurement, Radiology & Contouring
+#### 2. Measurements, Tracking & Smart Registration
 
-- Ruler, markers, ellipse and sphere measurements (mean, SD, min, max, area, volume, 1 cm³ PERCIST SUVpeak, TMTV/TLG)
-- Radiology & Nuclear Medicine: rotate/flip, angle/Cobb, RECIST 1.1, PERCIST 1.0, Dynamic PET Patlak (Ki/V0) & Isotope Decay/Teff, SIRT Y-90 LDM dosimetry (3D RTDOSE), Physics QC (NEMA IEC, 2D FFT NPS, CT SSDE)
-- More menu: CT/CBCT/MR/PET window shortcuts (1–6), 3D Landmark rigid registration (Kabsch), subtraction, calibration, key images, prior comparison, calculators (Gap, Re-RT EQD2, Fleischner, Lung-RADS, TI-RADS, Bosniak), anonymised DICOM (ZIP) and pure-JS Animated GIF export
-- **Profile, 3D cursor, curves:** profile plot along a ruler, 3D cursor in the grid (tiles in the same frame of reference jump to the same point), dynamic MR time-intensity curve (type I/II/III), Dixon fat fraction, rotating 3D MIP, PSA density, ACR TI-RADS and Bosniak 2019 calculators
+- **Interactive Measurements:** Ruler, profile + 1D FFT, ellipse/sphere (`SUVpeak`/MTV/TLG), angle/Cobb, `RECIST 1.1`, **ROI Auto W/L**, 1-click **`WHO/RANO` bidimensional**, **draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`)** and **Findings Timeline (`J` prior jump)**.
+- **Smart Registration & 3D Growing:** 6-DoF **`NMI` CT↔MR auto-registration (Web Worker)**, 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold **3D Tumor Growing**, 4D `Sparkline` and `Body Map` (`SHA-256` `.map.json`).
 
-#### Nuclear Medicine & PET
+#### 3. Radiotherapy, Brachytherapy & TPS
 
-- PET/CT fusion, manual/3D alignment, full DICOM dump (nested SQ + private tags), custom QC tag groups and longitudinal QC tag comparison
+- **Plan Review & Contouring:** On-canvas Quick Plan HUD, synchronized `Plan A / B` diff viewer, `BEV` & dynamic 60-pair `MLC` player, `4D-CT` (4D-MIP/AIP/MinIP), live thresholding + auto `BODY`, 3D margin, Boolean and `DSC/Jaccard/HD95`.
+- **Dosimetry & Radiobiology:** DVH (`QUANTEC`, `AAPM TG-101`, `HyTEC`, `Timmerman`, `CV`, `Dmax`/cold-spot jumps, CI/HI/GI), dose summation, **Brachytherapy (`RTPLAN` Catheter + TG-43 3D `RTDOSE`)** and **Organ-`α/β` 3D Voxel `EQD2/BED`**.
+- **TPS Harmonizer (Eclipse / Monaco):** `Enhanced Multi-Frame` splitting, mixed-orientation separation, `PS3.16 Annex L` cleanup, 16-bit Explicit VR LE conversion, missing Type 1 repair, `RTSTRUCT` relinking and low-RAM direct-folder/per-series ZIP export.
 
-#### Radiotherapy, TPS & Medical Physics QA
+#### 4. Nuclear Medicine, Physics QA, Pathology & Science
 
-- **V.15 · Advanced Radiology, Live 3D Cut-Open/DRR/NMI & Pathology/Optics Suite (Lazy / Web Worker)**: **ROI Auto W/L**, 1-click **WHO/RANO bidimensional**, **draggable endpoints + `Undo/Redo`**, **Findings Timeline (`J` prior jump)**, **`4-Up MPR + Live 3D Cut-Open`** (7 looks), **6-DoF `NMI` CT↔MR registration (Worker)**, **Live Drag-Threshold 3D Tumor Growing**, **4D `Sparkline`**, **`6000,3000` DICOM Overlay**, **`Body Map` + `SHA-256`**, **Live Virtual X-Ray (`DRR`, Worker)**, **Virtual US Probe**, **`.webm/.mp4` sweep video**, **local `IndexedDB` store**; **`H-DAB` deconvolution / IHC / `Tissue Wand` / serial WSI**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / Distortion / CRF**, **Focus Stacking (`EDF`, Worker) & `ISO 25178`**, **Colocalization / `Richardson–Lucy` (Worker) / Gel / FRAP**, **`.json/.py/.ijm` Recipes**, **Curve Fitting**, and **Figure Duplicate/Splice Scanner (Worker)**.
-- **V.14 · Linac Log QA, AAPM TG-142 & Catphan CT QA, Brachytherapy TG-43, Organ-α/β 3D EQD2/BED & Clinical UX**: **Linac Log Analyzer** (Varian Trajectory Log `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — MLC leaf RMS/max error, gantry/collimator/MU tracking, `RTPLAN` cross-check, and 2D fluence gamma); **AAPM TG-142 & Catphan CT Physics QA** (Winston-Lutz 3D least-squares isocenter `ΔX/ΔY/ΔZ`, Picket Fence MLC, Star-Shot min tangent wobble circle, Catphan uniformity, HU linearity `R²`, and oversampled edge `MTF50/MTF10`); **Brachytherapy (`RTPLAN` Catheter & Dwell Time + AAPM TG-43 3D `RTDOSE`)** (`Ir-192 / Co-60 / Cs-137 / I-125`, Manchester Point A & ICRU Bladder/Rectum); **Organ-Specific `α/β` 3D Voxel `EQD2 / BED` Map** & biological DVH; **Double-Oblique 3D MPR** rotation handles, on-canvas **Quick Plan Switcher HUD**, **`Ctrl+K` Command Palette**, **Series Modality Chips + Search**, 1-click **Light Presentation Theme**, and **Minimized Window Tray**.
-- **V.13 · 6 New Medical Imaging Formats (Zero External Libraries)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** pyramid pathology WSI (zero-RAM `File.slice()` → WSI tile engine); **DICOM Waveform (12-lead `ECG` / `HD` / `EEG`) + `.edf`/`.edf+`** (millimeter ECG paper, speed/gain & two-point `ms/bpm/mV` caliper); **DICOM Video (`H.264 / HEVC / MPEG-2`)** player (frame stepping, PNG capture, MPEG-2 export fallback) + **BTO** multi-frame recovery; **DICOM `OCT (OPT)` + `Fundus (OP)`** synchronized viewer & **µm retinal thickness ruler**; **`NRRD` (`.nrrd` gzip), `MetaImage` (`.mha` / `.mhd`+`.raw` zlib)** 3D volumes + **3D Surface Mesh (`.stl`, `.obj`, DICOM Encapsulated STL/OBJ)**; **DICOM `PMAP`** (`Float32/64` + `RealWorldValueMappingSequence`) and **Key Object Selection (`KO`)** bookmarks.
-- **V.12–V.12.6 · Streaming Pathology WSI, DICOM SEG/SR/PDF/REG/GSPS, 3D Volume, Tag Editor & WebGL2 GPU**: Zero-RAM `File.slice()` **Streaming Tiled DICOM WSI (`SM`)** engine (EOT/BOT/streaming scan, multi-resolution pyramid, `250`-tile LRU, neighbor prefetch, minimap); **5-layer fail-safe acceleration** (Zero-Copy 16-bit LE, parallel Web Worker multi-frame decode, **WebGL2 GPU** fragment shader); **DICOM SEG** import/export, **SR / embedded PDF** viewer, interactive **3D Volume & Surface (MIP/DVR)**, **DICOM REG / DVF**, **General-Purpose PS3.15 Anonymizer**, **GSPS (`PR`)** presentation state, **DICOM Tag Editor (`Ctrl+Shift+T`)**, high-zoom **Pixel-Value Grid**, and **Band Profile + 1D FFT** spectrum.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · Film QA (TomoTherapy)**: TG-148 film tests are analysed from a TIFF scan: Beam Planarity / Jaw Twist, Field Center vs Jaw Setting, MLC Twist / Center of Rotation, Overhead Laser. Pass/fail against TG-148 tolerances, clicking marks on the film (with snapping and a magnifier), RIT-like report. Compared with RIT the difference is ±0.1 mm for beam planarity and 0.03-0.06 mm for MLC and field centre.
-- **V.8 radiotherapy:** patient QA gamma analysis (PTW VeriSoft .mcc measurement ↔ RTDOSE, automatic alignment, adjustable criteria, VeriSoft-like report), dose summation (same and different CTs, automatic rigid registration, EQD2), DVH button and structure dose/volume on curve click, VMAT arcs, show a typed dose level, section-by-section user guide
-- RT structure (RTSTRUCT) display & standard .dcm export, Prepare for TPS (Varian Eclipse & Elekta Monaco 16-bit Explicit VR LE + RTSTRUCT relinking + low-RAM folder/per-series ZIP), RTDOSE, RTPLAN + BEV & dynamic MLC leaf player, 4D-CT and Portal/Tomo/Film QA
-- Pen contouring, slice interpolation, live thresholding (dual CT/PET + auto BODY), 3D margin, Boolean (A∪B/A∩B/A−B) and DSC/HD95/MSD contour comparison
-- DVH (QUANTEC + fraction-aware AAPM TG-101/HyTEC/Timmerman templates, CV metric, one-click Dmax/Coldspot 3D jump), synchronized Plan A|B side-by-side comparison and dose summation (physical/EQD2)
-- Varian and Elekta angle scales
-- **Plan quality:** CI RTOG, CI Paddick, HI (ICRU 83) and GI Paddick in the DVH window; EQD2/BED calculator; FWHM, 20-80% penumbra and flatness on profiles
+- **Nuclear Medicine & Physics QA:** 11 NM/Theranostic modules (`PERCIST`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`), **Linac Log (`.bin/.dlg/.trf`)**, **AAPM TG-142 & Catphan MTF**, Portal EPID (`TG-218`), Tomo 3D gamma (`.mcc`), Film QA (`TG-148`), NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
+- **Pathology, Optics & Science (Lazy / Worker):** `H-DAB/H&E/Masson` deconvolution, IHC (`Ki-67 %`, `H-Score`, `HER2`), `Smart Tissue Wand`, serial WSI alignment, Fiji `.roi` / QuPath `.geojson`, **`Slanted-Edge MTF50`/LCA/CRF**, **`EDF` Focus Stacking (Worker) & `ISO 25178`**, **`Richardson–Lucy` (Worker)**, colocalization, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting and **Figure Duplicate/`Splice` Scanner (Worker)**.
 
-#### Everyday Use & Formats
+#### 5. Formats, Privacy & Export
 
-- PNG export, printable report, hiding of patient names, copying tags and DVH tables as CSV
-- Works offline after the first visit, updates itself and can be added to the phone home screen
-- Interface in 17 languages, with right-to-left layout for Arabic and Persian
-- **Session and layout:** measurements, markers and drawn structures are saved to and restored from JSON; patient and study grouping in the series panel
+- **Universal Input & Optical Discs:** Streaming WSI (`SM`, `.svs`, `.ome.tif`, `BigTIFF`), zero-RAM `UDF 1.02–2.60 / ISO-9660 / Joliet / RockRidge / .isz / .cso / .iso.gz` CD + extensionless/gzip `"File"` DICOM, `ECG/EEG (.edf)`, Video, `OCT+Fundus`, `NIfTI/NRRD/MHA`, `STL/OBJ`, `PMAP/KO`, `6000,3000` Overlay.
+- **Export, Privacy & Languages:** `RTSTRUCT`/`SEG` export, full DICOM dump & Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4` video, GIF, local `IndexedDB` store, JSON sessions, **17 languages + updated User Guide** (independent pane scrolling), zero server / Air-Gapped build.
 
 ### Real-data validation
 
-- **Portal Dosimetry QA (Varian EPID):** across 15 real 6X/6XFFF fields from 5 patients (SRS, SBRT, Ependymoma, Cervix, Adrenal), AAPM TG-218 3%/2 mm pass rates were 98.30%–100.00% (0.00% difference vs independent Python).
-- **Patient QA (Gamma 3D):** across 16 real TomoTherapy Octavius 729 measurements, evaluated point counts matched VeriSoft 6.1 exactly; pass rates were identical in 8 cases and within 1.2 points in 7.
-- **Dose summation, BEV/MLC & RTSTRUCT:** on real Eclipse RT plans, same-CT sums matched within 0.00025 Gy; 60-pair (120-leaf) Varian Millennium MLC parsing across 180-CP VMAT arcs, 8.77 MB DICOM RTSTRUCT export round-trip, and RTSTRUCT UID relinking verified.
-- **4D-CT, Film QA (TG-148) & PET/CT/MR:** verified in-browser on real 10-phase Siemens 4D-CT (3,575 slices), TomoTherapy films (±0.1 mm / 0.03–0.06 mm vs RIT), 2,769-file multi-series MR (6 Web Workers in 6 s), and real PET/CT (SUVbw, PERCIST 1 cm³ SUVpeak, nested SQ dump).
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Screenshots
 
@@ -277,52 +251,43 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 | 数据 | 程序功能 |
 |---|---|
-| **CT、MR、X 射线** | 三平面（MPR）、网格、斜位层面、测量、旋转和翻转、放大镜 |
-| **PET** | SUV、PET/CT 融合、SUVmax、MTV、TLG、一键病灶体积 |
-| **RT（RTSTRUCT、RTDOSE、RTPLAN）** | 轮廓、剂量分布和等剂量线、射野方向、DVH、计划比较、剂量限值 |
-| **压缩包与压缩格式** | ZIP、7z、RAR、tar.gz、文件夹、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate |
+| **1. 影像、色彩与速度** | CT/MR/CBCT/3D · 119 ms 秒开 · 7 栏无滚动菜单 · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. 放疗、近距离与 TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. 核医学、物理 QA、病理与科学** | 11 项核医学/诊疗一体 · Linac 日志 (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | 流式 WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · Slanted-Edge MTF50 · EDF/ISO 25178 · RL · 拼接检测 |
+| **5. 格式、隐私与导出** | UDF/ISO/.isz/.cso 光盘 · 无扩展名 DICOM · ECG/.edf · 视频 · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### 功能
 
-#### 图像显示
+#### 1. 影像、色彩与速度
 
-- CT、MR、X 射线、PET 和 RT DICOM 文件。支持 ZIP、7z、RAR、tar.gz 和文件夹加载。支持 JPEG、JPEG-LS 和 JPEG 2000 压缩图像
-- 轴位、冠状位和矢状位同时显示（MPR）。1×1 至 6×6 网格布局及带缩略图的序列面板
-- 预设窗宽窗位、缩放、平移、反色、定位线、层面同步、电影播放和厚层（平均、MIP、MinIP）
+- **CT/MR/CBCT/3D · 119 ms 秒开 · 7 栏无滚动菜单 · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### 测量与放射学
+#### 2. 测量、随访与自动配准
 
-- 标尺、标记、椭圆和球体测量（平均值、标准差、最小值、最大值、面积、体积）
-- 放射学工具：旋转和翻转、角度与 Cobb 角、RECIST 病灶随访、箭头注释、放大镜、一键病灶体积（3D 区域生长）、斜位层面
-- 更多菜单：CT 窗口快捷键、减影图像、校准、关键图像、与既往检查比较、计算器（Fleischner、Lung-RADS、肾上腺廓清、心胸比）、匿名 DICOM 导出、脊柱编号和区域直方图
-- **剖面、3D 光标、曲线:**沿标尺的剖面曲线、网格中的 3D 光标(同一参考坐标系的格子跳到同一点)、动态 MR 时间-信号强度曲线(I/II/III 型)、Dixon 脂肪分数、旋转 3D MIP、PSA 密度、ACR TI-RADS 和 Bosniak 2019 计算器
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. 放疗、近距离与 TPS
 
-- PET/CT 融合及手动配准。SUV（SUVbw）、SUVmax、MTV 和 TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### 放射治疗
+#### 4. 核医学、物理 QA、病理与科学
 
-- **V.15 · 高级影像、实时 3D Cut-Open/DRR/NMI 与病理/光学套件（惰性加载 / Web Worker）**：**ROI 自动窗宽窗位**、一键 **WHO/RANO 双径**、**端点拖拽 + `Undo/Redo`**、**病灶随访曲线（`J` 跳转）**、**4 分屏 MPR + 实时 3D 剖切**（7 预设）、**6 自由度 `NMI` 自动配准（Worker）**、**拖拽阈值 3D 生长**、**4D `Sparkline`**、**`6000,3000` Overlay**、**人体图 + `SHA-256`**、**实时 `DRR`（Worker）**、**虚拟超声探头**、**`.webm/.mp4` 录像**、**`IndexedDB` 本地存储**；**`H-DAB` 染色分解 / IHC / `Tissue Wand`**、**Fiji `.roi` & QuPath `.geojson`**、**`Slanted-Edge MTF50` / 色差 / 畸变 / CRF**、**景深合成（`EDF`）/ `ISO 25178`**、**共定位 / `Richardson–Lucy`（Worker）/ 凝胶 / FRAP**、**`.json/.py/.ijm` 脚本导出**、**曲线拟合**与**论文重复/拼接检测（Worker）**。
-- **V.14 · 加速器日志 QA、AAPM TG-142 与 Catphan CT QA、近距离放疗 TG-43、器官 α/β 3D EQD2/BED 与临床交互升级**：**加速器日志分析**（Varian `.bin` `VOSTL`、Dynalog `.dlg`、Elekta `.trf` 叶片 RMS 误差、RTPLAN 校验与 2D 通量 Gamma）；**TG-142 与 Catphan CT 物理 QA**（Winston-Lutz 3D 等中心、Picket Fence、Star-Shot、均匀性、HU 线性度 `R²` 与边缘 `MTF50/MTF10`）；**近距离放疗（`RTPLAN` 导管驻留点与 AAPM TG-43 3D `RTDOSE`）**；**器官特异性 `α/β` 3D 体素 `EQD2/BED` 生物剂量图**；**双斜位（Double-Oblique）3D MPR** 旋转手柄、画面 **快速计划切换 HUD**、**`Ctrl+K` 命令面板**、**序列模态筛选芯片**、**浅色演示主题**与**最小化窗口托盘**。
-- **V.13 · 新增 6 大医学影像格式（零外部库）**：**BigTIFF / Aperio `.svs` / `.ome.tif`** 金字塔病理 WSI；**DICOM 波形（12 导联 `ECG`/EEG）与 `.edf`**（毫米级心电图纸与双点 `ms/bpm/mV` 卡尺）；**DICOM 视频（`H.264/HEVC/MPEG-2`）**播放器与逐帧捕获；**DICOM `OCT (OPT)` + 眼底 `Fundus (OP)`** 同步浏览与微米级视网膜测厚；**`NRRD`、MetaImage（`.mha`/`.mhd`+`.raw`）** 3D 体数据与 **3D 网格（`.stl`/`.obj`/DICOM 封装 STL）**；**DICOM `PMAP`**（浮点参数图 + RWV）与 **Key Object (`KO`)** 关键图像书签。
-- **V.12–V.12.6 · 流式病理 WSI、DICOM SEG/SR/PDF/REG/GSPS、3D 体绘制、标签编辑器与 WebGL2 GPU**：零内存 `File.slice()` **流式分块 DICOM WSI (`SM`)** 引擎（EOT/BOT、多分辨率金字塔、250 瓦片 LRU、邻域预取、缩略图导航）；**5 层容错加速**（零拷贝 16 位、并行 Web Worker 多帧解码、**WebGL2 GPU** 着色器）；**DICOM SEG** 导入/导出、**SR/嵌入式 PDF**、交互式 **3D 体/面渲染**、**DICOM REG/DVF**、**PS3.15 匿名化**、**GSPS (`PR`)**、**DICOM 标签编辑器 (`Ctrl+Shift+T`)**、**像素值网格**与 **1D FFT 剖面频谱**。
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · 胶片 QA（螺旋断层）**：从 TIFF 扫描分析 TG-148 胶片测试：射束平面度与准直器扭转（Beam Planarity / Jaw Twist）、射野中心与准直器设置（Field Center vs Jaw Setting）、MLC 扭转与旋转中心（MLC Twist / Center of Rotation）、顶部激光（Overhead Laser）。按 TG-148 容差判定通过/未通过，在胶片上点击标记（自动吸附和放大镜），类似 RIT 的报告。与 RIT 相比，射束平面度差 ±0.1 mm，MLC 与射野中心差 0.03-0.06 mm。
-- **V.8 放疗：**患者 QA gamma 分析（PTW VeriSoft .mcc 测量 ↔ RTDOSE，自动对齐，标准可调，类似 VeriSoft 的报告）、剂量叠加（同一及不同 CT，自动刚性配准，EQD2）、DVH 按钮及点击曲线显示结构剂量/体积、VMAT 弧、显示输入的剂量水平、分章节使用指南
-- RT 结构（RTSTRUCT）轮廓，RT 剂量（RTDOSE）以彩色或等剂量线显示，RT 计划（RTPLAN）信息及射野方向
-- 画笔勾画轮廓、层间插值和体积计算
-- DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。两个计划的比较及剂量差值图。QUANTEC 剂量限值的绿/红评估
-- Varian 和 Elekta 角度刻度
-- **计划质量:**DVH 窗口中的 CI RTOG、CI Paddick、HI(ICRU 83)、GI Paddick;EQD2/BED 计算器;剖面上的 FWHM、20-80% 半影和平坦度
+- **11 项核医学/诊疗一体 · Linac 日志 (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### 日常使用
+#### 5. 格式、隐私与导出
 
-- 导出 PNG、可打印报告、隐藏患者姓名、以 CSV 复制标签和 DVH 表
-- 首次访问后可离线使用，自动更新，可添加到手机主屏幕
-- 17 种界面语言，阿拉伯语和波斯语采用从右到左布局
-- **会话与布局:**测量、标记和绘制的结构可保存为 JSON 并恢复;序列面板按患者和检查分组
+- **流式 WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · Slanted-Edge MTF50 · EDF/ISO 25178 · RL · 拼接检测** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **UDF/ISO/.isz/.cso 光盘 · 无扩展名 DICOM · ECG/.edf · 视频 · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### 屏幕截图
 
@@ -381,52 +346,43 @@ Contact and feedback: yemlihaenestutenwork@gmail.com
 
 | डेटा | प्रोग्राम क्या करता है |
 |---|---|
-| **CT, MR, एक्स-रे** | 3 तल (MPR), ग्रिड, तिरछी स्लाइस, माप, घुमाना और पलटना, आवर्धक |
-| **PET** | SUV, PET/CT फ़्यूज़न, SUVmax, MTV, TLG, एक क्लिक में घाव आयतन |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | कंटूर, डोज़ वितरण और आइसोडोज़, बीम दिशाएँ, DVH, प्लान तुलना, डोज़ सीमाएँ |
-| **आर्काइव और संपीड़न** | ZIP, 7z, RAR, tar.gz, फ़ोल्डर, DICOMDIR। JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. इमेजिंग, रंग और गति** | CT/MR/CBCT/3D · 119 ms स्टार्टअप · 7-कॉलम मेनू · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. रेडियोथेरेपी, ब्रैकी और TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. न्यूक्लियर मेडिसिन, QA, पैथोलॉजी व विज्ञान** | 11 NM/थेरानोस्टिक्स · Linac लॉग (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · स्प्लाइस स्कैनर |
+| **5. फ़ॉर्मेट, गोपनीयता व एक्सपोर्ट** | UDF/ISO/.isz/.cso CD · एक्सटेंशन-रहित DICOM · ECG/.edf · वीडियो · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### विशेषताएँ
 
-#### दृश्य
+#### 1. इमेजिंग, रंग और गति
 
-- CT, MR, एक्स-रे, PET और RT DICOM फ़ाइलें। ZIP, 7z, RAR, tar.gz और फ़ोल्डर से लोडिंग। संपीड़ित JPEG, JPEG-LS और JPEG 2000 छवियाँ
-- अक्षीय, कोरोनल और सैजिटल तल एक साथ (MPR)। 1×1 से 6×6 तक ग्रिड लेआउट और थंबनेल सहित सीरीज़ पैनल
-- विंडो प्रीसेट, ज़ूम, पैन, इनवर्ट, लोकलाइज़र रेखाएँ, स्लाइस सिंक, सिने और मोटी स्लाइस (औसत, MIP, MinIP)
+- **CT/MR/CBCT/3D · 119 ms स्टार्टअप · 7-कॉलम मेनू · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### माप और रेडियोलॉजी
+#### 2. माप, ट्रैकिंग और ऑटो पंजीकरण
 
-- रूलर, चिह्न, दीर्घवृत्त और गोला माप (औसत, मानक विचलन, न्यूनतम, अधिकतम, क्षेत्रफल, आयतन)
-- रेडियोलॉजी उपकरण: घुमाना और पलटना, कोण और कॉब कोण, RECIST घाव अनुवर्तन, तीर नोट, आवर्धक, एक क्लिक में घाव आयतन (3D क्षेत्र वृद्धि), तिरछी स्लाइस
-- अधिक मेनू: CT विंडो शॉर्टकट, घटाव छवि, अंशांकन, मुख्य छवियाँ, पिछले अध्ययन से तुलना, कैलकुलेटर (Fleischner, Lung-RADS, अधिवृक्क वॉशआउट, कार्डियोथोरेसिक अनुपात), अनाम DICOM निर्यात, मेरुदंड क्रमांकन और क्षेत्र हिस्टोग्राम
-- **प्रोफ़ाइल, 3D कर्सर, वक्र:** रूलर के साथ प्रोफ़ाइल ग्राफ़, ग्रिड में 3D कर्सर (एक ही संदर्भ फ़्रेम की टाइलें उसी बिंदु पर जाती हैं), डायनामिक MR समय-तीव्रता वक्र (टाइप I/II/III), Dixon वसा अंश, घूमता 3D MIP, PSA घनत्व, ACR TI-RADS और Bosniak 2019 कैलकुलेटर
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. रेडियोथेरेपी, ब्रैकी और TPS
 
-- मैनुअल संरेखण के साथ PET/CT फ़्यूज़न। SUV (SUVbw), SUVmax, MTV और TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### रेडियोथेरेपी
+#### 4. न्यूक्लियर मेडिसिन, QA, पैथोलॉजी व विज्ञान
 
-- **V.15 · उन्नत रेडियोलॉजी, 3D Cut-Open/DRR/NMI एवं पैथोलॉजी/ऑप्टिक्स सुइट (Lazy / Web Worker)**: **ROI ऑटो W/L**, **WHO/RANO**, **ड्रैग एंडपॉइंट + `Undo/Redo`**, **टाइमलाइन (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **6-DoF `NMI` (Worker)**, **लाइव 3D ट्यूमर ग्रोइंग**, **4D `Sparkline`**, **`6000,3000` ओवरले**, **`Body Map` + `SHA-256`**, **लाइव `DRR` (Worker)**, **वर्चुअल US प्रोब**, **`.webm/.mp4` वीडियो**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` / QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / CRF**, **`EDF` फ़ोकस स्टैकिंग / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **`.json/.py/.ijm` रेसिपी**, **कर्व फ़िटिंग** और **स्प्लाइस स्कैनर (Worker)**।
-- **V.14 · Linac Log QA, AAPM TG-142 व Catphan CT QA, ब्रैकीथेरेपी TG-43, अंग-आधारित α/β 3D EQD2/BED और नया UI**: **Linac Log विश्लेषक** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — MLC लीफ़ RMS त्रुटि, RTPLAN मिलान व 2D फ़्लुएंस गामा); **TG-142 व Catphan CT QA** (Winston-Lutz 3D आइसोसेंटर, Picket Fence, Star-Shot, एकरूपता, HU रैखिकता `R²` व `MTF50/MTF10`); **ब्रैकीथेरेपी (`RTPLAN` कैथेटर/ड्वेल व AAPM TG-43 3D `RTDOSE`)**; **अंग-विशिष्ट `α/β` 3D वॉक्सेल `EQD2/BED` मैप**; **डबल-ओब्लिक 3D MPR** हैंडल, **क्विक प्लान HUD**, **`Ctrl+K` कमांड पैलेट**, **सीरीज़ मोडैलिटी चिप्स**, **लाइट प्रेज़ेंटेशन थीम** और **मिनिमाइज़ विंडो ट्रे**।
-- **V.13 · 6 नए मेडिकल इमेजिंग फ़ॉर्मैट (शून्य बाहरी लाइब्रेरी)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** पैथोलॉजी WSI; **DICOM वेवफ़ॉर्म (12-लीड `ECG`/EEG) + `.edf`** (मिलीमीटर ECG पेपर और `ms/bpm/mV` कैलीपर); **DICOM वीडियो (`H.264/HEVC/MPEG-2`)** प्लेयर और फ़्रेम कैप्चर; **DICOM `OCT (OPT)` + `Fundus (OP)`** सिंक व्यू और µm रेटिना मोटाई माप; **`NRRD`, `MetaImage` (`.mha`/`.mhd`+`.raw`)** 3D वॉल्यूम और **3D मेश (`.stl`/`.obj`/Encapsulated STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) और **Key Object (`KO`)** बुकमार्क।
-- **V.12–V.12.6 · स्ट्रीमिंग पैथोलॉजी WSI, DICOM SEG/SR/PDF/REG/GSPS, 3D वॉल्यूम, टैग एडिटर और WebGL2 GPU**: शून्य-RAM `File.slice()` **स्ट्रीमिंग टाइल्ड DICOM WSI (`SM`)** इंजन (EOT/BOT, मल्टी-रेज़ोल्यूशन पिरामिड, 250-टाइल LRU, मिनीमैप); **5-स्तरीय सुरक्षित त्वरण** (Zero-Copy 16-bit, पैरेलल Web Worker, **WebGL2 GPU** शेडर); **DICOM SEG**, **SR/PDF**, **3D वॉल्यूम/सरफ़ेस**, **DICOM REG/DVF**, **PS3.15 एनोनिमाइज़र**, **GSPS (`PR`)**, **DICOM टैग एडिटर (`Ctrl+Shift+T`)**, **पिक्सेल-मान ग्रिड** और **1D FFT प्रोफ़ाइल**।
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · फ़िल्म QA (टोमोथेरेपी)**: TIFF स्कैन से TG-148 फ़िल्म परीक्षणों का विश्लेषण: बीम समतलता और जॉ ट्विस्ट (Beam Planarity / Jaw Twist), फ़ील्ड केंद्र बनाम जॉ सेटिंग (Field Center vs Jaw Setting), MLC ट्विस्ट और घूर्णन केंद्र (MLC Twist / Center of Rotation), ओवरहेड लेज़र (Overhead Laser)। TG-148 सहनशीलता से उत्तीर्ण/अनुत्तीर्ण, फ़िल्म पर क्लिक से चिह्न (स्नैप और आवर्धक के साथ), RIT जैसी रिपोर्ट। RIT से अंतर: बीम समतलता में ±0.1 mm, MLC और फ़ील्ड केंद्र में 0.03-0.06 mm।
-- **V.8 रेडियोथेरेपी:** रोगी QA गामा विश्लेषण (PTW VeriSoft .mcc माप ↔ RTDOSE, स्वचालित संरेखण, समायोज्य मानदंड, VeriSoft जैसी रिपोर्ट), खुराक योग (समान और अलग CT, स्वचालित रिजिड पंजीकरण, EQD2), DVH बटन और वक्र पर क्लिक से संरचना खुराक/आयतन, VMAT आर्क, लिखी गई खुराक दिखाना, अध्याय-वार उपयोग मार्गदर्शिका
-- RT संरचना (RTSTRUCT) कंटूर, RT डोज़ (RTDOSE) रंगीन या आइसोडोज़ रेखाओं के रूप में, RT प्लान (RTPLAN) विवरण और बीम दिशाएँ
-- पेन से कंटूरिंग, स्लाइसों के बीच इंटरपोलेशन और आयतन गणना
-- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%)। दो प्लानों की तुलना और डोज़ अंतर मानचित्र। QUANTEC डोज़ सीमाओं का हरा/लाल मूल्यांकन
-- Varian और Elekta कोण स्केल
-- **प्लान गुणवत्ता:** DVH विंडो में CI RTOG, CI Paddick, HI (ICRU 83), GI Paddick; EQD2/BED कैलकुलेटर; प्रोफ़ाइल पर FWHM, 20-80% पेनम्ब्रा और समतलता
+- **11 NM/थेरानोस्टिक्स · Linac लॉग (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### रोज़मर्रा उपयोग
+#### 5. फ़ॉर्मेट, गोपनीयता व एक्सपोर्ट
 
-- PNG निर्यात, प्रिंट योग्य रिपोर्ट, रोगी के नाम छिपाना, टैग और DVH तालिका को CSV के रूप में कॉपी करना
-- पहली बार खोलने के बाद ऑफ़लाइन काम करता है, स्वयं अपडेट होता है और फ़ोन की होम स्क्रीन पर जोड़ा जा सकता है
-- 17 भाषाओं में इंटरफ़ेस, अरबी और फ़ारसी के लिए दाएँ से बाएँ लेआउट
-- **सत्र और व्यवस्था:** माप, चिह्न और बनाई गई संरचनाएँ JSON में सहेजी और वापस लोड की जाती हैं; सीरीज़ पैनल में मरीज़ और जाँच के अनुसार समूह
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · स्प्लाइस स्कैनर** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **UDF/ISO/.isz/.cso CD · एक्सटेंशन-रहित DICOM · ECG/.edf · वीडियो · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### स्क्रीनशॉट
 
@@ -485,52 +441,43 @@ Visor gratuito de un solo archivo que abre en el navegador, sin instalación, ar
 
 | Datos | Qué hace el programa |
 |---|---|
-| **TC, RM, rayos X** | 3 planos (MPR), cuadrícula, cortes oblicuos, mediciones, giro y volteo, lupa |
-| **PET** | SUV, fusión PET/TC, SUVmáx, MTV, TLG, volumen de lesión con un clic |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contornos, distribución de dosis e isodosis, direcciones de los haces, HDV, comparación de planes, restricciones de dosis |
-| **Archivos y compresión** | ZIP, 7z, RAR, tar.gz, carpetas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Visualización, color y velocidad** | TC/RM/CBCT/3D · inicio 119 ms · menú 7 columnas · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Radioterapia, braquiterapia y TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Medicina Nuclear, QA, patología y ciencia** | 11 módulos MN/teranóstica · Logs Linac (.bin/.dlg/.trf) · TG-142 y Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · escáner splice |
+| **5. Formatos, privacidad y exportación** | CD UDF/ISO/.isz/.cso · DICOM sin extensión · ECG/.edf · video · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Funciones
 
-#### Visualización
+#### 1. Visualización, color y velocidad
 
-- Archivos DICOM de TC, RM, rayos X, PET y RT. Carga desde ZIP, 7z, RAR, tar.gz y carpetas. Imágenes comprimidas JPEG, JPEG-LS y JPEG 2000
-- Planos axial, coronal y sagital a la vez (MPR). Cuadrículas de 1×1 a 6×6 y panel de series con miniaturas
-- Ajustes de ventana predefinidos, zoom, desplazamiento, inversión, líneas localizadoras, sincronización de cortes, cine y corte grueso (Promedio, MIP, MinIP)
+- **TC/RM/CBCT/3D · inicio 119 ms · menú 7 columnas · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Medición y radiología
+#### 2. Medición, seguimiento y registro
 
-- Regla, marcadores y mediciones con elipse y esfera (media, desviación estándar, mínimo, máximo, área, volumen)
-- Herramientas de radiología: giro y volteo, ángulo y ángulo de Cobb, seguimiento de lesiones con RECIST, flechas con notas, lupa, volumen de lesión con un clic (crecimiento de región 3D), cortes oblicuos
-- Menú Más: atajos de ventana de TC, imagen de sustracción, calibración, imágenes clave, comparación con estudio previo, calculadoras (Fleischner, Lung-RADS, lavado suprarrenal, índice cardiotorácico), exportación de DICOM anonimizado, numeración de la columna e histogramas de región
-- **Perfil, cursor 3D, curvas:** perfil a lo largo de una regla, cursor 3D en la cuadrícula (las celdas del mismo marco de referencia saltan al mismo punto), curva tiempo-intensidad de RM dinámica (tipo I/II/III), fracción grasa Dixon, MIP 3D giratoria, calculadoras de densidad de PSA, ACR TI-RADS y Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. Radioterapia, braquiterapia y TPS
 
-- Fusión PET/TC con alineación manual. SUV (SUVbw), SUVmáx, MTV y TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Radioterapia
+#### 4. Medicina Nuclear, QA, patología y ciencia
 
-- **V.15 · Radiología Avanzada, 3D Cut-Open/DRR/NMI y Suite de Patología/Óptica (Lazy / Web Worker)**: **ROI W/L automático**, **WHO/RANO bidimensional**, **extremos arrastrables + `Undo/Redo`**, **Línea de tiempo (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **registro `NMI` 6-DoF (Worker)**, **crecimiento 3D en vivo**, **4D `Sparkline`**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **`DRR` en vivo (Worker)**, **Sonda US virtual**, **video `.webm/.mp4`**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` y QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / CRF**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **recetas `.json/.py/.ijm`**, **ajuste de curvas** y **escáner de duplicados/splice (Worker)**.
-- **V.14 · QA de Logs de Linac, AAPM TG-142 y Catphan TC, Braquiterapia TG-43, Mapa 3D EQD2/BED por órgano y UX clínica**: **Analizador de Logs de Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — error RMS de láminas MLC, cruce con `RTPLAN` y gamma de fluencia 2D); **QA Física TG-142 y Catphan TC** (Winston-Lutz isocentro 3D, Picket Fence, Star-Shot, uniformidad, linealidad HU `R²` y `MTF50/MTF10`); **Braquiterapia (`RTPLAN` catéteres/dwell y `RTDOSE` 3D AAPM TG-43)**; **Mapa 3D `EQD2/BED` con `α/β` por órgano** y DVH biológico; **MPR 3D Doble Oblicuo**, **HUD rápido de planes**, **Paleta `Ctrl+K`**, **Chips de modalidad**, **Tema claro de presentación** y **Bandeja de ventanas minimizadas**.
-- **V.13 · 6 nuevos formatos de imagen médica (cero bibliotecas externas)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI piramidal; **DICOM Waveform (`ECG` 12 derivaciones / EEG) + `.edf`** (papel milimetrado y calibre `ms/bpm/mV`); **DICOM Video (`H.264 / HEVC / MPEG-2`)** con avance cuadro a cuadro y captura PNG; **DICOM `OCT (OPT)` + `Fundus (OP)`** sincronizado con medición retiniana en µm; volúmenes 3D **`NRRD` y `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **Mallas 3D (`.stl`, `.obj`, DICOM Encapsulated STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) y marcadores **Key Object (`KO`)**.
-- **V.12–V.12.6 · Patología WSI en streaming, DICOM SEG/SR/PDF/REG/GSPS, Volumen 3D, Editor de etiquetas y WebGL2 GPU**: Motor **Streaming Tiled DICOM WSI (`SM`)** sin carga en RAM (`File.slice()`, EOT/BOT, pirámide multirresolución, caché LRU de 250 mosaicos, minimapa); **aceleración segura de 5 capas** (Zero-Copy 16-bit, Web Worker paralelo, shader **WebGL2 GPU**); **DICOM SEG**, **SR/PDF**, **Volumen y Superficie 3D**, **DICOM REG/DVF**, **Anonimizador PS3.15**, **GSPS (`PR`)**, **Editor de etiquetas DICOM (`Ctrl+Shift+T`)**, **Cuadrícula de valores de píxel** y **Perfil de banda + FFT 1D**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA con película (TomoTherapy)**: se analizan las pruebas TG-148 a partir de un escaneo TIFF: planaridad del haz y giro de mandíbulas (Beam Planarity / Jaw Twist), centro de campo frente a ajuste de mandíbulas (Field Center vs Jaw Setting), giro del MLC y centro de rotación (MLC Twist / Center of Rotation), láser cenital (Overhead Laser). Apto/no apto según TG-148, marcas con clic en la película (con ajuste y lupa), informe tipo RIT. Diferencia con RIT: ±0,1 mm en planaridad, 0,03-0,06 mm en MLC y centro de campo.
-- **V.8 radioterapia:** análisis gamma de QA del paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alineación automática, criterios ajustables, informe tipo VeriSoft), suma de dosis (misma y distinta TC, registro rígido automático, EQD2), botón DVH y dosis/volumen de la estructura al hacer clic en la curva, arcos VMAT, mostrar un nivel de dosis escrito, guía de uso por secciones
-- Contornos de estructuras de RT (RTSTRUCT), dosis de RT (RTDOSE) en color o con isodosis, datos del plan de RT (RTPLAN) y direcciones de los haces
-- Contorneo con lápiz, interpolación entre cortes y cálculo de volumen
-- HDV (Dmín, Dmedia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparación de dos planes con mapa de diferencias de dosis. Evaluación en verde/rojo de las restricciones de dosis de QUANTEC
-- Escalas de ángulos Varian y Elekta
-- **Calidad del plan:** CI RTOG, CI Paddick, HI (ICRU 83) y GI Paddick en la ventana DVH; calculadora EQD2/BED; FWHM, penumbra 20-80% y planitud en los perfiles
+- **11 módulos MN/teranóstica · Logs Linac (.bin/.dlg/.trf) · TG-142 y Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Uso diario
+#### 5. Formatos, privacidad y exportación
 
-- Exportación a PNG, informe imprimible, ocultación de nombres de pacientes y copia de etiquetas y tablas HDV en CSV
-- Funciona sin conexión tras la primera visita, se actualiza solo y puede añadirse a la pantalla de inicio del teléfono
-- Interfaz en 17 idiomas, con disposición de derecha a izquierda para árabe y persa
-- **Sesión y orden:** mediciones, marcas y estructuras dibujadas se guardan en JSON y se restauran; agrupación por paciente y estudio en el panel de series
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · escáner splice** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM sin extensión · ECG/.edf · video · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Capturas de pantalla
 
@@ -591,52 +538,43 @@ Contacto y comentarios: yemlihaenestutenwork@gmail.com
 
 | البيانات | ما يفعله البرنامج |
 |---|---|
-| **CT وMR والأشعة السينية** | 3 مستويات (MPR)، شبكة، مقاطع مائلة، قياسات، تدوير وقلب، مكبّر |
-| **PET** | SUV، دمج PET/CT، SUVmax، MTV، TLG، حجم الآفة بنقرة واحدة |
-| **RT (RTSTRUCT وRTDOSE وRTPLAN)** | المحيطات، توزيع الجرعة وخطوط تساوي الجرعة، اتجاهات الحزم، DVH، مقارنة الخطط، قيود الجرعة |
-| **الأرشيفات والضغط** | ZIP و7z وRAR وtar.gz والمجلدات وDICOMDIR. JPEG وJPEG-LS وJPEG 2000 وRLE وDeflate |
+| **1. العرض والألوان والسرعة** | CT/MR/CBCT/3D · بدء 119 ms · قائمة 7 أعمدة · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. العلاج الإشعاعي والكثبي وTPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. الطب النووي وQA والباثولوجيا والعلوم** | 11 وحدة طب نووي · سجلات Linac (.bin/.dlg/.trf) · TG-142 وCatphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · فاحص التكرار/القص |
+| **5. الصيغ والخصوصية والتصدير** | أقراص UDF/ISO/.isz/.cso · DICOM بلا امتداد · ECG/.edf · فيديو · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### الميزات
 
-#### العرض
+#### 1. العرض والألوان والسرعة
 
-- ملفات DICOM للتصوير المقطعي والرنين المغناطيسي والأشعة السينية وPET والعلاج الإشعاعي. التحميل من ZIP و7z وRAR وtar.gz والمجلدات. صور مضغوطة بصيغ JPEG وJPEG-LS وJPEG 2000
-- المستويات المحوري والإكليلي والسهمي معًا (MPR). تخطيطات شبكية من 1×1 إلى 6×6 ولوحة سلاسل بصور مصغّرة
-- إعدادات نافذة جاهزة، تكبير، تحريك، عكس، خطوط تحديد الموضع، مزامنة المقاطع، عرض متتابع ومقطع سميك (متوسط، MIP، MinIP)
+- **CT/MR/CBCT/3D · بدء 119 ms · قائمة 7 أعمدة · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### القياس والأشعة
+#### 2. القياس والمتابعة والمطابقة
 
-- مسطرة وعلامات وقياس بالقطع الناقص والكرة (المتوسط، الانحراف المعياري، الأدنى، الأعلى، المساحة، الحجم)
-- أدوات الأشعة: التدوير والقلب، الزاوية وزاوية كوب، متابعة الآفات بـ RECIST، أسهم مع ملاحظات، مكبّر، حجم الآفة بنقرة واحدة (نمو منطقة ثلاثي الأبعاد)، مقاطع مائلة
-- قائمة المزيد: اختصارات نافذة CT، صورة الطرح، المعايرة، الصور الرئيسية، المقارنة بدراسة سابقة، الحاسبات (Fleischner وLung-RADS وغسيل الكظر والنسبة القلبية الصدرية)، تصدير DICOM مجهول الهوية، ترقيم العمود الفقري ومخططات توزيع المنطقة
-- **المقطع والمؤشر ثلاثي الأبعاد والمنحنيات:** مقطع جانبي على طول المسطرة، مؤشر ثلاثي الأبعاد في الشبكة (تنتقل خلايا الإطار المرجعي نفسه إلى النقطة نفسها)، منحنى الزمن والشدة للرنين الديناميكي (النوع I/II/III)، نسبة الدهون Dixon، MIP ثلاثي الأبعاد دوّار، حاسبات كثافة PSA وACR TI-RADS وBosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. العلاج الإشعاعي والكثبي وTPS
 
-- دمج PET/CT مع محاذاة يدوية. SUV (SUVbw) وSUVmax وMTV وTLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### العلاج الإشعاعي
+#### 4. الطب النووي وQA والباثولوجيا والعلوم
 
-- **V.15 · حزمة الأشعة المتقدمة، 3D Cut-Open/DRR/NMI والباثولوجيا والبصريات (Lazy / Web Worker)**: **تباين ROI تلقائي**، **WHO/RANO ثنائي البعد**، **سحب نقاط القياس + `Undo/Redo`**، **متابعة الآفات (`J`)**، **`3D Cut-Open`**، **مطابقة `NMI` تلقائية (Worker)**، **نمو الورم ثلاثي الأبعاد المباشر**، **`Sparkline`**، **طبقة `6000,3000`**، **خريطة الجسم + `SHA-256`**، **أشعة `DRR` حية (Worker)**، **مسبار US افتراضي**، **فيديو `.webm/.mp4`**، **تخزين `IndexedDB`**؛ **فصل `H-DAB`/IHC**، **Fiji `.roi` وQuPath `.geojson`**، **`MTF50` المائل**، **تكديس التركيز `EDF` و`ISO 25178`**، **`Richardson–Lucy` (Worker)**، **وصفات `.json/.py/.ijm`**، **ملاءمة المنحنيات** و**فاحص التكرار/القص (Worker)**.
-- **V.14 · تحليل سجلات المسرّع الخطي، ضبط جودة TG-142 وCatphan CT، المعالجة الكثبية TG-43، خريطة EQD2/BED ثلاثية الأبعاد وواجهة سريرية مطوّرة**: **تحليل سجلات Linac** (Varian `.bin` `VOSTL` وDynalog `.dlg` وElekta `.trf` — خطأ RMS لصفائح MLC وغاما التدفق الثنائي)؛ **حزمة TG-142 وCatphan CT** (Winston-Lutz ثلاثي الأبعاد، Picket Fence، Star-Shot، التجانس، خطية HU و`MTF50/MTF10`)؛ **المعالجة الكثبية (`RTPLAN` القساطر وAAPM TG-43 3D `RTDOSE`)**؛ **خريطة `EQD2/BED` ثلاثية الأبعاد بقيم `α/β` لكل عضو**؛ **MPR مائل مزدوج (Double-Oblique)**، **شارة تبديل الخطط السريعة**، **لوحة أوامر `Ctrl+K`**، **شرائح تصفية السلاسل**، **السمة الفاتحة للعروض** و**شريط النوافذ المصغّرة**.
-- **V.13 · 6 تنسيقات طبية جديدة (دون أي مكتبات خارجية)**: شرائح الباثولوجيا **BigTIFF / Aperio `.svs` / `.ome.tif`**؛ **موجات DICOM (`ECG` بـ 12 قطباً / EEG) و`.edf`** (ورق تخطيط مليمترّي ومقياس `ms/bpm/mV`)؛ مشغل **فيديو DICOM (`H.264 / HEVC / MPEG-2`)** والتقاط الإطارات؛ **DICOM `OCT (OPT)` + قاع العين `Fundus (OP)`** المتزامن مع قياس سماكة الشبكية بالميكرومتر؛ أحجام **`NRRD` و`MetaImage` (`.mha`/`.mhd`+`.raw`)** وشبكات **3D (`.stl`، `.obj`، DICOM STL)**؛ **DICOM `PMAP`** و**إشارات Key Object (`KO`)**.
-- **V.12–V.12.6 · باثولوجيا WSI بالبث، DICOM SEG/SR/PDF/REG/GSPS، عرض ثلاثي الأبعاد، محرر الوسوم وWebGL2 GPU**: محرك **DICOM WSI (`SM`)** بالبث دون استهلاك الذاكرة (`File.slice()`، EOT/BOT، هرم متعدد الدقة، ذاكرة LRU لـ 250 بلاطة، خريطة مصغرة)؛ **تسريع آمن من 5 طبقات** (Zero-Copy 16-bit، Web Worker متوازٍ، مظلل **WebGL2 GPU**)؛ **DICOM SEG**، **SR/PDF**، **حجم وسطح 3D**، **DICOM REG/DVF**، **إخفاء الهوية PS3.15**، **GSPS (`PR`)**، **محرر وسوم DICOM (`Ctrl+Shift+T`)**، **شبكة قيم البكسل** و**ملف 1D FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · ضمان الجودة بالفيلم (TomoTherapy)**: تُحلل اختبارات TG-148 من مسح TIFF: استواء الحزمة والتواء الفكين (Beam Planarity / Jaw Twist)، مركز الحقل مقابل ضبط الفكين (Field Center vs Jaw Setting)، التواء MLC ومركز الدوران (MLC Twist / Center of Rotation)، الليزر العلوي (Overhead Laser). نجاح/رسوب وفق تفاوت TG-148، والعلامات بالنقر على الفيلم (مع الالتصاق والعدسة)، وتقرير مشابه لـ RIT. الفرق عن RIT: ±0.1 مم في الاستواء و0.03-0.06 مم في MLC ومركز الحقل.
-- **العلاج الإشعاعي V.8:** تحليل غاما لضمان جودة المريض (قياس PTW VeriSoft .mcc ↔ RTDOSE، مطابقة تلقائية، معايير قابلة للضبط، تقرير مشابه لـ VeriSoft)، جمع الجرعات (نفس التصوير ومختلفه، تسجيل صلب تلقائي، EQD2)، زر DVH وجرعة/حجم البنية بالنقر على المنحنى، أقواس VMAT، عرض جرعة مكتوبة، دليل استخدام مقسم إلى أقسام
-- محيطات بنى العلاج الإشعاعي (RTSTRUCT)، جرعة العلاج الإشعاعي (RTDOSE) ملونة أو بخطوط تساوي الجرعة، بيانات خطة العلاج (RTPLAN) واتجاهات الحزم
-- رسم المحيطات بالقلم، والاستيفاء بين المقاطع، وحساب الحجم
-- DVH (Dmin وDmean وDmax وD98 وD95 وD50 وD2 وV95% وV100%). مقارنة خطتين مع خريطة فرق الجرعة. تقييم قيود الجرعة لـ QUANTEC بالأخضر والأحمر
-- مقياسا الزاوية Varian وElekta
-- **جودة الخطة:** CI RTOG وCI Paddick وHI (ICRU 83) وGI Paddick في نافذة DVH؛ حاسبة EQD2/BED؛ FWHM وشبه الظل 20-80% والتسطّح في المقاطع
+- **11 وحدة طب نووي · سجلات Linac (.bin/.dlg/.trf) · TG-142 وCatphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### الاستخدام اليومي
+#### 5. الصيغ والخصوصية والتصدير
 
-- الحفظ بصيغة PNG، تقرير قابل للطباعة، إخفاء أسماء المرضى، نسخ الوسوم وجداول DVH بصيغة CSV
-- يعمل دون اتصال بعد الزيارة الأولى، ويحدّث نفسه، ويمكن إضافته إلى الشاشة الرئيسية للهاتف
-- واجهة بـ 17 لغة، مع تخطيط من اليمين إلى اليسار للعربية والفارسية
-- **الجلسة والتنظيم:** تُحفظ القياسات والعلامات والبُنى المرسومة بصيغة JSON وتُستعاد؛ تجميع حسب المريض والفحص في لوحة السلاسل
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · فاحص التكرار/القص** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **أقراص UDF/ISO/.isz/.cso · DICOM بلا امتداد · ECG/.edf · فيديو · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### لقطات الشاشة
 
@@ -701,52 +639,43 @@ Visionneuse gratuite en un seul fichier qui ouvre dans le navigateur, sans insta
 
 | Données | Ce que fait le programme |
 |---|---|
-| **TDM, IRM, radiographie** | 3 plans (MPR), grille, coupes obliques, mesures, rotation et retournement, loupe |
-| **TEP** | SUV, fusion TEP/TDM, SUVmax, MTV, TLG, volume lésionnel en un clic |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contours, distribution de dose et isodoses, directions des faisceaux, HDV, comparaison de plans, contraintes de dose |
-| **Archives et compression** | ZIP, 7z, RAR, tar.gz, dossiers, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Affichage, couleur et vitesse** | TDM/IRM/CBCT/3D · démarrage 119 ms · menu 7 colonnes · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Radiothérapie, curiethérapie et TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Médecine nucléaire, CQ, pathologie et science** | 11 modules MN/théranostique · logs Linac (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · scanner splice |
+| **5. Formats, confidentialité et export** | CD UDF/ISO/.isz/.cso · DICOM sans extension · ECG/.edf · vidéo · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Fonctionnalités
 
-#### Affichage
+#### 1. Affichage, couleur et vitesse
 
-- Fichiers DICOM de TDM, IRM, radiographie, TEP et RT. Chargement depuis ZIP, 7z, RAR, tar.gz et dossiers. Images compressées JPEG, JPEG-LS et JPEG 2000
-- Plans axial, coronal et sagittal simultanés (MPR). Grilles de 1×1 à 6×6 et panneau des séries avec miniatures
-- Préréglages de fenêtre, zoom, déplacement, inversion, lignes de repérage, synchronisation des coupes, ciné et coupe épaisse (Moyenne, MIP, MinIP)
+- **TDM/IRM/CBCT/3D · démarrage 119 ms · menu 7 colonnes · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Mesure et radiologie
+#### 2. Mesures, suivi et recalage
 
-- Règle, repères et mesures par ellipse et sphère (moyenne, écart type, minimum, maximum, surface, volume)
-- Outils de radiologie : rotation et retournement, angle et angle de Cobb, suivi des lésions RECIST, flèches annotées, loupe, volume lésionnel en un clic (croissance de région 3D), coupes obliques
-- Menu Plus : raccourcis de fenêtre TDM, image de soustraction, étalonnage, images clés, comparaison avec un examen antérieur, calculateurs (Fleischner, Lung-RADS, lavage surrénalien, index cardiothoracique), export DICOM anonymisé, numérotation du rachis et histogrammes de région
-- **Profil, curseur 3D, courbes :** profil le long d'une règle, curseur 3D dans la grille (les cases du même référentiel vont au même point), courbe temps-intensité en IRM dynamique (type I/II/III), fraction graisseuse Dixon, MIP 3D rotative, calculateurs de densité du PSA, ACR TI-RADS et Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### TEP
+#### 3. Radiothérapie, curiethérapie et TPS
 
-- Fusion TEP/TDM avec recalage manuel. SUV (SUVbw), SUVmax, MTV et TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Radiothérapie
+#### 4. Médecine nucléaire, CQ, pathologie et science
 
-- **V.15 · Radiologie avancée, 3D Cut-Open/DRR/NMI & Suite Pathologie/Optique (Lazy / Web Worker)** : **W/L auto par ROI**, **WHO/RANO bidimensionnel**, **poignées déplaçables + `Undo/Redo`**, **Chronologie des lésions (`J`)**, **`MPR 4 vues + 3D Cut-Open`**, **recalage `NMI` 6-DoF (Worker)**, **croissance 3D en direct**, **`Sparkline` 4D**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **`DRR` temps réel (Worker)**, **Sonde US virtuelle**, **vidéo `.webm/.mp4`**, **`IndexedDB`** ; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` & QuPath `.geojson`**, **`MTF50` bord oblique**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **recettes `.json/.py/.ijm`**, **ajustement de courbes** et **scanner de doublons/splice (Worker)**.
-- **V.14 · CQ Journaux Linac, AAPM TG-142 & Catphan TDM, Curiethérapie TG-43, Carte 3D EQD2/BED par organe & UX clinique** : **Analyseur de logs Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — erreur RMS MLC, vérification `RTPLAN` et gamma de fluence 2D) ; **CQ Physique TG-142 & Catphan TDM** (isocentre 3D Winston-Lutz, Picket Fence, Star-Shot, uniformité, linéarité UH `R²` et `MTF50/MTF10`) ; **Curiethérapie (cathéters/dwell `RTPLAN` & `RTDOSE` 3D AAPM TG-43)** ; **Carte 3D `EQD2/BED` avec `α/β` par organe** ; **MPR 3D Double-Oblique**, **HUD de changement rapide de plan**, **Palette `Ctrl+K`**, **Puces de filtrage des séries**, **Thème clair de présentation** et **Barre de fenêtres réduites**.
-- **V.13 · 6 nouveaux formats d’imagerie médicale (zéro bibliothèque externe)** : **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI pyramidal ; **DICOM Waveform (`ECG` 12 dérivations / EEG) + `.edf`** (papier millimétré et pied à coulisse `ms/bpm/mV`) ; **DICOM Vidéo (`H.264 / HEVC / MPEG-2`)** image par image + capture PNG ; **DICOM `OCT (OPT)` + `Fundus (OP)`** synchronisé avec mesure rétinienne en µm ; volumes 3D **`NRRD` et `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **Maillages 3D (`.stl`, `.obj`, DICOM STL)** ; **DICOM `PMAP`** (`Float32/64` + RWV) et signets **Key Object (`KO`)**.
-- **V.12–V.12.6 · Pathologie WSI en streaming, DICOM SEG/SR/PDF/REG/GSPS, Volume 3D, Éditeur de balises et WebGL2 GPU** : Moteur **Streaming Tiled DICOM WSI (`SM`)** sans chargement RAM (`File.slice()`, EOT/BOT, pyramide multi-résolution, cache LRU de 250 tuiles, minicarte) ; **accélération sécurisée à 5 couches** (Zero-Copy 16 bits, Web Worker parallèle, shader **WebGL2 GPU**) ; **DICOM SEG**, **SR/PDF**, **Volume et Surface 3D**, **DICOM REG/DVF**, **Anonymiseur PS3.15**, **GSPS (`PR`)**, **Éditeur de balises DICOM (`Ctrl+Shift+T`)**, **Grille de valeurs de pixels** et **Profil en bande + FFT 1D**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · CQ film (TomoTherapy)** : les tests TG-148 sont analysés à partir d'une numérisation TIFF : planéité du faisceau et torsion des mâchoires (Beam Planarity / Jaw Twist), centre de champ vs réglage des mâchoires (Field Center vs Jaw Setting), torsion du MLC et centre de rotation (MLC Twist / Center of Rotation), laser du plafond (Overhead Laser). Conforme/non conforme selon TG-148, repères par clic sur le film (avec aimantation et loupe), rapport de type RIT. Écart avec RIT : ±0,1 mm pour la planéité, 0,03-0,06 mm pour le MLC et le centre de champ.
-- **V.8 radiothérapie :** analyse gamma du CQ patient (mesure PTW VeriSoft .mcc ↔ RTDOSE, alignement automatique, critères réglables, rapport de type VeriSoft), sommation de dose (même scanner et scanners différents, recalage rigide automatique, EQD2), bouton DVH et dose/volume de la structure au clic sur la courbe, arcs VMAT, affichage d'un niveau de dose saisi, guide d'utilisation par sections
-- Contours des structures de RT (RTSTRUCT), dose de RT (RTDOSE) en couleur ou en isodoses, données du plan de RT (RTPLAN) et directions des faisceaux
-- Contourage au crayon, interpolation entre les coupes et calcul du volume
-- HDV (Dmin, Dmoy, Dmax, D98, D95, D50, D2, V95%, V100%). Comparaison de deux plans avec carte des différences de dose. Évaluation vert/rouge des contraintes de dose QUANTEC
-- Échelles d'angles Varian et Elekta
-- **Qualité du plan :** CI RTOG, CI Paddick, HI (ICRU 83) et GI Paddick dans la fenêtre HDV ; calculateur EQD2/BED ; FWHM, pénombre 20-80 % et planéité sur les profils
+- **11 modules MN/théranostique · logs Linac (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Usage quotidien
+#### 5. Formats, confidentialité et export
 
-- Export PNG, rapport imprimable, masquage des noms des patients, copie des balises et des tableaux HDV au format CSV
-- Fonctionne hors ligne après la première visite, se met à jour automatiquement et peut être ajoutée à l'écran d'accueil du téléphone
-- Interface en 17 langues, avec mise en page de droite à gauche pour l'arabe et le persan
-- **Session et organisation :** mesures, repères et structures dessinées sont enregistrés en JSON et restaurés ; regroupement par patient et examen dans le panneau des séries
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · scanner splice** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM sans extension · ECG/.edf · vidéo · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Captures d'écran
 
@@ -805,52 +734,43 @@ Visualizador gratuito em um único arquivo que abre no navegador, sem instalaç�
 
 | Dados | O que o programa faz |
 |---|---|
-| **TC, RM, raios X** | 3 planos (MPR), grade, cortes oblíquos, medições, rotação e espelhamento, lupa |
-| **PET** | SUV, fusão PET/TC, SUVmáx, MTV, TLG, volume da lesão com um clique |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contornos, distribuição de dose e isodoses, direções dos campos, HDV, comparação de planos, restrições de dose |
-| **Arquivos compactados e compressão** | ZIP, 7z, RAR, tar.gz, pastas, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Visualização, cor e velocidade** | TC/RM/CBCT/3D · abertura 119 ms · menu 7 colunas · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Radioterapia, braquiterapia e TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Medicina Nuclear, QA, patologia e ciência** | 11 módulos MN/teranóstica · logs Linac (.bin/.dlg/.trf) · TG-142 e Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · scanner splice |
+| **5. Formatos, privacidade e exportação** | CD UDF/ISO/.isz/.cso · DICOM sem extensão · ECG/.edf · vídeo · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Recursos
 
-#### Visualização
+#### 1. Visualização, cor e velocidade
 
-- Arquivos DICOM de TC, RM, raios X, PET e RT. Carregamento de ZIP, 7z, RAR, tar.gz e pastas. Imagens comprimidas JPEG, JPEG-LS e JPEG 2000
-- Planos axial, coronal e sagital ao mesmo tempo (MPR). Grades de 1×1 a 6×6 e painel de séries com miniaturas
-- Predefinições de janela, zoom, deslocamento, inversão, linhas localizadoras, sincronização de cortes, cine e corte espesso (Média, MIP, MinIP)
+- **TC/RM/CBCT/3D · abertura 119 ms · menu 7 colunas · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Medição e radiologia
+#### 2. Medição, seguimento e registro
 
-- Régua, marcadores e medições com elipse e esfera (média, desvio padrão, mínimo, máximo, área, volume)
-- Ferramentas de radiologia: rotação e espelhamento, ângulo e ângulo de Cobb, acompanhamento de lesões RECIST, setas com notas, lupa, volume da lesão com um clique (crescimento de região 3D), cortes oblíquos
-- Menu Mais: atalhos de janela de TC, imagem de subtração, calibração, imagens-chave, comparação com exame anterior, calculadoras (Fleischner, Lung-RADS, washout adrenal, índice cardiotorácico), exportação de DICOM anonimizado, numeração da coluna e histogramas de região
-- **Perfil, cursor 3D, curvas:** perfil ao longo de uma régua, cursor 3D na grade (as células do mesmo referencial vão ao mesmo ponto), curva tempo-intensidade de RM dinâmica (tipo I/II/III), fração de gordura Dixon, MIP 3D giratória, calculadoras de densidade do PSA, ACR TI-RADS e Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. Radioterapia, braquiterapia e TPS
 
-- Fusão PET/TC com alinhamento manual. SUV (SUVbw), SUVmáx, MTV e TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Radioterapia
+#### 4. Medicina Nuclear, QA, patologia e ciência
 
-- **V.15 · Radiologia Avançada, 3D Cut-Open/DRR/NMI e Suite Patologia/Óptica (Lazy / Web Worker)**: **W/L automático por ROI**, **WHO/RANO bidimensional**, **pontos arrastáveis + `Undo/Redo`**, **Linha do tempo (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **registro `NMI` 6-DoF (Worker)**, **crescimento 3D ao vivo**, **`Sparkline` 4D**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **`DRR` ao vivo (Worker)**, **Sonda US virtual**, **vídeo `.webm/.mp4`**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **receitas `.json/.py/.ijm`**, **ajuste de curvas** e **scanner de duplicação/splice (Worker)**.
-- **V.14 · QA de Logs do Linac, AAPM TG-142 e Catphan TC, Braquiterapia TG-43, Mapa 3D EQD2/BED por órgão e UX clínica**: **Analisador de Logs de Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — erro RMS das lâminas MLC, verificação `RTPLAN` e gama de fluência 2D); **QA Física TG-142 e Catphan TC** (isocentro 3D Winston-Lutz, Picket Fence, Star-Shot, uniformidade, linearidade HU `R²` e `MTF50/MTF10`); **Braquiterapia (`RTPLAN` cateteres/dwell e `RTDOSE` 3D AAPM TG-43)**; **Mapa 3D `EQD2/BED` com `α/β` por órgão**; **MPR 3D Duplo-Oblíquo**, **HUD rápido de planos**, **Paleta `Ctrl+K`**, **Chips de modalidade**, **Tema claro** e **Bandeja de janelas minimizadas**.
-- **V.13 · 6 novos formatos de imagem médica (zero bibliotecas externas)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI piramidal; **DICOM Waveform (`ECG` 12 derivações / EEG) + `.edf`** (papel milimetrado e paquímetro `ms/bpm/mV`); **DICOM Vídeo (`H.264 / HEVC / MPEG-2`)** quadro a quadro + captura PNG; **DICOM `OCT (OPT)` + `Fundus (OP)`** sincronizado com medição retiniana em µm; volumes 3D **`NRRD` e `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **Malhas 3D (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) e marcadores **Key Object (`KO`)**.
-- **V.12–V.12.6 · Patologia WSI em streaming, DICOM SEG/SR/PDF/REG/GSPS, Volume 3D, Editor de tags e WebGL2 GPU**: Motor **Streaming Tiled DICOM WSI (`SM`)** com zero RAM (`File.slice()`, EOT/BOT, pirâmide multirresolução, cache LRU de 250 blocos, minimapa); **aceleração segura em 5 camadas** (Zero-Copy 16-bit, Web Worker paralelo, shader **WebGL2 GPU**); **DICOM SEG**, **SR/PDF**, **Volume e Superfície 3D**, **DICOM REG/DVF**, **Anonimizador PS3.15**, **GSPS (`PR`)**, **Editor de tags DICOM (`Ctrl+Shift+T`)**, **Grade de valores de pixel** e **Perfil em faixa + FFT 1D**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA com filme (TomoTherapy)**: os testes TG-148 são analisados a partir de uma digitalização TIFF: planaridade do feixe e torção das mandíbulas (Beam Planarity / Jaw Twist), centro do campo vs ajuste das mandíbulas (Field Center vs Jaw Setting), torção do MLC e centro de rotação (MLC Twist / Center of Rotation), laser do teto (Overhead Laser). Aprovado/reprovado segundo TG-148, marcas por clique no filme (com ajuste e lupa), relatório tipo RIT. Diferença do RIT: ±0,1 mm na planaridade, 0,03-0,06 mm no MLC e centro do campo.
-- **V.8 radioterapia:** análise gama de QA do paciente (medida PTW VeriSoft .mcc ↔ RTDOSE, alinhamento automático, critérios ajustáveis, relatório tipo VeriSoft), soma de doses (mesma e diferente TC, registo rígido automático, EQD2), botão DVH e dose/volume da estrutura ao clicar na curva, arcos VMAT, mostrar um nível de dose escrito, guia de utilização por secções
-- Contornos de estruturas de RT (RTSTRUCT), dose de RT (RTDOSE) em cores ou isodoses, dados do plano de RT (RTPLAN) e direções dos campos
-- Contorno com caneta, interpolação entre cortes e cálculo de volume
-- HDV (Dmín, Dmédia, Dmáx, D98, D95, D50, D2, V95%, V100%). Comparação de dois planos com mapa de diferença de dose. Avaliação em verde/vermelho das restrições de dose do QUANTEC
-- Escalas de ângulo Varian e Elekta
-- **Qualidade do plano:** CI RTOG, CI Paddick, HI (ICRU 83) e GI Paddick na janela do HDV; calculadora EQD2/BED; FWHM, penumbra 20-80% e planura nos perfis
+- **11 módulos MN/teranóstica · logs Linac (.bin/.dlg/.trf) · TG-142 e Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Uso diário
+#### 5. Formatos, privacidade e exportação
 
-- Exportação em PNG, relatório para impressão, ocultação de nomes de pacientes e cópia de tags e tabelas HDV em CSV
-- Funciona offline após o primeiro acesso, atualiza-se sozinho e pode ser adicionado à tela inicial do telefone
-- Interface em 17 idiomas, com layout da direita para a esquerda em árabe e persa
-- **Sessão e organização:** medições, marcadores e estruturas desenhadas são salvos em JSON e restaurados; agrupamento por paciente e exame no painel de séries
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · scanner splice** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM sem extensão · ECG/.edf · vídeo · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Capturas de tela
 
@@ -909,52 +829,43 @@ Contato e sugestões: yemlihaenestutenwork@gmail.com
 
 | Данные | Что делает программа |
 |---|---|
-| **КТ, МРТ, рентген** | 3 плоскости (MPR), сетка, наклонные срезы, измерения, поворот и отражение, лупа |
-| **ПЭТ** | SUV, совмещение ПЭТ/КТ, SUVmax, MTV, TLG, объём очага одним щелчком |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Контуры, распределение дозы и изодозы, направления пучков, DVH, сравнение планов, дозовые ограничения |
-| **Архивы и сжатие** | ZIP, 7z, RAR, tar.gz, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Просмотр, цвет и скорость** | КТ/МРТ/CBCT/3D · старт 119 ms · меню 7 колонок · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Лучевая терапия, брахитерапия и TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Ядерная медицина, QA, патология и наука** | 11 модулей ЯМ · логи Linac (.bin/.dlg/.trf) · TG-142 и Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · сканер склеек |
+| **5. Форматы, приватность и экспорт** | CD UDF/ISO/.isz/.cso · DICOM без расширения · ЭКГ/.edf · видео · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Возможности
 
-#### Просмотр
+#### 1. Просмотр, цвет и скорость
 
-- DICOM-файлы КТ, МРТ, рентгенографии, ПЭТ и RT. Загрузка из ZIP, 7z, RAR, tar.gz и папок. Сжатые изображения JPEG, JPEG-LS и JPEG 2000
-- Аксиальная, корональная и сагиттальная плоскости одновременно (MPR). Сетки от 1×1 до 6×6 и панель серий с миниатюрами
-- Готовые настройки окна, масштаб, сдвиг, инверсия, линии локализации, синхронизация срезов, кино-режим и толстый срез (Среднее, MIP, MinIP)
+- **КТ/МРТ/CBCT/3D · старт 119 ms · меню 7 колонок · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Измерения и радиология
+#### 2. Измерения, динамика и регистрация
 
-- Линейка, метки, измерения эллипсом и сферой (среднее, стандартное отклонение, минимум, максимум, площадь, объём)
-- Инструменты для радиологии: поворот и отражение, угол и угол Кобба, наблюдение очагов по RECIST, стрелки с заметками, лупа, объём очага одним щелчком (3D-наращивание области), наклонные срезы
-- Меню «Ещё»: клавиши окон КТ, вычитание, калибровка, ключевые изображения, сравнение с предыдущим исследованием, калькуляторы (Fleischner, Lung-RADS, вымывание надпочечника, кардиоторакальный индекс), экспорт анонимного DICOM, нумерация позвоночника и гистограммы областей
-- **Профиль, 3D-курсор, кривые:** профиль вдоль линейки, 3D-курсор в сетке (ячейки одной системы координат переходят в ту же точку), кривая «время-интенсивность» для динамической МРТ (тип I/II/III), доля жира Dixon, вращающаяся 3D MIP, калькуляторы плотности ПСА, ACR TI-RADS и Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### ПЭТ
+#### 3. Лучевая терапия, брахитерапия и TPS
 
-- Совмещение ПЭТ/КТ с ручным выравниванием. SUV (SUVbw), SUVmax, MTV и TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Лучевая терапия
+#### 4. Ядерная медицина, QA, патология и наука
 
-- **V.15 · Расширенная радиология, 3D Cut-Open/DRR/NMI и пакет патологии/оптики (Lazy / Web Worker)**: **Авто W/L по ROI**, **WHO/RANO**, **перетаскивание точек + `Undo/Redo`**, **таймлайн очагов (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **`NMI` 6-DoF регистрация (Worker)**, **живой 3D-рост опухоли**, **`Sparkline` 4D**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **живой `DRR` (Worker)**, **виртуальный УЗ-датчик**, **видео `.webm/.mp4`**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` и QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **рецепты `.json/.py/.ijm`**, **подгонка кривых** и **сканер дубликатов/склеек (Worker)**.
-- **V.14 · QA логов ускорителя, AAPM TG-142 и Catphan КТ, Брахитерапия TG-43, 3D-карта EQD2/BED по органам и новый UI**: **Анализ логов Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — RMS ошибка лепестков MLC, сверка с `RTPLAN` и 2D гамма флюенса); **Физический QA TG-142 и Catphan КТ** (3D изоцентр Winston-Lutz, Picket Fence, Star-Shot, однородность, линейность HU `R²` и `MTF50/MTF10`); **Брахитерапия (`RTPLAN` катетеры/dwell и 3D `RTDOSE` по AAPM TG-43)**; **3D воксельная карта `EQD2/BED` с `α/β` по органам**; **Двойной косой (Double-Oblique) 3D MPR**, **HUD быстрого переключения планов**, **Палитра команд `Ctrl+K`**, **Фильтр-чипы модальностей**, **Светлая тема** и **Панель свёрнутых окон**.
-- **V.13 · 6 новых форматов медицинской визуализации (0 внешних библиотек)**: Пирамидальный **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI; **DICOM Waveform (12-канальная ЭКГ / ЭЭГ) + `.edf`** (миллиметровая сетка и штангенциркуль `ms/bpm/mV`); **DICOM Видео (`H.264 / HEVC / MPEG-2`)** с покадровым просмотром; синхронный **DICOM `OCT (OPT)` + `Fundus (OP)`** с измерением толщины сетчатки в мкм; 3D-объёмы **`NRRD` и `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **3D-сетки (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) и закладки **Key Object (`KO`)**.
-- **V.12–V.12.6 · Потоковый WSI-патология, DICOM SEG/SR/PDF/REG/GSPS, 3D-объём, Редактор тегов и WebGL2 GPU**: Потоковый тайловый движок **DICOM WSI (`SM`)** с нулевым расходом ОЗУ (`File.slice()`, EOT/BOT, пирамида разрешений, LRU-кэш 250 тайлов, миникарта); **5-уровневое отказоустойчивое ускорение** (Zero-Copy 16-бит, параллельные Web Worker, шейдер **WebGL2 GPU**); **DICOM SEG**, **SR/PDF**, **3D-объём и поверхность**, **DICOM REG/DVF**, **Анонимизатор PS3.15**, **GSPS (`PR`)**, **Редактор тегов DICOM (`Ctrl+Shift+T`)**, **Сетка значений пикселей** и **Профиль с полосой + 1D FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA плёнки (томотерапия)**: тесты TG-148 анализируются по скану TIFF: планарность пучка и поворот шторок (Beam Planarity / Jaw Twist), центр поля и установка шторок (Field Center vs Jaw Setting), поворот MLC и центр вращения (MLC Twist / Center of Rotation), потолочный лазер (Overhead Laser). Прошло/не прошло по допускам TG-148, метки щелчком по плёнке (с привязкой и лупой), отчёт как в RIT. Отличие от RIT: ±0,1 мм для планарности, 0,03-0,06 мм для MLC и центра поля.
-- **Лучевая терапия V.8:** гамма-анализ QA пациента (измерение PTW VeriSoft .mcc ↔ RTDOSE, автосовмещение, настраиваемые критерии, отчёт как в VeriSoft), суммирование доз (та же и разные КТ, автоматическая жёсткая регистрация, EQD2), кнопка DVH и доза/объём структуры по щелчку на кривой, VMAT-арки, показ введённого уровня дозы, руководство по разделам
-- Контуры RT-структур (RTSTRUCT), доза (RTDOSE) в цвете или изодозами, данные RT-плана (RTPLAN) и направления пучков
-- Оконтуривание карандашом, интерполяция между срезами и расчёт объёма
-- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Сравнение двух планов с картой разности доз. Оценка дозовых ограничений QUANTEC зелёным и красным
-- Шкалы углов Varian и Elekta
-- **Качество плана:** CI RTOG, CI Paddick, HI (ICRU 83) и GI Paddick в окне DVH; калькулятор EQD2/BED; FWHM, полутень 20-80% и плоскостность на профилях
+- **11 модулей ЯМ · логи Linac (.bin/.dlg/.trf) · TG-142 и Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Повседневное использование
+#### 5. Форматы, приватность и экспорт
 
-- Сохранение в PNG, печатный отчёт, скрытие имён пациентов, копирование тегов и таблиц DVH в CSV
-- Работает без интернета после первого открытия, обновляется самостоятельно и добавляется на главный экран телефона
-- Интерфейс на 17 языках, для арабского и персидского — справа налево
-- **Сеанс и порядок:** измерения, метки и нарисованные структуры сохраняются в JSON и восстанавливаются; группировка по пациенту и исследованию в панели серий
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · сканер склеек** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM без расширения · ЭКГ/.edf · видео · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Снимки экрана
 
@@ -1013,52 +924,43 @@ Ein kostenloser Betrachter in einer einzigen Datei, der DICOM-Dateien aus Comput
 
 | Daten | Was das Programm leistet |
 |---|---|
-| **CT, MR, Röntgen** | 3 Ebenen (MPR), Raster, Schrägschichten, Messungen, Drehen und Spiegeln, Lupe |
-| **PET** | SUV, PET/CT-Fusion, SUVmax, MTV, TLG, Läsionsvolumen per Klick |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturen, Dosisverteilung und Isodosen, Feldrichtungen, DVH, Planvergleich, Dosisvorgaben |
-| **Archive und Kompression** | ZIP, 7z, RAR, tar.gz, Ordner, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Ansicht, Farbe & Geschwindigkeit** | CT/MRT/CBCT/3D · 119 ms Start · 7-Spalten-Menü · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Strahlentherapie, Brachytherapie & TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Nuklearmedizin, QA, Pathologie & Wissenschaft** | 11 NM/Theranostik-Tools · Linac-Logs (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · Splice-Scanner |
+| **5. Formate, Datenschutz & Export** | CD UDF/ISO/.isz/.cso · DICOM ohne Endung · EKG/.edf · Video · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Funktionen
 
-#### Darstellung
+#### 1. Ansicht, Farbe & Geschwindigkeit
 
-- DICOM-Dateien aus CT, MR, Röntgen, PET und RT. Laden aus ZIP, 7z, RAR, tar.gz und Ordnern. Komprimierte JPEG-, JPEG-LS- und JPEG-2000-Bilder
-- Axiale, koronale und sagittale Ebene gleichzeitig (MPR). Rasteransichten von 1×1 bis 6×6 und Serienleiste mit Vorschaubildern
-- Fenstervorgaben, Zoom, Verschieben, Invertieren, Lokalisierungslinien, Schichtsynchronisation, Cine und Schichtdicke (Mittelwert, MIP, MinIP)
+- **CT/MRT/CBCT/3D · 119 ms Start · 7-Spalten-Menü · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Messung und Radiologie
+#### 2. Messung, Verlauf & Registrierung
 
-- Lineal, Markierungen sowie Ellipsen- und Kugelmessung (Mittelwert, Standardabweichung, Minimum, Maximum, Fläche, Volumen)
-- Radiologie-Werkzeuge: Drehen und Spiegeln, Winkel und Cobb-Winkel, RECIST-Läsionsverlauf, Pfeile mit Notizen, Lupe, Läsionsvolumen per Klick (3D-Regionenwachstum), Schrägschichten
-- Menü Weitere: CT-Fenstertasten, Subtraktionsbild, Kalibrierung, Schlüsselbilder, Vergleich mit Voruntersuchung, Rechner (Fleischner, Lung-RADS, Nebennieren-Washout, kardiothorakaler Quotient), Export als anonymisiertes DICOM, Wirbelsäulen-Nummerierung und Regionshistogramme
-- **Profil, 3D-Cursor, Kurven:** Profilkurve entlang eines Lineals, 3D-Cursor im Raster (Felder desselben Bezugssystems springen zum selben Punkt), Zeit-Intensitäts-Kurve der dynamischen MRT (Typ I/II/III), Dixon-Fettanteil, rotierende 3D-MIP, Rechner für PSA-Dichte, ACR TI-RADS und Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. Strahlentherapie, Brachytherapie & TPS
 
-- PET/CT-Fusion mit manueller Ausrichtung. SUV (SUVbw), SUVmax, MTV und TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Strahlentherapie
+#### 4. Nuklearmedizin, QA, Pathologie & Wissenschaft
 
-- **V.15 · Erweiterte Radiologie, Live-3D-Cut-Open/DRR/NMI & Pathologie/Optik-Suite (Lazy / Web Worker)**: **ROI-Auto-W/L**, **WHO/RANO bidimensional**, **ziehbare Endpunkte + `Undo/Redo`**, **Verlaufsgrafik (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **6-DoF-`NMI`-Registrierung (Worker)**, **Live-3D-Tumorwachstum**, **4D-`Sparkline`**, **`6000,3000`-Overlay**, **`Body Map` + `SHA-256`**, **Live-`DRR` (Worker)**, **Virtuelle US-Sonde**, **`.webm/.mp4`-Video**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **`.json/.py/.ijm`-Rezepte**, **Kurvenanpassung** und **Duplikat-/Splice-Scanner (Worker)**.
-- **V.14 · Linac-Log-QA, AAPM TG-142 & Catphan-CT-QA, Brachytherapie TG-43, Organ-α/β 3D-EQD2/BED & Klinische UX**: **Linac-Log-Analyse** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — MLC-RMS/Max-Fehler, `RTPLAN`-Abgleich & 2D-Fluenz-Gamma); **TG-142 & Catphan-CT-Physik-QA** (Winston-Lutz-3D-Isozentrum, Picket Fence, Star-Shot, Homogenität, HU-Linearität `R²` & Kanten-`MTF50/MTF10`); **Brachytherapie (`RTPLAN`-Katheter/Dwell & AAPM-TG-43-3D-`RTDOSE`)**; **Organspezifische `α/β`-3D-Voxel-`EQD2/BED`-Karte**; **Double-Oblique-3D-MPR**-Drehgriffe, **Plan-Schnellwechsler-HUD**, **`Ctrl+K`-Befehlspalette**, **Modalitäts-Filterchips**, **Helles Präsentationsthema** und **Minimierte-Fenster-Leiste**.
-- **V.13 · 6 neue medizinische Bildformate (0 externe Bibliotheken)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** Pyramiden-WSI; **DICOM Waveform (12-Kanal-EKG / EEG) + `.edf`** (Millimeterpapier & `ms/bpm/mV`-Messschieber); **DICOM Video (`H.264 / HEVC / MPEG-2`)** mit Einzelbildschritt & PNG-Export; synchroner **DICOM `OCT (OPT)` + `Fundus (OP)`**-Viewer mit µm-Netzhautdickenmessung; **`NRRD`- & `MetaImage`-3D-Volumen (`.mha`/`.mhd`+`.raw`)** + **3D-Meshes (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) und **Key Object (`KO`)**-Lesezeichen.
-- **V.12–V.12.6 · Streaming-Pathologie-WSI, DICOM SEG/SR/PDF/REG/GSPS, 3D-Volumen, Tag-Editor & WebGL2 GPU**: Zero-RAM `File.slice()` **Streaming Tiled DICOM WSI (`SM`)**-Engine (EOT/BOT, Multi-Resolution-Pyramide, 250-Kachel-LRU, Minimap); **5-stufige ausfallsichere Beschleunigung** (Zero-Copy 16-Bit, parallele Web Worker, **WebGL2-GPU**-Shader); **DICOM SEG**, **SR/PDF**, **3D-Volumen & Oberfläche**, **DICOM REG/DVF**, **PS3.15-Anonymisierer**, **GSPS (`PR`)**, **DICOM-Tag-Editor (`Ctrl+Shift+T`)**, **Pixelwert-Raster** und **Bandprofil + 1D-FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · Film-QA (TomoTherapy)**: TG-148-Filmtests werden aus einem TIFF-Scan ausgewertet: Strahlebenheit und Blendenverdrehung (Beam Planarity / Jaw Twist), Feldmitte vs. Blendeneinstellung (Field Center vs Jaw Setting), MLC-Verdrehung und Rotationszentrum (MLC Twist / Center of Rotation), Deckenlaser (Overhead Laser). Bestanden/nicht bestanden nach TG-148, Markierungen per Klick auf den Film (mit Einrasten und Lupe), RIT-ähnlicher Bericht. Abweichung zu RIT: ±0,1 mm bei der Strahlebenheit, 0,03-0,06 mm bei MLC und Feldmitte.
-- **V.8 Strahlentherapie:** Gamma-Analyse für Patienten-QA (PTW-VeriSoft-.mcc-Messung ↔ RTDOSE, automatische Ausrichtung, einstellbare Kriterien, VeriSoft-ähnlicher Bericht), Dosissummation (gleiches und verschiedene CTs, automatische rigide Registrierung, EQD2), DVH-Schaltfläche und Dosis/Volumen der Struktur per Klick auf die Kurve, VMAT-Bögen, Anzeige einer eingegebenen Dosisstufe, Benutzerhandbuch nach Abschnitten
-- Konturen von RT-Strukturen (RTSTRUCT), RT-Dosis (RTDOSE) farbig oder als Isodosen, Angaben zum RT-Plan (RTPLAN) und Feldrichtungen
-- Konturieren mit dem Stift, Interpolation zwischen Schichten und Volumenberechnung
-- DVH (Dmin, Dmittel, Dmax, D98, D95, D50, D2, V95%, V100%). Vergleich zweier Pläne mit Dosisdifferenzkarte. Grün/rot-Bewertung der QUANTEC-Dosisvorgaben
-- Winkelskalen nach Varian und Elekta
-- **Planqualität:** CI RTOG, CI Paddick, HI (ICRU 83) und GI Paddick im DVH-Fenster; EQD2/BED-Rechner; FWHM, Halbschatten 20-80 % und Homogenität an Profilen
+- **11 NM/Theranostik-Tools · Linac-Logs (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Alltag
+#### 5. Formate, Datenschutz & Export
 
-- PNG-Export, druckbarer Bericht, Ausblenden von Patientennamen, Kopieren von Tags und DVH-Tabellen als CSV
-- Funktioniert nach dem ersten Aufruf offline, aktualisiert sich selbst und lässt sich zum Startbildschirm des Telefons hinzufügen
-- Oberfläche in 17 Sprachen, Rechts-nach-links-Layout für Arabisch und Persisch
-- **Sitzung und Ordnung:** Messungen, Markierungen und gezeichnete Strukturen werden als JSON gespeichert und wiederhergestellt; Gruppierung nach Patient und Untersuchung im Serienbereich
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · Splice-Scanner** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM ohne Endung · EKG/.edf · Video · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Bildschirmfotos
 
@@ -1117,52 +1019,43 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 | データ | プログラムの機能 |
 |---|---|
-| **CT、MR、X 線** | 3 断面（MPR）、グリッド、斜位断面、計測、回転と反転、ルーペ |
-| **PET** | SUV、PET/CT フュージョン、SUVmax、MTV、TLG、ワンクリックの病変体積 |
-| **RT（RTSTRUCT、RTDOSE、RTPLAN）** | 輪郭、線量分布と等線量曲線、ビーム方向、DVH、プラン比較、線量制約 |
-| **アーカイブと圧縮** | ZIP、7z、RAR、tar.gz、フォルダ、DICOMDIR。JPEG、JPEG-LS、JPEG 2000、RLE、Deflate |
+| **1. 表示・カラー・高速起動** | CT/MR/CBCT/3D · 119 ms 起動 · 7 列メニュー · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. 放射線治療・小線源・TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. 核医学・物理 QA・病理・科学** | 核医学/セラノスティクス 11 機能 · Linac ログ (.bin/.dlg/.trf) · TG-142＆Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · スプライス検出 |
+| **5. 形式・プライバシー・出力** | UDF/ISO/.isz/.cso CD · 拡張子なし DICOM · ECG/.edf · 動画 · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### 機能
 
-#### 表示
+#### 1. 表示・カラー・高速起動
 
-- CT、MR、X 線、PET、RT の DICOM ファイル。ZIP、7z、RAR、tar.gz、フォルダからの読み込み。JPEG、JPEG-LS、JPEG 2000 の圧縮画像
-- アキシャル、コロナル、サジタルの同時表示（MPR）。1×1 から 6×6 のグリッド表示とサムネイル付きシリーズパネル
-- ウィンドウプリセット、拡大、移動、反転、ローカライザー線、スライス同期、シネ、スラブ（平均、MIP、MinIP）
+- **CT/MR/CBCT/3D · 119 ms 起動 · 7 列メニュー · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### 計測と放射線科
+#### 2. 計測・経過追跡・位置合わせ
 
-- 定規、マーカー、楕円と球による計測（平均、標準偏差、最小、最大、面積、体積）
-- 放射線科ツール：回転と反転、角度と Cobb 角、RECIST による病変の経過観察、矢印メモ、ルーペ、ワンクリックの病変体積（3D 領域拡張）、斜位断面
-- その他メニュー：CT ウィンドウのショートカット、サブトラクション画像、較正、キー画像、前回検査との比較、計算ツール（Fleischner、Lung-RADS、副腎ウォッシュアウト、心胸郭比）、匿名化 DICOM のエクスポート、脊椎の番号付け、領域ヒストグラム
-- **プロファイル、3D カーソル、曲線:** 定規に沿ったプロファイル曲線、グリッドの 3D カーソル(同じ座標系のタイルが同じ点へ移動)、ダイナミック MR の時間-信号強度曲線(タイプ I/II/III)、Dixon 脂肪率、回転 3D MIP、PSA 密度・ACR TI-RADS・Bosniak 2019 計算機
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. 放射線治療・小線源・TPS
 
-- 手動位置合わせ付き PET/CT フュージョン。SUV（SUVbw）、SUVmax、MTV、TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### 放射線治療
+#### 4. 核医学・物理 QA・病理・科学
 
-- **V.15 · 高度放射線・ライブ 3D Cut-Open/DRR/NMI・病理/光学スイート（Lazy / Web Worker）**：**ROI 自動 W/L**、**WHO/RANO 二方向計測**、**端点ドラッグ + `Undo/Redo`**、**病変経過グラフ（`J`）**、**`4-Up MPR + 3D Cut-Open`**、**6 自由度 `NMI` 位置合わせ（Worker）**、**ライブ 3D 腫瘍成長**、**4D `Sparkline`**、**`6000,3000` オーバーレイ**、**人体マップ + `SHA-256`**、**ライブ `DRR`（Worker）**、**仮想超音波プローブ**、**`.webm/.mp4` 動画**、**`IndexedDB`**；**`H-DAB` 分離 / IHC / `Tissue Wand`**、**Fiji `.roi` / QuPath `.geojson`**、**`Slanted-Edge MTF50`**、**`EDF` / `ISO 25178`**、**`Richardson–Lucy`（Worker）**、**`.json/.py/.ijm` レシピ**、**曲線フィット**、**重複/スプライス検出（Worker）**。
-- **V.14 · リニアックログ QA・AAPM TG-142＆Catphan CT QA・小線源治療 TG-43・臓器別 α/β 3D EQD2/BED＆新 UI**：**リニアックログ解析**（Varian `.bin` `VOSTL`、Dynalog `.dlg`、Elekta `.trf` の MLC RMS 誤差、`RTPLAN` 照合、2D フルエンス Gamma）；**TG-142＆Catphan CT 物理 QA**（Winston-Lutz 3D アイソセンタ、Picket Fence、Star-Shot、均一性、HU 直線性 `R²`、エッジ `MTF50/MTF10`）；**小線源治療（`RTPLAN` カテーテル/停留時間＆AAPM TG-43 3D `RTDOSE`）**；**臓器別 `α/β` 3D ボクセル `EQD2/BED` マップ**；**ダブルオブリーク 3D MPR** 回転ハンドル、画面上 **プラン切替 HUD**、**`Ctrl+K` コマンドパレット**、**モダリティチップ検索**、**ライトテーマ**、**最小化ウィンドウトレイ**。
-- **V.13 · 6 つの新医療画像フォーマット（外部ライブラリ不要）**：**BigTIFF / Aperio `.svs` / `.ome.tif`** ピラミッド病理 WSI；**DICOM 波形（12 誘導心電図 `ECG`/EEG）＋`.edf`**（方眼紙表示＆`ms/bpm/mV` キャリパー）；**DICOM 動画（`H.264/HEVC/MPEG-2`）**コマ送り＆PNG 保存；**DICOM `OCT (OPT)` ＋眼底 `Fundus (OP)`** 同期表示＆µm 網膜厚計測；**`NRRD`・`MetaImage`（`.mha`/`.mhd`+`.raw`）** 3D ボリューム＆**3D メッシュ（`.stl`/`.obj`/DICOM STL）**；**DICOM `PMAP`**（浮動小数点＋RWV）＆**Key Object (`KO`)** ブックマーク。
-- **V.12–V.12.6 · ストリーミング病理 WSI・DICOM SEG/SR/PDF/REG/GSPS・3D ボリューム・タグ編集・WebGL2 GPU**：ゼロ RAM `File.slice()` **ストリーミングタイル DICOM WSI (`SM`)** エンジン（EOT/BOT、マルチ解像度ピラミッド、250 タイル LRU、ミニマップ）；**5 層フェイルセーフ高速化**（Zero-Copy 16bit、並列 Web Worker、**WebGL2 GPU** シェーダ）；**DICOM SEG**、**SR/PDF**、**3D ボリューム/サーフェス**、**DICOM REG/DVF**、**PS3.15 匿名化**、**GSPS (`PR`)**、**DICOM タグ編集 (`Ctrl+Shift+T`)**、**ピクセル値グリッド**、**1D FFT プロファイル**。
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · フィルム QA（トモセラピー）**: TIFF スキャンから TG-148 フィルムテストを解析します: ビーム平面性とジョーのねじれ（Beam Planarity / Jaw Twist）、ジョー設定と照射野中心（Field Center vs Jaw Setting）、MLC のねじれと回転中心（MLC Twist / Center of Rotation）、天井レーザー（Overhead Laser）。TG-148 許容値で合否判定、フィルム上のマーククリック（吸着とルーペ付き）、RIT に似たレポート。RIT との差はビーム平面性 ±0.1 mm、MLC と照射野中心 0.03-0.06 mm。
-- **V.8 放射線治療:** 患者 QA ガンマ解析（PTW VeriSoft .mcc 測定 ↔ RTDOSE、自動位置合わせ、調整可能な基準、VeriSoft に似たレポート）、線量合算（同一・異なる CT、自動剛体レジストレーション、EQD2）、DVH ボタンと曲線クリックで構造の線量/体積、VMAT アーク、入力した線量レベルの表示、章ごとの使用説明書
-- RT 構造（RTSTRUCT）の輪郭、RT 線量（RTDOSE）のカラー表示または等線量曲線、RT プラン（RTPLAN）の情報とビーム方向
-- ペンによる輪郭作成、スライス間補間、体積計算
-- DVH（Dmin、Dmean、Dmax、D98、D95、D50、D2、V95%、V100%）。線量差分マップによる 2 プランの比較。QUANTEC 線量制約の緑/赤評価
-- Varian と Elekta の角度スケール
-- **プラン品質:** DVH ウィンドウの CI RTOG、CI Paddick、HI(ICRU 83)、GI Paddick、EQD2/BED 計算機、プロファイルの FWHM・20-80% 半影・平坦度
+- **核医学/セラノスティクス 11 機能 · Linac ログ (.bin/.dlg/.trf) · TG-142＆Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### 日常の使用
+#### 5. 形式・プライバシー・出力
 
-- PNG 保存、印刷用レポート、患者名の非表示、タグと DVH 表の CSV コピー
-- 初回表示後はオフラインで動作し、自動で更新され、スマートフォンのホーム画面に追加できます
-- 17 言語のインターフェース。アラビア語とペルシア語は右から左のレイアウト
-- **セッションと整理:** 計測、マーカー、描いた構造を JSON で保存・復元、シリーズパネルで患者と検査ごとにグループ化
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · スプライス検出** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **UDF/ISO/.isz/.cso CD · 拡張子なし DICOM · ECG/.edf · 動画 · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### スクリーンショット
 
@@ -1223,52 +1116,43 @@ CT、MR、X 線、PET、放射線治療（RT）の DICOM ファイルを、イ�
 
 | داده | کار برنامه |
 |---|---|
-| **سی‌تی، MR، رادیوگرافی** | ۳ نما (MPR)، شبکه، برش مایل، اندازه‌گیری، چرخش و قرینه، ذره‌بین |
-| **PET** | SUV، هم‌جوشی PET/CT، SUVmax، MTV، TLG، حجم ضایعه با یک کلیک |
-| **RT (RTSTRUCT، RTDOSE، RTPLAN)** | کانتورها، توزیع دوز و خطوط هم‌دوز، جهت میدان‌ها، DVH، مقایسه طرح‌ها، محدودیت‌های دوز |
-| **بایگانی و فشرده‌سازی** | ZIP، 7z، RAR، tar.gz، پوشه، DICOMDIR. JPEG، JPEG-LS، JPEG 2000، RLE، Deflate |
+| **1. نمایش، رنگ و سرعت** | CT/MR/CBCT/3D · شروع 119 ms · منوی 7 ستونه · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. رادیوتراپی، براکی‌تراپی و TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. پزشکی هسته‌ای، QA، پاتولوژی و علم** | 11 ابزار پزشکی هسته‌ای · لاگ Linac (.bin/.dlg/.trf) · TG-142 و Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · اسکنر تکرار/برش |
+| **5. فرمت‌ها، حریم خصوصی و خروجی** | دیسک UDF/ISO/.isz/.cso · DICOM بدون پسوند · ECG/.edf · ویدئو · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### قابلیت‌ها
 
-#### نمایش
+#### 1. نمایش، رنگ و سرعت
 
-- فایل‌های DICOM سی‌تی، MR، رادیوگرافی، PET و پرتودرمانی. بارگذاری از ZIP، 7z، RAR، tar.gz و پوشه. تصاویر فشرده JPEG، JPEG-LS و JPEG 2000
-- نماهای محوری، کرونال و ساژیتال به‌طور هم‌زمان (MPR). چیدمان شبکه‌ای از ۱×۱ تا ۶×۶ و پنل سری‌ها با تصاویر کوچک
-- تنظیمات آماده پنجره، بزرگ‌نمایی، جابه‌جایی، وارونه‌سازی، خطوط مکان‌یاب، همگام‌سازی برش‌ها، پخش پیاپی و برش ضخیم (میانگین، MIP، MinIP)
+- **CT/MR/CBCT/3D · شروع 119 ms · منوی 7 ستونه · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### اندازه‌گیری و رادیولوژی
+#### 2. اندازه‌گیری، پیگیری و هم‌ثبتی
 
-- خط‌کش، نشانه‌گذاری و اندازه‌گیری با بیضی و کره (میانگین، انحراف معیار، کمینه، بیشینه، مساحت، حجم)
-- ابزارهای رادیولوژی: چرخش و قرینه، زاویه و زاویه کاب، پیگیری ضایعه با RECIST، پیکان با یادداشت، ذره‌بین، حجم ضایعه با یک کلیک (رشد ناحیه سه‌بعدی)، برش مایل
-- منوی بیشتر: میان‌برهای پنجره سی‌تی، تصویر تفریقی، کالیبراسیون، تصاویر کلیدی، مقایسه با بررسی قبلی، محاسبه‌گرها (Fleischner، Lung-RADS، شست‌وشوی آدرنال، نسبت قلبی‌قفسه‌ای)، خروجی DICOM بی‌نام، شماره‌گذاری ستون فقرات و هیستوگرام ناحیه
-- **نیم‌رخ، نشانگر سه‌بعدی، منحنی‌ها:** نیم‌رخ در امتداد خط‌کش، نشانگر سه‌بعدی در شبکه (خانه‌های یک چارچوب مرجع به همان نقطه می‌روند)، منحنی زمان-شدت MRI دینامیک (نوع I/II/III)، نسبت چربی Dixon، MIP سه‌بعدی چرخان، محاسبه‌گرهای چگالی PSA، ACR TI-RADS و بوسنیاک ۲۰۱۹
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. رادیوتراپی، براکی‌تراپی و TPS
 
-- هم‌جوشی PET/CT با هم‌ترازی دستی. SUV (SUVbw)، SUVmax، MTV و TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### پرتودرمانی
+#### 4. پزشکی هسته‌ای، QA، پاتولوژی و علم
 
-- **V.15 · رادیولوژی پیشرفته، 3D Cut-Open/DRR/NMI زنده و بسته پاتولوژی/اپتیک (Lazy / Web Worker)**: **تنظیم خودکار W/L ناحیه**، **WHO/RANO دوبعدی**، **کشیدن نقاط اندازه‌گیری + `Undo/Redo`**، **نمودار پیگیری ضایعه (`J`)**، **`3D Cut-Open`**، **هم‌ثبتی `NMI` شش‌محوره (Worker)**، **رشد سه‌بعدی زنده تومور**، **`Sparkline` چهاربعدی**، **لایه `6000,3000`**، **نقشه بدن + `SHA-256`**، **`DRR` زنده (Worker)**، **پروب سونوگرافی مجازی**، **ویدئو `.webm/.mp4`**، **`IndexedDB`**؛ **جداسازی `H-DAB`/IHC**، **Fiji `.roi` و QuPath `.geojson`**، **`MTF50` لبه مایل**، **`EDF` / `ISO 25178`**، **`Richardson–Lucy` (Worker)**، **دستورالعمل `.json/.py/.ijm`**، **برازش منحنی** و **اسکنر تکرار/برش (Worker)**.
-- **V.14 · تحلیل لاگ شتاب‌دهنده، کنترل کیفیت TG-142 و Catphan CT، براکی‌تراپی TG-43، نقشه سه‌بعدی EQD2/BED و رابط بالینی جدید**: **تحلیل لاگ Linac** (Varian `.bin` `VOSTL`، Dynalog `.dlg`، Elekta `.trf` — خطای RMS تیغه‌های MLC و گامای فلوئنس دوبعدی)؛ **بسته فیزیک TG-142 و Catphan CT** (ایزوسنتر سه‌بعدی Winston-Lutz، Picket Fence، Star-Shot، یکنواختی، خطی بودن HU و `MTF50/MTF10`)؛ **براکی‌تراپی (کاتتر/توقف `RTPLAN` و دوز سه‌بعدی AAPM TG-43)**؛ **نقشه سه‌بعدی `EQD2/BED` با `α/β` اختصاصی هر ارگان**؛ **MPR سه‌بعدی دوگانه-مایل (Double-Oblique)**، **نوار تغییر سریع پلن روی تصویر**، **پالت فرمان `Ctrl+K`**، **فیلتر مودالیته سری‌ها**، **پوسته روشن ارائه** و **سینی پنجره‌های کوچک‌شده**.
-- **V.13 · ۶ قالب جدید تصویربرداری پزشکی (بدون کتابخانه خارجی)**: اسلاید پاتولوژی **BigTIFF / Aperio `.svs` / `.ome.tif`**؛ **شکل‌موج DICOM (`ECG` دوازده لید / EEG) و `.edf`** (کاغذ میلی‌متری و کالیپر `ms/bpm/mV`)؛ پخش‌کننده **ویدئو DICOM (`H.264 / HEVC / MPEG-2`)** فریم‌به‌فریم؛ نمایش همگام **DICOM `OCT (OPT)` + `Fundus (OP)`** با اندازه‌گیری ضخامت شبکیه (µm)؛ حجم‌های **`NRRD` و `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **مش سه‌بعدی (`.stl`، `.obj`، DICOM STL)**؛ **DICOM `PMAP`** و نشانک‌های **Key Object (`KO`)**.
-- **V.12–V.12.6 · پاتولوژی WSI جریانی، DICOM SEG/SR/PDF/REG/GSPS، حجم سه‌بعدی، ویرایشگر برچسب و WebGL2 GPU**: موتور **DICOM WSI (`SM`)** بدون اشغال رم (`File.slice()`، EOT/BOT، هرم چندوضوحی، کش LRU ۲۵۰ کاشی، نقشه کوچک)؛ **شتاب‌دهی ایمن ۵ لایه** (Zero-Copy 16-bit، Web Worker موازی، شیدر **WebGL2 GPU**)؛ **DICOM SEG**، **SR/PDF**، **حجم و سطح 3D**، **DICOM REG/DVF**، **ناشناس‌ساز PS3.15**، **GSPS (`PR`)**، **ویرایشگر تگ DICOM (`Ctrl+Shift+T`)**، **شبکه مقادیر پیکسل** و **پروفیل 1D FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA فیلم (توموتراپی)**: آزمون‌های فیلم TG-148 از اسکن TIFF تحلیل می‌شوند: مسطح بودن پرتو و چرخش فک (Beam Planarity / Jaw Twist)، مرکز میدان در برابر تنظیم فک (Field Center vs Jaw Setting)، چرخش MLC و مرکز دوران (MLC Twist / Center of Rotation)، لیزر سقفی (Overhead Laser). قبول/رد با رواداری TG-148، کلیک نشانه روی فیلم (با چسبیدن خودکار و ذره‌بین)، گزارش شبیه RIT. اختلاف با RIT: ±0٫1 میلی‌متر در مسطح بودن پرتو و 0٫03-0٫06 میلی‌متر در MLC و مرکز میدان.
-- **پرتودرمانی V.8:** تحلیل گامای QA بیمار (اندازه‌گیری PTW VeriSoft .mcc ↔ RTDOSE، تطبیق خودکار، معیارهای قابل تنظیم، گزارش شبیه VeriSoft)، جمع دوز (CT یکسان و متفاوت، ثبت صلب خودکار، EQD2)، دکمهٔ DVH و دوز/حجم ساختار با کلیک روی منحنی، کمان‌های VMAT، نمایش سطح دوز نوشته‌شده، راهنمای استفادهٔ بخش به بخش
-- کانتورهای ساختارهای پرتودرمانی (RTSTRUCT)، دوز پرتودرمانی (RTDOSE) به‌صورت رنگی یا خطوط هم‌دوز، اطلاعات طرح درمان (RTPLAN) و جهت میدان‌ها
-- کانتورگذاری با قلم، درون‌یابی میان برش‌ها و محاسبه حجم
-- DVH (Dmin، Dmean، Dmax، D98، D95، D50، D2، V95%، V100%). مقایسه دو طرح با نقشه تفاوت دوز. ارزیابی سبز/قرمز محدودیت‌های دوز QUANTEC
-- مقیاس‌های زاویه Varian و Elekta
-- **کیفیت طرح:** CI RTOG، CI Paddick، HI (ICRU 83) و GI Paddick در پنجرهٔ DVH؛ محاسبه‌گر EQD2/BED؛ FWHM، نیم‌سایهٔ ۲۰-۸۰٪ و تخت بودن در نیم‌رخ
+- **11 ابزار پزشکی هسته‌ای · لاگ Linac (.bin/.dlg/.trf) · TG-142 و Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### کاربرد روزمره
+#### 5. فرمت‌ها، حریم خصوصی و خروجی
 
-- ذخیره PNG، گزارش قابل چاپ، پنهان کردن نام بیماران، کپی تگ‌ها و جدول‌های DVH به‌صورت CSV
-- پس از نخستین بازدید بدون اینترنت کار می‌کند، خودکار به‌روز می‌شود و به صفحه اصلی تلفن افزودنی است
-- رابط کاربری به ۱۷ زبان، با چیدمان راست‌به‌چپ برای عربی و فارسی
-- **جلسه و نظم:** اندازه‌گیری‌ها، نشانگرها و ساختارهای رسم‌شده به‌صورت JSON ذخیره و بازیابی می‌شوند؛ گروه‌بندی بر اساس بیمار و بررسی در پنل سری‌ها
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · اسکنر تکرار/برش** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **دیسک UDF/ISO/.isz/.cso · DICOM بدون پسوند · ECG/.edf · ویدئو · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### تصاویر صفحه
 
@@ -1333,52 +1217,43 @@ CT, MR, X선, PET 및 방사선치료(RT) DICOM 파일을 설치 없이 브라�
 
 | 데이터 | 프로그램 기능 |
 |---|---|
-| **CT, MR, X선** | 3단면(MPR), 격자, 사선 단면, 측정, 회전과 반전, 돋보기 |
-| **PET** | SUV, PET/CT 융합, SUVmax, MTV, TLG, 한 번 클릭으로 병변 체적 |
-| **RT(RTSTRUCT, RTDOSE, RTPLAN)** | 윤곽, 선량 분포와 등선량선, 빔 방향, DVH, 계획 비교, 선량 제한 |
-| **압축 파일과 압축 형식** | ZIP, 7z, RAR, tar.gz, 폴더, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. 보기, 컬러 및 속도** | CT/MR/CBCT/3D · 119 ms 시작 · 7열 메뉴 · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. 방사선치료, 근접치료 및 TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. 핵의학, 물리 QA, 병리 및 과학** | 핵의학 11개 도구 · Linac 로그 (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · 스플라이스 스캐너 |
+| **5. 포맷, 개인정보 및 내보내기** | UDF/ISO/.isz/.cso CD · 확장자 없는 DICOM · ECG/.edf · 영상 · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### 기능
 
-#### 표시
+#### 1. 보기, 컬러 및 속도
 
-- CT, MR, X선, PET, RT DICOM 파일. ZIP, 7z, RAR, tar.gz, 폴더에서 불러오기. JPEG, JPEG-LS, JPEG 2000 압축 영상
-- 축상, 관상, 시상 단면 동시 표시(MPR). 1×1부터 6×6까지의 격자 배치와 썸네일이 있는 시리즈 패널
-- 창 사전 설정, 확대, 이동, 반전, 위치선, 단면 동기화, 시네 및 슬랩(평균, MIP, MinIP)
+- **CT/MR/CBCT/3D · 119 ms 시작 · 7열 메뉴 · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### 측정과 영상의학
+#### 2. 측정, 추적 및 정합
 
-- 자, 마커, 타원 및 구 측정(평균, 표준편차, 최소, 최대, 면적, 체적)
-- 영상의학 도구: 회전과 반전, 각도와 Cobb 각, RECIST 병변 추적, 화살표 메모, 돋보기, 한 번 클릭으로 병변 체적(3D 영역 확장), 사선 단면
-- 더 보기 메뉴: CT 창 단축키, 감산 영상, 보정, 주요 영상, 이전 검사와 비교, 계산기(Fleischner, Lung-RADS, 부신 세척률, 심흉곽비), 익명화 DICOM 내보내기, 척추 번호 매기기, 영역 히스토그램
-- **프로파일, 3D 커서, 곡선:** 자를 따라 그리는 프로파일 그래프, 격자의 3D 커서(같은 기준 좌표계의 칸이 같은 점으로 이동), 동적 MR 시간-신호강도 곡선(유형 I/II/III), Dixon 지방 분율, 회전 3D MIP, PSA 밀도·ACR TI-RADS·Bosniak 2019 계산기
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. 방사선치료, 근접치료 및 TPS
 
-- 수동 정렬이 가능한 PET/CT 융합. SUV(SUVbw), SUVmax, MTV, TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### 방사선치료
+#### 4. 핵의학, 물리 QA, 병리 및 과학
 
-- **V.15 · 고급 영상의학, 실시간 3D Cut-Open/DRR/NMI 및 병리/광학 스위트(Lazy / Web Worker)**: **ROI 자동 W/L**, **WHO/RANO 이차원 측정**, **끝점 드래그 + `Undo/Redo`**, **병변 추적 그래프(`J`)**, **`4-Up MPR + 3D Cut-Open`**, **6축 `NMI` 정합(Worker)**, **실시간 3D 종양 확장**, **4D `Sparkline`**, **`6000,3000` 오버레이**, **바디맵 + `SHA-256`**, **실시간 `DRR`(Worker)**, **가상 초음파 프로브**, **`.webm/.mp4` 영상**, **`IndexedDB`**; **`H-DAB` 분리 / IHC / `Tissue Wand`**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy`(Worker)**, **`.json/.py/.ijm` 레시피**, **곡선 피팅** 및 **중복/스플라이스 스캐너(Worker)**.
-- **V.14 · 선형가속기 로그 QA, AAPM TG-142 및 Catphan CT QA, 근접치료 TG-43, 장기별 α/β 3D EQD2/BED 및 임상 UX**: **Linac 로그 분석기**(Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — MLC 엽 RMS 오차, `RTPLAN` 교차 검증 및 2D 플루언스 감마); **TG-142 및 Catphan CT 물리 QA**(Winston-Lutz 3D 등중심점, Picket Fence, Star-Shot, 균일도, HU 선형성 `R²`, 에지 `MTF50/MTF10`); **근접치료(`RTPLAN` 카테터/체류시간 및 AAPM TG-43 3D `RTDOSE`)**; **장기별 `α/β` 3D 복셀 `EQD2/BED` 맵**; **이중 경사(Double-Oblique) 3D MPR** 회전 핸들, 화면 **빠른 플랜 전환 HUD**, **`Ctrl+K` 명령 팔레트**, **시리즈 모달리티 칩 검색**, **라이트 프레젠테이션 테마** 및 **최소화 창 트레이**.
-- **V.13 · 6가지 신규 의료 영상 포맷(외부 라이브러리 없음)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** 피라미드 병리 WSI; **DICOM 파형(12유도 `ECG`/EEG) + `.edf`**(모눈종이 및 `ms/bpm/mV` 캘리퍼); **DICOM 비디오(`H.264/HEVC/MPEG-2`)** 프레임 이동 및 PNG 캡처; **DICOM `OCT (OPT)` + 안저 `Fundus (OP)`** 동기 뷰어 및 µm 망막 두께 측정; **`NRRD`, `MetaImage`(`.mha`/`.mhd`+`.raw`)** 3D 볼륨 + **3D 메시(`.stl`/`.obj`/DICOM STL)**; **DICOM `PMAP`**(`Float32/64` + RWV) 및 **Key Object (`KO`)** 북마크.
-- **V.12–V.12.6 · 스트리밍 병리 WSI, DICOM SEG/SR/PDF/REG/GSPS, 3D 볼륨, 태그 편집기 및 WebGL2 GPU**: 제로 RAM `File.slice()` **스트리밍 타일 DICOM WSI (`SM`)** 엔진(EOT/BOT, 다중 해상도 피라미드, 250 타일 LRU, 미니맵); **5단계 안전 가속**(Zero-Copy 16비트, 병렬 Web Worker, **WebGL2 GPU** 셰이더); **DICOM SEG**, **SR/PDF**, **3D 볼륨/표면**, **DICOM REG/DVF**, **PS3.15 익명화**, **GSPS (`PR`)**, **DICOM 태그 편집기 (`Ctrl+Shift+T`)**, **픽셀 값 격자**, **1D FFT 프로파일**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · 필름 QA (토모테라피)**: TIFF 스캔으로 TG-148 필름 테스트를 분석합니다: 빔 평면성과 조 비틀림(Beam Planarity / Jaw Twist), 조 설정별 조사야 중심(Field Center vs Jaw Setting), MLC 비틀림과 회전 중심(MLC Twist / Center of Rotation), 천장 레이저(Overhead Laser). TG-148 허용 오차로 통과/불합격, 필름 위 표시 클릭(자동 맞춤과 돋보기), RIT와 비슷한 보고서. RIT 대비 차이는 빔 평면성 ±0.1 mm, MLC와 조사야 중심 0.03-0.06 mm.
-- **V.8 방사선치료:** 환자 QA 감마 분석(PTW VeriSoft .mcc 측정 ↔ RTDOSE, 자동 정렬, 조정 가능한 기준, VeriSoft와 비슷한 보고서), 선량 합산(같은/다른 CT, 자동 강체 정합, EQD2), DVH 버튼과 곡선 클릭 시 구조물 선량/체적, VMAT 아크, 입력한 선량 수준 표시, 장별 사용 설명서
-- RT 구조(RTSTRUCT) 윤곽, 컬러 또는 등선량선으로 표시되는 RT 선량(RTDOSE), RT 계획(RTPLAN) 정보와 빔 방향
-- 펜을 이용한 윤곽 그리기, 단면 간 보간 및 체적 계산
-- DVH(Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). 선량 차이 지도를 이용한 두 계획 비교. QUANTEC 선량 제한의 녹색/빨간색 평가
-- Varian 및 Elekta 각도 눈금
-- **계획 품질:** DVH 창의 CI RTOG, CI Paddick, HI(ICRU 83), GI Paddick, EQD2/BED 계산기, 프로파일의 FWHM·20-80% 반음영·평탄도
+- **핵의학 11개 도구 · Linac 로그 (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### 일상 사용
+#### 5. 포맷, 개인정보 및 내보내기
 
-- PNG 저장, 인쇄용 보고서, 환자 이름 숨기기, 태그와 DVH 표의 CSV 복사
-- 처음 연 후에는 오프라인으로 작동하고, 자동으로 업데이트되며, 휴대전화 홈 화면에 추가할 수 있습니다
-- 17개 언어 인터페이스, 아랍어와 페르시아어는 오른쪽에서 왼쪽 배치
-- **세션과 정리:** 측정, 표시, 그린 구조를 JSON으로 저장하고 복원, 시리즈 패널에서 환자·검사별 그룹화
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · 스플라이스 스캐너** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **UDF/ISO/.isz/.cso CD · 확장자 없는 DICOM · ECG/.edf · 영상 · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### 스크린샷
 
@@ -1437,52 +1312,43 @@ Visualizzatore gratuito in un unico file che apre nel browser, senza installazio
 
 | Dati | Cosa fa il programma |
 |---|---|
-| **TC, RM, radiografia** | 3 piani (MPR), griglia, strati obliqui, misure, rotazione e riflessione, lente |
-| **PET** | SUV, fusione PET/TC, SUVmax, MTV, TLG, volume della lesione con un clic |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Contorni, distribuzione di dose e isodosi, direzioni dei fasci, DVH, confronto tra piani, vincoli di dose |
-| **Archivi e compressione** | ZIP, 7z, RAR, tar.gz, cartelle, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Visualizzazione, colore e velocità** | TC/RM/CBCT/3D · avvio 119 ms · menu 7 colonne · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Radioterapia, brachiterapia e TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Medicina Nucleare, QA, patologia e scienza** | 11 moduli MN · log Linac (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · scanner splice |
+| **5. Formati, privacy ed export** | CD UDF/ISO/.isz/.cso · DICOM senza estensione · ECG/.edf · video · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Funzionalità
 
-#### Visualizzazione
+#### 1. Visualizzazione, colore e velocità
 
-- File DICOM di TC, RM, radiografia, PET e RT. Caricamento da ZIP, 7z, RAR, tar.gz e cartelle. Immagini compresse JPEG, JPEG-LS e JPEG 2000
-- Piani assiale, coronale e sagittale contemporaneamente (MPR). Griglie da 1×1 a 6×6 e pannello delle serie con miniature
-- Preimpostazioni di finestra, zoom, spostamento, inversione, linee di riferimento, sincronizzazione degli strati, cine e strato spesso (Media, MIP, MinIP)
+- **TC/RM/CBCT/3D · avvio 119 ms · menu 7 colonne · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Misura e radiologia
+#### 2. Misure, follow-up e registrazione
 
-- Righello, marcatori e misure con ellisse e sfera (media, deviazione standard, minimo, massimo, area, volume)
-- Strumenti di radiologia: rotazione e riflessione, angolo e angolo di Cobb, follow-up delle lesioni RECIST, frecce con note, lente, volume della lesione con un clic (region growing 3D), strati obliqui
-- Menu Altro: scorciatoie finestra TC, immagine di sottrazione, calibrazione, immagini chiave, confronto con esame precedente, calcolatori (Fleischner, Lung-RADS, washout surrenalico, indice cardiotoracico), esportazione DICOM anonimizzato, numerazione della colonna e istogrammi di regione
-- **Profilo, cursore 3D, curve:** profilo lungo un righello, cursore 3D nella griglia (le celle dello stesso sistema di riferimento vanno allo stesso punto), curva tempo-intensità della RM dinamica (tipo I/II/III), frazione grassa Dixon, MIP 3D rotante, calcolatori di densità del PSA, ACR TI-RADS e Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. Radioterapia, brachiterapia e TPS
 
-- Fusione PET/TC con allineamento manuale. SUV (SUVbw), SUVmax, MTV e TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Radioterapia
+#### 4. Medicina Nucleare, QA, patologia e scienza
 
-- **V.15 · Radiologia avanzata, 3D Cut-Open/DRR/NMI & Suite Patologia/Ottica (Lazy / Web Worker)**: **W/L auto da ROI**, **WHO/RANO bidimensionale**, **estremi trascinabili + `Undo/Redo`**, **Timeline lesioni (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **registrazione `NMI` 6-DoF (Worker)**, **crescita 3D dal vivo**, **`Sparkline` 4D**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **`DRR` live (Worker)**, **Sonda US virtuale**, **video `.webm/.mp4`**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` e QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **ricette `.json/.py/.ijm`**, **curve fitting** e **scanner duplicati/splice (Worker)**.
-- **V.14 · QA Log Linac, AAPM TG-142 & Catphan TC, Brachiterapia TG-43, Mappa 3D EQD2/BED per organo & UX clinica**: **Analizzatore Log Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — errore RMS lamelle MLC, verifica `RTPLAN` e gamma di fluenza 2D); **QA Fisica TG-142 & Catphan TC** (isocentro 3D Winston-Lutz, Picket Fence, Star-Shot, uniformità, linearità HU `R²` e `MTF50/MTF10`); **Brachiterapia (cateteri/dwell `RTPLAN` e `RTDOSE` 3D AAPM TG-43)**; **Mappa 3D `EQD2/BED` con `α/β` specifico per organo**; **MPR 3D Doppio-Obliquo**, **HUD cambio rapido piano**, **Palette comandi `Ctrl+K`**, **Chip filtro modalità**, **Tema chiaro di presentazione** e **Barra finestre ridotte**.
-- **V.13 · 6 nuovi formati di imaging medico (zero librerie esterne)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI piramidale; **DICOM Waveform (`ECG` 12 derivazioni / EEG) + `.edf`** (carta millimetrata e calibro `ms/bpm/mV`); **DICOM Video (`H.264 / HEVC / MPEG-2`)** fotogramma per fotogramma + PNG; **DICOM `OCT (OPT)` + `Fundus (OP)`** sincronizzato con misura retinica in µm; volumi 3D **`NRRD` e `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **Mesh 3D (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) e segnalibri **Key Object (`KO`)**.
-- **V.12–V.12.6 · Patologia WSI in streaming, DICOM SEG/SR/PDF/REG/GSPS, Volume 3D, Editor Tag e WebGL2 GPU**: Motore **Streaming Tiled DICOM WSI (`SM`)** zero-RAM (`File.slice()`, EOT/BOT, piramide multirisoluzione, cache LRU 250 tile, minimappa); **accelerazione sicura a 5 livelli** (Zero-Copy 16-bit, Web Worker paralleli, shader **WebGL2 GPU**); **DICOM SEG**, **SR/PDF**, **Volume e Superficie 3D**, **DICOM REG/DVF**, **Anonimizzatore PS3.15**, **GSPS (`PR`)**, **Editor Tag DICOM (`Ctrl+Shift+T`)**, **Griglia valori pixel** e **Profilo a banda + FFT 1D**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA con pellicola (TomoTherapy)**: i test TG-148 vengono analizzati da una scansione TIFF: planarità del fascio e torsione delle ganasce (Beam Planarity / Jaw Twist), centro del campo vs impostazione ganasce (Field Center vs Jaw Setting), torsione MLC e centro di rotazione (MLC Twist / Center of Rotation), laser a soffitto (Overhead Laser). Superato/non superato secondo TG-148, segni con clic sulla pellicola (con aggancio e lente), report simile a RIT. Differenza da RIT: ±0,1 mm per la planarità, 0,03-0,06 mm per MLC e centro del campo.
-- **V.8 radioterapia:** analisi gamma della QA paziente (misura PTW VeriSoft .mcc ↔ RTDOSE, allineamento automatico, criteri regolabili, report simile a VeriSoft), somma di dose (stessa TC e TC diverse, registrazione rigida automatica, EQD2), pulsante DVH e dose/volume della struttura con clic sulla curva, archi VMAT, visualizzazione di un livello di dose digitato, guida all'uso per sezioni
-- Contorni delle strutture RT (RTSTRUCT), dose RT (RTDOSE) a colori o con isodosi, dati del piano RT (RTPLAN) e direzioni dei fasci
-- Contornamento con la penna, interpolazione tra gli strati e calcolo del volume
-- DVH (Dmin, Dmedia, Dmax, D98, D95, D50, D2, V95%, V100%). Confronto tra due piani con mappa delle differenze di dose. Valutazione verde/rossa dei vincoli di dose QUANTEC
-- Scale angolari Varian ed Elekta
-- **Qualità del piano:** CI RTOG, CI Paddick, HI (ICRU 83) e GI Paddick nella finestra DVH; calcolatore EQD2/BED; FWHM, penombra 20-80% e planarità nei profili
+- **11 moduli MN · log Linac (.bin/.dlg/.trf) · TG-142 & Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Uso quotidiano
+#### 5. Formati, privacy ed export
 
-- Esportazione PNG, referto stampabile, occultamento dei nomi dei pazienti, copia di tag e tabelle DVH in formato CSV
-- Funziona offline dopo la prima visita, si aggiorna automaticamente e può essere aggiunto alla schermata iniziale del telefono
-- Interfaccia in 17 lingue, con layout da destra a sinistra per arabo e persiano
-- **Sessione e ordine:** misure, marcatori e strutture disegnate si salvano in JSON e si ripristinano; raggruppamento per paziente ed esame nel pannello serie
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · scanner splice** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM senza estensione · ECG/.edf · video · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Schermate
 
@@ -1541,52 +1407,43 @@ Bezpłatna przeglądarka w jednym pliku, która bez instalacji otwiera w przegl�
 
 | Dane | Co robi program |
 |---|---|
-| **TK, MR, RTG** | 3 płaszczyzny (MPR), siatka, warstwy skośne, pomiary, obrót i odbicie, lupa |
-| **PET** | SUV, fuzja PET/TK, SUVmax, MTV, TLG, objętość zmiany jednym kliknięciem |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Kontury, rozkład dawki i izodozy, kierunki wiązek, DVH, porównanie planów, ograniczenia dawki |
-| **Archiwa i kompresja** | ZIP, 7z, RAR, tar.gz, foldery, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Podgląd, kolory i szybkość** | TK/MR/CBCT/3D · start 119 ms · menu 7 kolumn · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Radioterapia, brachyterapia i TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Medycyna nuklearna, QA, patologia i nauka** | 11 narzędzi MN · logi Linac (.bin/.dlg/.trf) · TG-142 i Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · skaner splice |
+| **5. Formaty, prywatność i eksport** | CD UDF/ISO/.isz/.cso · DICOM bez rozszerzenia · EKG/.edf · wideo · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Funkcje
 
-#### Wyświetlanie
+#### 1. Podgląd, kolory i szybkość
 
-- Pliki DICOM z TK, MR, radiografii, PET i RT. Wczytywanie z ZIP, 7z, RAR, tar.gz i folderów. Obrazy skompresowane JPEG, JPEG-LS i JPEG 2000
-- Płaszczyzny osiowa, czołowa i strzałkowa jednocześnie (MPR). Siatki od 1×1 do 6×6 i panel serii z miniaturami
-- Gotowe ustawienia okna, powiększanie, przesuwanie, odwracanie, linie lokalizacyjne, synchronizacja warstw, tryb cine i gruba warstwa (Średnia, MIP, MinIP)
+- **TK/MR/CBCT/3D · start 119 ms · menu 7 kolumn · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Pomiary i radiologia
+#### 2. Pomiary, śledzenie i rejestracja
 
-- Linijka, znaczniki oraz pomiary elipsą i kulą (średnia, odchylenie standardowe, minimum, maksimum, pole, objętość)
-- Narzędzia radiologiczne: obrót i odbicie, kąt i kąt Cobba, obserwacja zmian według RECIST, strzałki z notatkami, lupa, objętość zmiany jednym kliknięciem (rozrost obszaru 3D), warstwy skośne
-- Menu Więcej: skróty okna TK, obraz subtrakcyjny, kalibracja, obrazy kluczowe, porównanie z poprzednim badaniem, kalkulatory (Fleischner, Lung-RADS, wypłukiwanie nadnercza, wskaźnik sercowo-płucny), eksport zanonimizowanego DICOM, numeracja kręgosłupa i histogramy obszaru
-- **Profil, kursor 3D, krzywe:** profil wzdłuż linijki, kursor 3D w siatce (pola tego samego układu odniesienia przechodzą do tego samego punktu), krzywa czas-intensywność dynamicznego MR (typ I/II/III), udział tłuszczu Dixon, obrotowy MIP 3D, kalkulatory gęstości PSA, ACR TI-RADS i Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. Radioterapia, brachyterapia i TPS
 
-- Fuzja PET/TK z ręcznym dopasowaniem. SUV (SUVbw), SUVmax, MTV i TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Radioterapia
+#### 4. Medycyna nuklearna, QA, patologia i nauka
 
-- **V.15 · Zaawansowana radiologia, 3D Cut-Open/DRR/NMI i pakiet patologii/optyki (Lazy / Web Worker)**: **Auto W/L z ROI**, **WHO/RANO**, **przeciąganie końców + `Undo/Redo`**, **oś czasu zmian (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **rejestracja `NMI` 6-DoF (Worker)**, **wzrost 3D na żywo**, **`Sparkline` 4D**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **`DRR` na żywo (Worker)**, **wirtualna sonda USG**, **wideo `.webm/.mp4`**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` i QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **receptury `.json/.py/.ijm`**, **dopasowanie krzywych** i **skaner duplikatów/splice (Worker)**.
-- **V.14 · QA logów akceleratora, AAPM TG-142 i Catphan TK, Brachyterapia TG-43, Mapa 3D EQD2/BED wg narządów i nowy UX**: **Analizator logów Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — błąd RMS listków MLC, weryfikacja `RTPLAN` i gamma fluencji 2D); **QA Fizyczne TG-142 i Catphan TK** (izocentrum 3D Winston-Lutz, Picket Fence, Star-Shot, jednorodność, liniowość HU `R²` i `MTF50/MTF10`); **Brachyterapia (cewniki/dwell `RTPLAN` i 3D `RTDOSE` wg AAPM TG-43)**; **Mapa 3D `EQD2/BED` z `α/β` dla każdego narządu**; **Podwójnie skośny (Double-Oblique) MPR 3D**, **HUD szybkiej zmiany planu**, **Paleta poleceń `Ctrl+K`**, **Chipy modalności serii**, **Jasny motyw prezentacji** i **Pasek zminimalizowanych okien**.
-- **V.13 · 6 nowych formatów obrazowania medycznego (zero bibliotek zewnętrznych)**: Piramidowy **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI; **DICOM Waveform (12-odprowadzeniowe EKG / EEG) + `.edf`** (papier milimetrowy i suwmiarka `ms/bpm/mV`); **DICOM Wideo (`H.264 / HEVC / MPEG-2`)** klatka po klatce + PNG; zsynchronizowany **DICOM `OCT (OPT)` + `Fundus (OP)`** z pomiarem grubości siatkówki w µm; wolumeny 3D **`NRRD` i `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **Siatki 3D (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) oraz zakładki **Key Object (`KO`)**.
-- **V.12–V.12.6 · Patologia WSI strumieniowa, DICOM SEG/SR/PDF/REG/GSPS, Wolumen 3D, Edytor tagów i WebGL2 GPU**: Silnik **Streaming Tiled DICOM WSI (`SM`)** bez ładowania do RAM (`File.slice()`, EOT/BOT, piramida wielorozdzielcza, pamięć LRU 250 kafelków, minimapa); **5-warstwowe bezpieczne przyspieszenie** (Zero-Copy 16-bit, równoległe Web Workery, shader **WebGL2 GPU**); **DICOM SEG**, **SR/PDF**, **Wolumen i Powierzchnia 3D**, **DICOM REG/DVF**, **Anonimizator PS3.15**, **GSPS (`PR`)**, **Edytor tagów DICOM (`Ctrl+Shift+T`)**, **Siatka wartości pikseli** i **Profil pasmowy + 1D FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA filmowe (TomoTherapy)**: testy filmowe TG-148 są analizowane ze skanu TIFF: płaskość wiązki i skręt szczęk (Beam Planarity / Jaw Twist), środek pola a ustawienie szczęk (Field Center vs Jaw Setting), skręt MLC i środek obrotu (MLC Twist / Center of Rotation), laser sufitowy (Overhead Laser). Zaliczone/niezaliczone wg tolerancji TG-148, znaczniki klikane na filmie (z przyciąganiem i lupą), raport podobny do RIT. Różnica względem RIT: ±0,1 mm dla płaskości, 0,03-0,06 mm dla MLC i środka pola.
-- **V.8 radioterapia:** analiza gamma QA pacjenta (pomiar PTW VeriSoft .mcc ↔ RTDOSE, automatyczne dopasowanie, ustawiane kryteria, raport podobny do VeriSoft), sumowanie dawek (ta sama i różne TK, automatyczna rejestracja sztywna, EQD2), przycisk DVH i dawka/objętość struktury po kliknięciu krzywej, łuki VMAT, pokazanie wpisanego poziomu dawki, instrukcja obsługi w rozdziałach
-- Kontury struktur RT (RTSTRUCT), dawka RT (RTDOSE) w kolorze lub jako izodozy, dane planu RT (RTPLAN) i kierunki wiązek
-- Konturowanie piórem, interpolacja między warstwami i obliczanie objętości
-- DVH (Dmin, Dśr, Dmax, D98, D95, D50, D2, V95%, V100%). Porównanie dwóch planów z mapą różnic dawki. Ocena ograniczeń dawki QUANTEC w kolorach zielonym i czerwonym
-- Skale kątów Varian i Elekta
-- **Jakość planu:** CI RTOG, CI Paddick, HI (ICRU 83) i GI Paddick w oknie DVH; kalkulator EQD2/BED; FWHM, półcień 20-80% i płaskość na profilach
+- **11 narzędzi MN · logi Linac (.bin/.dlg/.trf) · TG-142 i Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Codzienne użycie
+#### 5. Formaty, prywatność i eksport
 
-- Zapis do PNG, raport do druku, ukrywanie nazwisk pacjentów, kopiowanie tagów i tabel DVH jako CSV
-- Działa offline po pierwszym otwarciu, aktualizuje się samoczynnie i można ją dodać do ekranu głównego telefonu
-- Interfejs w 17 językach, z układem od prawej do lewej dla arabskiego i perskiego
-- **Sesja i porządek:** pomiary, znaczniki i narysowane struktury zapisuje się do JSON i przywraca; grupowanie według pacjenta i badania w panelu serii
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · skaner splice** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM bez rozszerzenia · EKG/.edf · wideo · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Zrzuty ekranu
 
@@ -1645,52 +1502,43 @@ Kontakt i uwagi: yemlihaenestutenwork@gmail.com
 
 | Дані | Що робить програма |
 |---|---|
-| **КТ, МРТ, рентген** | 3 площини (MPR), сітка, похилі зрізи, вимірювання, поворот і віддзеркалення, лупа |
-| **ПЕТ** | SUV, суміщення ПЕТ/КТ, SUVmax, MTV, TLG, об'єм вогнища одним клацанням |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Контури, розподіл дози та ізодози, напрямки пучків, DVH, порівняння планів, дозові обмеження |
-| **Архіви та стиснення** | ZIP, 7z, RAR, tar.gz, папки, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Перегляд, колір і швидкість** | КТ/МРТ/CBCT/3D · старт 119 ms · меню 7 колонок · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Променева терапія, брахітерапія та TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Ядерна медицина, QA, патологія і наука** | 11 інструментів ЯМ · логи Linac (.bin/.dlg/.trf) · TG-142 і Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · сканер склейок |
+| **5. Формати, приватність і експорт** | CD UDF/ISO/.isz/.cso · DICOM без розширення · ЕКГ/.edf · відео · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### Можливості
 
-#### Перегляд
+#### 1. Перегляд, колір і швидкість
 
-- DICOM-файли КТ, МРТ, рентгенографії, ПЕТ і RT. Завантаження з ZIP, 7z, RAR, tar.gz і папок. Стиснені зображення JPEG, JPEG-LS і JPEG 2000
-- Аксіальна, корональна й сагітальна площини одночасно (MPR). Сітки від 1×1 до 6×6 і панель серій з мініатюрами
-- Готові налаштування вікна, масштабування, зсув, інверсія, лінії локалізації, синхронізація зрізів, кінорежим і товстий зріз (Середнє, MIP, MinIP)
+- **КТ/МРТ/CBCT/3D · старт 119 ms · меню 7 колонок · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Вимірювання та радіологія
+#### 2. Вимірювання, динаміка та реєстрація
 
-- Лінійка, мітки, вимірювання еліпсом і сферою (середнє, стандартне відхилення, мінімум, максимум, площа, об'єм)
-- Інструменти для радіології: поворот і віддзеркалення, кут і кут Кобба, спостереження вогнищ за RECIST, стрілки з нотатками, лупа, об'єм вогнища одним клацанням (3D-нарощування ділянки), похилі зрізи
-- Меню «Ще»: клавіші вікон КТ, віднімання, калібрування, ключові зображення, порівняння з попереднім дослідженням, калькулятори (Fleischner, Lung-RADS, вимивання наднирника, кардіоторакальний індекс), експорт анонімного DICOM, нумерація хребта і гістограми ділянок
-- **Профіль, 3D-курсор, криві:** профіль уздовж лінійки, 3D-курсор у сітці (клітинки однієї системи координат переходять у ту саму точку), крива «час-інтенсивність» динамічної МРТ (тип I/II/III), частка жиру Dixon, обертова 3D MIP, калькулятори щільності ПСА, ACR TI-RADS і Bosniak 2019
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### ПЕТ
+#### 3. Променева терапія, брахітерапія та TPS
 
-- Суміщення ПЕТ/КТ з ручним вирівнюванням. SUV (SUVbw), SUVmax, MTV і TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Променева терапія
+#### 4. Ядерна медицина, QA, патологія і наука
 
-- **V.15 · Розширена радіологія, 3D Cut-Open/DRR/NMI та пакет патології/оптики (Lazy / Web Worker)**: **Авто W/L по ROI**, **WHO/RANO**, **перетягування кінців + `Undo/Redo`**, **хронологія вогнищ (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **`NMI` 6-DoF (Worker)**, **3D-ріст пухлини наживо**, **`Sparkline` 4D**, **Overlay `6000,3000`**, **`Body Map` + `SHA-256`**, **`DRR` наживо (Worker)**, **віртуальний УЗД-датчик**, **відео `.webm/.mp4`**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` та QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **рецепти `.json/.py/.ijm`**, **апроксимація кривих** та **сканер дублікатів/склейок (Worker)**.
-- **V.14 · QA логів лінійного прискорювача, AAPM TG-142 і Catphan КТ, Брахітерапія TG-43, 3D-карта EQD2/BED за органами та новий UX**: **Аналіз логів Linac** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — RMS похибка пелюсток MLC, звірка з `RTPLAN` і 2D гамма флюенсу); **Фізичний QA TG-142 і Catphan КТ** (3D ізоцентр Winston-Lutz, Picket Fence, Star-Shot, однорідність, лінійність HU `R²` та `MTF50/MTF10`); **Брахітерапія (`RTPLAN` катетери/dwell і 3D `RTDOSE` за AAPM TG-43)**; **3D воксельна карта `EQD2/BED` з `α/β` для кожного органа**; **Подвійно-косий (Double-Oblique) 3D MPR**, **HUD швидкого перемикання планів**, **Палітра команд `Ctrl+K`**, **Фільтр-чіпи модальностей**, **Світла тема презентації** та **Панель згорнутих вікон**.
-- **V.13 · 6 нових форматів медичної візуалізації (0 зовнішніх бібліотек)**: Пірамідний **BigTIFF / Aperio `.svs` / `.ome.tif`** WSI; **DICOM Waveform (12-канальна ЕКГ / ЕЕГ) + `.edf`** (міліметрівка та штангенциркуль `ms/bpm/mV`); **DICOM Відео (`H.264 / HEVC / MPEG-2`)** з покадровим переглядом; синхронний **DICOM `OCT (OPT)` + `Fundus (OP)`** з вимірюванням товщини сітківки у мкм; 3D-об’єми **`NRRD` і `MetaImage` (`.mha`/`.mhd`+`.raw`)** + **3D-сітки (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) та закладки **Key Object (`KO`)**.
-- **V.12–V.12.6 · Потокова патологія WSI, DICOM SEG/SR/PDF/REG/GSPS, 3D-об’єм, Редактор тегів та WebGL2 GPU**: Потоковий тайловий рушій **DICOM WSI (`SM`)** з нульовим витрачанням ОЗП (`File.slice()`, EOT/BOT, піраміда роздільностей, LRU-кеш 250 тайлів, мінікарта); **5-рівневе відмовостійке прискорення** (Zero-Copy 16-біт, паралельні Web Worker, шейдер **WebGL2 GPU**); **DICOM SEG**, **SR/PDF**, **3D-об’єм та поверхня**, **DICOM REG/DVF**, **Анонімізатор PS3.15**, **GSPS (`PR`)**, **Редактор тегів DICOM (`Ctrl+Shift+T`)**, **Сітка значень пікселів** та **Профіль зі смугою + 1D FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · QA плівки (томотерапія)**: тести TG-148 аналізуються зі скану TIFF: площинність пучка та поворот шторок (Beam Planarity / Jaw Twist), центр поля та встановлення шторок (Field Center vs Jaw Setting), поворот MLC та центр обертання (MLC Twist / Center of Rotation), стельовий лазер (Overhead Laser). Пройдено/не пройдено за допусками TG-148, мітки клацанням по плівці (з прив'язкою та лупою), звіт як у RIT. Відмінність від RIT: ±0,1 мм для площинності, 0,03-0,06 мм для MLC і центру поля.
-- **Променева терапія V.8:** гамма-аналіз QA пацієнта (вимірювання PTW VeriSoft .mcc ↔ RTDOSE, автосуміщення, налаштовувані критерії, звіт як у VeriSoft), сумування доз (та сама й різні КТ, автоматична жорстка реєстрація, EQD2), кнопка DVH і доза/об'єм структури клацанням на кривій, VMAT-дуги, показ введеного рівня дози, посібник за розділами
-- Контури RT-структур (RTSTRUCT), доза (RTDOSE) кольором або ізодозами, дані RT-плану (RTPLAN) і напрямки пучків
-- Оконтурювання олівцем, інтерполяція між зрізами та обчислення об'єму
-- DVH (Dmin, Dmean, Dmax, D98, D95, D50, D2, V95%, V100%). Порівняння двох планів із картою різниці доз. Оцінка дозових обмежень QUANTEC зеленим і червоним
-- Шкали кутів Varian та Elekta
-- **Якість плану:** CI RTOG, CI Paddick, HI (ICRU 83) і GI Paddick у вікні DVH; калькулятор EQD2/BED; FWHM, півтінь 20-80% і площинність на профілях
+- **11 інструментів ЯМ · логи Linac (.bin/.dlg/.trf) · TG-142 і Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Щоденне використання
+#### 5. Формати, приватність і експорт
 
-- Збереження в PNG, звіт для друку, приховування імен пацієнтів, копіювання тегів і таблиць DVH у CSV
-- Працює без інтернету після першого відкриття, оновлюється самостійно й додається на головний екран телефона
-- Інтерфейс 17 мовами, для арабської та перської — справа наліво
-- **Сеанс і порядок:** вимірювання, мітки й намальовані структури зберігаються в JSON і відновлюються; групування за пацієнтом і дослідженням у панелі серій
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · сканер склейок** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · DICOM без розширення · ЕКГ/.edf · відео · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Знімки екрана
 
@@ -1749,52 +1597,43 @@ Kompüter tomoqrafiyası (KT), maqnit rezonans (MR), rentgen, PET və radioterap
 
 | Məlumat | Proqram nə edir |
 |---|---|
-| **KT, MR, rentgen** | 3 kəsik (MPR), şəbəkə, əyri kəsik, ölçmələr, döndərmə və əks etdirmə, böyüdücü |
-| **PET** | SUV, PET/KT füzyonu, SUVmax, MTV, TLG, bir kliklə lezya həcmi |
-| **RT (RTSTRUCT, RTDOSE, RTPLAN)** | Konturlar, doza paylanması və izodozalar, sahə istiqamətləri, DVH, planların müqayisəsi, doza məhdudiyyətləri |
-| **Arxivlər və sıxılma** | ZIP, 7z, RAR, tar.gz, qovluq, DICOMDIR. JPEG, JPEG-LS, JPEG 2000, RLE, Deflate |
+| **1. Görüntüləmə, rəng və sürət** | KT/MRT/CBCT/3D · 119 ms açılış · 7 sütun menyu · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo |
+| **3. Radioterapiya, braxiterapiya və TPS** | RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS |
+| **4. Nüvə Tibbi, QA, patologiya və elm** | 11 NT modulu · Linac loqları (.bin/.dlg/.trf) · TG-142 və Catphan MTF · EPID/Tomo/Film QA |
+| **WSI · Pathology · Optics** | WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · splice skaneri |
+| **5. Formatlar, məxfilik və ixrac** | CD UDF/ISO/.isz/.cso · uzantısız DICOM · EKQ/.edf · video · OCT · NRRD/MHA · STL/OBJ · IndexedDB |
 
 ### İmkanlar
 
-#### Görüntüləmə
+#### 1. Görüntüləmə, rəng və sürət
 
-- KT, MR, rentgen, PET və RT DICOM faylları. ZIP, 7z, RAR, tar.gz və qovluqdan yükləmə. Sıxılmış JPEG, JPEG-LS və JPEG 2000 şəkilləri
-- Aksial, koronal və sagittal kəsiklər birlikdə (MPR). 1×1-dən 6×6-ya qədər şəbəkə düzəni və kiçik şəkilli seriya paneli
-- Hazır pəncərə ayarları, böyütmə, sürüşdürmə, tərsinə çevirmə, lokalizator xətləri, kəsiklərin sinxronlaşdırılması, sine və qalın kəsik (Orta, MIP, MinIP)
+- **KT/MRT/CBCT/3D · 119 ms açılış · 7 sütun menyu · 3D Cut-Open · DRR · NMI · WHO/RANO · Undo/Redo** · 22 LUT · `Ctrl+K` · WebGL2 · GSPS · `6000,3000` Overlay.
+- **MPR / 3D:** Double-Oblique MPR, `4-Up MPR + Live 3D Cut-Open` (7 looks), `DRR` (Worker), Virtual US, 3D MIP/DVR, `1×1–6×6` (`mm=mm`).
 
-#### Ölçmə və radiologiya
+#### 2. Ölçü, izləmə və uyğunlaşdırma
 
-- Xətkeş, işarələr, ellips və kürə ölçməsi (orta, standart sapma, minimum, maksimum, sahə, həcm)
-- Radiologiya alətləri: döndərmə və əks etdirmə, bucaq və Cobb bucağı, RECIST ilə lezyaların izlənməsi, qeydli oxlar, böyüdücü, bir kliklə lezya həcmi (3D bölgə böyütmə), əyri kəsik
-- Digər menyusu: KT pəncərə qısayolları, çıxma şəkli, kalibrləmə, əsas şəkillər, əvvəlki müayinə ilə müqayisə, hesablayıcılar (Fleischner, Lung-RADS, böyrəküstü vəzi yuyulması, kardiotorakal nisbət), anonim DICOM ixracı, onurğa nömrələnməsi və bölgə histoqramı
-- **Profil, 3D kursor, əyrilər:** xətkeş boyunca profil qrafiki, şəbəkədə 3D kursor (eyni istinad sistemindəki xanalar eyni nöqtəyə keçir), dinamik MR zaman-intensivlik əyrisi (Tip I/II/III), Dixon yağ payı, fırlanan 3D MIP, PSA sıxlığı, ACR TI-RADS və Bosniak 2019 kalkulyatorları
+- **ROI / Tracking:** ROI Auto W/L, `WHO/RANO`, draggable endpoints + `Undo/Redo` (`Ctrl+Z/Y`), Findings Timeline (`J`), 4D `Sparkline`, `Body Map` + `SHA-256`.
+- **Registration:** 6-DoF `NMI` CT↔MR (Worker), 3D Landmark (`Kabsch/SVD`), `DICOM REG/DVF`, Split-Curtain/Checkerboard fusion, live drag-threshold 3D tumor growing.
 
-#### PET
+#### 3. Radioterapiya, braxiterapiya və TPS
 
-- Əl ilə uyğunlaşdırma ilə PET/KT füzyonu. SUV (SUVbw), SUVmax, MTV və TLG
+- **RTSTRUCT/RTDOSE/RTPLAN · TG-43 · 3D EQD2/BED · Plan A / B · BEV/MLC · Eclipse/Monaco TPS** · Quick Plan HUD · QUANTEC / TG-101 / HyTEC / Timmerman · 3D Margin / Boolean / DSC-HD95 · 4D-CT.
 
-#### Radioterapiya
+#### 4. Nüvə Tibbi, QA, patologiya və elm
 
-- **V.15 · Qabaqcıl Radiologiya, Canlı 3D Cut-Open/DRR/NMI və Patologiya/Optika Paketi (Lazy / Web Worker)**: **ROI Avto W/L**, **WHO/RANO**, **ölçü ucunu sürüşdürmə + `Undo/Redo`**, **İzləmə Qrafiki (`J`)**, **`4-Up MPR + 3D Cut-Open`**, **6-oxlu `NMI` (Worker)**, **canlı 3D şiş böyütmə**, **`Sparkline` 4D**, **`6000,3000` Overlay**, **`Body Map` + `SHA-256`**, **canlı `DRR` (Worker)**, **virtual US zond**, **`.webm/.mp4` video**, **`IndexedDB`**; **`H-DAB` / IHC / `Tissue Wand`**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50`**, **`EDF` / `ISO 25178`**, **`Richardson–Lucy` (Worker)**, **`.json/.py/.ijm` resept**, **əyri uyğunlaşdırma** və **dublikat/splice skaneri (Worker)**.
-- **V.14 · Linac Log QA, AAPM TG-142 və Catphan KT QA, Braxiterapiya TG-43, Orqan α/β 3D EQD2/BED və Yeni Klinik İnterfeys**: **Linac Log Analizi** (Varian `.bin` `VOSTL`, Dynalog `.dlg`, Elekta `.trf` — MLC yarpaq RMS xətası, `RTPLAN` yoxlaması və 2D axın qamma); **TG-142 və Catphan KT Fizika QA** (Winston-Lutz 3D izomərkəz, Picket Fence, Star-Shot, bircinslik, HU xəttiliyi `R²` və kənar `MTF50/MTF10`); **Braxiterapiya (`RTPLAN` kateter/dwell və AAPM TG-43 3D `RTDOSE`)**; **Orqan Əsaslı `α/β` 3D Voksel `EQD2/BED` Xəritəsi**; **İkiqat-Maili (Double-Oblique) 3D MPR**, görüntü üstü **Sürətli Plan Dəyişdirici HUD**, **`Ctrl+K` Əmr Palitrası**, **Seriya Modallıq Çipləri**, **Açıq Təqdimat Teması** və **Kiçildilmiş Pəncərə Paneli**.
-- **V.13 · 6 Yeni Tibbi Görüntüləmə Formatı (0 Xarici Kitabxana)**: **BigTIFF / Aperio `.svs` / `.ome.tif`** piramida patologiya WSI; **DICOM Waveform (12-kanallı `ECG` / EEG) + `.edf`** (millimetrlik EKQ kağızı və `ms/bpm/mV` kaliper); **DICOM Video (`H.264 / HEVC / MPEG-2`)** kadr-kadr oynatma + PNG; **DICOM `OCT (OPT)` + `Fundus (OP)`** sinxron görünüş və µm torlu qişa qalınlığı ölçümü; **`NRRD`, `MetaImage` (`.mha`/`.mhd`+`.raw`)** 3D həcmləri + **3D Səth Şəbəkəsi (`.stl`, `.obj`, DICOM STL)**; **DICOM `PMAP`** (`Float32/64` + RWV) və **Key Object (`KO`)** əlfəcinləri.
-- **V.12–V.12.6 · Axınlı Patologiya WSI, DICOM SEG/SR/PDF/REG/GSPS, 3D Həcm, Teq Redaktoru və WebGL2 GPU**: Sıfır-RAM `File.slice()` **Streaming Tiled DICOM WSI (`SM`)** mühərriki (EOT/BOT, çoxsəviyyəli piramida, 250 plitəlik LRU, minimap); **5 qatlı etibarlı sürətləndirmə** (Zero-Copy 16-bit, paralel Web Worker, **WebGL2 GPU** şeyder); **DICOM SEG**, **SR/PDF**, **3D Həcm və Səth**, **DICOM REG/DVF**, **PS3.15 Anonimləşdirici**, **GSPS (`PR`)**, **DICOM Teq Redaktoru (`Ctrl+Shift+T`)**, **Piksel Dəyər Şəbəkəsi** və **Zolaqlı Profil + 1D FFT**.
-- **V.11–V.11.2 · Advanced Radiotherapy, Nuclear Medicine, Physics QC & TPS Harmonizer (Eclipse / Monaco)**: Live **Colorbar** (HU/SUV/Gy), multi-series crosshair probe, **same physical scale (`mm=mm`)** in grid, **Split-Curtain** & **Checkerboard** fusion, synchronized **Plan A | B Side-by-Side** dose comparison, saved **Hanging Protocols**, display-layer **Gaussian/Median**, pure-JS **Animated GIF**; **NIfTI-1** (`.nii`/`.nii.gz`) + mask→RTSTRUCT, standards-compliant **DICOM RTSTRUCT (`.dcm`) export**, 3–4 point **3D Landmark Kabsch/SVD** registration, live thresholding + auto **BODY**, **3D Margin / Boolean / DSC-HD95-MSD**; fraction-aware **AAPM TG-101 / HyTEC / Timmerman** OAR templates (incl. `CV`) + one-click **`🎯 Dmax` / `❄ Coldspot`** jump, **BEV & dynamic 60-pair MLC leaf player**, **Gap & Re-RT EQD2** calculators; longitudinal **PERCIST 1.0 & TMTV/TLG**, **Dynamic PET Patlak (`Ki/V0/R²`) & Isotope Decay/`Teff`**, **SIRT Y-90 LDM (3D RTDOSE)**, **NEMA IEC / 2D FFT NPS / AAPM TG-220 CT SSDE**; **Prepare for TPS** (Enhanced Multi-Frame `5200,9229/9230`, mixed orientation split, PS3.16 Annex L `(0018,0015)`, 16-bit Explicit VR LE, `RTSTRUCT` relinking, low-RAM folder/per-series ZIP, Siemens EOF recovery) and high-res 3D anatomical startup CT/PET phantom.
-- **V.10 · 4D-CT, Portal QA (EPID), Web Worker, Live Color/Profile Drawer, PERCIST SUVpeak & Full DICOM QC**: respiratory-phase **4D-CT** (3-plane + 4D-MIP/AIP/MinIP); Varian EPID **Portal Dosimetry QA** (AAPM TG-218 2D gamma); **CD/DVD DICOMDIR** picker & **New Tab**; multi-core **Web Worker** loader with main-thread fallback; dedicated iPhone & Samsung Galaxy mobile UI; non-blocking live side/bottom **Color / Profile** drawer (**22 medical LUTs**, **5 VOI tone curves**, **Clarity**, **CT/CBCT/MR/PET 1–6 shortcuts**, custom palette editor); PERCIST **1 cm³ SUVpeak** (with `< 1 cm³` clinical nuance note); **Full DICOM Dump** (recursive nested `SQ` & private tags), customizable **QC tag groups** (PET/EARL, CT/CBCT, MR + custom) and side-by-side **Longitudinal QC Tag Comparison**.
-- **V.9 · Film QA (Tomoterapiya)**: TG-148 film testləri TIFF skanından təhlil olunur: şüa müstəviliyi və çənə burulması (Beam Planarity / Jaw Twist), sahə mərkəzi və çənə ayarı (Field Center vs Jaw Setting), MLC burulması və fırlanma mərkəzi (MLC Twist / Center of Rotation), tavan lazeri (Overhead Laser). TG-148 tolerantlığı ilə keçdi/keçmədi, filmə klikləməklə işarə (yapışdırma və böyüdücü ilə), RIT-ə bənzər hesabat. RIT ilə fərq: şüa müstəviliyində ±0,1 mm, MLC və sahə mərkəzində 0,03-0,06 mm.
-- **V.8 radioterapiya:** xəstə QA qamma analizi (PTW VeriSoft .mcc ölçməsi ↔ RTDOSE, avtomatik uyğunlaşdırma, tənzimlənən meyarlar, VeriSoft-a bənzər hesabat), doza toplama (eyni və fərqli KT, avtomatik rigid füzyon, EQD2), DVH düyməsi və əyriyə kliklə strukturun doza/həcmi, VMAT qövsləri, yazılan doza səviyyəsini göstərmə, bölmə-bölmə istifadə təlimatı
-- RT struktur (RTSTRUCT) konturları, RT doza (RTDOSE) rəngli və ya izodoza xətləri ilə, RT plan (RTPLAN) məlumatları və sahə istiqamətləri
-- Qələmlə kontur çəkmə, kəsiklər arası interpolyasiya və həcm hesablanması
-- DVH (Dmin, Dorta, Dmaks, D98, D95, D50, D2, V95%, V100%). Doza fərqi xəritəsi ilə iki planın müqayisəsi. QUANTEC doza məhdudiyyətlərinin yaşıl/qırmızı qiymətləndirilməsi
-- Varian və Elekta bucaq şkalaları
-- **Plan keyfiyyəti:** DVH pəncərəsində CI RTOG, CI Paddick, HI (ICRU 83) və GI Paddick; EQD2/BED kalkulyatoru; profildə FWHM, 20-80% penumbra və yastılıq
+- **11 NT modulu · Linac loqları (.bin/.dlg/.trf) · TG-142 və Catphan MTF · EPID/Tomo/Film QA** · `PERCIST 1.0`, `SUL/Deauville`, `MIRD`, `DVK`, `SIRT Y-90`, `I-131`, `Patlak`, `Renogram`, `DaTscan`, `V/Q`, `Bull's Eye`, NEMA/EARL/Hot Lab/`NPS`/`SSDE`.
 
-#### Gündəlik istifadə
+#### 5. Formatlar, məxfilik və ixrac
 
-- PNG kimi yadda saxlama, çap üçün hesabat, xəstə adlarını gizlətmə, teqləri və DVH cədvəlini CSV kimi kopyalama
-- İlk açılışdan sonra internetsiz işləyir, özü yenilənir və telefonun əsas ekranına əlavə edilə bilər
-- 17 dildə interfeys, ərəb və fars dilləri üçün sağdan sola düzən
-- **Sessiya və nizam:** ölçmələr, işarələr və çəkilmiş strukturlar JSON kimi saxlanılır və bərpa olunur; seriya panelində xəstə və müayinə üzrə qruplaşdırma
+- **WSI (SM/.svs) · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · splice skaneri** · `Ki-67/H-Score/HER2`, `Smart Tissue Wand`, serial WSI, LCA/CRF, `FRAP/FISH`/Gel, `.json/.py/.ijm` recipes, curve fitting.
+- **CD UDF/ISO/.isz/.cso · uzantısız DICOM · EKQ/.edf · video · OCT · NRRD/MHA · STL/OBJ · IndexedDB** · `RTSTRUCT/SEG`, Tag Editor (`Ctrl+Shift+T`), PS3.15 Anonymizer, `.webm/.mp4`/GIF, 17 languages & updated User Guide, zero upload / Air-Gapped.
+
+### Real-data validation
+
+- **Portal, Tomo & Film QA:** 15 real Varian EPID fields across 5 patients (`TG-218` 98.30–100.00%, 0.00% diff vs independent Python); 16 real Tomo Octavius 729 cases matching VeriSoft 6.1 point counts; TG-148 films within ±0.1 mm / 0.03–0.06 mm vs RIT.
+- **RT, Linac Log & TG-142/Catphan:** 155-series / 8-`RTDOSE` clinical patient, 180-CP VMAT arc + 8.77 MB `RTSTRUCT` roundtrip, TrueBeam `.bin/.dlg/.trf` logs, Winston-Lutz (Δ3D ≤ 0.05 mm), Picket Fence (max 0.18 mm), Star-Shot (0.44 mm) and Catphan (`R² = 0.99999999`, `MTF50 = 3.88 lp/cm`).
+- **WSI, Multi-Format & CD/DVD:** Real `108K×84K` (`9.1 GP`) Leica WSI (`433 ms`), `22.7 GP` 64-bit `EOT` (`128 ms`), 69-slice `BTO`, 2,769-file MR (`6 s`), `9/9` real `UDF / ISO-9660 / .isz / .cso / .iso.gz` & extensionless CD cases (`0` skipped DICOMs).
+- **V.15 Speed, Workers & UX:** 5 lazy Web Workers (`NMI`, `DRR`, `EDF`, `RL`, `Splice`) + 18-window CDP suite (`0` JS errors), startup **`2098 ms → 119 ms` (`17.6×`)**, zero-scroll 7-column `More ▾` (`412 px`) across 5 desktop viewports and 17-language User Guide with independent scrolling.
 
 ### Ekran görüntüləri
 
