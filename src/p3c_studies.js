@@ -666,8 +666,8 @@ function loadSample(){
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
   if(!window._sampleCache){
-    const [ct0,pet0]=makePhantom();ct0.sample=pet0.sample=true;ct0.color=pet0.color=false;
-    window._sampleCache=[ct0,pet0];
+    const [ct0,pet0]=makePhantom(true);ct0.sample=pet0.sample=true;ct0.color=pet0.color=false;
+    window._sampleCache=[ct0,pet0];window._sampleHiResPending=true;
   }
   const [ct,pet]=window._sampleCache;
   ct.markers=[];ct.rulers=[];pet.markers=[];pet.rulers=[];
@@ -677,6 +677,37 @@ function loadSample(){
     if(typeof syncPlanHud==='function')syncPlanHud();
     try{renderRulers();}catch(_){}
     setStatus('Örnek fantom: BT ve PET ayrı gösteriliyor. Füzyon düğmesine basınca PET, BT üzerine biner. Kendi DICOM dosyalarınızı ya da bir ZIP dosyasını ZIP ekle ile, bir klasörü Klasör ekle ile seçin. İstediğiniz kadar dosya ekleyebilirsiniz. Masaüstünde sürükleyip bırakabilirsiniz.');
+    /* Arka plan Web Worker'da tam çözünürlüğe (224×224×96 BT + 144×144×80 PET) sessizce yükselt */
+    if(window._sampleHiResPending&&!window._sampleUpgrading&&typeof makePhantomAsync==='function'){
+      window._sampleUpgrading=true;
+      setTimeout(()=>{
+        makePhantomAsync().then(hi=>{
+          window._sampleUpgrading=false;
+          if(!hi)return;
+          hi[0].sample=hi[1].sample=true;hi[0].color=hi[1].color=false;
+          window._sampleCache=hi;window._sampleHiResPending=false;
+          /* Kullanıcı hâlâ örnek fantoma bakıyorsa kesit oranını/füzyonu koruyarak güncelle */
+          if(S.series.length===2&&S.series.every(s=>s.sample)){
+            const wasOv=!!S.ov,curMod=S.cur&&S.cur.mod;
+            const zR=S.cur&&S.cur.vol?S.c[2]/Math.max(1,S.cur.vol.nz-1):0.5;
+            const prevMode=S.mode,prevCells=S.grid.cells.map(c=>c.si);
+            hi[0].markers=S.series[0].markers||[];hi[0].rulers=S.series[0].rulers||[];
+            hi[1].markers=S.series[1].markers||[];hi[1].rulers=S.series[1].rulers||[];
+            S.series=[hi[0],hi[1]];
+            if(prevMode==='grid'){
+              S.grid.cells.forEach((c,i)=>{const si=prevCells[i];if(si===0||si===1){c.si=si;c.series=hi[si];c.vol=hi[si].vol;c.z=Math.round(zR*(hi[si].vol.nz-1));c.key='';}});
+              renderStudies();renderGrid();
+            }else{
+              const target=curMod==='PT'?hi[1]:hi[0];
+              setSeries(target);
+              S.c=[target.vol.nx>>1,target.vol.ny>>1,Math.round(zR*(target.vol.nz-1))];
+              if(wasOv&&curMod!=='PT')setOverlay(hi[1]);
+              renderStudies();syncUI();renderAll();
+            }
+          }
+        });
+      },80);
+    }
   });
 }
 let clearArm=0;

@@ -213,7 +213,7 @@ function phantomVol(nx,ny,nz,sx,sy,sz,o,data,slope,mod,desc,wc,ww){
     uniform:true,mod,units:mod==='PT'?'SUV (örnek)':'',forUid:'phantom',geom:{O:[-160+o[0],-160+o[0],-144+o[1]],r:[1,0,0],c:[0,1,0],n:[0,0,1],hasPos:true},std:true,
     sliceTags:Array.from({length:nz},()=>t),lut:null,lutKey:''};
 }
-function makePhantom(){
+function makePhantom(fast){
   const sstep=(a,b,x)=>{const t=(x-a)/(b-a);return t<=0?0:t>=1?1:t*t*(3-2*t);};
   const lerp=(a,b,t)=>a+(b-a)*t;
   const eDist=(x,y,z,cx,cy,cz,rx,ry,rz)=>{const a=(x-cx)/rx,b=(y-cy)/ry,c=(z-cz)/rz;return Math.sqrt(a*a+b*b+c*c);};
@@ -625,8 +625,8 @@ function makePhantom(){
     }
   }
 
-  /* BT Hacmi: 224×224×96 (1,43×1,43×3,0 mm) — keskin anatomik sınırlar + gerçekçi BT B30f korelasyonlu kuantum greni */
-  const cNx=224,cNy=224,cNz=96,cNxy=cNx*cNy,cLen=cNxy*cNz;
+  /* BT Hacmi: açılışta anlık (fast: 72×72×28) → arka plan Web Worker'da tam (224×224×96) */
+  const cNx=fast?72:224,cNy=fast?72:224,cNz=fast?28:96,cNxy=cNx*cNy,cLen=cNxy*cNz;
   const ctF=new Float32Array(cLen);
   for(let k=0;k<cNz;k++)evalSlice(ctF,cNx,cNy,k,(k+0.5)/cNz*2-1,false);
   /* Hafif 2D korelasyonlu BT B30f kuantum gürültüsü (sadece doku içinde, kemikte hafif artış, havada düşük) */
@@ -645,19 +645,19 @@ function makePhantom(){
       }
     }
   }
-  const ct=phantomVol(cNx,cNy,cNz,320/cNx,320/cNy,3,[0,0],ctData,1,'CT','Örnek BT (yapay veri)',40,400);
+  const ct=phantomVol(cNx,cNy,cNz,320/cNx,320/cNy,288/cNz,[0,0],ctData,1,'CT','Örnek BT (yapay veri)',40,400);
 
-  /* Eşleşik FDG-PET Hacmi: 144×144×80 (2,22×2,22×3,6 mm) — 3B PSF + gerçek korelasyonlu OSEM benekli (mottled) Poisson doku */
-  const pNx=144,pNy=144,pNz=80,pNxy=pNx*pNy,pLen=pNxy*pNz;
+  /* Eşleşik FDG-PET Hacmi: açılışta anlık (fast: 56×56×24) → arka plan Worker'da tam (144×144×80) */
+  const pNx=fast?56:144,pNy=fast?56:144,pNz=fast?24:80,pNxy=pNx*pNy,pLen=pNxy*pNz;
   const petF=new Float32Array(pLen);
   for(let k=0;k<pNz;k++)evalSlice(petF,pNx,pNy,k,(k+0.5)/pNz*2-1,true);
   /* 1) Gerçek 3B dedektör PSF (XY 2 geçiş + Z 1 geçiş) — organ sınırlarına doğal kısmi hacim yumuşaklığı */
-  blur3(petF,pNx,pNy,pNz,2);
+  blur3(petF,pNx,pNy,pNz,fast?1:2);
   blurZ3(petF,pNx,pNy,pNz);
   /* 2) Korelasyonlu 3B OSEM "benekli" (mottled) gürültü alanı: PSF SONRASI eklenir ki klinik OSEM dokusu korunsun */
   const mottle=new Float32Array(pLen);
   for(let i=0;i<pLen;i++)mottle[i]=petF[i]>0.02?gRnd():0;
-  blur3(mottle,pNx,pNy,pNz,2);
+  blur3(mottle,pNx,pNy,pNz,fast?1:2);
   blurZ3(mottle,pNx,pNy,pNz);
   /* 3) Poisson sayım istatistiği (σ ∝ √SUV): karaciğerde gerçekçi SD ~0.35, akciğerde ince gren, lezyonda yüksek SNR */
   const petData=new Int16Array(pLen);
@@ -668,10 +668,30 @@ function makePhantom(){
     const val=s+mottle[i]*1.15*sq+gRnd()*0.13*sq;
     petData[i]=Math.max(0,Math.round(val*100));
   }
-  const pet=phantomVol(pNx,pNy,pNz,320/pNx,320/pNy,288/pNz,[320/pNx/2-320/cNx/2,288/pNz/2-1.5],petData,0.01,'PT','Örnek PET (yapay veri)',2.5,5.0);
+  const pet=phantomVol(pNx,pNy,pNz,320/pNx,320/pNy,288/pNz,[320/pNx/2-320/cNx/2,288/pNz/2-288/cNz/2],petData,0.01,'PT','Örnek PET (yapay veri)',2.5,5.0);
 
   return [
     {name:'BT · Örnek fantom (yapay veri)',desc:'Örnek BT (yapay veri)',snum:1,n:ct.nz,vol:ct,markers:[],entries:null,mod:'CT'},
     {name:'PET · Örnek fantom (yapay veri)',desc:'Örnek PET (yapay veri)',snum:2,n:pet.nz,vol:pet,markers:[],entries:null,mod:'PT'}
   ];
+}
+/* Arka plan Web Worker'da tam çözünürlüklü (224×224×96 BT + 144×144×80 PET) fantom üretici (sıfır UI donması) */
+function makePhantomAsync(){
+  return new Promise(resolve=>{
+    try{
+      const code=`let volCounter=0;\n${phantomTags.toString()}\n${phantomVol.toString()}\n${makePhantom.toString()}\nself.onmessage=()=>{const r=makePhantom(false);const xf=[];r.forEach(s=>{if(s.vol&&s.vol.data&&s.vol.data.buffer)xf.push(s.vol.data.buffer);if(s.vol&&s.vol.hist&&s.vol.hist.buffer)xf.push(s.vol.hist.buffer);});self.postMessage(r,xf);};`;
+      const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+      const wk=new Worker(url);
+      wk.onmessage=e=>{
+        wk.terminate();URL.revokeObjectURL(url);
+        const res=e.data;
+        if(res&&res.length===2){
+          res.forEach(s=>{s.vol.id=++volCounter;const t=phantomTags(s.desc,s.mod);s.vol.sliceTags=Array.from({length:s.vol.nz},()=>t);});
+          resolve(res);
+        }else resolve(null);
+      };
+      wk.onerror=()=>{wk.terminate();URL.revokeObjectURL(url);resolve(null);};
+      wk.postMessage(1);
+    }catch(_){resolve(null);}
+  });
 }
