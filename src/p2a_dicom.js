@@ -397,6 +397,12 @@ async function getFrames(c,info,ts,le,opts){
 }
 
 async function parseDicom(buf,opts){
+  if(buf&&buf.byteLength>=18){
+    const h0=new Uint8Array(buf,0,2);
+    if(h0[0]===0x1F&&h0[1]===0x8B&&typeof DecompressionStream!=='undefined'){
+      buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    }
+  }
   const c={dv:new DataView(buf),u8:new Uint8Array(buf),le:true,dec:new TextDecoder('iso-8859-1'),pixel:null,frags:null,buf};
   const tags=new Map();let p=0,ts=TS.IMPL,explicit=false;
   const u8=c.u8,has=buf.byteLength>132&&u8[128]===68&&u8[129]===73&&u8[130]===67&&u8[131]===77;
@@ -413,6 +419,15 @@ async function parseDicom(buf,opts){
     }
   }else if(g0===8){explicit=u8[4]>=65&&u8[4]<=90&&u8[5]>=65&&u8[5]<=90;}
   else if(c.dv.getUint16(0,false)===8&&u8[4]>=65&&u8[4]<=90&&u8[5]>=65&&u8[5]<=90){ts=TS.BE;explicit=true;}
+  else if(buf.byteLength>140&&(c.dv.getUint16(128,true)===8||c.dv.getUint16(128,true)===2)){
+    p=128;
+    if(c.dv.getUint16(128,true)===2){
+      p=readElements(c,p,buf.byteLength,true,tags,2).pos;
+      const t=tags.get(T.ts),tsRaw=t&&t.v&&t.v[0]?t.v[0]:'';
+      if(tsRaw){ts=tsRaw;explicit=ts!==TS.IMPL;}
+      else{explicit=p+5<buf.byteLength&&u8[p+4]>=65&&u8[p+4]<=90&&u8[p+5]>=65&&u8[p+5]<=90;ts=explicit?TS.EXPL:TS.IMPL;}
+    }else{explicit=u8[132]>=65&&u8[132]<=90&&u8[133]>=65&&u8[133]<=90;}
+  }
   else throw new Error('DICOM dosyası değil');
   if(ts===TS.DEFL){
     const rest=await inflate(buf.slice(p));
@@ -861,13 +876,15 @@ function zipEntries(buf){
 
 /* ---------- DICOMDIR okuyucu (CD/DVD seri dizini) ---------- */
 function parseDicomDir(buf){
-  const u8=new Uint8Array(buf);if(u8.length<136)return null;
-  const hasM=u8[128]===68&&u8[129]===73&&u8[130]===67&&u8[131]===77;
-  if(!hasM)return null;
+  const u8=new Uint8Array(buf);if(u8.length<64)return null;
   const c={dv:new DataView(buf),u8,le:true,dec:new TextDecoder('iso-8859-1')};
+  const hasM=u8.length>136&&u8[128]===68&&u8[129]===73&&u8[130]===67&&u8[131]===77;
+  const g0=c.dv.getUint16(0,true);
+  if(!hasM&&g0!==2&&g0!==4)return null;
   const tags=new Map();
-  let pos=readElements(c,132,u8.length,true,tags,0x0002).pos;
-  const ts=tags.get(T.ts)&&tags.get(T.ts).v?tags.get(T.ts).v[0]:TS.EXPL;
+  let pos=hasM?132:0;
+  if(hasM||g0===2)pos=readElements(c,pos,u8.length,true,tags,0x0002).pos;
+  const ts=tags.get(T.ts)&&tags.get(T.ts).v?tags.get(T.ts).v[0]:(u8[pos+4]>=65&&u8[pos+4]<=90?TS.EXPL:TS.IMPL);
   c.le=ts!==TS.BE;
   readElements(c,pos,u8.length,ts!==TS.IMPL,tags);
   const seq=tags.get(0x00041220);

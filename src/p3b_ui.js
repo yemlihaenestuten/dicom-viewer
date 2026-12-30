@@ -577,7 +577,7 @@ function splitDupSeries(groups){
   }
 }
 const SKIP_EXT=/\.(exe|dll|msi|bat|cmd|sh|app|dmg|jpg|jpeg|png|gif|bmp|ico|webp|svg|pdf|htm|html|css|js|xml|txt|rtf|doc|docx|xls|xlsx|ppt|pptx|inf|ini|lnk|url|jar|class|mp4|avi|mov|wmv|mp3|wav|ttf|otf|woff2?|log|md|json|cfg|so|dylib|chm|hlp|ocx|cpl|scr|sys|drv|cur|ani|pdb)$/i;
-const SKIP_DIR=/^(__MACOSX|\..*|jre|java|viewer|bin|help|html|docs|support|autorun)$/i;
+const SKIP_DIR=/^(__MACOSX|\..*|jre|java|help|html|docs|autorun)$/i;
 const SKIP_META=/(^|\/)(__MACOSX|\.DS_Store|DICOMDIR$|Thumbs\.db$|desktop\.ini$|autorun\.inf$)/i;
 
 /* --- V.10.4: Çok çekirdekli Web Worker DICOM havuzu (izin yoksa ana iş parçacığına sorunsuz düşer) --- */
@@ -708,42 +708,141 @@ async function loadFiles(list,opts){
   const cdMode=!!(opts&&opts.cd);
   const files=[];let zipErr='';
   setStatus('Dosyalar hazırlanıyor');
-  const skipName=n=>SKIP_META.test(n)||SKIP_EXT.test(n);
+  const skipPath=p=>{
+    const clean=String(p||'').replace(/\\/g,'/').replace(/;\d+$/,'');
+    if(SKIP_META.test(clean)||SKIP_EXT.test(clean))return true;
+    const parts=clean.split('/');
+    for(let i=0;i<parts.length-1;i++)if(SKIP_DIR.test(parts[i]))return true;
+    return false;
+  };
+  const skipName=n=>skipPath(n);
   let dicomdir=0;
-  for(const f of picked){
-    if(f&&typeof f.read==='function'&&!(f instanceof File)){
-      if(!skipName(f.name))files.push(f);
-      continue;
+  const ARCH_RE=/\.(zip|7z|rar|tar|tgz|tbz2?|txz|iso|udf|img|isz|cso|nrg|mdf|cab|lha|lzh|gz|bz2|xz|lzma)$/i;
+  const expandOne=async(item,depth)=>{
+    let rf=(item instanceof File)?item:(item&&item.rawFile instanceof File?item.rawFile:null);
+    const fname=String((item&&item.name)||(rf&&rf.name)||'').replace(/;\d+$/,'');
+    const relNm=String((item&&(item.webkitRelativePath||item._rel||item.rel))||fname).replace(/;\d+$/,'');
+    /* CD / Klasör (showDirectoryPicker) içinden gelen arşiv/ISO sarmalayıcılarında gerçek File nesnesini sıfır-RAM ile al */
+    if(!rf&&item&&typeof item.getFile==='function'&&(ARCH_RE.test(fname)||!/\.[^./]+$/.test(fname)||/\.bin$/i.test(fname))){
+      try{rf=await item.getFile();item.rawFile=rf;}catch(_){}
     }
-    if(f instanceof File&&f.size===0)continue;
-    const nm=f.webkitRelativePath||f._rel||f.name;
-    if(/\.zip$/i.test(f.name)||f.type==='application/zip'||f.type==='application/x-zip-compressed'){
-      try{zipEntries(await readFileBuf(f)).forEach(en=>{if(!skipName(en.name))files.push({name:en.name,read:en.read});});}
-      catch(err){zipErr=`${f.name}: ${err.message}`;}
-    }else if(/\.7z$/i.test(f.name)){
-      try{(await sevenZipEntries(await readFileBuf(f))).forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/'))files.push({name:en.name,read:en.read});});}
-      catch(err){zipErr=`${f.name}: ${err.message}`;}
-    }else if(/\.(rar|tar|tgz|tbz2?|txz|iso|cab|lha|lzh)$/i.test(f.name)||/\.tar\.(gz|bz2|xz|lzma)$/i.test(f.name)||(/\.(bz2|xz|lzma)$/i.test(f.name))){
-      /* 1.5 GB üstü arşivler tarayıcı ArrayBuffer sınırını aşar; önce diske çıkarılmalı */
-      if(f.size>1610612736){zipErr=`${f.name}: ${TX('Arşiv 1,5 GB sınırını aşıyor; önce klasöre çıkarıp klasörü açın.')}`;continue;}
-      /* RAR, tar ve sıkıştırılmış tar: libarchive */
-      try{setStatus(TX('Arşiv açılıyor')+': '+f.name);await tick();
-        const es=await laEntries(await readFileBuf(f));let n=0;
-        es.forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/')){files.push({name:en.name.split('/').pop(),read:en.read});n++;}});
-        if(es.length&&es[0].encSkipped)zipErr=`${f.name}: ${TX('Şifreli dosyalar atlandı.')}`;
-        if(!n&&!zipErr)zipErr=`${f.name}: ${TX('Arşivde okunacak dosya bulunamadı.')}`;}
-      catch(err){zipErr=`${f.name}: ${TX(err.message)}`;}
-    }else if(/\.nii(\.gz)?$/i.test(f.name)){
-      files.push({name:f.name,read:()=>readFileBuf(f),isNifti:true});
-    }else if(/\.gz$/i.test(f.name)){
-      /* tek dosya .gz (ör. .dcm.gz): önce libarchive (tar.gz olabilir), olmazsa tarayıcının gzip çözücüsü */
-      try{const buf=await readFileBuf(f);let es=[];try{es=await laEntries(buf);}catch(_){}
-        if(es.length)es.forEach(en=>{if(!skipName(en.name)&&!en.name.endsWith('/'))files.push({name:en.name.split('/').pop(),read:en.read});});
-        else{const d=await gunzipBuf(buf);files.push({name:f.name.replace(/\.gz$/i,''),read:async()=>d});}}
-      catch(err){zipErr=`${f.name}: ${TX(err.message)}`;}
-    }else if(skipName(nm)){if(/(^|\/)DICOMDIR$/i.test(nm))dicomdir++;}
-    else files.push({name:f.name,read:()=>readFileBuf(f),rawFile:f});
-  }
+    if(rf&&rf.size===0)return;
+    const getBytes=async()=>rf?await readFileBuf(rf):(item&&typeof item.read==='function'?await item.read():null);
+    const fsize=rf?rf.size:(item&&item.size)||0;
+
+    /* 1) Sıfır-RAM UDF / ISO-9660 / Joliet / RockRidge (zisofs) / UltraISO .isz / .cso / .iso.gz / CD kalıbı okuyucu */
+    const maybeDisc=typeof probeAndReadDiscImage==='function'&&(
+      /\.(iso|udf|img|isz|cso|nrg|mdf)$/i.test(fname)||/\.iso\.gz$/i.test(fname)||
+      (depth===0&&(rf||item)&&(!/\.[^./]+$/.test(fname)||/\.bin$/i.test(fname))&&(fsize>=36864||!rf))
+    );
+    if(maybeDisc){
+      try{
+        setStatus(TX('Arşiv açılıyor')+': '+fname);await tick();
+        const srcObj=rf||await getBytes();
+        const discEs=srcObj?await probeAndReadDiscImage(srcObj,fname):null;
+        if(discEs&&discEs.length){
+          let n=0;
+          for(const en of discEs){
+            const cleanRel=String(en.rel||en.name||'').replace(/;\d+$/,'');
+            const baseNm=cleanRel.split('/').pop();
+            if(/(^|\/)DICOMDIR$/i.test(cleanRel)){dicomdir++;continue;}
+            if(skipPath(cleanRel)||cleanRel.endsWith('/'))continue;
+            if(depth<2&&ARCH_RE.test(baseNm)&&!/\.nii\.gz$/i.test(baseNm)){
+              await expandOne({name:baseNm,rel:cleanRel,size:en.size,read:en.read},depth+1);
+              n++;
+            }else{
+              files.push({name:baseNm,rel:cleanRel,read:en.read});
+              n++;
+            }
+          }
+          if(!n&&!zipErr)zipErr=`${fname}: ${TX('Arşivde okunacak dosya bulunamadı.')}`;
+          return;
+        }
+      }catch(err){
+        if(/\.(isz|cso)$/i.test(fname)){zipErr=`${fname}: ${TX(err.message)}`;return;}
+      }
+      /* probeAndReadDiscImage eşleşmediyse: gerçek .iso uzantılı <=1.5 GB dosyada libarchive yedeğine düş, uzantısız dosyada normal DICOM yoluna devam et */
+      if(!/\.(iso|udf|img|isz|cso|nrg|mdf)$/i.test(fname)&&!/\.iso\.gz$/i.test(fname)){
+        /* uzantısız veya .bin dosya optik disk değilmiş; aşağıda diğer arşiv imzalarını veya DICOM'u dene */
+      }else if(fsize>1610612736){
+        zipErr=`${fname}: ${TX('Disk kalıbı okunamadı veya desteklenmeyen dosya sistemi içeriyor.')}`;return;
+      }
+    }
+
+    /* 2) Uzantısız dosyada ZIP / RAR / 7Z / GZIP sihirli bayt (magic header) kontrolü */
+    let magicExt='';
+    if(!/\.[^./]+$/.test(fname)&&(rf|| (item&&typeof item.read==='function'))){
+      try{
+        const h8=rf?new Uint8Array(await rf.slice(0,8).arrayBuffer()):new Uint8Array(await getBytes(),0,8);
+        if(h8.length>=4&&h8[0]===0x50&&h8[1]===0x4B&&h8[2]===0x03&&h8[3]===0x04)magicExt='.zip';
+        else if(h8.length>=6&&h8[0]===0x37&&h8[1]===0x7A&&h8[2]===0xBC&&h8[3]===0xAF&&h8[4]===0x27&&h8[5]===0x1C)magicExt='.7z';
+        else if(h8.length>=4&&h8[0]===0x52&&h8[1]===0x61&&h8[2]===0x72&&h8[3]===0x21)magicExt='.rar';
+        else if(h8.length>=2&&h8[0]===0x1F&&h8[1]===0x8B)magicExt='.gz';
+      }catch(_){}
+    }
+    const testNm=magicExt?(fname+magicExt):fname;
+
+    if(/\.zip$/i.test(testNm)||(rf&&(rf.type==='application/zip'||rf.type==='application/x-zip-compressed'))){
+      try{
+        const zList=zipEntries(await getBytes());
+        for(const en of zList){
+          const clean=en.name.replace(/;\d+$/,'');
+          if(skipPath(clean)||clean.endsWith('/'))continue;
+          const bnm=clean.split('/').pop();
+          if(depth<2&&/\.(iso|udf|img|isz|cso|zip|rar|7z|tar|tgz)$/i.test(bnm))await expandOne({name:bnm,rel:clean,read:en.read},depth+1);
+          else files.push({name:bnm,rel:clean,read:en.read});
+        }
+      }catch(err){zipErr=`${fname}: ${err.message}`;}
+    }else if(/\.7z$/i.test(testNm)){
+      try{
+        const sList=await sevenZipEntries(await getBytes());
+        for(const en of sList){
+          const clean=en.name.replace(/;\d+$/,'');
+          if(skipPath(clean)||clean.endsWith('/'))continue;
+          const bnm=clean.split('/').pop();
+          if(depth<2&&/\.(iso|udf|img|isz|cso|zip|rar)$/i.test(bnm))await expandOne({name:bnm,rel:clean,read:en.read},depth+1);
+          else files.push({name:bnm,rel:clean,read:en.read});
+        }
+      }catch(err){zipErr=`${fname}: ${err.message}`;}
+    }else if(/\.(rar|tar|tgz|tbz2?|txz|iso|cab|lha|lzh)$/i.test(testNm)||/\.tar\.(gz|bz2|xz|lzma)$/i.test(testNm)||(/\.(bz2|xz|lzma)$/i.test(testNm))){
+      if(fsize>1610612736){zipErr=`${fname}: ${TX('Arşiv 1,5 GB sınırını aşıyor; önce klasöre çıkarıp klasörü açın.')}`;return;}
+      try{setStatus(TX('Arşiv açılıyor')+': '+fname);await tick();
+        const es=await laEntries(await getBytes());let n=0;
+        for(const en of es){
+          const clean=en.name.replace(/;\d+$/,'');
+          if(skipPath(clean)||clean.endsWith('/'))continue;
+          const bnm=clean.split('/').pop();
+          if(depth<2&&/\.(iso|udf|img|isz|cso|zip)$/i.test(bnm)){await expandOne({name:bnm,rel:clean,read:en.read},depth+1);n++;}
+          else{files.push({name:bnm,rel:clean,read:en.read});n++;}
+        }
+        if(es.length&&es[0].encSkipped)zipErr=`${fname}: ${TX('Şifreli dosyalar atlandı.')}`;
+        if(!n&&!zipErr)zipErr=`${fname}: ${TX('Arşivde okunacak dosya bulunamadı.')}`;}
+      catch(err){zipErr=`${fname}: ${TX(err.message)}`;}
+    }else if(/\.nii(\.gz)?$/i.test(fname)){
+      files.push({name:fname,read:getBytes,isNifti:true});
+    }else if(/\.gz$/i.test(testNm)){
+      try{const buf=await getBytes();let es=[];try{es=await laEntries(buf);}catch(_){}
+        if(es.length){
+          for(const en of es){
+            const clean=en.name.replace(/;\d+$/,'');
+            if(!skipPath(clean)&&!clean.endsWith('/'))files.push({name:clean.split('/').pop(),rel:clean,read:en.read});
+          }
+        }else{
+          const d=await gunzipBuf(buf);
+          const innerNm=fname.replace(/\.gz$/i,'')||('dosya_'+files.length);
+          if(depth<2&&/\.(iso|udf|img|tar)$/i.test(innerNm))await expandOne({name:innerNm,size:d.byteLength,read:async()=>d},depth+1);
+          else files.push({name:innerNm,read:async()=>d});
+        }
+      }catch(err){zipErr=`${fname}: ${TX(err.message)}`;}
+    }else if(skipPath(relNm)){
+      if(/(^|\/)DICOMDIR$/i.test(relNm))dicomdir++;
+    }else if(item&&typeof item.read==='function'&&!(item instanceof File)){
+      files.push(Object.assign({},item,{name:fname}));
+    }else if(rf){
+      files.push({name:fname,read:()=>readFileBuf(rf),rawFile:rf});
+    }
+  };
+  for(const f of picked)await expandOne(f,0);
   if(!files.length){
     if(dicomdir&&!zipErr){setStatus(TX('DICOMDIR tek başına açılmaz; CD / DVD düğmesine basıp CD sürücüsünü (ya da DICOM klasörünü) seçin.'),true);return;}
     setStatus(zipErr||'Seçilen dosyalarda okunacak içerik bulunamadı.',true);return;
@@ -1162,9 +1261,10 @@ async function handleDirFiles(list,fromCD){
     }catch(_){}
   }
   /* DICOMDIR yoksa ama CD'de çok sayıda alt klasör varsa klasöre göre seri seçici sun */
-  const skip=n=>SKIP_META.test(n)||/(^|\/)(jre|java|viewer|bin|help|html|docs|support)(\/|$)/i.test(n)||SKIP_EXT.test(n);
+  const skip=n=>SKIP_META.test(n)||/(^|\/)(jre|java|help|html|docs|autorun)(\/|$)/i.test(n)||SKIP_EXT.test(n);
   const kept=arr.filter(f=>!skip(relOf(f)));
-  if(fromCD&&kept.length>150){
+  const hasArch=kept.some(f=>/\.(iso|udf|img|isz|cso|nrg|mdf|zip|7z|rar|tar|tgz)$/i.test(f.name||''));
+  if(fromCD&&!hasArch&&kept.length>150){
     const byDir=new Map();
     for(const f of kept){const r=relOf(f),dir=r.includes('/')?r.slice(0,r.lastIndexOf('/')):'/';if(!byDir.has(dir))byDir.set(dir,[]);byDir.get(dir).push(f);}
     if(byDir.size>=2){
@@ -1231,11 +1331,12 @@ async function openDirPicker(fromCD){
           const rel=pref?pref+'/'+name:name;
           if(h.kind==='directory'){if(!SKIP_DIR.test(name))await walk(h,rel);}
           else if(h.kind==='file'){
-            if(SKIP_META.test(rel)||SKIP_EXT.test(name))continue;
-            if(/\.(rar|tar|tgz|tbz2?|txz|iso|cab|lha|lzh)$/i.test(name)){
+            const cleanNm=name.replace(/;\d+$/,'');
+            if(SKIP_META.test(rel.replace(/;\d+$/,''))||SKIP_EXT.test(cleanNm))continue;
+            if(/\.(rar|tar|tgz|tbz2?|txz|cab|lha|lzh)$/i.test(cleanNm)){
               try{const rf=await h.getFile();if(rf.size>1610612736)continue;}catch(_){}
             }
-            const en={name,rel,getFile:()=>h.getFile(),read:async()=>await (await h.getFile()).arrayBuffer()};
+            const en={name:cleanNm,rel,getFile:()=>h.getFile(),read:async()=>await (await h.getFile()).arrayBuffer()};
             all.push(en);
             const d=pref||'/';if(!byDir.has(d))byDir.set(d,[]);byDir.get(d).push(en);
           }
@@ -1243,7 +1344,8 @@ async function openDirPicker(fromCD){
       };
       await walk(dir,'');
       if(!all.length){setStatus(TX('CD / DVD içinde okunacak DICOM dosyası bulunamadı.'),true);return;}
-      if(fromCD&&all.length>150&&byDir.size>=2){
+      const hasDiscOrArch=all.some(x=>/\.(iso|udf|img|isz|cso|nrg|mdf|zip|7z|rar|tar|tgz)$/i.test(x.name));
+      if(fromCD&&!hasDiscOrArch&&all.length>150&&byDir.size>=2){
         const byRel=new Map(all.map(x=>[x.rel,x]));
         const series=[...byDir.entries()].sort((a,b)=>a[0].localeCompare(b[0],undefined,{numeric:true,sensitivity:'base'})).map(([d,fs],i)=>({mod:'DICOM',snum:i+1,desc:d,uid:d,files:fs.map(x=>x.rel)}));
         showCDPicker({studies:[{patient:'',date:'',desc:dir.name||'CD / DVD',uid:'',series}],totalFiles:all.length},rel=>byRel.get(rel)||null,true,dir.name||'CD / DVD');
