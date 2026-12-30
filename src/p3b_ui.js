@@ -298,6 +298,7 @@ VIEWS.forEach(v=>{
     if(!S.cur)return;S.active=v.id;
     /* çizimlerin yanındaki × düğmesi */
     if(e.button===0&&v.hits&&v.hits.length){const [X,Y]=cvXY(v,e),h=v.hits.find(o=>X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1);if(h){h.del();requestRender();e.preventDefault();return;}}
+    if(e.button===0&&typeof v15PointerDown==='function'&&v15PointerDown(v,e)){e.preventDefault();return;}
     el.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(ptrs.size===2){v.tmp=null;drag={mode:'pinch',d0:pdist(),z0:v.zoom};return;}
     /* çift-eğik MPR döndürme tutamaçları: Çapraz / Eğik aracındayken doğrudan sürüklenebilir */
@@ -333,6 +334,7 @@ VIEWS.forEach(v=>{
     if(!S.cur)return;
     if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(drag&&drag.mode==='pinch'){if(ptrs.size===2){const maxZ=(S.cur&&S.cur.wsi)?Math.max(24,Math.ceil(Math.max(S.cur.vol.nx,S.cur.vol.ny)/128)):24;const z=clamp(drag.z0*pdist()/drag.d0,.5,maxZ);zoomAt(v,z/v.zoom,v.cv.width/2,v.cv.height/2);}return;}
+    if(typeof v15PointerMove==='function'&&v15PointerMove(v,e,!!drag))return;
     if(drag){
       if(typeof hideRtTip==='function')hideRtTip();
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y,k=v.cv.width/v.cv.getBoundingClientRect().width,vol=S.cur.vol;
@@ -363,11 +365,13 @@ VIEWS.forEach(v=>{
     const extra=typeof multiProbeText==='function'?multiProbeText(p.c):'';
     $('#probe').textContent=`${v.name}  ·  x ${p.c[0]}  y ${p.c[1]}  kesit ${p.c[2]+1}  ·  ${S.cur.vol.color?'parlaklık':'değer'} ${fmt(volAt(S.cur.vol,p.c))}${unitOf(S.cur.vol)}${ov==null?'':'  ·  bindirme '+fmt(ov)+unitOf(S.ov.vol)}${extra}`;
     if(typeof rtHoverMove==='function')rtHoverMove(v,e);
+    if(typeof v15HoverMove==='function')v15HoverMove(v,e,p);
   });
   el.addEventListener('pointerleave',()=>{if(typeof hideRtTip==='function')hideRtTip();});
   const up=e=>{
+    if(typeof v15PointerUp==='function')v15PointerUp(v,e);
     if(drag&&drag.mode==='ruler'&&v.tmp){
-      if(rulerLen(v.id,S.cur.vol,v.tmp)>0.3){S.cur.rulers.push(v.tmp);renderRulers();}
+      if(rulerLen(v.id,S.cur.vol,v.tmp)>0.3){if(typeof pushUndo==='function')pushUndo('Cetvel');S.cur.rulers.push(v.tmp);renderRulers();}
       v.tmp=null;requestRender();
     }
     if(drag&&drag.mode==='ell'&&v.tmpE){finishEllipse(v);}

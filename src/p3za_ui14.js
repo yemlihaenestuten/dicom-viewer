@@ -155,7 +155,29 @@ const CMD_KW={
   anonfull:'research full anonymize deface',
   genanon:'ps3.15 general anonymizer uid',
   gif:'animated gif export',
-  guide:'manual help kullanim kilavuzu'
+  guide:'manual help kullanim kilavuzu',
+  roiwl:'roi w/l window contrast auto dikdortgen kontrast pencereleme',
+  whorano:'who rano bidimensional lesion auto measure cift cap lezyon',
+  undohist:'undo redo history geri al ileri al gecmis ctrl+z',
+  timeline:'findings timeline longitudinal follow up lezyon takip grafik tarih',
+  quad3d:'quad 4-up mpr 3d cut-open looks bone vessel heart lung canli 3b kesit',
+  nmireg:'nmi normalized mutual information rigid registration ct mr t1 t2 otomatik hizalama',
+  smartgrow:'smart grow 3d tumor drag threshold kenar buyutme tumor',
+  dcmov:'dicom overlay 6000 3000 embedded katman',
+  bodymap:'body map silhouette pin sha-256 vucut haritasi parmak izi',
+  drr:'drr digitally reconstructed radiograph virtual xray sanal rontgen sid ap pa lat',
+  vus:'virtual ultrasound probe sector fan sanal ultrason probu',
+  expvid:'video webm mp4 mediarecorder kesit tarama video kayit',
+  idbstore:'indexeddb local storage cache tetkik sakla depola',
+  sparkline:'sparkline 4d dynamic voxel time curve zaman egrisi',
+  patho:'h-dab ihc ki-67 her2 pd-l1 color deconvolution smart tissue wand serial section patoloji boya',
+  bioroi:'fiji imagej roi zip qupath geojson keyboard preset bolge',
+  optics:'slanted edge mtf50 chromatic aberration distortion debevec malik lens optik',
+  metrology:'focus stacking edf height map iso 25178 21920 roughness step height 3 point odak puruzluluk',
+  biolab:'colocalization pearson manders richardson lucy deconvolution frap fish colony wound gel blot floresan',
+  recipe:'recipe json python scikit-image imagej ijm macro recete betik',
+  fitstat:'curve fitting statistics 4pl gaussian polynomial linear t-test pearson sigcurve istatistik egri',
+  splicescan:'manuscript figure duplicate splice scanner kopya ekleme tarayici'
 };
 function buildCmdItems(){
   const items=[];

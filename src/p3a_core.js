@@ -185,6 +185,7 @@ function rmFrom(a,o){const i=a.indexOf(o);if(i<0)return false;a.splice(i,1);retu
 function renderView(v){
   if(v.cv.width<=2||v.cv.height<=2){const cw=$('#cw-'+v.id),r=cw&&cw.getBoundingClientRect();if(r&&r.width>2&&r.height>2){const d=Math.min(window.devicePixelRatio||1,2);v.dpr=d;v.cv.width=Math.round(r.width*d);v.cv.height=Math.round(r.height*d);}}
   const vol=S.cur.vol,ctx=v.ctx,W=v.cv.width,H=v.cv.height,dpr=v.dpr,g=geo[v.id](vol);
+  if(!vol.isWsi)ensureLUT(vol);
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   v.hits=[];v.shapes=[];
@@ -246,6 +247,8 @@ function renderView(v){
   ctx.textAlign='left';ctx.globalAlpha=1;
   drawAngles(ctx,W,H,dpr,T);
   if(typeof drawViewPlus==='function')drawViewPlus(v,ctx,vol,W,H,dpr,T,g);
+  if(typeof drawDcmOverlays==='function')drawDcmOverlays(v,ctx,vol,T,dpr);
+  if(typeof drawV15Overlays==='function')drawV15Overlays(v,ctx,vol,W,H,dpr,T,g);
   if(v.lens)drawLens(ctx,v.off,T,v.lens,dpr);
 }
 /* --- gantri açı skalası: görüntünün kenarında 0-360° (açı düğmesi açıkken) --- */

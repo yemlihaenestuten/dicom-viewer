@@ -110,7 +110,7 @@ function readElements(c,start,end,explicit,out,onlyGroup,nested){
     if(out&&(vr==='SQ'||(!explicit&&SQ_TAGS.has(tag)))){out.set(tag,{vr:'SQ',v:null,items:readSeq(c,vs,vs+len,explicit).items});p=vs+len;continue;}
     if(out){
       if(PAL_DATA.has(tag)){const a=[];for(let i=0;i<(len>>1);i++)a.push(dv.getUint16(vs+2*i,le));out.set(tag,{vr:'OW',v:a});}
-      else if(tag===0x00420011||tag===0x00640009||tag===0x54001010){out.set(tag,{vr,v:null,raw:u8.slice(vs,vs+len)});}
+      else if(tag===0x00420011||tag===0x00640009||tag===0x54001010||(((tag>>>16)>=0x6000&&(tag>>>16)<=0x601E&&(((tag>>>16)&1)===0))&&(tag&0xFFFF)===0x3000)){out.set(tag,{vr,v:null,raw:u8.slice(vs,vs+len)});}
       else{
         const v=decodeVal(c,vr,vs,len);out.set(tag,{vr,v});
         if(tag===T.cs&&v&&CHARSETS[v[v.length-1]]){try{c.dec=new TextDecoder(CHARSETS[v[v.length-1]]);}catch(_){}}
@@ -552,11 +552,32 @@ async function parseDicom(buf,opts){
   /* RT doz: kesit konumları Grid Frame Offset Vector, ölçek Dose Grid Scaling */
   const gfov=mod0==='RTDOSE'?nums(0x3004000C):null,dgs=mod0==='RTDOSE'?num(0x3004000E,0,null):null;
   const gthick=gfov&&gfov.length>1?Math.abs(gfov[1]-gfov[0]):null;
+  /* V.15: 60xx,3000 gömülü DICOM Overlay katmanları (bit maskesi grafik/etiket) */
+  const overlays=parseOverlays(tags,info);
   return {frames,rawVol:c._rawVol||null,pendingFrags:c._pendingFrags||null,info,tags,ts,slope:dgs||(pf0&&pf0.slope!=null?pf0.slope:null)||rwvSlope||num(T.slope,0,1)||1,icpt:(pf0&&pf0.icpt!=null?pf0.icpt:null)??(rwvIcpt!=null?rwvIcpt:num(T.icpt,0,0)),ps:[ps[0],ps[1]??ps[0]],psKnown:!!psTag,gfov:gfov&&gfov.length===info.nf?gfov:null,suv:mod0==='PT'?suvFactor(tags,str,num):null,
     thick:gthick||(pf0&&pf0.thick)||num(T.sbs,0,num(T.thick,0,1))||1,ipp:vec(T.ipp,3)||(pf0&&pf0.ipp)||null,iop:vec(T.iop,6)||(pf0&&pf0.iop)||null,inst:num(T.inst,0,0),snum:num(T.snum,0,0),suid:str(T.suid,'?'),sopUid:str(0x00080018,''),forUid:str(T.for),
     wc:num(T.wc,0,null)??(pf0?pf0.wc:null),ww:num(T.ww,0,null)??(pf0?pf0.ww:null),mod:str(T.mod)||(c.floatPix?'PMAP':''),desc:str(T.desc),units:rwvUnits||str(T.units),
-    enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,isPmap:!!c.floatPix||sop==='1.2.840.10008.5.1.4.1.1.30',
+    enhanced:isEnh,perFrame,eofRecovered:!!c.eofRecovered,isPmap:!!c.floatPix||sop==='1.2.840.10008.5.1.4.1.1.30',overlays,
     refPlan:mod0==='RTDOSE'?(()=>{const e=tags.get(0x300C0002),it=e&&e.items&&e.items[0],u=it&&it.get(0x00081155);return u&&u.v?String(u.v[0]):'';})():''};
+}
+
+/* V.15: 6000..601E,3000 DICOM OverlayData okuyucu (#dcmCore içinde DOM'suz çalışır) */
+function parseOverlays(tags,info){
+  const out=[];
+  for(let g=0x6000;g<=0x601E;g+=2){
+    const base=g*0x10000;
+    const dEl=tags.get(base+0x3000);
+    if(!dEl||!dEl.raw||!dEl.raw.length)continue;
+    const gn=(e,d)=>{const x=tags.get(base+e);const v=x&&x.v&&x.v[0]!=null?Number(x.v[0]):NaN;return Number.isFinite(v)?v:d;};
+    const gs=(e,d='')=>{const x=tags.get(base+e);return x&&x.v&&x.v[0]!=null?String(x.v[0]).trim():d;};
+    const rows=gn(0x0010,info.rows||0),cols=gn(0x0011,info.cols||0);
+    if(!rows||!cols)continue;
+    const oEl=tags.get(base+0x0050);
+    const r0=oEl&&oEl.v&&oEl.v[0]!=null?Number(oEl.v[0]):1;
+    const c0=oEl&&oEl.v&&oEl.v[1]!=null?Number(oEl.v[1]):1;
+    out.push({group:g,rows,cols,r0:Number.isFinite(r0)?r0-1:0,c0:Number.isFinite(c0)?c0-1:0,type:gs(0x0040,'G'),label:gs(0x1500,''),desc:gs(0x0022,''),bits:dEl.raw});
+  }
+  return out.length?out:null;
 }
 
 /* ---------- PET SUVbw çarpanı (Bq/ml -> g/ml) ---------- */

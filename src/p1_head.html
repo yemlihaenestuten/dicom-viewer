@@ -827,12 +827,24 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
     <button type="button" role="menuitem" data-a="mesh">3B Yüzey Ağı (STL / OBJ)</button>
     <button type="button" role="menuitem" data-a="oct">OCT + Fundus Senkron</button>
     <button type="button" role="menuitem" data-a="ko">Önemli Kesitler (DICOM KO)</button>
+    <button type="button" role="menuitem" data-a="dcmov">Gömülü Overlay (6000,3000)</button>
+    <button type="button" role="menuitem" data-a="roiwl">Bölgeden Otomatik W/L</button>
+    <button type="button" role="menuitem" data-a="whorano">WHO / RANO Otomatik Çift-Çap</button>
+    <button type="button" role="menuitem" data-a="undohist">Geri Al / İleri Al Geçmişi</button>
+    <button type="button" role="menuitem" data-a="timeline">Lezyon Takip Grafiği</button>
+    <button type="button" role="menuitem" data-a="bodymap">Vücut Haritası &amp; SHA-256 Kayıt</button>
+    <button type="button" role="menuitem" data-a="sparkline">4B Voksel Zaman Eğrisi (Sparkline)</button>
     <button type="button" role="menuitem" data-a="tagedit">DICOM Etiket Düzenleyici</button>
     <button type="button" role="menuitem" data-a="pixgrid">Piksel Değer Izgarası (Aç/Kapat)</button>
     <button type="button" role="menuitem" data-a="gpuaccel">GPU Hızlandırma (WebGL2 Aç/Kapat)</button>
     <button type="button" role="menuitem" data-a="cmp">Önceki tetkikle karşılaştır</button>
     <button type="button" role="menuitem" data-a="align">Karşılaştırmada konumları eşle</button>
     <button type="button" role="menuitem" data-a="lmreg">3B Landmark hizalama</button>
+    <button type="button" role="menuitem" data-a="nmireg">Otomatik NMI Hizalama (BT↔MR)</button>
+    <button type="button" role="menuitem" data-a="quad3d">4'lü MPR + Canlı 3B Kesit</button>
+    <button type="button" role="menuitem" data-a="drr">Canlı Sanal Röntgen (DRR)</button>
+    <button type="button" role="menuitem" data-a="vus">Sanal Ultrason (US) Probu</button>
+    <button type="button" role="menuitem" data-a="smartgrow">Canlı Eşikli 3B Tümör Büyütme</button>
     <button type="button" role="menuitem" data-a="sub">Çıkarma görüntüsü (ana − kaplama)</button>
     <button type="button" role="menuitem" data-a="cal">Cetvelle kalibre et</button>
     <button type="button" role="menuitem" data-a="key">★ Anahtar görüntü ekle</button>
@@ -877,6 +889,16 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
     <button type="button" role="menuitem" data-a="hotlab">Sıcak Oda QC &amp; Zırhlama (Kalibratör · Mo-99 · HVL)</button>
     <button type="button" role="menuitem" data-a="imgqc">Fantom &amp; Görüntü QC (NEMA / NPS / SSDE)</button>
   </div>
+  <div class="mgrp">
+    <div class="mcat">🔬 Patoloji, Optik &amp; Bilimsel (V.15)</div>
+    <button type="button" role="menuitem" data-a="patho">H-DAB Boya / IHC / Tissue Wand / Seri WSI</button>
+    <button type="button" role="menuitem" data-a="bioroi">Fiji .roi / QuPath .geojson &amp; Kısayollar</button>
+    <button type="button" role="menuitem" data-a="optics">Slanted-Edge MTF50 / Lens / CRF</button>
+    <button type="button" role="menuitem" data-a="metrology">Odak İstifleme (EDF) &amp; ISO 25178</button>
+    <button type="button" role="menuitem" data-a="biolab">Kolokalizasyon / RL Dekonv / Jel / FRAP</button>
+    <button type="button" role="menuitem" data-a="fitstat">İstatistik &amp; Eğri Uydurma (SigCurve)</button>
+    <button type="button" role="menuitem" data-a="splicescan">Figür Kopya &amp; Splice Tarayıcısı</button>
+  </div>
   <div class="mgrp" style="grid-column:span 2">
     <div class="mcat">🧰 Hesaplayıcılar, Dışa Aktarma &amp; Oturum</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px">
@@ -885,6 +907,9 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
       <button type="button" role="menuitem" data-a="anonfull">Tam Anonim Veri (Araştırma)</button>
       <button type="button" role="menuitem" data-a="genanon">Genel Amaçlı DICOM Anonimleştirici</button>
       <button type="button" role="menuitem" data-a="gif">Hareketli GIF indir</button>
+      <button type="button" role="menuitem" data-a="expvid">Kesit Videosu İndir (.webm/.mp4)</button>
+      <button type="button" role="menuitem" data-a="idbstore">Tarayıcı Tetkik Deposu (IndexedDB)</button>
+      <button type="button" role="menuitem" data-a="recipe">Analiz Reçetesi (.json/.py/.ijm)</button>
       <button type="button" role="menuitem" data-a="sessSave">Oturumu kaydet (JSON)</button>
       <button type="button" role="menuitem" data-a="sessLoad">Oturumu yükle (JSON)</button>
       <button type="button" role="menuitem" data-a="guide">Kullanım kılavuzu</button>
