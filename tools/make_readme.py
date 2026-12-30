@@ -5,7 +5,7 @@ import sys,os
 url=sys.argv[1] if len(sys.argv)>1 else 'https://yemlihaenestuten.github.io/dicom-viewer/'
 VER=sys.argv[2] if len(sys.argv)>2 else 'V.9'
 MAIL='yemlihaenestutenwork@gmail.com'
-DL=url.rstrip('/')+'/indir.html'
+DL='https://github.com/yemlihaenestuten/dicom-viewer/releases/latest/download/DICOM_Goruntuleyici.html'
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 order=['tr','en','zh','hi','es','ar','fr','pt','ru','de','ja','fa','ko','it','pl','uk','az']
 RTL={'ar','fa'}
@@ -719,15 +719,15 @@ badges=' '.join([
  '![runs on](%s)'%B('runs-on','runs on','Windows · macOS · Linux · iOS · Android','222'),
  '[![license](%s)](LICENSE)'%B('license','license','GNU GPLv3','blue')])
 cards=[
- '| 🖥️ Görüntüleme · Viewing | 🔬 Patoloji, EKG, Video & 3B | 🎯 Radyoterapi, Braki & TPS | ☢️ Nükleer Tıp & Linac/BT Fizik QA |',
+ '| 🖥️ Görüntüleme · Viewing | 🔬 Patoloji, Optik & Bilim | 🎯 Radyoterapi, Braki & TPS | ☢️ Nükleer Tıp & Fizik QA |',
  '|---|---|---|---|',
- '| **Çift-Eğik (Double-Oblique) 3B MPR**, **`Ctrl+K` Komut Paleti**, **Seri Filtre Çipleri**, **Açık Sunum Teması & Pencere Tepsisi**, **1×1–6×6 ızgara (`mm=mm`)**, **WebGL2 GPU**, **22 LUT + canlı çekmece**, **Perde/Dama füzyon**, **GSPS (`PR`)**, **Etiket Düzenleyici (`Ctrl+Shift+T`)**, **NIfTI / NRRD / MHA**, **PMAP & KO** | **Akışlı WSI (`SM` + `.svs`/`.ome.tif` BigTIFF, sıfır-RAM `File.slice`)**, **12-kanal DICOM `ECG` & `.edf` (milimetrik kâğıt + kaliper)**, **DICOM Video (`H.264/HEVC/MPEG-2`)**, **OCT (`OPT`) + Fundus (`OP`) senkron**, **3B Hacim (MIP/DVR)** & **3B Yüzey (`.stl`/`.obj`/DICOM STL)**, **DICOM SEG / SR / PDF / REG** | **Görüntü Üstü Hızlı Plan HUD**, **Brakiterapi (`RTPLAN` Kateter + AAPM TG-43 3B `RTDOSE`)**, **Organ Bazlı `α/β` 3B Voksel `EQD2 / BED` Haritası**, **4D-CT (4D-MIP/AIP)**, **Plan A \| B yan yana**, **BEV & 60 çift MLC**, **TG-101/HyTEC/Timmerman**, **3B Marj/Boolean/DSC**, **TPS İçin Hazırla (Eclipse / Monaco)** | **Linac Log QA (`.bin` `VOSTL` · `.dlg` · `.trf` + 2B Akı Gamma)**, **AAPM TG-142 (Winston-Lutz 3B · Picket Fence · Star-Shot) & Catphan BT MTF**, **Portal QA** (EPID TG-218), **Hasta QA Gamma** (`.mcc` ↔ RTDOSE), **Tomoterapi Film QA** (TG-148), **PERCIST 1.0 / Patlak / SIRT Y-90 / MIRD**, **PS3.15 Anonimleştirici** |',
+ '| **Anlık Açılış (`119 ms` → Worker `224³`)**, **7 sütun kaydırmasız menü**, **`4\'lü MPR + 3B Cut-Open`**, **`DRR` & Sanal US**, **`NMI` BT↔MR**, **`WHO/RANO` & `Undo/Redo`**, **`ROI W/L` & `Sparkline`**, **`Body Map` + `SHA-256`**, **`6000,3000` Overlay**, **Sıfır-RAM `UDF / ISO / ISZ / CSO` CD**, **`IndexedDB` & `.webm`**, **`Ctrl+K` Palet** | **Akışlı WSI (`SM` + `.svs`/`.ome.tif` BigTIFF)**, **`H-DAB` / `H&E` / IHC / `Tissue Wand` / Seri WSI**, **Fiji `.roi` & QuPath `.geojson`**, **`Slanted-Edge MTF50` / LCA / CRF**, **`EDF` Focus Stacking & `ISO 25178`**, **`Richardson–Lucy` / Kolokalizasyon / FRAP / Jel**, **`.json/.py/.ijm` Reçete**, **Eğri Uydurma**, **Kopya/Splice Tarayıcı**, **ECG / `.edf`**, **OCT + Fundus**, **STL / OBJ** | **Görüntü Üstü Hızlı Plan HUD**, **Brakiterapi (`RTPLAN` Kateter + AAPM TG-43 3B `RTDOSE`)**, **Organ Bazlı `α/β` 3B Voksel `EQD2 / BED` Haritası**, **4D-CT (4D-MIP/AIP)**, **Plan A \| B yan yana**, **BEV & 60 çift MLC**, **TG-101/HyTEC/Timmerman**, **3B Marj/Boolean/DSC**, **TPS İçin Hazırla (Eclipse / Monaco)** | **Linac Log QA (`.bin` `VOSTL` · `.dlg` · `.trf` + 2B Akı Gamma)**, **AAPM TG-142 (Winston-Lutz 3B · Picket Fence · Star-Shot) & Catphan BT MTF**, **Portal QA** (EPID TG-218), **Hasta QA Gamma** (`.mcc` ↔ RTDOSE), **Tomoterapi Film QA** (TG-148), **PERCIST 1.0 / Patlak / SIRT Y-90 / MIRD**, **PS3.15 Anonimleştirici** |',
 ]
 head=['<a id="top"></a>','','<div align="center">','',
  '<img src="icon-512.png" width="112" height="112" alt="DICOM Viewer icon">','',
  '# DICOM Görüntüleyici · DICOM Viewer','',
- '**Tek dosyalık, kurulumsuz, ücretsiz DICOM/WSI/EKG/3B görüntüleyici, TPS/Brakiterapi hazırlayıcı ve Linac/BT/Nükleer Tıp medikal fizik QA aracı.**<br>**A single-file, zero-install, free DICOM/WSI/ECG/3D viewer, TPS/Brachytherapy suite, and Linac/CT/Nuclear Medicine physics QA platform in your browser.**','',
- '<sub>BT · CBCT · MR · PET/BT · Çift-Eğik MPR · 4D-CT · Brakiterapi TG-43 · Organ α/β 3B EQD2 · Linac Log (.bin/.dlg/.trf) · TG-142 & Catphan MTF · WSI (SM / .svs / BigTIFF) · ECG / EDF · Video · OCT+Fundus · NIfTI / NRRD / MHA · STL / OBJ · WebGL2 GPU</sub>','',
+ '**Tek dosyalık, kurulumsuz, ücretsiz DICOM/WSI/EKG/3B görüntüleyici, Patoloji/Optik analiz stüdyosu ve TPS/Linac/BT/Nükleer Tıp medikal fizik QA aracı.**<br>**A single-file, zero-install, free DICOM/WSI/ECG/3D viewer, Pathology/Optics analysis suite, and TPS/Linac/CT/Nuclear Medicine physics QA platform in your browser.**','',
+ '<sub>V.15.0.2 · 119 ms açılış · 0 AI · 0 harici kütüphane · %100 offline · UDF/ISO/ISZ CD · 3B Cut-Open · DRR · NMI · WHO/RANO · H-DAB/IHC · Fiji/QuPath · MTF50 · EDF/ISO 25178 · RL · Splice · Linac Log · TG-142 · Brakiterapi TG-43 · WSI (SM/.svs) · ECG/EDF · OCT · Video</sub>','',
  cta,'',
  badges,'',
  '<img src="%shero_en.png" alt="DICOM Viewer on a laptop and a phone" width="900">'%IMG,'',
