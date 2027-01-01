@@ -1702,23 +1702,26 @@ function fillFooter(){
     if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}
   }
 }
-/* Güncelle, kılavuz ve tema düğmeleri masaüstünde üst şeritte, telefonda alt bilgide durur */
+/* Güncelleme denetimi alt bilgide sürüm numarasının yanında; kılavuz ve tema seçici masaüstünde üst şeritte durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
-  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
+  const fc=document.querySelector('#foot .credit');
+  if(fc){
+    const ver=fc.querySelector('.ver');
+    let prev=ver;
+    [ub,uo,o].forEach(el=>{if(!el)return;if(el.parentNode!==fc)fc.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
+  }
+  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):fc;if(!dst)return;
   if(top){
-    const hb=dst.querySelector('#helpBtn'),tb=dst.querySelector('#themeTopBtn'),ls=dst.querySelector('#langSel');
-    [ts,gt,ub,uo,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+    const hb=dst.querySelector('#helpBtn'),tb=dst.querySelector('#themeTopBtn');
+    [ts,gt].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
     if(tb&&ts)tb.before(ts);
     if(hb&&gt)hb.before(gt);
-    let prev=hb||ls;
-    [ub,uo,o].forEach(el=>{if(!el)return;if(prev)prev.after(el);prev=el;});
   }else{
-    const list=[ub,uo,gt,ts,o];
-    list.forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
-    let prev=null;
-    list.forEach(el=>{if(!el)return;if(prev&&el.previousElementSibling!==prev)prev.after(el);prev=el;});
+    const ref=o||uo||ub||fc.querySelector('.ver');
+    let prev=ref;
+    [gt,ts].forEach(el=>{if(!el)return;if(el.parentNode!==dst)dst.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
   }
 }
 (UPD_TOP.addEventListener?UPD_TOP.addEventListener('change',placeUpd):UPD_TOP.addListener(placeUpd));

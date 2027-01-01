@@ -753,34 +753,29 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   header.top .ttl{order:2;display:flex;flex-direction:column;gap:0;line-height:1.12;min-width:0;flex:none;margin-inline-end:4px;padding-inline-end:8px;border-inline-end:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
   header.top .ttl-top{display:flex;align-items:center;gap:6px;white-space:nowrap}
   header.top h1{font-size:clamp(12px,.92vw,14px);font-weight:700;letter-spacing:.03em;line-height:1.1;white-space:nowrap}
-  header.top .by{font-size:clamp(8.6px,.6vw,9.5px);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
-  header.top .fbar{order:3;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;flex:none}
-  header.top #cmdBtn{order:4;margin-inline-start:auto}
-  header.top #themeSel{order:5;width:auto;max-width:146px;padding:0 5px;text-overflow:clip;margin-inline-start:2px}
-  header.top #themeTopBtn{order:6;width:26px;padding:0;font-size:13px}
-  header.top #langSel{order:7;max-width:82px;padding:0 4px;margin-inline-start:2px}
-  header.top #guideTop{order:8;color:var(--accent)}
-  header.top #helpBtn{order:9}
-  header.top #updBtn{order:10;margin-inline-start:2px}
-  header.top #updOffLbl{order:11;height:26px;min-height:26px;font-size:10.6px;gap:3px;margin:0 1px;opacity:.85;white-space:nowrap;flex:none}
-  header.top #updOffLbl input{width:12.5px;height:12.5px;margin:0}
-  header.top #offl{order:12}
+  header.top .by{font-size:clamp(8.8px,.62vw,9.8px);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px}
+  header.top #cmdBtn{order:3;margin-inline-start:2px}
+  header.top #themeSel{order:4;width:auto;max-width:148px;padding:0 5px;text-overflow:clip;margin-inline-start:2px}
+  header.top #themeTopBtn{order:5;width:26px;padding:0;font-size:13px}
+  header.top #langSel{order:6;max-width:86px;padding:0 4px;margin-inline-start:2px}
+  header.top #guideTop{order:7;color:var(--accent)}
+  header.top #helpBtn{order:8}
+  header.top .fbar{order:9;margin-inline-start:auto;display:flex;align-items:center;gap:4px;flex-wrap:nowrap;flex:none}
   header.top #themeSel,
   header.top #cmdBtn,
   header.top #themeTopBtn,
   header.top #helpBtn,
   header.top #guideTop,
   header.top #langSel,
-  header.top .upd,
   header.top .fbar .btn,
   header.top .fbar select,
   header.top .fbar #newWinBtn,
   header.top .fbar #dirLbl,
   header.top .fbar #zipLbl,
-  header.top .fbar #cdBtn{height:26px;min-height:26px;padding:0 6.5px;font-size:10.9px;font-weight:500;line-height:1;border-radius:6px;margin-top:0;margin-bottom:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-transform:none;letter-spacing:.005em;flex:none}
-  header.top .fbar #dirLbl,header.top .fbar #zipLbl{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 44%,var(--line));font-weight:600}
-  header.top .fbar #dirLbl:hover,header.top .fbar #zipLbl:hover{background:color-mix(in srgb,var(--accent) 23%,transparent);border-color:var(--accent)}
-  header.top .fbar .lite{height:26px;min-height:26px;font-size:10.6px;gap:3px;padding:0 2px;opacity:.85;white-space:nowrap;flex:none;margin-inline-start:1px}
+  header.top .fbar #cdBtn{height:26px;min-height:26px;padding:0 7.5px;font-size:11.2px;font-weight:500;line-height:1;border-radius:6px;margin-top:0;margin-bottom:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-transform:none;letter-spacing:.005em;flex:none}
+  header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn,header.top .fbar #newWinBtn{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 44%,var(--line));font-weight:600}
+  header.top .fbar #dirLbl:hover,header.top .fbar #zipLbl:hover,header.top .fbar #cdBtn:hover,header.top .fbar #newWinBtn:hover{background:color-mix(in srgb,var(--accent) 23%,transparent);border-color:var(--accent)}
+  header.top .fbar .lite{height:26px;min-height:26px;font-size:10.8px;gap:3px;padding:0 2px;opacity:.85;white-space:nowrap;flex:none;margin-inline-start:2px}
   header.top .fbar .lite input{width:12.5px;height:12.5px;margin:0}
   header.top #status{order:20;flex:1 1 100%;font-size:10.8px;line-height:1.25;padding:3px 2px 0;margin-top:1px;border-top:1px solid color-mix(in srgb,var(--line) 42%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
@@ -810,25 +805,24 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   .toolrow .brk{display:block;flex:1 1 100%;margin:0;height:1px;background:color-mix(in srgb,var(--line) 48%,transparent)}
 }
 @media(min-width:721px) and (max-width:1455px){
-  header.top{padding:4px 8px 3px;gap:3px 3px}
+  header.top{padding:4px 8px 3px;gap:3px 4px}
   header.top .ttl{margin-inline-end:2px;padding-inline-end:6px}
-  header.top .by{max-width:210px}
-  header.top #themeSel{max-width:136px;padding:0 4px;margin-inline-start:1px}
-  header.top #langSel{max-width:74px;padding:0 3px;margin-inline-start:1px}
-  header.top #updBtn{margin-inline-start:1px}
-  header.top #helpBtn,header.top #guideTop,header.top #cmdBtn,header.top .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5.2px;font-size:10.5px}
-  header.top #updOffLbl,header.top .fbar .lite{font-size:10.3px}
+  header.top .by{max-width:255px}
+  header.top #themeSel{max-width:142px;padding:0 4px;margin-inline-start:1px}
+  header.top #langSel{max-width:78px;padding:0 3px;margin-inline-start:1px}
+  header.top #helpBtn,header.top #guideTop,header.top #cmdBtn,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 6px;font-size:10.8px}
+  header.top .fbar .lite{font-size:10.4px}
   header.top .fbar{gap:3px}
   #homeBtn .tx{display:none}
   #homeBtn .ic{margin-right:0}
 }
 @media(min-width:721px) and (max-width:1280px){
-  header.top .by{max-width:190px}
+  header.top .by{max-width:205px}
   header.top .ttl{margin-inline-end:2px;padding-inline-end:5px}
-  header.top #themeSel{max-width:130px}
-  header.top #langSel{max-width:72px}
-  header.top #helpBtn,header.top #guideTop,header.top #cmdBtn,header.top .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5px;font-size:10.4px}
-  header.top #updOffLbl,header.top .fbar .lite{font-size:10.3px}
+  header.top #themeSel{max-width:136px}
+  header.top #langSel{max-width:74px}
+  header.top #helpBtn,header.top #guideTop,header.top #cmdBtn,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5.5px;font-size:10.5px}
+  header.top .fbar .lite{font-size:10.2px}
   .toolrow{padding:3px 7px;gap:3px 5px}
   .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #playGrp select{height:24px;min-height:24px;padding:0 5.5px;font-size:10.7px}
   .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:6px}
@@ -837,7 +831,7 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   #homeBtn .ic{margin-right:0}
 }
 @media(min-width:721px) and (max-width:1190px){
-  header.top #cmdBtn{margin-inline-start:0}
+  header.top .fbar{margin-inline-start:0}
   header.top .by{display:none}
   header.top .ttl{border-inline-end:0;padding-inline-end:0}
   .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
@@ -909,16 +903,25 @@ html[data-theme="light"] #adv.adv{background:#f7f9fb}
 html[data-theme="light"] #adv .grp.fus{background:rgba(15,118,110,.045)}
 html[data-theme="light"] #adv .wl .chk{background:#fff}
 html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;border-color:#0f766e;color:#0f3a36}
+/* ---- V.15.4.1: Tüm dosya/sekme düğmelerine yeşil çerçeve + alt bilgide kompakt Güncel / Güncelleme ---- */
+#newWinBtn,#dirLbl,#zipLbl,#cdBtn{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 44%,var(--line));font-weight:600}
+#newWinBtn:hover,#dirLbl:hover,#zipLbl:hover,#cdBtn:hover{background:color-mix(in srgb,var(--accent) 23%,transparent);border-color:var(--accent)}
+#foot .credit{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+#foot .credit #updBtn{height:20px;min-height:20px;padding:0 7px;font-size:10.4px;line-height:1;border-radius:5px;margin-inline-start:4px}
+#foot .credit #updOffLbl{height:20px;min-height:20px;font-size:10.2px;gap:3px;margin:0;opacity:.86;display:inline-flex;align-items:center;white-space:nowrap}
+#foot .credit #updOffLbl input{width:12px;height:12px;margin:0}
+#foot .credit #offl{font-size:10px;padding:1px 6px}
+html[data-theme="light"] #newWinBtn,html[data-theme="light"] #dirLbl,html[data-theme="light"] #zipLbl,html[data-theme="light"] #cdBtn{background:#e6f7f5;border-color:#0f766e;color:#0f3a36}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><span class="ttl-top"><h1>DICOM GÖRÜNTÜLEYİCİ</h1></span><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="cmdBtn" type="button" title="Hızlı araç, pencere ve seri arama paleti (Ctrl+K / ⌘K)">🔍 Ara</button><button class="btn" id="themeTopBtn" type="button" aria-pressed="false" title="Açık (Sunum) / Koyu (PACS) arayüz teması geçişi">☀️</button><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <div class="fbar">
+    <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
     <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
     <label class="btn" id="zipLbl" for="fileIn" title="DICOM dosyalarını, ZIP / RAR / 7Z arşivlerini veya ISO / ISZ / UDF CD-DVD kalıplarını seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
     <button class="btn" id="cdBtn" type="button" title="CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar">CD / DVD</button><input id="cdIn" type="file" webkitdirectory multiple hidden>
-    <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
     <button class="btn" id="clearBtn" type="button" title="Yüklenen tüm görüntüleri ve işaretleri kaldırır. Yeni bir hastaya geçerken kullanın" hidden>Görüntüleri kaldır</button>
     <select id="seriesSel" aria-label="Seri seç"></select>
     <label class="chk lite" title="512 ve üstü kesitleri yarı çözünürlükte açar, bellekten tasarruf eder"><input id="lite" type="checkbox"> Hafif mod</label>
