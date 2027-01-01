@@ -82,9 +82,11 @@ function renderStudies(){
     shown++;
     if(s.thumb===undefined)makeThumb(s);
     const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;b.dataset.mod=s.mod||'OT';
-    b.innerHTML='<img alt=""><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
+    b.innerHTML='<img alt=""><span class="mtag mmini" aria-hidden="true"></span><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
     b.querySelector('.sx').onclick=e=>{e.stopPropagation();e.preventDefault();closeSeries(i);};
     const im=b.querySelector('img');im.draggable=false;if(s.thumb)im.src=s.thumb;else im.style.visibility='hidden';
+    const mm=b.querySelector('.mmini');if(mm)mm.textContent=s.mod||'?';
+    b.title=`${s.mod||''} ${s.snum?'#'+s.snum+' · ':''}${s.desc||s.name||''} (${s.n} ${TX('görüntü')})`;
     b.querySelector('b').textContent=s.desc||'(açıklama yok)';
     const ii=b.querySelector('i'),mt=document.createElement('span');mt.className='mtag';mt.textContent=s.mod||'?';ii.appendChild(mt);
     ii.appendChild(document.createTextNode(`${s.snum?'#'+s.snum+' · ':''}${s.n} ${TX('görüntü')}${s.color?' · '+TX('renkli'):''}`));
@@ -93,17 +95,21 @@ function renderStudies(){
     L.appendChild(b);
   });
   $('#stN').textContent=(filtOn?`${shown}/${S.series.length}`:S.series.length)+' '+TX('seri');
-  $('#stBtn').hidden=S.series.length<2;
+  $('#stBtn').hidden=S.series.length<1;
   $('#clearBtn').hidden=S.series.every(s=>s.sample)&&!S.closed.length;
   updateStPanel();markStudies();renderAllMarks();
 }
 function updateStPanel(){
-  const hideSt=S.series.length<2||!S.stOpen;
-  $('#shell').classList.toggle('nost',hideSt);
-  document.body.classList.toggle('stHidden',hideSt);
+  const noSer=S.series.length<1;
+  const mini=!noSer&&!S.stOpen;
+  $('#shell').classList.toggle('nost',noSer);
+  $('#shell').classList.toggle('stmini',mini);
+  document.body.classList.toggle('stHidden',noSer);
+  document.body.classList.toggle('stMini',mini);
   $('#stBtn').setAttribute('aria-pressed',S.stOpen);
+  $('#stBtn').title=TX(S.stOpen?'Seriler panelini mini görsel şeride küçültür':'Seriler panelini tam boyuta açar');
 }
-$('#stBtn').onclick=()=>{S.stOpen=!S.stOpen;updateStPanel();};
+$('#stBtn').onclick=()=>{S.stOpen=!S.stOpen;updateStPanel();if(typeof requestRender==='function')requestRender();};
 function markStudies(){
   const ovs=S.ov?S.series.indexOf(S.ov.series):-1,used=new Set();
   let cur;

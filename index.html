@@ -912,6 +912,32 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
 #foot .credit #updOffLbl input{width:12px;height:12px;margin:0}
 #foot .credit #offl{font-size:10px;padding:1px 6px}
 html[data-theme="light"] #newWinBtn,html[data-theme="light"] #dirLbl,html[data-theme="light"] #zipLbl,html[data-theme="light"] #cdBtn{background:#e6f7f5;border-color:#0f766e;color:#0f3a36}
+/* ---- V.15.4.2: Seriler Mini Görsel Şerit Modu (asla kaybolmaz, tek seride de görünür) ---- */
+.scard .mmini{display:none}
+.shell.stmini{grid-template-columns:72px minmax(0,1fr)}
+.shell.stmini .studies{padding:6px 5px;gap:5px;align-items:center}
+.shell.stmini .st-res,.shell.stmini #stFilt,.shell.stmini .sthead b,.shell.stmini .sghead,.shell.stmini .scard .stx{display:none!important}
+.shell.stmini .sthead{justify-content:center;width:100%;font-size:10px;line-height:1.1;padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.shell.stmini .sthead span{color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60px}
+.shell.stmini .stlist{width:100%;align-items:center;gap:5px}
+.shell.stmini .scard{width:58px;height:58px;padding:3px;justify-content:center;align-items:center;border-radius:8px;position:relative;flex:none}
+.shell.stmini .scard img{width:50px;height:50px;border-radius:5px;object-fit:contain;background:#000}
+.shell.stmini .scard .mmini{display:inline-flex;align-items:center;justify-content:center;position:absolute;left:4px;bottom:4px;min-width:18px;height:14px;padding:0 3px;border-radius:3px;font-size:8.5px;font-weight:700;line-height:1;background:rgba(10,14,18,.82);border:1px solid rgba(255,255,255,.16);color:var(--text);pointer-events:none;margin:0}
+.shell.stmini .scard[data-mod="PT"] .mmini,.shell.stmini .scard[data-mod="NM"] .mmini{color:#f5b451;border-color:rgba(245,180,81,.45)}
+.shell.stmini .scard[data-mod="CT"] .mmini{color:#4cc2b0;border-color:rgba(76,194,176,.45)}
+.shell.stmini .scard[data-mod="MR"] .mmini{color:#7eb6ff;border-color:rgba(126,182,255,.45)}
+.shell.stmini .scard .sx{display:none;top:1px;right:1px;width:16px;height:16px;line-height:14px;font-size:12px;border-radius:4px;background:rgba(10,14,18,.88)}
+.shell.stmini .scard:hover .sx,.shell.stmini .scard:focus-visible .sx{display:block}
+html[data-theme="light"] .shell.stmini .scard{background:#fff}
+html[data-theme="light"] .shell.stmini .scard .mmini{background:rgba(255,255,255,.92);color:#0f172a;border-color:#cbd5e1}
+@media(max-width:720px){
+  .shell.stmini{grid-template-columns:minmax(0,1fr)}
+  .shell.stmini .studies{align-items:stretch;padding:4px 5px}
+  .shell.stmini .sthead{display:none}
+  .shell.stmini .stlist{flex-direction:row;width:auto;overflow-x:auto}
+  .shell.stmini .scard{width:46px;height:46px;flex:0 0 46px}
+  .shell.stmini .scard img{width:38px;height:38px}
+}
 </style>
 </head>
 <body>
@@ -932,7 +958,7 @@ html[data-theme="light"] #newWinBtn,html[data-theme="light"] #dirLbl,html[data-t
 
 <nav class="bar toolrow" id="toolrow" aria-label="Araçlar">
   <div class="grp" id="viewGrp">
-    <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
+    <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini tam boyut / mini görsel şerit arasında değiştirir">Seriler</button>
     <select id="layoutSel" aria-label="Görünüm düzeni" title="Görünüm düzeni"></select>
     <button class="btn" id="fusBtn" type="button" aria-pressed="false" title="Seçili BT/MR ile PET serisini birleştirir">Füzyon</button>
     <button class="btn" id="cprofTopBtn" type="button" title="BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyici"><span class="cp-ico" id="cpTopIco" aria-hidden="true"></span><span>Renk / Profil</span></button>
@@ -1331,7 +1357,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.15.4.1';
+const VER='V.15.4.2';
 const BUILD_DATE='01.01.2027';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -13698,9 +13724,11 @@ function renderStudies(){
     shown++;
     if(s.thumb===undefined)makeThumb(s);
     const b=document.createElement('button');b.type='button';b.className='scard';b.title=s.name;b.dataset.i=i;b.dataset.mod=s.mod||'OT';
-    b.innerHTML='<img alt=""><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
+    b.innerHTML='<img alt=""><span class="mtag mmini" aria-hidden="true"></span><span class="stx"><b></b><i></i></span><span class="sx" role="button" aria-label="Seriyi kapat" title="Seriyi kapatır. Üzerindeki işaretler alttaki listede kalır ve işarete basınca seri yeniden açılır">×</span>';
     b.querySelector('.sx').onclick=e=>{e.stopPropagation();e.preventDefault();closeSeries(i);};
     const im=b.querySelector('img');im.draggable=false;if(s.thumb)im.src=s.thumb;else im.style.visibility='hidden';
+    const mm=b.querySelector('.mmini');if(mm)mm.textContent=s.mod||'?';
+    b.title=`${s.mod||''} ${s.snum?'#'+s.snum+' · ':''}${s.desc||s.name||''} (${s.n} ${TX('görüntü')})`;
     b.querySelector('b').textContent=s.desc||'(açıklama yok)';
     const ii=b.querySelector('i'),mt=document.createElement('span');mt.className='mtag';mt.textContent=s.mod||'?';ii.appendChild(mt);
     ii.appendChild(document.createTextNode(`${s.snum?'#'+s.snum+' · ':''}${s.n} ${TX('görüntü')}${s.color?' · '+TX('renkli'):''}`));
@@ -13709,17 +13737,21 @@ function renderStudies(){
     L.appendChild(b);
   });
   $('#stN').textContent=(filtOn?`${shown}/${S.series.length}`:S.series.length)+' '+TX('seri');
-  $('#stBtn').hidden=S.series.length<2;
+  $('#stBtn').hidden=S.series.length<1;
   $('#clearBtn').hidden=S.series.every(s=>s.sample)&&!S.closed.length;
   updateStPanel();markStudies();renderAllMarks();
 }
 function updateStPanel(){
-  const hideSt=S.series.length<2||!S.stOpen;
-  $('#shell').classList.toggle('nost',hideSt);
-  document.body.classList.toggle('stHidden',hideSt);
+  const noSer=S.series.length<1;
+  const mini=!noSer&&!S.stOpen;
+  $('#shell').classList.toggle('nost',noSer);
+  $('#shell').classList.toggle('stmini',mini);
+  document.body.classList.toggle('stHidden',noSer);
+  document.body.classList.toggle('stMini',mini);
   $('#stBtn').setAttribute('aria-pressed',S.stOpen);
+  $('#stBtn').title=TX(S.stOpen?'Seriler panelini mini görsel şeride küçültür':'Seriler panelini tam boyuta açar');
 }
-$('#stBtn').onclick=()=>{S.stOpen=!S.stOpen;updateStPanel();};
+$('#stBtn').onclick=()=>{S.stOpen=!S.stOpen;updateStPanel();if(typeof requestRender==='function')requestRender();};
 function markStudies(){
   const ovs=S.ov?S.series.indexOf(S.ov.series):-1,used=new Set();
   let cur;

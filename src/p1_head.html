@@ -912,6 +912,32 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
 #foot .credit #updOffLbl input{width:12px;height:12px;margin:0}
 #foot .credit #offl{font-size:10px;padding:1px 6px}
 html[data-theme="light"] #newWinBtn,html[data-theme="light"] #dirLbl,html[data-theme="light"] #zipLbl,html[data-theme="light"] #cdBtn{background:#e6f7f5;border-color:#0f766e;color:#0f3a36}
+/* ---- V.15.4.2: Seriler Mini Görsel Şerit Modu (asla kaybolmaz, tek seride de görünür) ---- */
+.scard .mmini{display:none}
+.shell.stmini{grid-template-columns:72px minmax(0,1fr)}
+.shell.stmini .studies{padding:6px 5px;gap:5px;align-items:center}
+.shell.stmini .st-res,.shell.stmini #stFilt,.shell.stmini .sthead b,.shell.stmini .sghead,.shell.stmini .scard .stx{display:none!important}
+.shell.stmini .sthead{justify-content:center;width:100%;font-size:10px;line-height:1.1;padding-bottom:3px;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.shell.stmini .sthead span{color:var(--mute);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60px}
+.shell.stmini .stlist{width:100%;align-items:center;gap:5px}
+.shell.stmini .scard{width:58px;height:58px;padding:3px;justify-content:center;align-items:center;border-radius:8px;position:relative;flex:none}
+.shell.stmini .scard img{width:50px;height:50px;border-radius:5px;object-fit:contain;background:#000}
+.shell.stmini .scard .mmini{display:inline-flex;align-items:center;justify-content:center;position:absolute;left:4px;bottom:4px;min-width:18px;height:14px;padding:0 3px;border-radius:3px;font-size:8.5px;font-weight:700;line-height:1;background:rgba(10,14,18,.82);border:1px solid rgba(255,255,255,.16);color:var(--text);pointer-events:none;margin:0}
+.shell.stmini .scard[data-mod="PT"] .mmini,.shell.stmini .scard[data-mod="NM"] .mmini{color:#f5b451;border-color:rgba(245,180,81,.45)}
+.shell.stmini .scard[data-mod="CT"] .mmini{color:#4cc2b0;border-color:rgba(76,194,176,.45)}
+.shell.stmini .scard[data-mod="MR"] .mmini{color:#7eb6ff;border-color:rgba(126,182,255,.45)}
+.shell.stmini .scard .sx{display:none;top:1px;right:1px;width:16px;height:16px;line-height:14px;font-size:12px;border-radius:4px;background:rgba(10,14,18,.88)}
+.shell.stmini .scard:hover .sx,.shell.stmini .scard:focus-visible .sx{display:block}
+html[data-theme="light"] .shell.stmini .scard{background:#fff}
+html[data-theme="light"] .shell.stmini .scard .mmini{background:rgba(255,255,255,.92);color:#0f172a;border-color:#cbd5e1}
+@media(max-width:720px){
+  .shell.stmini{grid-template-columns:minmax(0,1fr)}
+  .shell.stmini .studies{align-items:stretch;padding:4px 5px}
+  .shell.stmini .sthead{display:none}
+  .shell.stmini .stlist{flex-direction:row;width:auto;overflow-x:auto}
+  .shell.stmini .scard{width:46px;height:46px;flex:0 0 46px}
+  .shell.stmini .scard img{width:38px;height:38px}
+}
 </style>
 </head>
 <body>
@@ -932,7 +958,7 @@ html[data-theme="light"] #newWinBtn,html[data-theme="light"] #dirLbl,html[data-t
 
 <nav class="bar toolrow" id="toolrow" aria-label="Araçlar">
   <div class="grp" id="viewGrp">
-    <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
+    <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini tam boyut / mini görsel şerit arasında değiştirir">Seriler</button>
     <select id="layoutSel" aria-label="Görünüm düzeni" title="Görünüm düzeni"></select>
     <button class="btn" id="fusBtn" type="button" aria-pressed="false" title="Seçili BT/MR ile PET serisini birleştirir">Füzyon</button>
     <button class="btn" id="cprofTopBtn" type="button" title="BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyici"><span class="cp-ico" id="cpTopIco" aria-hidden="true"></span><span>Renk / Profil</span></button>
