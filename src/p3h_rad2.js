@@ -620,6 +620,7 @@ function fullAnonWin(){
     roiwl:()=>toggleRoiWL(),whorano:()=>toggleWhoRano(),undohist:()=>undoHistWin(),timeline:()=>findingsTimelineWin(),quad3d:()=>toggleQuad3D(),nmireg:()=>nmiRegWin(),smartgrow:()=>smartGrowWin(),dcmov:()=>toggleDcmOverlay(),bodymap:()=>bodyMapWin(),drr:()=>drrWin(),vus:()=>vUsWin(),expvid:()=>exportVideoWin(),idbstore:()=>idbStoreWin(),sparkline:()=>toggleSparkline(),
     patho:()=>pathoWin(),bioroi:()=>bioRoiWin(),optics:()=>opticsWin(),metrology:()=>metrologyWin(),biolab:()=>bioLabWin(),recipe:()=>recipeWin(),fitstat:()=>fitStatWin(),splicescan:()=>spliceScanWin()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
+  ['pngBtn','repBtn','dvhTopBtn'].forEach(id=>{const el=document.getElementById(id);if(el&&el.closest('#moreMenu'))el.addEventListener('click',close);});
   const rtBtns={rtPlanCmpBtn:()=>planCmpWin(),rtBevBtn:()=>bevWin(),rtRoiOpsBtn:()=>roiOpsWin(),rtThreshBtn:()=>threshSegWin(),rtExpRtsBtn:()=>exportRTStruct(),rtTpsHarmBtn:()=>tpsHarmWin(),rtEqd2Btn:()=>eqd2MapWin(),rtBrachyBtn:()=>brachyWin(),rtLogQaBtn:()=>linacLogWin(),rtTg142Btn:()=>tg142Win()};
   Object.keys(rtBtns).forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>{try{const r=rtBtns[id]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}};});
 })();

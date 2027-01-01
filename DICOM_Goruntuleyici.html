@@ -413,6 +413,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 .mtools #zOut,.mtools #zIn,.mtools #rotL,.mtools #rotR,.mtools #flipH,.mtools #flipV{min-width:25px;padding:0 5px}
 .mtools svg{width:13px;height:13px}
 .mtools #fps{padding:0 4px}
+.mtools #phiBtn[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel));z-index:1;position:relative}
 html[data-theme="light"] #advBtn.on,html[data-theme="light"] #moreBtn.on,html[data-theme="light"] .tool[aria-pressed=true],html[data-theme="light"] .tab[aria-selected=true]{background:#e6f7f5}
 .mgrp{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:0;min-width:0}
 .mcat{font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--accent);padding:2px 6px 4px;margin-bottom:2px;border-bottom:1px solid var(--line);user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -779,23 +780,28 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   header.top .fbar .lite input{width:13px;height:13px;margin:0}
   header.top #status{flex:1 1 100%;font-size:10.8px;line-height:1.25;padding:3px 2px 0;margin-top:1px;border-top:1px solid color-mix(in srgb,var(--line) 42%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* Araç çubuğu (#toolrow): V.15.3 tek satır, ferah, eşit boyutlu */
-  .toolrow{padding:4px 9px;gap:4px 6px;align-items:center;flex-wrap:nowrap}
+  /* Araç çubuğu (#toolrow): V.15.3.1 iki düzenli satır, düz ayraç, sıfır kırık '(' kenarlığı */
+  .toolrow{padding:4px 9px;gap:4px 7px;align-items:center;flex-wrap:wrap}
   .toolrow .grp{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;flex:none}
-  .toolrow #toolGrp,.toolrow #outGrp{padding-inline-start:7px;border-inline-start:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
-  .toolrow #outGrp{gap:0;border-radius:6px;overflow:hidden;border-inline-start:0;padding-inline-start:0}
-  .toolrow #endGrp{margin-inline-start:auto;padding-inline-end:7px;border-inline-end:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
-  .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #dynGrp select,.toolrow #doseQ{height:26px;min-height:26px;padding:0 8px;font-size:11.5px;font-weight:500;line-height:1;letter-spacing:.005em;white-space:nowrap}
+  .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:8px;border-inline-start:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+  .toolrow #zoomGrp{border-inline-start:0;padding-inline-start:0;margin-inline-start:2px;position:relative}
+  .toolrow #zoomGrp::before{content:none}
+  .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #playGrp select,.toolrow #doseQ{height:26px;min-height:26px;padding:0 8px;font-size:11.5px;font-weight:500;line-height:1;letter-spacing:.005em;white-space:nowrap}
   .toolrow .btn{border-radius:6px}
   .toolrow .seg{gap:0;border-radius:6px;overflow:hidden;flex:none;display:inline-flex;align-items:center}
   .toolrow .seg>.btn,.toolrow .seg>select{border-radius:0;margin-inline-start:-1px;padding:0 8px}
   .toolrow .seg>:first-child{margin-inline-start:0;border-start-start-radius:6px;border-end-start-radius:6px}
   .toolrow .seg>:last-child{border-start-end-radius:6px;border-end-end-radius:6px}
   .toolrow #viewGrp select{min-width:68px;padding:0 6px}
-  .toolrow #dynGrp select{padding:0 6px}
+  .toolrow #playGrp select{padding:0 6px}
+  .toolrow #zoomGrp .btn{min-width:26px;padding:0 6px}
+  .toolrow #zoomGrp #zReset{padding:0 8px}
+  .toolrow #zoomGrp svg{width:14px;height:14px}
   .toolrow #zenBtn{width:26px;padding:0}
-  .toolrow #fusBtn,#sumTopBtn{font-weight:600}
-  .toolrow .brk{display:none}
+  .toolrow #fusBtn,.toolrow #sumTopBtn{font-weight:600}
+  .toolrow .end,.toolrow #outGrp{margin-inline-start:auto;padding-inline-end:0;border-inline-end:0}
+  .toolrow #outGrp{gap:0;border-radius:6px;overflow:hidden;border-inline-start:0;padding-inline-start:0}
+  .toolrow .brk{display:block;flex:1 1 100%;margin:0;height:1px;background:color-mix(in srgb,var(--line) 48%,transparent)}
 }
 @media(min-width:721px) and (max-width:1420px){
   header.top{padding:4px 8px 3px;gap:3px 6px}
@@ -817,15 +823,14 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   header.top .brand #langSel{max-width:78px}
   header.top .brand #helpBtn,header.top .brand #guideTop,header.top .brand #cmdBtn,header.top .brand .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5.5px;font-size:10.7px}
   .toolrow{padding:3px 7px;gap:3px 5px}
-  .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #dynGrp select{height:24px;min-height:24px;padding:0 6px;font-size:10.8px}
-  .toolrow #toolGrp{padding-inline-start:6px}
-  .toolrow #endGrp{padding-inline-end:6px}
+  .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #playGrp select{height:24px;min-height:24px;padding:0 5.5px;font-size:10.7px}
+  .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:6px}
+  .toolrow #zoomGrp .btn{min-width:24px;padding:0 4.5px}
   #homeBtn .tx{display:none}
   #homeBtn .ic{margin-right:0}
 }
 @media(min-width:721px) and (max-width:1190px){
-  .toolrow{flex-wrap:wrap}
-  .toolrow #endGrp{margin-inline-start:0;border-inline-end:0;padding-inline-end:0}
+  .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
 }
 @media(min-width:721px) and (max-width:1060px){
   header.top .brand{flex-wrap:wrap}
@@ -833,7 +838,7 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   header.top .brand .ttl{border-inline-end:0;padding-inline-end:0}
   header.top .fbar{flex-wrap:wrap}
   .toolrow{flex-wrap:wrap}
-  .toolrow #endGrp,.toolrow #outGrp{margin-inline-start:0;border-inline-end:0;padding-inline-end:0}
+  .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
 }
 
 /* ---- V.15.2.1: Ayarlar (#adv) Paneli — Tek Tip Tipografi, Gruplu Satırlar, Çip Anahtarlar ---- */
@@ -930,12 +935,18 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
       <button class="btn tool" data-tool="scroll" aria-pressed="false" title="Kısayol: S">Kesit</button>
       <button class="btn tool" data-tool="zoom" aria-pressed="false" title="Kısayol: Z">Yakınlaştır</button>
       <button class="btn tool" data-tool="pan" aria-pressed="false" title="Kısayol: P">Kaydır</button>
-      <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
+      <button class="btn tool" data-tool="mag" aria-pressed="false" title="Kısayol: B">Büyüteç</button>
+      <button class="btn tool" data-tool="obl" aria-pressed="false" title="Kısayol: O">Eğik</button>
     </div>
   </div>
-  <div class="grp" id="dynGrp">
-    <label class="doseq" id="doseQLbl" hidden><select id="doseQUnit" aria-label="Doz veya yüzde"><option value="cgy" selected>Doz (cGy)</option><option value="pct">Yüzde (%)</option></select> <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy / %)"> <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
-    <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
+  <div class="grp seg" id="zoomGrp">
+    <button class="btn" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır (-)">−</button>
+    <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
+    <button class="btn" id="zReset" title="Yakınlaştırmayı, döndürmeyi, aynalamayı ve eğik açıyı sıfırlar (0)">Sıfırla</button>
+    <button class="btn" id="rotL" type="button" aria-label="Sola döndür" title="Sola döndür (90°)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A5 5 0 1 1 4 11"/><path d="M3 2.5v4h4"/></svg></button>
+    <button class="btn" id="rotR" type="button" aria-label="Sağa döndür" title="Sağa döndür (90°)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 6.5A5 5 0 1 0 12 11"/><path d="M13 2.5v4H9"/></svg></button>
+    <button class="btn" id="flipH" type="button" aria-label="Yatay aynala" title="Yatay aynala"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12" stroke-dasharray="1.5 1.8"/><path d="M6 4L2 8l4 4z"/><path d="M10 4l4 4-4 4z"/></svg></button>
+    <button class="btn" id="flipV" type="button" aria-label="Dikey aynala" title="Dikey aynala"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12" stroke-dasharray="1.5 1.8"/><path d="M4 6l4-4 4 4z"/><path d="M4 10l4 4 4-4z"/></svg></button>
   </div>
   <div class="grp end" id="endGrp">
     <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
@@ -943,11 +954,31 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
     <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
     <button class="btn" id="zenBtn" type="button" aria-pressed="false" aria-label="Temiz ekran modu" title="Temiz ekran modu (F): üst ve yan çubukları gizleyip tüm ekranı görüntüye ayırır">⛶</button>
   </div>
+  <span class="brk" aria-hidden="true"></span>
+  <div class="grp" id="measGrp" role="group" aria-label="Ölçüm ve çizim aracı">
+    <div class="seg">
+      <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
+      <button class="btn tool" data-tool="ang" aria-pressed="false" title="Kısayol: Q">Açı</button>
+      <button class="btn tool" data-tool="cobb" aria-pressed="false" title="Kısayol: J">Cobb</button>
+    </div>
+    <button class="btn tool" data-tool="rec" aria-pressed="false" title="Kısayol: L">RECIST</button>
+    <div class="seg">
+      <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
+      <button class="btn tool" data-tool="note" aria-pressed="false" title="Kısayol: T">Not</button>
+    </div>
+    <div class="seg">
+      <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
+      <button class="btn tool" data-tool="erase" aria-pressed="false" title="Kısayol: X">Silgi</button>
+      <button class="btn tool" data-tool="align" id="alignBtn" aria-pressed="false" title="Kısayol: A. PET kaplamasını sürükleyerek hizalar" hidden>Hizala</button>
+    </div>
+  </div>
+  <div class="grp" id="playGrp">
+    <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
+    <label class="doseq" id="doseQLbl" hidden><select id="doseQUnit" aria-label="Doz veya yüzde"><option value="cgy" selected>Doz (cGy)</option><option value="pct">Yüzde (%)</option></select> <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy / %)"> <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
+    <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
+    <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
+  </div>
   <div class="grp seg" id="outGrp">
-    <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
-    <button class="btn" id="pngBtn" type="button">PNG</button>
-    <button class="btn" id="repBtn" type="button">Rapor</button>
-    <button class="btn" id="dvhTopBtn" type="button">DVH</button>
     <button class="btn" id="sumTopBtn" type="button">Doz toplama</button>
     <button class="btn" id="moreBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">Diğer ▾</button>
   </div>
@@ -958,41 +989,19 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
     <button type="button" role="menuitem" data-a="themetog">☀️ Açık / Koyu Tema</button>
     <p class="menuhint">Pencere kısayolları (1–6) modaliteye göre otomatik değişir</p>
   </div>
-  <div class="mtools" role="group" aria-label="Ölçüm, çizim, yön ve oynatma araçları">
+  <div class="mtools" role="group" aria-label="Diğer ölçüm ve çıktı araçları">
     <div class="mtgrp">
-      <button class="btn tool" data-tool="mag" aria-pressed="false" title="Kısayol: B">Büyüteç</button>
-      <button class="btn tool" data-tool="obl" aria-pressed="false" title="Kısayol: O">Eğik</button>
-    </div>
-    <span class="mtsep" aria-hidden="true"></span>
-    <div class="mtgrp">
-      <button class="btn" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır (-)">−</button>
-      <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
-      <button class="btn" id="zReset" title="Yakınlaştırmayı, döndürmeyi, aynalamayı ve eğik açıyı sıfırlar (0)">Sıfırla</button>
-      <button class="btn" id="rotL" type="button" aria-label="Sola döndür" title="Sola döndür (90°)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A5 5 0 1 1 4 11"/><path d="M3 2.5v4h4"/></svg></button>
-      <button class="btn" id="rotR" type="button" aria-label="Sağa döndür" title="Sağa döndür (90°)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 6.5A5 5 0 1 0 12 11"/><path d="M13 2.5v4H9"/></svg></button>
-      <button class="btn" id="flipH" type="button" aria-label="Yatay aynala" title="Yatay aynala"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12" stroke-dasharray="1.5 1.8"/><path d="M6 4L2 8l4 4z"/><path d="M10 4l4 4-4 4z"/></svg></button>
-      <button class="btn" id="flipV" type="button" aria-label="Dikey aynala" title="Dikey aynala"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12" stroke-dasharray="1.5 1.8"/><path d="M4 6l4-4 4 4z"/><path d="M4 10l4 4 4-4z"/></svg></button>
-    </div>
-    <span class="mtsep" aria-hidden="true"></span>
-    <div class="mtgrp">
-      <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
-      <button class="btn tool" data-tool="ang" aria-pressed="false" title="Kısayol: Q">Açı</button>
-      <button class="btn tool" data-tool="cobb" aria-pressed="false" title="Kısayol: J">Cobb</button>
-      <button class="btn tool" data-tool="rec" aria-pressed="false" title="Kısayol: L">RECIST</button>
-      <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
-      <button class="btn tool" data-tool="note" aria-pressed="false" title="Kısayol: T">Not</button>
       <button class="btn tool" data-tool="ell" aria-pressed="false" title="Kısayol: E">Elips</button>
       <button class="btn tool" data-tool="sph" aria-pressed="false" title="Kısayol: K">Küre</button>
       <button class="btn tool" data-tool="grow" aria-pressed="false" title="Kısayol: H">Hacim</button>
       <button class="btn tool" data-tool="spine" aria-pressed="false" title="Kısayol: V">Omurga</button>
-      <button class="btn tool" data-tool="pen" aria-pressed="false" title="Kısayol: D">Kalem</button>
-      <button class="btn tool" data-tool="erase" aria-pressed="false" title="Kısayol: X">Silgi</button>
     </div>
     <span class="mtsep" aria-hidden="true"></span>
     <div class="mtgrp">
-      <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
-      <button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button>
-      <select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select>
+      <button class="btn" id="phiBtn" type="button" aria-pressed="false">Adları gizle</button>
+      <button class="btn" id="pngBtn" type="button">PNG</button>
+      <button class="btn" id="repBtn" type="button">Rapor</button>
+      <button class="btn" id="dvhTopBtn" type="button">DVH</button>
     </div>
   </div>
   <div class="mgrp">
@@ -1312,7 +1321,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.15.3';
+const VER='V.15.3.1';
 const BUILD_DATE='01.01.2027';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -16743,6 +16752,7 @@ function fullAnonWin(){
     roiwl:()=>toggleRoiWL(),whorano:()=>toggleWhoRano(),undohist:()=>undoHistWin(),timeline:()=>findingsTimelineWin(),quad3d:()=>toggleQuad3D(),nmireg:()=>nmiRegWin(),smartgrow:()=>smartGrowWin(),dcmov:()=>toggleDcmOverlay(),bodymap:()=>bodyMapWin(),drr:()=>drrWin(),vus:()=>vUsWin(),expvid:()=>exportVideoWin(),idbstore:()=>idbStoreWin(),sparkline:()=>toggleSparkline(),
     patho:()=>pathoWin(),bioroi:()=>bioRoiWin(),optics:()=>opticsWin(),metrology:()=>metrologyWin(),biolab:()=>bioLabWin(),recipe:()=>recipeWin(),fitstat:()=>fitStatWin(),splicescan:()=>spliceScanWin()};
   menu.querySelectorAll('button[data-a]').forEach(b=>b.onclick=()=>{close();try{const r=act[b.dataset.a]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}});
+  ['pngBtn','repBtn','dvhTopBtn'].forEach(id=>{const el=document.getElementById(id);if(el&&el.closest('#moreMenu'))el.addEventListener('click',close);});
   const rtBtns={rtPlanCmpBtn:()=>planCmpWin(),rtBevBtn:()=>bevWin(),rtRoiOpsBtn:()=>roiOpsWin(),rtThreshBtn:()=>threshSegWin(),rtExpRtsBtn:()=>exportRTStruct(),rtTpsHarmBtn:()=>tpsHarmWin(),rtEqd2Btn:()=>eqd2MapWin(),rtBrachyBtn:()=>brachyWin(),rtLogQaBtn:()=>linacLogWin(),rtTg142Btn:()=>tg142Win()};
   Object.keys(rtBtns).forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>{try{const r=rtBtns[id]();if(r&&r.catch)r.catch(err=>setStatus(err.message,true));}catch(err){setStatus(err.message,true);}};});
 })();
