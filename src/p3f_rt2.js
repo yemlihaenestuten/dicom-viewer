@@ -58,7 +58,7 @@ function userSet(){
 }
 const penUndo=[];
 $('#newStBtn').onclick=()=>{
-  if(!S.cur||!S.cur.vol.geom.hasPos||S.cur.vol.color){setStatus('Kontur çizmek için konum bilgisi olan bir BT ya da MR serisi açın.',true);return;}
+  if(!S.cur||!S.cur.vol||!S.cur.vol.geom||!S.cur.vol.geom.hasPos||S.cur.vol.color){setStatus('Kontur çizmek için konum bilgisi olan bir BT ya da MR serisi açın.',true);return;}
   const st=userSet(),nm=($('#newStName').value||'').trim()||(TX('Yapı')+' '+(st.rois.length+1));
   /* rengi yüklü tüm yapılarda kullanılmayan bir renkten seç */
   const used=new Set();S.rt.sets.forEach(x=>x.rois.forEach(q=>used.add(q.css)));
@@ -226,7 +226,7 @@ function beamDir(pos,deg){
   switch(pos){case 'FFS':return [-s,-c,0];case 'HFP':return [-s,c,0];case 'FFP':return [s,c,0];case 'HFDL':return [-c,-s,0];case 'HFDR':return [c,s,0];case 'FFDL':return [-c,s,0];case 'FFDR':return [c,-s,0];default:return [s,-c,0];}
 }
 function drawPlan(v,ctx,vol,g,T,dpr){
-  if(v.id!=='ax'||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
+  if(v.id!=='ax'||!S.rt.plans.length||!vol.geom||!vol.geom.hasPos||vol.color)return;
   const G=vol.geom,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   ctx.save();ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   /* ekranda bir planın dozu gösteriliyorsa yalnız o planın alanları çizilir */

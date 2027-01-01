@@ -1384,7 +1384,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.15.4.6';
+const VER='V.15.4.7';
 const BUILD_DATE='01.01.2027';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -13806,11 +13806,12 @@ function pickSeries(i){
 
 /* --- konum eşleme --- */
 const parallel=(a,b)=>{
+  if(!a||!b||a.isWsi||b.isWsi||!a.geom||!b.geom)return false;
   if(!a.geom.hasPos||!b.geom.hasPos)return true;
   const p=a.geom.n,q=b.geom.n;return Math.abs(p[0]*q[0]+p[1]*q[1]+p[2]*q[2])>.9;
 };
 function kFrom(src,k,dst){
-  if(src.geom.hasPos&&dst.geom.hasPos){
+  if(src.geom&&src.geom.hasPos&&dst.geom&&dst.geom.hasPos){
     const g=src.geom,P=[g.O[0]+g.n[0]*src.sz*k,g.O[1]+g.n[1]*src.sz*k,g.O[2]+g.n[2]*src.sz*k],h=dst.geom;
     const d=(P[0]-h.O[0])*h.n[0]+(P[1]-h.O[1])*h.n[1]+(P[2]-h.O[2])*h.n[2];
     return clamp(Math.round(d/dst.sz),0,dst.nz-1);
@@ -13912,7 +13913,7 @@ S.refLines=true;
 const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 function refSeg(src,dst){
   const A=src.vol,B=dst.vol;
-  if(!A.geom.hasPos||!B.geom.hasPos)return null;
+  if(!A||!B||!A.geom||!B.geom||!A.geom.hasPos||!B.geom.hasPos)return null;
   if(A.forUid&&B.forUid&&A.forUid!==B.forUid)return null;
   const ga=A.geom,gb=B.geom,ns=ga.n;
   if(Math.abs(dot3(ns,gb.n))>.98)return null; /* paralel kesitler: çizgi yok */
@@ -14266,7 +14267,7 @@ function updateFusUI(){
   $('#alignBtn').hidden=!fused;
   $('#offGrp').hidden=!fused;
   if(!fused&&S.tool==='align')setTool('cross');
-  const can=fused&&S.cur&&S.cur.vol&&S.cur.vol.geom.hasPos&&S.ov.vol.geom.hasPos;
+  const can=fused&&S.cur&&S.cur.vol&&S.cur.vol.geom&&S.cur.vol.geom.hasPos&&S.ov.vol&&S.ov.vol.geom&&S.ov.vol.geom.hasPos;
   ['offX','offY','offZ','offStep','nL','nR','nU','nD','nZu','nZd','offReset'].forEach(id=>$('#'+id).disabled=!can);
   ['offX','offY','offZ'].forEach((id,i)=>{$('#'+id).value=can?+S.ovOff[i].toFixed(2):'';});
 }
@@ -14276,7 +14277,7 @@ function applyOff(){
   updateFusUI();requestRender();
 }
 function nudgeView(vid,du,dw){
-  if(!S.ov||!S.cur.vol.geom.hasPos)return;
+  if(!S.ov||!S.cur||!S.cur.vol||!S.cur.vol.geom||!S.cur.vol.geom.hasPos)return;
   const g=S.cur.vol.geom,ng=g.n.map(x=>-x),ax={ax:[g.r,g.c],co:[g.r,ng],sa:[g.c,ng]}[vid];
   S.ovOff=S.ovOff.map((o,i)=>o+ax[0][i]*du+ax[1][i]*dw);applyOff();
 }
@@ -14292,7 +14293,7 @@ $('#nL').onclick=()=>nudgeScreen(-1,0);
 $('#nR').onclick=()=>nudgeScreen(1,0);
 $('#nU').onclick=()=>nudgeScreen(0,-1);
 $('#nD').onclick=()=>nudgeScreen(0,1);
-const nudgeZ=d=>{if(!S.ov||!S.cur.vol.geom.hasPos)return;const n=S.cur.vol.geom.n;S.ovOff=S.ovOff.map((o,i)=>o+n[i]*d);applyOff();};
+const nudgeZ=d=>{if(!S.ov||!S.cur||!S.cur.vol||!S.cur.vol.geom||!S.cur.vol.geom.hasPos)return;const n=S.cur.vol.geom.n;S.ovOff=S.ovOff.map((o,i)=>o+n[i]*d);applyOff();};
 $('#nZu').onclick=()=>nudgeZ(offStep());
 $('#nZd').onclick=()=>nudgeZ(-offStep());
 ['offX','offY','offZ'].forEach((id,i)=>{$('#'+id).onchange=e=>{S.ovOff[i]=+e.target.value||0;applyOff();};});
@@ -14714,7 +14715,7 @@ function roiVox(r,vol){
 }
 function drawStructs(v,ctx,vol,g,T,dpr){
   const P=T.P;
-  if(!S.rt.sets.length||!vol.geom.hasPos||vol.color)return;
+  if(!S.rt.sets.length||!vol.geom||!vol.geom.hasPos||vol.color)return;
   const sets=structsFor(vol);if(!sets.length)return;
   ctx.lineWidth=1.5*dpr;
   for(const st of sets)for(const r of st.rois){
@@ -14885,7 +14886,7 @@ function focusDoseTarget(base,dose,plan){
   const toBase=P=>typeof pat2vox==='function'?pat2vox(B,P):null;
   if(plan&&plan.beams){
     const bm=plan.beams.find(b=>b.iso&&b.iso.length>=3);
-    if(bm&&B.geom.hasPos){
+    if(bm&&B.geom&&B.geom.hasPos){
       const vb=toBase(bm.iso);
       if(vb){
         const c=[clamp(Math.round(vb[0]),0,B.nx-1),clamp(Math.round(vb[1]),0,B.ny-1),clamp(Math.round(vb[2]),0,B.nz-1)];
@@ -14897,7 +14898,7 @@ function focusDoseTarget(base,dose,plan){
   const data=O.data,nxy=O.nx*O.ny;
   let qMax=-1,vMax=-Infinity;
   for(let q=0;q<data.length;q++){if(data[q]>vMax){vMax=data[q];qMax=q;}}
-  if(qMax>=0&&O.geom.hasPos&&B.geom.hasPos&&typeof vox2pat==='function'){
+  if(qMax>=0&&O.geom&&O.geom.hasPos&&B.geom&&B.geom.hasPos&&typeof vox2pat==='function'){
     const kM=Math.floor(qMax/nxy),rem=qMax-kM*nxy,jM=Math.floor(rem/O.nx),iM=rem-jM*O.nx;
     const vb=toBase(vox2pat(O,iM,jM,kM));
     if(vb&&vb[0]>=-2&&vb[0]<=B.nx+1&&vb[1]>=-2&&vb[1]<=B.ny+1&&vb[2]>=-2&&vb[2]<=B.nz+1){
@@ -15108,7 +15109,7 @@ function userSet(){
 }
 const penUndo=[];
 $('#newStBtn').onclick=()=>{
-  if(!S.cur||!S.cur.vol.geom.hasPos||S.cur.vol.color){setStatus('Kontur çizmek için konum bilgisi olan bir BT ya da MR serisi açın.',true);return;}
+  if(!S.cur||!S.cur.vol||!S.cur.vol.geom||!S.cur.vol.geom.hasPos||S.cur.vol.color){setStatus('Kontur çizmek için konum bilgisi olan bir BT ya da MR serisi açın.',true);return;}
   const st=userSet(),nm=($('#newStName').value||'').trim()||(TX('Yapı')+' '+(st.rois.length+1));
   /* rengi yüklü tüm yapılarda kullanılmayan bir renkten seç */
   const used=new Set();S.rt.sets.forEach(x=>x.rois.forEach(q=>used.add(q.css)));
@@ -15276,7 +15277,7 @@ function beamDir(pos,deg){
   switch(pos){case 'FFS':return [-s,-c,0];case 'HFP':return [-s,c,0];case 'FFP':return [s,c,0];case 'HFDL':return [-c,-s,0];case 'HFDR':return [c,s,0];case 'FFDL':return [-c,s,0];case 'FFDR':return [c,-s,0];default:return [s,-c,0];}
 }
 function drawPlan(v,ctx,vol,g,T,dpr){
-  if(v.id!=='ax'||!S.rt.plans.length||!vol.geom.hasPos||vol.color)return;
+  if(v.id!=='ax'||!S.rt.plans.length||!vol.geom||!vol.geom.hasPos||vol.color)return;
   const G=vol.geom,dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
   ctx.save();ctx.font=`${11*dpr}px "IBM Plex Mono",monospace`;
   /* ekranda bir planın dozu gösteriliyorsa yalnız o planın alanları çizilir */
@@ -16459,7 +16460,7 @@ S.cmp=null;
 function sAlong(vol,k,n){const g=vol.geom;return (g.O[0]+g.n[0]*vol.sz*k)*n[0]+(g.O[1]+g.n[1]*vol.sz*k)*n[1]+(g.O[2]+g.n[2]*vol.sz*k)*n[2];}
 function kSync(c,o){
   let k=kFrom(c.vol,c.k,o.vol);const C=S.cmp;
-  if(C&&C.off&&((C.a===c&&C.b===o)||(C.a===o&&C.b===c))&&c.vol.geom.hasPos&&o.vol.geom.hasPos){
+  if(C&&C.off&&((C.a===c&&C.b===o)||(C.a===o&&C.b===c))&&c.vol.geom&&c.vol.geom.hasPos&&o.vol.geom&&o.vol.geom.hasPos){
     const na=C.a.vol.geom.n,dn=(o.vol.geom.n[0]*na[0]+o.vol.geom.n[1]*na[1]+o.vol.geom.n[2]*na[2])>=0?1:-1;
     k=clamp(Math.round(k+(c===C.a?-1:1)*dn*C.off/o.vol.sz),0,o.vol.nz-1);
   }
@@ -16486,7 +16487,7 @@ async function startCompare(){
 }
 function alignCompare(){
   const C=S.cmp;if(!C||!C.a.vol||!C.b.vol||S.mode!=='grid'||!S.grid.cells.includes(C.a)||!S.grid.cells.includes(C.b)){setStatus('Önce Önceki tetkikle karşılaştır seçeneğiyle iki tetkiki yan yana açın.',true);return;}
-  if(!C.a.vol.geom.hasPos||!C.b.vol.geom.hasPos){setStatus('Bu serilerde konum bilgisi yok, eşleme yapılamaz.',true);return;}
+  if(!C.a.vol.geom||!C.a.vol.geom.hasPos||!C.b.vol.geom||!C.b.vol.geom.hasPos){setStatus('Bu serilerde konum bilgisi yok, eşleme yapılamaz.',true);return;}
   const na=C.a.vol.geom.n;C.off=sAlong(C.a.vol,C.a.k,na)-sAlong(C.b.vol,C.b.k,na);
   setStatus(`${TX('Konumlar eşlendi')}: ${fmt(C.off)} mm`);
 }
@@ -17014,15 +17015,15 @@ function patOf(vol,i,j,k){const G=vol.geom;return [0,1,2].map(a=>G.O[a]+G.r[a]*v
 function voxOf(vol,P){const G=vol.geom,d=[P[0]-G.O[0],P[1]-G.O[1],P[2]-G.O[2]],dt=a=>d[0]*a[0]+d[1]*a[1]+d[2]*a[2];return [dt(G.r)/vol.sx,dt(G.c)/vol.sy,dt(G.n)/vol.sz];}
 const sameFor=(a,b)=>(a.forUid||'')===(b.forUid||'');
 function setXref(c,u,w){
-  const vol=c.vol;if(!vol||!vol.geom.hasPos)return;
+  const vol=c.vol;if(!vol||!vol.geom||!vol.geom.hasPos)return;
   const P=patOf(vol,u-.5,w-.5,c.k);S.xref={P,for:vol.forUid||''};
-  S.grid.cells.forEach(o=>{if(o===c||!o.vol||!o.vol.geom.hasPos||!sameFor(o.vol,vol))return;const v=voxOf(o.vol,P);
+  S.grid.cells.forEach(o=>{if(o===c||!o.vol||!o.vol.geom||!o.vol.geom.hasPos||!sameFor(o.vol,vol))return;const v=voxOf(o.vol,P);
     if(v[2]>-.5&&v[2]<o.vol.nz-.5&&v[0]>-.5&&v[0]<o.vol.nx-.5&&v[1]>-.5&&v[1]<o.vol.ny-.5)o.k=clamp(Math.round(v[2]),0,o.vol.nz-1);});
   $('#probe').textContent=`${TX('3B imleç')} · x ${P[0].toFixed(1)}  y ${P[1].toFixed(1)}  z ${P[2].toFixed(1)} mm`;
   requestRender();
 }
 function drawXref(c,ctx,T,dpr){
-  const X=S.xref,vol=c.vol;if(!X||!vol||!vol.geom.hasPos||(vol.forUid||'')!==X.for)return;
+  const X=S.xref,vol=c.vol;if(!X||!vol||!vol.geom||!vol.geom.hasPos||(vol.forUid||'')!==X.for)return;
   const v=voxOf(vol,X.P);if(v[0]<-.5||v[1]<-.5||v[0]>vol.nx-.5||v[1]>vol.ny-.5)return;
   const [x,y]=T.P(v[0]+.5,v[1]+.5),on=Math.abs(v[2]-c.k)<=.6,r=9*dpr,g=3*dpr;
   ctx.save();ctx.strokeStyle=on?'#ffb020':'rgba(255,176,32,.55)';ctx.lineWidth=1.8*dpr;if(!on)ctx.setLineDash([3*dpr,3*dpr]);
@@ -17191,7 +17192,7 @@ async function startMIP(){
   w.hidden=false;
   const st=Math.max(1,Math.ceil(Math.max(vol.nx,vol.ny)/256)),sk=Math.max(1,Math.ceil(vol.nz/400));
   const px=Math.min(vol.sx,vol.sy)*st,cx=(vol.nx-1)/2,cy=(vol.ny-1)/2,Wd=Math.ceil(Math.hypot(vol.nx*vol.sx,vol.ny*vol.sy)/px)+2,Hd=Math.ceil(vol.nz/sk);
-  const up=vol.geom.hasPos?vol.geom.n[2]>=0:true,N=36,frames=new Array(N).fill(null),pet=isPET(vol.mod);
+  const up=vol.geom&&vol.geom.hasPos?vol.geom.n[2]>=0:true,N=36,frames=new Array(N).fill(null),pet=isPET(vol.mod);
   const lo=pet?0:pct(vol,1),top=pct(vol,99.9),d=vol.data,nxy=vol.nx*vol.ny;
   const cv=b.querySelector('canvas'),ctx=cv.getContext('2d');
   /* çizim boyutu: hacim küçük olsa da yaklaşık 560 px yüksekliğe ölçeklenir (en-boy oranı mm'ye göre) */

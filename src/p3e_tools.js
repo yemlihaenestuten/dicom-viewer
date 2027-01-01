@@ -212,7 +212,7 @@ function roiVox(r,vol){
 }
 function drawStructs(v,ctx,vol,g,T,dpr){
   const P=T.P;
-  if(!S.rt.sets.length||!vol.geom.hasPos||vol.color)return;
+  if(!S.rt.sets.length||!vol.geom||!vol.geom.hasPos||vol.color)return;
   const sets=structsFor(vol);if(!sets.length)return;
   ctx.lineWidth=1.5*dpr;
   for(const st of sets)for(const r of st.rois){
@@ -383,7 +383,7 @@ function focusDoseTarget(base,dose,plan){
   const toBase=P=>typeof pat2vox==='function'?pat2vox(B,P):null;
   if(plan&&plan.beams){
     const bm=plan.beams.find(b=>b.iso&&b.iso.length>=3);
-    if(bm&&B.geom.hasPos){
+    if(bm&&B.geom&&B.geom.hasPos){
       const vb=toBase(bm.iso);
       if(vb){
         const c=[clamp(Math.round(vb[0]),0,B.nx-1),clamp(Math.round(vb[1]),0,B.ny-1),clamp(Math.round(vb[2]),0,B.nz-1)];
@@ -395,7 +395,7 @@ function focusDoseTarget(base,dose,plan){
   const data=O.data,nxy=O.nx*O.ny;
   let qMax=-1,vMax=-Infinity;
   for(let q=0;q<data.length;q++){if(data[q]>vMax){vMax=data[q];qMax=q;}}
-  if(qMax>=0&&O.geom.hasPos&&B.geom.hasPos&&typeof vox2pat==='function'){
+  if(qMax>=0&&O.geom&&O.geom.hasPos&&B.geom&&B.geom.hasPos&&typeof vox2pat==='function'){
     const kM=Math.floor(qMax/nxy),rem=qMax-kM*nxy,jM=Math.floor(rem/O.nx),iM=rem-jM*O.nx;
     const vb=toBase(vox2pat(O,iM,jM,kM));
     if(vb&&vb[0]>=-2&&vb[0]<=B.nx+1&&vb[1]>=-2&&vb[1]<=B.ny+1&&vb[2]>=-2&&vb[2]<=B.nz+1){

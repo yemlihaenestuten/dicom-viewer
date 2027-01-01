@@ -252,7 +252,7 @@ S.cmp=null;
 function sAlong(vol,k,n){const g=vol.geom;return (g.O[0]+g.n[0]*vol.sz*k)*n[0]+(g.O[1]+g.n[1]*vol.sz*k)*n[1]+(g.O[2]+g.n[2]*vol.sz*k)*n[2];}
 function kSync(c,o){
   let k=kFrom(c.vol,c.k,o.vol);const C=S.cmp;
-  if(C&&C.off&&((C.a===c&&C.b===o)||(C.a===o&&C.b===c))&&c.vol.geom.hasPos&&o.vol.geom.hasPos){
+  if(C&&C.off&&((C.a===c&&C.b===o)||(C.a===o&&C.b===c))&&c.vol.geom&&c.vol.geom.hasPos&&o.vol.geom&&o.vol.geom.hasPos){
     const na=C.a.vol.geom.n,dn=(o.vol.geom.n[0]*na[0]+o.vol.geom.n[1]*na[1]+o.vol.geom.n[2]*na[2])>=0?1:-1;
     k=clamp(Math.round(k+(c===C.a?-1:1)*dn*C.off/o.vol.sz),0,o.vol.nz-1);
   }
@@ -279,7 +279,7 @@ async function startCompare(){
 }
 function alignCompare(){
   const C=S.cmp;if(!C||!C.a.vol||!C.b.vol||S.mode!=='grid'||!S.grid.cells.includes(C.a)||!S.grid.cells.includes(C.b)){setStatus('Önce Önceki tetkikle karşılaştır seçeneğiyle iki tetkiki yan yana açın.',true);return;}
-  if(!C.a.vol.geom.hasPos||!C.b.vol.geom.hasPos){setStatus('Bu serilerde konum bilgisi yok, eşleme yapılamaz.',true);return;}
+  if(!C.a.vol.geom||!C.a.vol.geom.hasPos||!C.b.vol.geom||!C.b.vol.geom.hasPos){setStatus('Bu serilerde konum bilgisi yok, eşleme yapılamaz.',true);return;}
   const na=C.a.vol.geom.n;C.off=sAlong(C.a.vol,C.a.k,na)-sAlong(C.b.vol,C.b.k,na);
   setStatus(`${TX('Konumlar eşlendi')}: ${fmt(C.off)} mm`);
 }

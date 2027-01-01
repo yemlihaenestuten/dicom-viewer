@@ -137,11 +137,12 @@ function pickSeries(i){
 
 /* --- konum eşleme --- */
 const parallel=(a,b)=>{
+  if(!a||!b||a.isWsi||b.isWsi||!a.geom||!b.geom)return false;
   if(!a.geom.hasPos||!b.geom.hasPos)return true;
   const p=a.geom.n,q=b.geom.n;return Math.abs(p[0]*q[0]+p[1]*q[1]+p[2]*q[2])>.9;
 };
 function kFrom(src,k,dst){
-  if(src.geom.hasPos&&dst.geom.hasPos){
+  if(src.geom&&src.geom.hasPos&&dst.geom&&dst.geom.hasPos){
     const g=src.geom,P=[g.O[0]+g.n[0]*src.sz*k,g.O[1]+g.n[1]*src.sz*k,g.O[2]+g.n[2]*src.sz*k],h=dst.geom;
     const d=(P[0]-h.O[0])*h.n[0]+(P[1]-h.O[1])*h.n[1]+(P[2]-h.O[2])*h.n[2];
     return clamp(Math.round(d/dst.sz),0,dst.nz-1);
@@ -243,7 +244,7 @@ S.refLines=true;
 const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 function refSeg(src,dst){
   const A=src.vol,B=dst.vol;
-  if(!A.geom.hasPos||!B.geom.hasPos)return null;
+  if(!A||!B||!A.geom||!B.geom||!A.geom.hasPos||!B.geom.hasPos)return null;
   if(A.forUid&&B.forUid&&A.forUid!==B.forUid)return null;
   const ga=A.geom,gb=B.geom,ns=ga.n;
   if(Math.abs(dot3(ns,gb.n))>.98)return null; /* paralel kesitler: çizgi yok */
@@ -597,7 +598,7 @@ function updateFusUI(){
   $('#alignBtn').hidden=!fused;
   $('#offGrp').hidden=!fused;
   if(!fused&&S.tool==='align')setTool('cross');
-  const can=fused&&S.cur&&S.cur.vol&&S.cur.vol.geom.hasPos&&S.ov.vol.geom.hasPos;
+  const can=fused&&S.cur&&S.cur.vol&&S.cur.vol.geom&&S.cur.vol.geom.hasPos&&S.ov.vol&&S.ov.vol.geom&&S.ov.vol.geom.hasPos;
   ['offX','offY','offZ','offStep','nL','nR','nU','nD','nZu','nZd','offReset'].forEach(id=>$('#'+id).disabled=!can);
   ['offX','offY','offZ'].forEach((id,i)=>{$('#'+id).value=can?+S.ovOff[i].toFixed(2):'';});
 }
@@ -607,7 +608,7 @@ function applyOff(){
   updateFusUI();requestRender();
 }
 function nudgeView(vid,du,dw){
-  if(!S.ov||!S.cur.vol.geom.hasPos)return;
+  if(!S.ov||!S.cur||!S.cur.vol||!S.cur.vol.geom||!S.cur.vol.geom.hasPos)return;
   const g=S.cur.vol.geom,ng=g.n.map(x=>-x),ax={ax:[g.r,g.c],co:[g.r,ng],sa:[g.c,ng]}[vid];
   S.ovOff=S.ovOff.map((o,i)=>o+ax[0][i]*du+ax[1][i]*dw);applyOff();
 }
@@ -623,7 +624,7 @@ $('#nL').onclick=()=>nudgeScreen(-1,0);
 $('#nR').onclick=()=>nudgeScreen(1,0);
 $('#nU').onclick=()=>nudgeScreen(0,-1);
 $('#nD').onclick=()=>nudgeScreen(0,1);
-const nudgeZ=d=>{if(!S.ov||!S.cur.vol.geom.hasPos)return;const n=S.cur.vol.geom.n;S.ovOff=S.ovOff.map((o,i)=>o+n[i]*d);applyOff();};
+const nudgeZ=d=>{if(!S.ov||!S.cur||!S.cur.vol||!S.cur.vol.geom||!S.cur.vol.geom.hasPos)return;const n=S.cur.vol.geom.n;S.ovOff=S.ovOff.map((o,i)=>o+n[i]*d);applyOff();};
 $('#nZu').onclick=()=>nudgeZ(offStep());
 $('#nZd').onclick=()=>nudgeZ(-offStep());
 ['offX','offY','offZ'].forEach((id,i)=>{$('#'+id).onchange=e=>{S.ovOff[i]=+e.target.value||0;applyOff();};});

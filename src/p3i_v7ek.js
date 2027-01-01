@@ -180,15 +180,15 @@ function patOf(vol,i,j,k){const G=vol.geom;return [0,1,2].map(a=>G.O[a]+G.r[a]*v
 function voxOf(vol,P){const G=vol.geom,d=[P[0]-G.O[0],P[1]-G.O[1],P[2]-G.O[2]],dt=a=>d[0]*a[0]+d[1]*a[1]+d[2]*a[2];return [dt(G.r)/vol.sx,dt(G.c)/vol.sy,dt(G.n)/vol.sz];}
 const sameFor=(a,b)=>(a.forUid||'')===(b.forUid||'');
 function setXref(c,u,w){
-  const vol=c.vol;if(!vol||!vol.geom.hasPos)return;
+  const vol=c.vol;if(!vol||!vol.geom||!vol.geom.hasPos)return;
   const P=patOf(vol,u-.5,w-.5,c.k);S.xref={P,for:vol.forUid||''};
-  S.grid.cells.forEach(o=>{if(o===c||!o.vol||!o.vol.geom.hasPos||!sameFor(o.vol,vol))return;const v=voxOf(o.vol,P);
+  S.grid.cells.forEach(o=>{if(o===c||!o.vol||!o.vol.geom||!o.vol.geom.hasPos||!sameFor(o.vol,vol))return;const v=voxOf(o.vol,P);
     if(v[2]>-.5&&v[2]<o.vol.nz-.5&&v[0]>-.5&&v[0]<o.vol.nx-.5&&v[1]>-.5&&v[1]<o.vol.ny-.5)o.k=clamp(Math.round(v[2]),0,o.vol.nz-1);});
   $('#probe').textContent=`${TX('3B imleç')} · x ${P[0].toFixed(1)}  y ${P[1].toFixed(1)}  z ${P[2].toFixed(1)} mm`;
   requestRender();
 }
 function drawXref(c,ctx,T,dpr){
-  const X=S.xref,vol=c.vol;if(!X||!vol||!vol.geom.hasPos||(vol.forUid||'')!==X.for)return;
+  const X=S.xref,vol=c.vol;if(!X||!vol||!vol.geom||!vol.geom.hasPos||(vol.forUid||'')!==X.for)return;
   const v=voxOf(vol,X.P);if(v[0]<-.5||v[1]<-.5||v[0]>vol.nx-.5||v[1]>vol.ny-.5)return;
   const [x,y]=T.P(v[0]+.5,v[1]+.5),on=Math.abs(v[2]-c.k)<=.6,r=9*dpr,g=3*dpr;
   ctx.save();ctx.strokeStyle=on?'#ffb020':'rgba(255,176,32,.55)';ctx.lineWidth=1.8*dpr;if(!on)ctx.setLineDash([3*dpr,3*dpr]);
@@ -357,7 +357,7 @@ async function startMIP(){
   w.hidden=false;
   const st=Math.max(1,Math.ceil(Math.max(vol.nx,vol.ny)/256)),sk=Math.max(1,Math.ceil(vol.nz/400));
   const px=Math.min(vol.sx,vol.sy)*st,cx=(vol.nx-1)/2,cy=(vol.ny-1)/2,Wd=Math.ceil(Math.hypot(vol.nx*vol.sx,vol.ny*vol.sy)/px)+2,Hd=Math.ceil(vol.nz/sk);
-  const up=vol.geom.hasPos?vol.geom.n[2]>=0:true,N=36,frames=new Array(N).fill(null),pet=isPET(vol.mod);
+  const up=vol.geom&&vol.geom.hasPos?vol.geom.n[2]>=0:true,N=36,frames=new Array(N).fill(null),pet=isPET(vol.mod);
   const lo=pet?0:pct(vol,1),top=pct(vol,99.9),d=vol.data,nxy=vol.nx*vol.ny;
   const cv=b.querySelector('canvas'),ctx=cv.getContext('2d');
   /* çizim boyutu: hacim küçük olsa da yaklaşık 560 px yüksekliğe ölçeklenir (en-boy oranı mm'ye göre) */
