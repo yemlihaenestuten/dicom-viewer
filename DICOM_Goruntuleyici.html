@@ -914,6 +914,31 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
 #foot .credit #updOffLbl input{width:12px;height:12px;margin:0}
 #foot .credit #offl{font-size:10px;padding:1px 6px}
 html[data-theme="light"] #newWinBtn,html[data-theme="light"] #dirLbl,html[data-theme="light"] #zipLbl,html[data-theme="light"] #cdBtn,html[data-theme="light"] .fbar .lite{background:#e6f7f5;border-color:#0f766e;color:#0f3a36}
+/* ---- V.15.4.6: 3 Sütunlu Alt Bilgi (Sol: Geliştirici+İletişim · Orta: Tam Mesaj · Sağ: Tarih/Sürüm/Güncelle) ---- */
+@media(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px){
+  #foot{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+  #foot .credit{width:auto;border-top:0;padding-top:0;margin-inline-start:0;flex:0 0 auto;white-space:nowrap;flex-wrap:nowrap;font-size:clamp(9px,.68vw,10.6px);gap:4px}
+  #foot .foot-l{order:1;text-align:left;justify-content:flex-start}
+  #foot .foot-l a.mail{margin-inline-start:5px}
+  #foot .foot-msg{order:2;flex:1 1 auto;min-width:0;text-align:center;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.18;font-size:clamp(8.5px,.64vw,10.2px);color:var(--mute)}
+  #foot .foot-r{order:3;text-align:right;justify-content:flex-end}
+}
+@media(min-width:721px) and (max-width:1280px){
+  #foot{gap:7px}
+  #foot .foot-msg{font-size:8.4px}
+  #foot .credit{font-size:8.8px}
+}
+@media(min-width:721px) and (max-width:1050px){
+  #foot{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+  #foot .foot-l{grid-row:1;grid-column:1;flex-wrap:wrap;white-space:normal}
+  #foot .foot-r{grid-row:1;grid-column:2;justify-self:end}
+  #foot .foot-msg{grid-row:2;grid-column:1/-1;text-align:left;font-size:8.8px}
+}
+@media(max-width:720px),(pointer:coarse) and (max-height:520px){
+  #foot{flex-wrap:wrap;gap:3px 6px}
+  #foot .foot-l{width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+  #foot .foot-r{width:100%;justify-content:flex-start;flex-wrap:wrap;gap:4px;font-size:10px}
+}
 /* ---- V.15.4.2: Seriler Mini Görsel Şerit Modu (asla kaybolmaz, tek seride de görünür) ---- */
 .scard .mmini{display:none}
 .shell.stmini{grid-template-columns:72px minmax(0,1fr)}
@@ -1359,7 +1384,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.15.4.5';
+const VER='V.15.4.6';
 const BUILD_DATE='01.01.2027';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -3046,38 +3071,38 @@ let NET_OFF=false;
 function setNetOff(v){NET_OFF=!!v;const e=document.getElementById('offl');if(e)e.hidden=!NET_OFF;}
 function fillFooter(){
   const f=FOOT[LANG],ub=$('#updBtn'),uo=$('#updOffLbl'),gt=$('#guideTop'),ts=$('#themeSel');
-  $('#foot').innerHTML=`<span class="foot-msg" title="${esc(f[0]+' '+f[1])}">${esc(f[0])} <span class="only-mouse">${esc(f[1])}</span><span class="only-touch">${esc(f[2])}</span></span><div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
+  $('#foot').innerHTML=`<div class="credit foot-l"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a></div><span class="foot-msg" title="${esc(f[0]+' '+f[1])}">${esc(f[0])} <span class="only-mouse">${esc(f[1])}</span><span class="only-touch">${esc(f[2])}</span></span><div class="credit foot-r"><span class="ver">${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
   if(ts){ts.ariaLabel=TX('Tema');ts.title=TX('Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)');[...ts.options].forEach(op=>{if(!op._tr0)op._tr0=op.textContent;op.textContent=LANG==='tr'?op._tr0:TX(op._tr0);});}
   if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=(LANG==='tr'?'Güncelleme':TX('Güncelleme alma'));uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
-  const c=$('#foot .credit');
-  if(c){
-    if(ub){c.appendChild(ub);setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar ve varsa yeni HTML dosyasını indirir. Arka planda otomatik sorgu yapmaz':'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar; varsa indirir ve programı yeniler. Arka planda otomatik sorgu yapmaz');}
-    if(uo){if(ub)ub.after(uo);else c.appendChild(uo);}
-    if(gt){const ref=uo||ub;if(ref)ref.after(gt);else c.appendChild(gt);}
-    if(ts){const ref2=gt||uo||ub;if(ref2)ref2.after(ts);else c.appendChild(ts);}
+  const r=$('#foot .foot-r');
+  if(r){
+    if(ub){r.appendChild(ub);setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar ve varsa yeni HTML dosyasını indirir. Arka planda otomatik sorgu yapmaz':'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar; varsa indirir ve programı yeniler. Arka planda otomatik sorgu yapmaz');}
+    if(uo){if(ub)ub.after(uo);else r.appendChild(uo);}
+    if(gt){const ref=uo||ub;if(ref)ref.after(gt);else r.appendChild(gt);}
+    if(ts){const ref2=gt||uo||ub;if(ref2)ref2.after(ts);else r.appendChild(ts);}
     const old=document.getElementById('offl');if(old)old.remove();
-    if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}
+    if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;r.appendChild(o);}
   }
 }
 /* Güncelleme denetimi alt bilgide sürüm numarasının yanında; kılavuz ve tema seçici masaüstünde üst şeritte durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
-  const fc=document.querySelector('#foot .credit');
-  if(fc){
-    const ver=fc.querySelector('.ver');
+  const fr=document.querySelector('#foot .foot-r')||document.querySelector('#foot .credit');
+  if(fr){
+    const ver=fr.querySelector('.ver');
     let prev=ver;
-    [ub,uo,o].forEach(el=>{if(!el)return;if(el.parentNode!==fc)fc.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
+    [ub,uo,o].forEach(el=>{if(!el)return;if(el.parentNode!==fr)fr.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
   }
-  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):fc;if(!dst)return;
+  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):fr;if(!dst)return;
   if(top){
     const hb=dst.querySelector('#helpBtn'),tb=dst.querySelector('#themeTopBtn');
     [ts,gt].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
     if(tb&&ts)tb.before(ts);
     if(hb&&gt)hb.before(gt);
   }else{
-    const ref=o||uo||ub||fc.querySelector('.ver');
+    const ref=o||uo||ub||(fr&&fr.querySelector('.ver'));
     let prev=ref;
     [gt,ts].forEach(el=>{if(!el)return;if(el.parentNode!==dst)dst.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
   }

@@ -1688,38 +1688,38 @@ let NET_OFF=false;
 function setNetOff(v){NET_OFF=!!v;const e=document.getElementById('offl');if(e)e.hidden=!NET_OFF;}
 function fillFooter(){
   const f=FOOT[LANG],ub=$('#updBtn'),uo=$('#updOffLbl'),gt=$('#guideTop'),ts=$('#themeSel');
-  $('#foot').innerHTML=`<span class="foot-msg" title="${esc(f[0]+' '+f[1])}">${esc(f[0])} <span class="only-mouse">${esc(f[1])}</span><span class="only-touch">${esc(f[2])}</span></span><div class="credit"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a> <span class="ver">· ${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
+  $('#foot').innerHTML=`<div class="credit foot-l"><span>${esc(TX('Medikal Fizik Uzmanı'))}</span> Yemliha Enes TÜTEN <a class="mail" href="mailto:${MAIL}">${esc(TX('İletişim'))}: ${MAIL}</a></div><span class="foot-msg" title="${esc(f[0]+' '+f[1])}">${esc(f[0])} <span class="only-mouse">${esc(f[1])}</span><span class="only-touch">${esc(f[2])}</span></span><div class="credit foot-r"><span class="ver">${BUILD_DATE?BUILD_DATE+' · ':''}${VER}</span></div>`;
   if(gt&&typeof GUIDE_BTN!=='undefined'){const t=GUIDE_BTN[LANG]||GUIDE_BTN.en;gt.textContent='📖 '+t;gt.title=t;}
   if(ts){ts.ariaLabel=TX('Tema');ts.title=TX('Arayüz temasını seçer (Tam Siyah OLED, Koyu Antrasit, Klinik Gece veya Aydınlık)');[...ts.options].forEach(op=>{if(!op._tr0)op._tr0=op.textContent;op.textContent=LANG==='tr'?op._tr0:TX(op._tr0);});}
   if(uo){const tx=uo.querySelector('#updOffTx');if(tx)tx.textContent=(LANG==='tr'?'Güncelleme':TX('Güncelleme alma'));uo.title=TX("İşaretliyse program güncelleme için GitHub'a bakmaz; işaret yoksa internet varken yeni sürümü kontrol eder");}
-  const c=$('#foot .credit');
-  if(c){
-    if(ub){c.appendChild(ub);setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar ve varsa yeni HTML dosyasını indirir. Arka planda otomatik sorgu yapmaz':'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar; varsa indirir ve programı yeniler. Arka planda otomatik sorgu yapmaz');}
-    if(uo){if(ub)ub.after(uo);else c.appendChild(uo);}
-    if(gt){const ref=uo||ub;if(ref)ref.after(gt);else c.appendChild(gt);}
-    if(ts){const ref2=gt||uo||ub;if(ref2)ref2.after(ts);else c.appendChild(ts);}
+  const r=$('#foot .foot-r');
+  if(r){
+    if(ub){r.appendChild(ub);setUpdState(UPD_STATE);ub.title=TX(UPD_FILE?'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar ve varsa yeni HTML dosyasını indirir. Arka planda otomatik sorgu yapmaz':'Yalnızca tıklandığında yeni sürüm olup olmadığına bakar; varsa indirir ve programı yeniler. Arka planda otomatik sorgu yapmaz');}
+    if(uo){if(ub)ub.after(uo);else r.appendChild(uo);}
+    if(gt){const ref=uo||ub;if(ref)ref.after(gt);else r.appendChild(gt);}
+    if(ts){const ref2=gt||uo||ub;if(ref2)ref2.after(ts);else r.appendChild(ts);}
     const old=document.getElementById('offl');if(old)old.remove();
-    if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;c.appendChild(o);}
+    if(ub){const o=document.createElement('span');o.id='offl';o.className='offl';o.textContent=TX('Çevrimdışısınız');o.title=TX('İnternet bağlantısı yok. Güncelleme kontrol edilemiyor. Program bu sürümle çalışmaya devam eder');o.hidden=!NET_OFF;r.appendChild(o);}
   }
 }
 /* Güncelleme denetimi alt bilgide sürüm numarasının yanında; kılavuz ve tema seçici masaüstünde üst şeritte durur */
 const UPD_TOP=matchMedia('(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px)');
 function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
-  const fc=document.querySelector('#foot .credit');
-  if(fc){
-    const ver=fc.querySelector('.ver');
+  const fr=document.querySelector('#foot .foot-r')||document.querySelector('#foot .credit');
+  if(fr){
+    const ver=fr.querySelector('.ver');
     let prev=ver;
-    [ub,uo,o].forEach(el=>{if(!el)return;if(el.parentNode!==fc)fc.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
+    [ub,uo,o].forEach(el=>{if(!el)return;if(el.parentNode!==fr)fr.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
   }
-  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):fc;if(!dst)return;
+  const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):fr;if(!dst)return;
   if(top){
     const hb=dst.querySelector('#helpBtn'),tb=dst.querySelector('#themeTopBtn');
     [ts,gt].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
     if(tb&&ts)tb.before(ts);
     if(hb&&gt)hb.before(gt);
   }else{
-    const ref=o||uo||ub||fc.querySelector('.ver');
+    const ref=o||uo||ub||(fr&&fr.querySelector('.ver'));
     let prev=ref;
     [gt,ts].forEach(el=>{if(!el)return;if(el.parentNode!==dst)dst.appendChild(el);if(prev&&prev.nextElementSibling!==el)prev.after(el);prev=el;});
   }
