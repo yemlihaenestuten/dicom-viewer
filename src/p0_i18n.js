@@ -1708,11 +1708,11 @@ function placeUpd(){
   const ub=document.getElementById('updBtn'),uo=document.getElementById('updOffLbl'),gt=document.getElementById('guideTop'),ts=document.getElementById('themeSel'),o=document.getElementById('offl');
   const top=UPD_TOP.matches,dst=top?document.querySelector('.top .brand'):document.querySelector('#foot .credit');if(!dst)return;
   if(top){
-    const hb=dst.querySelector('#helpBtn'),ls=dst.querySelector('#langSel'),tt=dst.querySelector('.ttl-top');
-    if(tt&&ts&&ts.parentNode!==tt)tt.appendChild(ts);
-    [gt,ub,uo,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
-    if(hb&&gt)hb.after(gt);
-    let prev=ls;
+    const hb=dst.querySelector('#helpBtn'),tb=dst.querySelector('#themeTopBtn'),ls=dst.querySelector('#langSel');
+    [ts,gt,ub,uo,o].forEach(el=>{if(el&&el.parentNode!==dst)dst.appendChild(el);});
+    if(tb&&ts)tb.before(ts);
+    if(hb&&gt)hb.before(gt);
+    let prev=hb||ls;
     [ub,uo,o].forEach(el=>{if(!el)return;if(prev)prev.after(el);prev=el;});
   }else{
     const list=[ub,uo,gt,ts,o];

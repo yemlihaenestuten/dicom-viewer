@@ -745,42 +745,46 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
 .cmd-it:hover,.cmd-it.act{background:color-mix(in srgb,var(--accent) 15%,var(--panel));border-color:var(--accent)}
 .cmd-cat{font:600 10.5px/1.2 var(--mono);color:var(--mute);padding:2px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
 html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{background:#e6f7f5}
-/* ---- V.15.2: Birleşik Üst Şerit & Araç Çubuğu Tipografi / Hizalama / Boyut Düzeni (Tüm Ekranlar) ---- */
+/* ---- V.15.2 / V.15.4: Ergonomik Üst Şerit & Araç Çubuğu Sıralama, Tipografi, Boyut Düzeni ---- */
 @media(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px){
-  header.top{padding:5px 10px 4px;gap:4px 8px;align-items:center}
-  header.top .brand{gap:4px 5px;align-items:center;flex-wrap:nowrap;min-width:0;margin-right:auto}
-  header.top .brand .logo{width:24px;height:24px;flex:none;margin-inline-end:2px}
-  header.top .brand .ttl{display:flex;flex-direction:column;gap:0;line-height:1.12;min-width:0;margin-inline-end:8px;padding-inline-end:10px;border-inline-end:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
-  header.top .brand .ttl-top{display:flex;align-items:center;gap:9px;white-space:nowrap}
-  header.top .brand h1{font-size:clamp(12.5px,.98vw,14.5px);font-weight:700;letter-spacing:.035em;line-height:1.1;white-space:nowrap}
-  header.top .brand .by{font-size:clamp(9px,.64vw,10.2px);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
-  header.top .brand #themeSel,
-  header.top .brand #cmdBtn,
-  header.top .brand #themeTopBtn,
-  header.top .brand #helpBtn,
-  header.top .brand #guideTop,
-  header.top .brand #langSel,
-  header.top .brand .upd,
+  header.top{padding:5px 10px 4px;gap:4px 4px;align-items:center;flex-wrap:wrap}
+  header.top .brand{display:contents}
+  header.top .logo{order:1;width:24px;height:24px;flex:none;margin-inline-end:2px}
+  header.top .ttl{order:2;display:flex;flex-direction:column;gap:0;line-height:1.12;min-width:0;flex:none;margin-inline-end:4px;padding-inline-end:8px;border-inline-end:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+  header.top .ttl-top{display:flex;align-items:center;gap:6px;white-space:nowrap}
+  header.top h1{font-size:clamp(12px,.92vw,14px);font-weight:700;letter-spacing:.03em;line-height:1.1;white-space:nowrap}
+  header.top .by{font-size:clamp(8.6px,.6vw,9.5px);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+  header.top .fbar{order:3;display:flex;align-items:center;gap:3px;flex-wrap:nowrap;flex:none}
+  header.top #cmdBtn{order:4;margin-inline-start:auto}
+  header.top #themeSel{order:5;width:auto;max-width:146px;padding:0 5px;text-overflow:clip;margin-inline-start:2px}
+  header.top #themeTopBtn{order:6;width:26px;padding:0;font-size:13px}
+  header.top #langSel{order:7;max-width:82px;padding:0 4px;margin-inline-start:2px}
+  header.top #guideTop{order:8;color:var(--accent)}
+  header.top #helpBtn{order:9}
+  header.top #updBtn{order:10;margin-inline-start:2px}
+  header.top #updOffLbl{order:11;height:26px;min-height:26px;font-size:10.6px;gap:3px;margin:0 1px;opacity:.85;white-space:nowrap;flex:none}
+  header.top #updOffLbl input{width:12.5px;height:12.5px;margin:0}
+  header.top #offl{order:12}
+  header.top #themeSel,
+  header.top #cmdBtn,
+  header.top #themeTopBtn,
+  header.top #helpBtn,
+  header.top #guideTop,
+  header.top #langSel,
+  header.top .upd,
   header.top .fbar .btn,
   header.top .fbar select,
   header.top .fbar #newWinBtn,
   header.top .fbar #dirLbl,
   header.top .fbar #zipLbl,
-  header.top .fbar #cdBtn{height:26px;min-height:26px;padding:0 8px;font-size:11.5px;font-weight:500;line-height:1;border-radius:6px;margin:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-transform:none;letter-spacing:.01em;flex:none}
-  header.top .brand #themeSel{width:auto;max-width:162px;padding:0 7px;text-overflow:clip}
-  header.top .brand #langSel{max-width:96px;padding:0 5px}
-  header.top .brand #themeTopBtn{width:28px;padding:0;font-size:13px}
-  header.top .brand #guideTop{color:var(--accent)}
-  header.top .brand .updoff{height:26px;min-height:26px;font-size:11px;gap:4px;margin:0 2px;opacity:.85;white-space:nowrap;flex:none}
-  header.top .brand .updoff input{width:13px;height:13px;margin:0}
-  header.top .fbar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex:none}
-  header.top .fbar #dirLbl,header.top .fbar #zipLbl{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));font-weight:600}
-  header.top .fbar #dirLbl:hover,header.top .fbar #zipLbl:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
-  header.top .fbar .lite{height:26px;min-height:26px;font-size:11px;gap:4px;padding:0 2px;opacity:.85;white-space:nowrap;flex:none}
-  header.top .fbar .lite input{width:13px;height:13px;margin:0}
-  header.top #status{flex:1 1 100%;font-size:10.8px;line-height:1.25;padding:3px 2px 0;margin-top:1px;border-top:1px solid color-mix(in srgb,var(--line) 42%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  header.top .fbar #cdBtn{height:26px;min-height:26px;padding:0 6.5px;font-size:10.9px;font-weight:500;line-height:1;border-radius:6px;margin-top:0;margin-bottom:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-transform:none;letter-spacing:.005em;flex:none}
+  header.top .fbar #dirLbl,header.top .fbar #zipLbl{background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 44%,var(--line));font-weight:600}
+  header.top .fbar #dirLbl:hover,header.top .fbar #zipLbl:hover{background:color-mix(in srgb,var(--accent) 23%,transparent);border-color:var(--accent)}
+  header.top .fbar .lite{height:26px;min-height:26px;font-size:10.6px;gap:3px;padding:0 2px;opacity:.85;white-space:nowrap;flex:none;margin-inline-start:1px}
+  header.top .fbar .lite input{width:12.5px;height:12.5px;margin:0}
+  header.top #status{order:20;flex:1 1 100%;font-size:10.8px;line-height:1.25;padding:3px 2px 0;margin-top:1px;border-top:1px solid color-mix(in srgb,var(--line) 42%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* Araç çubuğu (#toolrow): V.15.3.1 iki düzenli satır, düz ayraç, sıfır kırık '(' kenarlığı */
+  /* Araç çubuğu (#toolrow): V.15.4 klinik iş akışı sırası */
   .toolrow{padding:4px 9px;gap:4px 7px;align-items:center;flex-wrap:wrap}
   .toolrow .grp{display:flex;align-items:center;flex-wrap:nowrap;gap:4px;flex:none}
   .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:8px;border-inline-start:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
@@ -799,29 +803,32 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   .toolrow #zoomGrp svg{width:14px;height:14px}
   .toolrow #zenBtn{width:26px;padding:0}
   .toolrow #fusBtn,.toolrow #sumTopBtn{font-weight:600}
+  .toolrow #sumTopBtn{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+  .toolrow #sumTopBtn:hover{background:color-mix(in srgb,var(--accent) 20%,var(--panel));border-color:var(--accent)}
   .toolrow .end,.toolrow #outGrp{margin-inline-start:auto;padding-inline-end:0;border-inline-end:0}
   .toolrow #outGrp{gap:0;border-radius:6px;overflow:hidden;border-inline-start:0;padding-inline-start:0}
   .toolrow .brk{display:block;flex:1 1 100%;margin:0;height:1px;background:color-mix(in srgb,var(--line) 48%,transparent)}
 }
-@media(min-width:721px) and (max-width:1420px){
-  header.top{padding:4px 8px 3px;gap:3px 6px}
-  header.top .brand{gap:4px}
-  header.top .brand .ttl{margin-inline-end:4px;padding-inline-end:7px}
-  header.top .brand .ttl-top{gap:6px}
-  header.top .brand .by{max-width:260px}
-  header.top .brand #themeSel{max-width:152px;padding:0 5px}
-  header.top .brand #langSel{max-width:86px;padding:0 4px}
-  header.top .brand #helpBtn,header.top .brand #guideTop,header.top .brand #cmdBtn,header.top .brand .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 6.5px;font-size:11.1px}
-  header.top .fbar{gap:4px}
+@media(min-width:721px) and (max-width:1455px){
+  header.top{padding:4px 8px 3px;gap:3px 3px}
+  header.top .ttl{margin-inline-end:2px;padding-inline-end:6px}
+  header.top .by{max-width:210px}
+  header.top #themeSel{max-width:136px;padding:0 4px;margin-inline-start:1px}
+  header.top #langSel{max-width:74px;padding:0 3px;margin-inline-start:1px}
+  header.top #updBtn{margin-inline-start:1px}
+  header.top #helpBtn,header.top #guideTop,header.top #cmdBtn,header.top .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5.2px;font-size:10.5px}
+  header.top #updOffLbl,header.top .fbar .lite{font-size:10.3px}
+  header.top .fbar{gap:3px}
   #homeBtn .tx{display:none}
   #homeBtn .ic{margin-right:0}
 }
 @media(min-width:721px) and (max-width:1280px){
-  header.top .brand .by{max-width:195px}
-  header.top .brand .ttl{margin-inline-end:3px;padding-inline-end:5px}
-  header.top .brand #themeSel{max-width:140px}
-  header.top .brand #langSel{max-width:78px}
-  header.top .brand #helpBtn,header.top .brand #guideTop,header.top .brand #cmdBtn,header.top .brand .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5.5px;font-size:10.7px}
+  header.top .by{max-width:190px}
+  header.top .ttl{margin-inline-end:2px;padding-inline-end:5px}
+  header.top #themeSel{max-width:130px}
+  header.top #langSel{max-width:72px}
+  header.top #helpBtn,header.top #guideTop,header.top #cmdBtn,header.top .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5px;font-size:10.4px}
+  header.top #updOffLbl,header.top .fbar .lite{font-size:10.3px}
   .toolrow{padding:3px 7px;gap:3px 5px}
   .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #playGrp select{height:24px;min-height:24px;padding:0 5.5px;font-size:10.7px}
   .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:6px}
@@ -830,12 +837,12 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   #homeBtn .ic{margin-right:0}
 }
 @media(min-width:721px) and (max-width:1190px){
+  header.top #cmdBtn{margin-inline-start:0}
+  header.top .by{display:none}
+  header.top .ttl{border-inline-end:0;padding-inline-end:0}
   .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
 }
 @media(min-width:721px) and (max-width:1060px){
-  header.top .brand{flex-wrap:wrap}
-  header.top .brand .by{display:none}
-  header.top .brand .ttl{border-inline-end:0;padding-inline-end:0}
   header.top .fbar{flex-wrap:wrap}
   .toolrow{flex-wrap:wrap}
   .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
@@ -908,10 +915,10 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
 <header class="top">
   <div class="brand"><span class="logo" aria-hidden="true"></span><span class="ttl"><span class="ttl-top"><h1>DICOM GÖRÜNTÜLEYİCİ</h1></span><span class="by">Medikal Fizik Uzmanı Yemliha Enes Tüten Tarafından geliştirilmiştir</span></span><button class="btn" id="cmdBtn" type="button" title="Hızlı araç, pencere ve seri arama paleti (Ctrl+K / ⌘K)">🔍 Ara</button><button class="btn" id="themeTopBtn" type="button" aria-pressed="false" title="Açık (Sunum) / Koyu (PACS) arayüz teması geçişi">☀️</button><button class="btn" id="helpBtn" type="button" title="Nasıl kullanılır">Yardım</button><select class="btn" id="langSel" data-nt aria-label="Dil" title="Dil"><option value="tr">Türkçe</option><option value="en">English</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ar">العربية</option><option value="fr">Français</option><option value="pt">Português</option><option value="ru">Русский</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="fa">فارسی</option><option value="ko">한국어</option><option value="it">Italiano</option><option value="pl">Polski</option><option value="uk">Українська</option><option value="az">Azərbaycanca</option></select></div>
   <div class="fbar">
-    <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
     <label class="btn" id="dirLbl" for="dirIn" title="Seçtiğiniz klasörün içindeki tüm DICOM dosyalarını okur ve mevcut serilerin üstüne ekler. Dosya seçici klasörün içine giriyorsa bu düğmeyi kullanın">Klasör ekle</label><input id="dirIn" type="file" webkitdirectory multiple hidden>
     <label class="btn" id="zipLbl" for="fileIn" title="DICOM dosyalarını, ZIP / RAR / 7Z arşivlerini veya ISO / ISZ / UDF CD-DVD kalıplarını seçer. Seçilenler mevcut serilerin üstüne eklenir">ZIP ekle</label><input id="fileIn" type="file" multiple hidden>
     <button class="btn" id="cdBtn" type="button" title="CD ya da DVD sürücüsünü seçer. DICOMDIR varsa serileri anında listeler, seçilenleri açar">CD / DVD</button><input id="cdIn" type="file" webkitdirectory multiple hidden>
+    <button class="btn" id="newWinBtn" type="button" title="Programın boş bir kopyasını yeni sekmede açar">Yeni Sekme</button>
     <button class="btn" id="clearBtn" type="button" title="Yüklenen tüm görüntüleri ve işaretleri kaldırır. Yeni bir hastaya geçerken kullanın" hidden>Görüntüleri kaldır</button>
     <select id="seriesSel" aria-label="Seri seç"></select>
     <label class="chk lite" title="512 ve üstü kesitleri yarı çözünürlükte açar, bellekten tasarruf eder"><input id="lite" type="checkbox"> Hafif mod</label>
@@ -922,19 +929,19 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
 
 <nav class="bar toolrow" id="toolrow" aria-label="Araçlar">
   <div class="grp" id="viewGrp">
+    <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
     <select id="layoutSel" aria-label="Görünüm düzeni" title="Görünüm düzeni"></select>
     <button class="btn" id="fusBtn" type="button" aria-pressed="false" title="Seçili BT/MR ile PET serisini birleştirir">Füzyon</button>
     <button class="btn" id="cprofTopBtn" type="button" title="BT, CBCT, MR ve PET için renk paleti, kontrast eğrisi (Sigmoid, GSDF), netlik ve özel profil düzenleyici"><span class="cp-ico" id="cpTopIco" aria-hidden="true"></span><span>Renk / Profil</span></button>
     <button class="btn" id="ct4dBtn" type="button" title="4D-CT solunum fazlarını eşleştirip oynatır, MIP ve ortalama BT üretir" hidden>4D-CT</button>
-    <button class="btn" id="stBtn" type="button" aria-pressed="true" title="Seriler panelini göster ya da gizle" hidden>Seriler</button>
   </div>
   <div class="grp" id="toolGrp" role="group" aria-label="Fare aracı">
     <div class="seg">
       <button class="btn tool" data-tool="cross" aria-pressed="true" title="Kısayol: C">Çapraz</button>
       <button class="btn tool" data-tool="wl" aria-pressed="false" title="Kısayol: W">Kontrast</button>
       <button class="btn tool" data-tool="scroll" aria-pressed="false" title="Kısayol: S">Kesit</button>
-      <button class="btn tool" data-tool="zoom" aria-pressed="false" title="Kısayol: Z">Yakınlaştır</button>
       <button class="btn tool" data-tool="pan" aria-pressed="false" title="Kısayol: P">Kaydır</button>
+      <button class="btn tool" data-tool="zoom" aria-pressed="false" title="Kısayol: Z">Yakınlaştır</button>
       <button class="btn tool" data-tool="mag" aria-pressed="false" title="Kısayol: B">Büyüteç</button>
       <button class="btn tool" data-tool="obl" aria-pressed="false" title="Kısayol: O">Eğik</button>
     </div>
@@ -942,16 +949,16 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
   <div class="grp seg" id="zoomGrp">
     <button class="btn" id="zOut" aria-label="Uzaklaştır" title="Uzaklaştır (-)">−</button>
     <button class="btn" id="zIn" aria-label="Yakınlaştır" title="Yakınlaştır (+)">+</button>
-    <button class="btn" id="zReset" title="Yakınlaştırmayı, döndürmeyi, aynalamayı ve eğik açıyı sıfırlar (0)">Sıfırla</button>
     <button class="btn" id="rotL" type="button" aria-label="Sola döndür" title="Sola döndür (90°)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5A5 5 0 1 1 4 11"/><path d="M3 2.5v4h4"/></svg></button>
     <button class="btn" id="rotR" type="button" aria-label="Sağa döndür" title="Sağa döndür (90°)"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 6.5A5 5 0 1 0 12 11"/><path d="M13 2.5v4H9"/></svg></button>
     <button class="btn" id="flipH" type="button" aria-label="Yatay aynala" title="Yatay aynala"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v12" stroke-dasharray="1.5 1.8"/><path d="M6 4L2 8l4 4z"/><path d="M10 4l4 4-4 4z"/></svg></button>
     <button class="btn" id="flipV" type="button" aria-label="Dikey aynala" title="Dikey aynala"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12" stroke-dasharray="1.5 1.8"/><path d="M4 6l4-4 4 4z"/><path d="M4 10l4 4 4-4z"/></svg></button>
+    <button class="btn" id="zReset" title="Yakınlaştırmayı, döndürmeyi, aynalamayı ve eğik açıyı sıfırlar (0)">Sıfırla</button>
   </div>
   <div class="grp end" id="endGrp">
-    <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
     <button class="btn" id="mkBtn" type="button" aria-expanded="false" aria-controls="side"><span>İşaretler / Etiketler</span><span class="cnt" id="mkBtnN" data-nt></span></button>
     <button class="btn" id="advBtn" type="button" aria-expanded="false" aria-controls="adv">Ayarlar</button>
+    <button class="btn" id="homeBtn" type="button" title="Görünümü dosya ilk yüklendiğindeki haline getirir: tüm seriler ayrı kutularda, ortalanmış, yakınlaştırmasız, varsayılan kontrast"><span class="ic" aria-hidden="true">⟲</span> <span class="tx">İlk görünüm</span></button>
     <button class="btn" id="zenBtn" type="button" aria-pressed="false" aria-label="Temiz ekran modu" title="Temiz ekran modu (F): üst ve yan çubukları gizleyip tüm ekranı görüntüye ayırır">⛶</button>
   </div>
   <span class="brk" aria-hidden="true"></span>
@@ -960,8 +967,8 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
       <button class="btn tool" data-tool="ruler" aria-pressed="false" title="Kısayol: R">Cetvel</button>
       <button class="btn tool" data-tool="ang" aria-pressed="false" title="Kısayol: Q">Açı</button>
       <button class="btn tool" data-tool="cobb" aria-pressed="false" title="Kısayol: J">Cobb</button>
+      <button class="btn tool" data-tool="rec" aria-pressed="false" title="Kısayol: L">RECIST</button>
     </div>
-    <button class="btn tool" data-tool="rec" aria-pressed="false" title="Kısayol: L">RECIST</button>
     <div class="seg">
       <button class="btn tool" data-tool="mark" aria-pressed="false" title="Kısayol: M">İşaretle</button>
       <button class="btn tool" data-tool="note" aria-pressed="false" title="Kısayol: T">Not</button>
@@ -973,9 +980,9 @@ html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;bor
     </div>
   </div>
   <div class="grp" id="playGrp">
+    <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
     <button class="btn" id="angBtn" type="button" aria-pressed="false">Gantri</button>
     <label class="doseq" id="doseQLbl" hidden><select id="doseQUnit" aria-label="Doz veya yüzde"><option value="cgy" selected>Doz (cGy)</option><option value="pct">Yüzde (%)</option></select> <input id="doseQ" type="text" inputmode="decimal" autocomplete="off" placeholder="tümü" aria-label="Gösterilecek doz (cGy / %)"> <button class="btn" id="doseQX" type="button" aria-label="Tüm dozu göster">×</button></label>
-    <div class="seg"><button class="btn" id="cineBtn" type="button" aria-pressed="false">Oynat</button><select id="fps" aria-label="Oynatma hızı"><option value="5">5 kare/sn</option><option value="10" selected>10 kare/sn</option><option value="15">15 kare/sn</option><option value="20">20 kare/sn</option><option value="30">30 kare/sn</option></select></div>
     <select id="angDev" aria-label="Cihaz" hidden><option value="varian">Varian (180° altta)</option><option value="elekta">Elekta (0° altta)</option></select>
   </div>
   <div class="grp seg" id="outGrp">
