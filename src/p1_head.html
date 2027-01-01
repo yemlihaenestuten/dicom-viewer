@@ -489,16 +489,18 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 @media(max-width:720px),(pointer:coarse) and (max-height:520px){
   body{gap:6px;padding:calc(6px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(78px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
   .top{gap:5px 6px}
-  .brand{display:grid;grid-template-columns:20px minmax(0,1fr) auto auto;align-items:center;gap:2px 6px;width:100%;margin-right:0}
-  .brand .logo{width:20px;height:20px;grid-row:1;grid-column:1}
+  .brand{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px;width:100%;margin-right:0}
+  .brand .logo{width:20px;height:20px;flex:none;order:1}
   .brand .ttl{display:contents}
-  .brand h1{grid-row:1;grid-column:2;font-size:13.5px;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .brand #helpBtn{grid-row:1;grid-column:3;min-height:28px;padding:2px 8px;font-size:11.5px;margin:0;white-space:nowrap}
-  .brand #langSel{grid-row:1;grid-column:4;min-height:28px;max-width:86px;padding:2px 4px;font-size:12px;margin:0}
-  .brand .by{grid-row:2;grid-column:1/-1;order:0;font-size:10.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.82}
+  .brand h1{order:2;flex:1 1 auto;min-width:0;font-size:13px;letter-spacing:.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand #helpBtn{order:3;flex:none;min-height:26px;height:26px;padding:0 8px;font-size:11px;margin:0;white-space:nowrap}
+  .brand #langSel{order:4;flex:none;min-height:26px;height:26px;max-width:84px;padding:0 4px;font-size:11.5px;margin:0}
+  .brand .by{order:5;flex:1 1 100%;font-size:10px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.78}
+  .brand #cmdBtn{order:6;flex:none;min-height:26px;height:26px;padding:0 9px;font-size:11px;margin:0;border-radius:7px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .brand #themeTopBtn{order:7;flex:none;min-height:26px;height:26px;width:32px;padding:0;font-size:13px;margin:0;border-radius:7px;display:inline-flex;align-items:center;justify-content:center}
   .fbar{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:1px 0}
   .fbar::-webkit-scrollbar{display:none}
-  .fbar>.btn,.fbar>.chk{flex:0 0 auto;white-space:nowrap;min-height:36px;padding:4px 11px;font-size:12.5px;border-radius:10px}
+  .fbar>.btn,.fbar>.chk,#newWinBtn,#zipLbl,#cdBtn,#dirLbl{flex:0 0 auto;white-space:nowrap;min-height:34px;padding:4px 10px;font-size:12px;border-radius:9px;text-transform:none}
   .fbar>.chk{padding:4px 8px;background:var(--panel);border:1px solid var(--line)}
   .fbar #seriesSel{flex:0 0 auto;max-width:190px;min-height:36px;font-size:13px;padding:4px 8px}
   body:not(.stHidden) .fbar #seriesSel{display:none}
@@ -640,7 +642,7 @@ label.mtv{font-size:12px;display:flex;gap:6px;align-items:center;margin:2px 0 6p
 }
 /* ---- Konsey / Temiz Ekran Modu (F) ---- */
 #zenBtn{padding:0 8px;min-width:30px;font-size:14px;line-height:1}
-#newWinBtn,#zipLbl,#cdBtn,#dirLbl{text-transform:uppercase}
+#newWinBtn,#zipLbl,#cdBtn,#dirLbl{text-transform:none}
 #zenExit{display:none;position:fixed;top:6px;right:6px;z-index:55;min-height:26px;height:26px;padding:0 8px;font-size:13px;line-height:1;border-radius:99px;background:rgba(13,16,19,.74);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.24);color:var(--text);opacity:.72;cursor:pointer;align-items:center;justify-content:center}
 #zenExit:hover{opacity:1;border-color:var(--accent);color:var(--accent)}
 body.zenMode{padding:4px!important;gap:4px!important;height:100vh!important;height:100dvh!important;overflow:hidden!important}
@@ -725,6 +727,98 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover{background:var(--accent
 .cmd-it:hover,.cmd-it.act{background:color-mix(in srgb,var(--accent) 15%,var(--panel));border-color:var(--accent)}
 .cmd-cat{font:600 10.5px/1.2 var(--mono);color:var(--mute);padding:2px 6px;border-radius:4px;border:1px solid var(--line);white-space:nowrap}
 html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{background:#e6f7f5}
+/* ---- V.15.2: Birleşik Üst Şerit & Araç Çubuğu Tipografi / Hizalama / Boyut Düzeni (Tüm Ekranlar) ---- */
+@media(min-width:721px) and (hover:hover),(min-width:721px) and (min-height:521px){
+  header.top{padding:5px 10px 4px;gap:4px 8px;align-items:center}
+  header.top .brand{gap:4px 5px;align-items:center;flex-wrap:nowrap;min-width:0;margin-right:auto}
+  header.top .brand .logo{width:24px;height:24px;flex:none;margin-inline-end:2px}
+  header.top .brand .ttl{display:flex;flex-direction:column;gap:0;line-height:1.12;min-width:0;margin-inline-end:8px;padding-inline-end:10px;border-inline-end:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+  header.top .brand .ttl-top{display:flex;align-items:center;gap:9px;white-space:nowrap}
+  header.top .brand h1{font-size:clamp(12.5px,.98vw,14.5px);font-weight:700;letter-spacing:.035em;line-height:1.1;white-space:nowrap}
+  header.top .brand .by{font-size:clamp(9px,.64vw,10.2px);opacity:.72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
+  header.top .brand #themeSel,
+  header.top .brand #cmdBtn,
+  header.top .brand #themeTopBtn,
+  header.top .brand #helpBtn,
+  header.top .brand #guideTop,
+  header.top .brand #langSel,
+  header.top .brand .upd,
+  header.top .fbar .btn,
+  header.top .fbar select,
+  header.top .fbar #newWinBtn,
+  header.top .fbar #dirLbl,
+  header.top .fbar #zipLbl,
+  header.top .fbar #cdBtn{height:26px;min-height:26px;padding:0 8px;font-size:11.5px;font-weight:500;line-height:1;border-radius:6px;margin:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-transform:none;letter-spacing:.01em;flex:none}
+  header.top .brand #themeSel{width:auto;max-width:162px;padding:0 7px;text-overflow:clip}
+  header.top .brand #langSel{max-width:96px;padding:0 5px}
+  header.top .brand #themeTopBtn{width:28px;padding:0;font-size:13px}
+  header.top .brand #guideTop{color:var(--accent)}
+  header.top .brand .updoff{height:26px;min-height:26px;font-size:11px;gap:4px;margin:0 2px;opacity:.85;white-space:nowrap;flex:none}
+  header.top .brand .updoff input{width:13px;height:13px;margin:0}
+  header.top .fbar{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;flex:none}
+  header.top .fbar #dirLbl,header.top .fbar #zipLbl{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 42%,var(--line));font-weight:600}
+  header.top .fbar #dirLbl:hover,header.top .fbar #zipLbl:hover{background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:var(--accent)}
+  header.top .fbar .lite{height:26px;min-height:26px;font-size:11px;gap:4px;padding:0 2px;opacity:.85;white-space:nowrap;flex:none}
+  header.top .fbar .lite input{width:13px;height:13px;margin:0}
+  header.top #status{flex:1 1 100%;font-size:10.8px;line-height:1.25;padding:3px 2px 0;margin-top:1px;border-top:1px solid color-mix(in srgb,var(--line) 42%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* Araç çubuğu (#toolrow): eşit boyutlu pill/segment, düz ayraç, sıfır kırık '(' kenarlığı */
+  .toolrow{padding:4px 9px;gap:4px 7px;align-items:center}
+  .toolrow .grp{display:flex;align-items:center;flex-wrap:nowrap;gap:4px}
+  .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:8px;border-inline-start:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+  .toolrow #zoomGrp{border-inline-start:0;padding-inline-start:0;margin-inline-start:4px;position:relative}
+  .toolrow #zoomGrp::before{content:none}
+  .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #playGrp select,.toolrow #doseQ{height:26px;min-height:26px;padding:0 8px;font-size:11.5px;font-weight:500;line-height:1;letter-spacing:.005em;white-space:nowrap}
+  .toolrow .btn{border-radius:6px}
+  .toolrow .seg{gap:0;border-radius:6px;overflow:hidden;flex:none;display:inline-flex;align-items:center}
+  .toolrow .seg>.btn,.toolrow .seg>select{border-radius:0;margin-inline-start:-1px;padding:0 8px}
+  .toolrow .seg>:first-child{margin-inline-start:0;border-start-start-radius:6px;border-end-start-radius:6px}
+  .toolrow .seg>:last-child{border-start-end-radius:6px;border-end-end-radius:6px}
+  .toolrow #viewGrp select{min-width:68px;padding:0 6px}
+  .toolrow #playGrp select{padding:0 6px}
+  .toolrow #zoomGrp .btn{min-width:26px;padding:0 6px}
+  .toolrow #zoomGrp #zReset{padding:0 8px}
+  .toolrow #zoomGrp svg{width:14px;height:14px}
+  .toolrow #zenBtn{width:26px;padding:0}
+  .toolrow .end,.toolrow #outGrp{margin-inline-start:auto}
+  .toolrow .brk{margin:0;height:1px;background:color-mix(in srgb,var(--line) 48%,transparent)}
+}
+@media(min-width:721px) and (max-width:1420px){
+  header.top{padding:4px 8px 3px;gap:3px 6px}
+  header.top .brand{gap:4px}
+  header.top .brand .ttl{margin-inline-end:4px;padding-inline-end:7px}
+  header.top .brand .ttl-top{gap:6px}
+  header.top .brand .by{max-width:260px}
+  header.top .brand #themeSel{max-width:152px;padding:0 5px}
+  header.top .brand #langSel{max-width:86px;padding:0 4px}
+  header.top .brand #helpBtn,header.top .brand #guideTop,header.top .brand #cmdBtn,header.top .brand .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 6.5px;font-size:11.1px}
+  header.top .fbar{gap:4px}
+}
+@media(min-width:721px) and (max-width:1280px){
+  header.top .brand .by{max-width:195px}
+  header.top .brand .ttl{margin-inline-end:3px;padding-inline-end:5px}
+  header.top .brand #themeSel{max-width:140px}
+  header.top .brand #langSel{max-width:78px}
+  header.top .brand #helpBtn,header.top .brand #guideTop,header.top .brand #cmdBtn,header.top .brand .upd,header.top .fbar .btn,header.top .fbar #newWinBtn,header.top .fbar #dirLbl,header.top .fbar #zipLbl,header.top .fbar #cdBtn{padding:0 5.5px;font-size:10.7px}
+  .toolrow{padding:3px 7px;gap:3px 5px}
+  .toolrow .btn,.toolrow .seg>.btn,.toolrow .seg>select,.toolrow #viewGrp select,.toolrow #playGrp select{height:24px;min-height:24px;padding:0 5.5px;font-size:10.7px}
+  .toolrow #toolGrp,.toolrow #playGrp{padding-inline-start:6px}
+  .toolrow #zoomGrp .btn{min-width:24px;padding:0 4.5px}
+  #homeBtn .tx{display:inline}
+  #homeBtn .ic{margin-right:4px}
+}
+@media(min-width:721px) and (max-width:1120px){
+  #homeBtn .tx{display:none}
+  #homeBtn .ic{margin-right:0}
+}
+@media(min-width:721px) and (max-width:1060px){
+  header.top .brand{flex-wrap:wrap}
+  header.top .brand .by{display:none}
+  header.top .brand .ttl{border-inline-end:0;padding-inline-end:0}
+  header.top .fbar{flex-wrap:wrap}
+  .toolrow{flex-wrap:wrap}
+  .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
+}
 </style>
 </head>
 <body>
