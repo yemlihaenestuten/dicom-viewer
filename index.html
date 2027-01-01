@@ -819,6 +819,68 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   .toolrow{flex-wrap:wrap}
   .toolrow .end,.toolrow #outGrp{margin-inline-start:0}
 }
+
+/* ---- V.15.2.1: Ayarlar (#adv) Paneli — Tek Tip Tipografi, Gruplu Satırlar, Çip Anahtarlar ---- */
+#adv.adv{padding:0;gap:0;border-radius:10px;overflow-x:hidden;overflow-y:auto;background:var(--panel);border:1px solid var(--line)}
+#adv .grp.wl{width:100%;padding:5px 10px;gap:5px 9px;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--line) 50%,transparent);flex-wrap:wrap}
+#adv .grp.wl:last-child{border-bottom:0}
+#adv .grp.fus{background:color-mix(in srgb,var(--accent) 3.2%,transparent)}
+#adv .grp.adv-r2{gap:5px 8px}
+#adv .adv-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-inline-start:auto;padding-inline-start:9px;border-inline-start:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
+#adv .wl label{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--mute);white-space:nowrap;line-height:1}
+#adv .wl .lbl{font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap;margin-inline-end:2px}
+#adv .wl select,#adv .wl input[type=number],#adv .wl .btn{height:24px;min-height:24px;font-size:11.2px;line-height:1;border-radius:5px;padding:0 6px;color:var(--text)}
+#adv .wl .btn{padding:0 8px;font-weight:500}
+#adv .wl input[type=number]{font-family:var(--mono);font-size:11px;text-align:right;width:52px;padding:0 5px}
+#adv #wwN,#adv #wlN{width:56px}
+#adv #slabT,#adv #growPct,#adv #growTol,#adv #kgIn{width:46px}
+#adv #ovLo,#adv #ovHi{width:54px}
+#adv #offX,#adv #offY,#adv #offZ{width:50px}
+#adv #preset{max-width:154px}
+#adv #cmap,#adv #ovCmap{max-width:116px}
+#adv #curveSel{max-width:136px}
+#adv #ovSel{max-width:142px}
+#adv #fusMode{max-width:124px}
+#adv #slabMode{min-width:78px}
+#adv #filtSel{min-width:68px}
+#adv #offStep{min-width:52px}
+#adv .wl input[type=range]{width:76px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+#adv #gamR,#adv #sharpR{width:64px}
+#adv .wl output{font:500 10.8px var(--mono);color:var(--text);min-width:30px;text-align:right}
+#adv .wl .chk{height:24px;padding:0 7px;border-radius:5px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--panel) 70%,transparent);color:var(--mute);font-size:11px;font-weight:500;gap:5px;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+#adv .wl .chk:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));color:var(--text)}
+#adv .wl .chk:has(input:checked){border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--text)}
+#adv .wl .chk input[type=checkbox]{width:12.5px;height:12.5px;margin:0;accent-color:var(--accent);cursor:pointer}
+#adv #profBtn{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#adv #profBtn:hover{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent)}
+#adv #ovAuto{border-color:color-mix(in srgb,var(--line) 95%,transparent)}
+#adv #offGrp .pad{display:inline-flex;align-items:center;border-radius:5px;overflow:hidden;gap:0}
+#adv #offGrp .pad .btn{border-radius:0;margin-inline-start:-1px;min-width:25px;padding:0 6px}
+#adv #offGrp .pad .btn:first-child{margin-inline-start:0;border-start-start-radius:5px;border-end-start-radius:5px}
+#adv #offGrp .pad .btn:last-child{border-start-end-radius:5px;border-end-end-radius:5px}
+@media(min-width:721px) and (max-width:1380px){
+  #adv .grp.wl{padding:4px 8px;gap:4px 7px}
+  #adv .adv-chips{margin-inline-start:0;padding-inline-start:0;border-inline-start:0}
+  #adv .wl select,#adv .wl input[type=number],#adv .wl .btn,#adv .wl .chk{height:23px;min-height:23px;font-size:10.7px}
+  #adv .wl input[type=range]{width:62px}
+  #adv #gamR,#adv #sharpR{width:54px}
+}
+@media(max-width:720px),(pointer:coarse) and (max-height:520px){
+  #adv.adv.open{padding:10px 10px 12px;gap:0;border-radius:16px;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  #adv .grp.wl{flex:0 0 auto;padding:7px 2px;gap:7px;flex-direction:column;align-items:stretch}
+  #adv .adv-chips{margin-inline-start:0;padding-inline-start:0;border-inline-start:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+  #adv .wl .chk{height:34px;padding:0 10px;justify-content:flex-start}
+  #adv .wl select,#adv .wl input[type=number],#adv .wl .btn{height:34px;min-height:34px;font-size:12.5px}
+  #adv #wwN,#adv #wlN,#adv #slabT,#adv #growPct,#adv #growTol,#adv #kgIn,#adv #ovLo,#adv #ovHi,#adv #offX,#adv #offY,#adv #offZ{width:76px}
+  #adv #preset,#adv #cmap,#adv #ovCmap,#adv #curveSel,#adv #ovSel,#adv #fusMode{max-width:none;flex:1}
+  #adv .wl input[type=range],#adv #gamR,#adv #sharpR{flex:1;width:auto;min-width:0}
+}
+html[data-theme="black"] #adv.adv{background:#080a0c}
+html[data-theme="navy"] #adv.adv{background:#0d1522}
+html[data-theme="light"] #adv.adv{background:#f7f9fb}
+html[data-theme="light"] #adv .grp.fus{background:rgba(15,118,110,.045)}
+html[data-theme="light"] #adv .wl .chk{background:#fff}
+html[data-theme="light"] #adv .wl .chk:has(input:checked){background:#e6f7f5;border-color:#0f766e;color:#0f3a36}
 </style>
 </head>
 <body>
@@ -1021,7 +1083,7 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
   </div>
 </div>
 <section class="bar adv" id="adv" aria-label="Kontrast, renk ve füzyon">
-  <div class="grp wl">
+  <div class="grp wl adv-r1">
     <label>Ön ayar <select id="preset"></select></label>
     <label>Genişlik <input id="wwR" type="range" min="1" max="4000" value="400"><input id="wwN" type="number" step="1"></label>
     <label>Merkez <input id="wlR" type="range" min="-1000" max="3000" value="40"><input id="wlN" type="number" step="1"></label>
@@ -1030,19 +1092,23 @@ html[data-theme="light"] .cmd-it:hover,html[data-theme="light"] .cmd-it.act{back
     <label>Eğri <select id="curveSel"></select></label>
     <label>Gama <input id="gamR" type="range" min="0.3" max="3" step="0.05" value="1"><output id="gamO">1,00</output></label>
     <label>Netlik <input id="sharpR" type="range" min="0" max="100" step="5" value="0"><output id="sharpO">%0</output></label>
-    <label class="chk"><input id="inv" type="checkbox"> Ters çevir</label>
+  </div>
+  <div class="grp wl adv-r2">
     <label id="kgLbl" hidden>Kilo <input id="kgIn" type="number" min="1" max="400" step="0.1"> kg</label>
     <label title="Kalın kesit kalınlığı (mm). 0 ince kesittir">Kalın kesit <input id="slabT" type="number" min="0" max="300" step="1" value="0"> mm</label>
     <label title="Hacim aracı PET'te SUVmaks'ın bu yüzdesinin üstündeki bağlantılı bölgeyi alır">PET eşiği <input id="growPct" type="number" min="1" max="99" step="1" value="40"> %</label>
     <label title="Hacim aracı BT ve MR'de tıklanan noktanın değeri ± bu kadar aralıktaki bağlantılı bölgeyi alır. Boşsa pencere genişliğinin %10'u">Hacim toleransı ± <input id="growTol" type="number" min="0" step="1" placeholder="oto"></label>
     <label>Gösterim <select id="slabMode"><option value="avg">Ortalama</option><option value="mip">MIP</option><option value="minip">MinIP</option></select></label>
     <label>Filtre <select id="filtSel"><option value="none">Yok</option><option value="gauss">Gauss</option><option value="median">Medyan</option></select></label>
-    <label class="chk" title="Renk haritası / doz / SUV ölçek çubuğunu gösterir"><input id="cbChk" type="checkbox" checked> Renk ölçeği</label>
-    <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
-    <label class="chk" title="Izgaradaki tüm kutuları aynı fiziksel ölçekte (mm = mm) gösterir"><input id="sameScaleChk" type="checkbox"> Aynı ölçek (mm)</label>
-    <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
+    <div class="adv-chips">
+      <label class="chk"><input id="inv" type="checkbox"> Ters çevir</label>
+      <label class="chk" title="Renk haritası / doz / SUV ölçek çubuğunu gösterir"><input id="cbChk" type="checkbox" checked> Renk ölçeği</label>
+      <label class="chk" title="Izgarada tüm serilerde aynı konumdaki kesiti gösterir"><input id="syncChk" type="checkbox" checked> Kesitleri eşle</label>
+      <label class="chk" title="Izgaradaki tüm kutuları aynı fiziksel ölçekte (mm = mm) gösterir"><input id="sameScaleChk" type="checkbox"> Aynı ölçek (mm)</label>
+      <label class="chk" title="Farklı yönlü serilerde seçili kutunun kesit konumunu çizgiyle gösterir"><input id="refChk" type="checkbox" checked> Lokalizer çizgisi</label>
+    </div>
   </div>
-  <div class="grp wl fus">
+  <div class="grp wl fus adv-r3">
     <label>Kaplama <select id="ovSel"><option value="">Yok</option></select></label>
     <label>Füzyon modu <select id="fusMode"><option value="blend">Bindirme</option><option value="curtain">Perde (Split)</option><option value="checker">Dama tahtası</option></select></label>
     <label id="curtWrap" hidden>Perde <input id="curtR" type="range" min="5" max="95" value="50"></label>
@@ -1229,7 +1295,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.15.2';
+const VER='V.15.2.1';
 const BUILD_DATE='01.01.2027';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
