@@ -1357,7 +1357,7 @@ const I18N_MORE={"es":{"name":"Español","ex":{"DICOM GÖRÜNTÜLEYİCİ":"VISOR
 /* SPDX-License-Identifier: GPL-3.0-or-later | Copyright (C) 2026 Medical Physicist Yemliha Enes Tüten */
 /* ---------- Dil desteği: Türkçe (varsayılan), İngilizce, Almanca, Korece, Japonca, Rusça ---------- */
 /* Kaynak metinler Türkçedir. TX() tam eşleşme arar, bulamazsa ifade kalıplarını (PHR) uygular. */
-const VER='V.15.4.2';
+const VER='V.15.4.3';
 const BUILD_DATE='01.01.2027';/* yayın tarihi GG.AA.YYYY (make_site.py yazar) */
 const UPDATE_URL="https://yemlihaenestuten.github.io/dicom-viewer/";/* yayın adresi (GitHub Pages) */
 const UPD_FILE=location.protocol==='file:';
@@ -13769,7 +13769,9 @@ function pickSeries(i){
   const s=S.series[i];if(!s)return;
   try{
     if(S.mode==='grid'){
-      const c=S.grid.cells[S.grid.sel];assignCell(c,i,S.grid.cells);selectCell(S.grid.sel);requestRender();
+      const c=S.grid.cells[S.grid.sel];
+      if(!c){goMPR(s);setStatus(s.name);syncSeriesSel();markStudies();return;}
+      assignCell(c,i,S.grid.cells);selectCell(S.grid.sel);requestRender();
     }else{setSeries(s);setStatus(s.name);}
   }catch(err){setStatus('Seri açılamadı: '+err.message,true);}
   syncSeriesSel();markStudies();
@@ -13791,6 +13793,7 @@ function kFrom(src,k,dst){
 
 /* --- ızgara hücreleri --- */
 function assignCell(c,si,pool){
+  if(!c)return;
   c.si=si;c.lutKey='';
   if(si<0||!S.series[si]){c.si=-1;c.vol=null;c.series=null;return;}
   const s=S.series[si];let vol;
@@ -14313,7 +14316,7 @@ function loadSample(){
   document.body.classList.remove('cpOpen');if($('#cprofTopBtn'))$('#cprofTopBtn').setAttribute('aria-pressed','false');
   if(S.rt&&typeof renderRT==='function')renderRT();
   if(typeof renderPlan==='function')try{renderPlan();}catch(_){}
-  if(!window._sampleCache){
+  if(!window._sampleCache||window._sampleCache.some(x=>!x||!x.vol)){
     const [ct0,pet0]=makePhantom(true);ct0.sample=pet0.sample=true;ct0.color=pet0.color=false;
     window._sampleCache=[ct0,pet0];window._sampleHiResPending=true;
   }
@@ -14343,7 +14346,7 @@ function loadSample(){
             hi[1].markers=S.series[1].markers||[];hi[1].rulers=S.series[1].rulers||[];
             S.series=[hi[0],hi[1]];
             if(prevMode==='grid'){
-              S.grid.cells.forEach((c,i)=>{const si=prevCells[i];if(si===0||si===1){c.si=si;c.series=hi[si];c.vol=hi[si].vol;c.z=Math.round(zR*(hi[si].vol.nz-1));c.key='';}});
+              S.grid.cells.forEach((c,i)=>{const si=prevCells[i];if(c&&(si===0||si===1)){c.si=si;c.series=hi[si];c.vol=hi[si].vol;c.k=Math.round(zR*(hi[si].vol.nz-1));c.lutKey='';}});
               renderStudies();renderGrid();
             }else{
               const target=curMod==='PT'?hi[1]:hi[0];
@@ -14404,7 +14407,7 @@ async function closeSeries(i){
   const s=S.series[i];if(!s)return;
   const hadMarks=(s.markers||[]).length>0,wasCur=S.mode==='mpr'&&S.cur===s;
   S.series.splice(i,1);
-  if(hadMarks)S.closed.push(s);else{s.vol=null;s.entries=null;}
+  if(hadMarks)S.closed.push(s);else if(!s.sample){s.vol=null;s.entries=null;}
   if(S.ov&&S.ov.series===s)S.ov=null;
   try{
     if(!S.series.length){S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;await loadSample();}
