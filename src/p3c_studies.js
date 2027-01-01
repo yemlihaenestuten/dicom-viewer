@@ -634,7 +634,7 @@ async function initStudies(msg,opt){
   const add=!!(opt&&opt.add);
   const sel=$('#seriesSel');sel.innerHTML='';S.series.forEach((s,i)=>sel.add(new Option(s.name,i)));
   if(add){S.ov=null;S.grid.cells.forEach(c=>{if(c.si<0)c.si=undefined;});}
-  else{S.stOpen=true;S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;S.ov=null;}
+  else{if(!(opt&&opt.keepSt))S.stOpen=true;S.grid.cells=[];S.lastGrid=null;S.grid.sel=0;S.ov=null;}
   renderStudies();
   const n=S.series.length;
   if(n<=1){goMPR(S.series[0]);setStatus(msg);return;}
@@ -682,7 +682,7 @@ function loadSample(){
   ct.markers=[];ct.rulers=[];pet.markers=[];pet.rulers=[];
   S.series=[ct,pet];S.offs={};S.ov=null;S.cur=null;
   if(typeof syncPlanHud==='function')syncPlanHud();
-  return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.').then(()=>{
+  return initStudies('Örnek fantom: BT ve PET ayrı gösteriliyor.',{keepSt:true}).then(()=>{
     if(typeof syncPlanHud==='function')syncPlanHud();
     try{renderRulers();}catch(_){}
     setStatus('Örnek fantom: BT ve PET ayrı gösteriliyor. Füzyon düğmesine basınca PET, BT üzerine biner. Kendi DICOM dosyalarınızı ya da bir ZIP dosyasını ZIP ekle ile, bir klasörü Klasör ekle ile seçin. İstediğiniz kadar dosya ekleyebilirsiniz. Masaüstünde sürükleyip bırakabilirsiniz.');
