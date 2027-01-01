@@ -391,6 +391,7 @@ VIEWS.forEach(v=>{
 });
 function setTool(t){
   S.tool=t;document.querySelectorAll('.tool').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
+  const mb=$('#moreBtn');if(mb)mb.classList.toggle('on',!!document.querySelector(`#moreMenu .tool[data-tool="${t}"]`));
   /* çizim araçları 3 kesit görünümünde çalışır: ızgaradaysa seçili kutunun serisi 3 kesitte açılır */
   VIEWS.forEach(v=>{v.rtmp=null;v.lens=null;});
   if(['mark','ell','sph','pen','erase','ang','cobb','rec','note','grow','obl','spine'].includes(t)&&S.mode==='grid'&&S.grid){const c=S.grid.cells[S.grid.sel];if(c&&c.vol){openInMPR(S.grid.sel);setStatus('Seri 3 kesit görünümünde açıldı. Şimdi çizebilirsiniz.');}}
@@ -402,7 +403,7 @@ function eraseAt(v,e){
   if(!sh)return false;sh.dead=true;sh.del();requestRender();return true;
 }
 /* seçili araca tekrar basınca kapanır, varsayılan Çapraz araca dönülür */
-document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{const t=b.dataset.tool;setTool(S.tool===t&&t!=='cross'?'cross':t);});
+document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>{const t=b.dataset.tool;setTool(S.tool===t&&t!=='cross'?'cross':t);if(b.closest('#moreMenu')){const mm=$('#moreMenu'),mb=$('#moreBtn');if(mm&&!mm.hidden){mm.hidden=true;if(mb)mb.setAttribute('aria-expanded','false');}}});
 const touchUI=matchMedia('(pointer:coarse)').matches;
 $('#lite').checked=touchUI;
 $('#advBtn').onclick=()=>{const o=$('#adv').classList.toggle('open');$('#advBtn').setAttribute('aria-expanded',o);$('#advBtn').classList.toggle('on',o);if(o){const mm=$('#moreMenu');if(mm&&!mm.hidden){mm.hidden=true;const mb=$('#moreBtn');if(mb)mb.setAttribute('aria-expanded','false');}}try{localStorage.setItem('dicomAdvOpen',o?'1':'0');}catch(_){}};
